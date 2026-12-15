@@ -1,0 +1,45 @@
+/**
+ * Mistake tags. These ids are stored in the attempt record (future sync payload) and power the
+ * teacher's "common mistakes" view, so never rename one — add a new id instead.
+ * Human-readable explanations live in the experiment's locale files (`mistake.<id>.title/why`).
+ */
+
+export const MISTAKES = {
+  missing_screen: { category: 'procedure', effect: 'high' },
+  wrong_placement: { category: 'procedure', effect: 'none' },
+  balance_misread: { category: 'readings', effect: 'varies' },
+  overfill: { category: 'procedure', effect: 'high' },
+  underfill: { category: 'procedure', effect: 'high' },
+  early_transfer: { category: 'procedure', effect: 'low' },
+  steady_not_checked: { category: 'procedure', effect: 'none' },
+  late_stopwatch: { category: 'procedure', effect: 'low' },
+  splash: { category: 'procedure', effect: 'high' },
+  spill: { category: 'procedure', effect: 'high' },
+  slow_transfer: { category: 'procedure', effect: 'low' },
+  poor_stirring: { category: 'procedure', effect: 'low' },
+  lid_off: { category: 'procedure', effect: 'low' },
+  parallax: { category: 'readings', effect: 'varies' },
+  reading_error: { category: 'readings', effect: 'varies' },
+  missed_reading: { category: 'readings', effect: 'none' },
+  short_cooling: { category: 'graph', effect: 'varies' },
+  graph_rise_points: { category: 'graph', effect: 'varies' },
+  graph_theta1_wrong: { category: 'graph', effect: 'varies' },
+  no_cooling_correction: { category: 'graph', effect: 'low' },
+  calc_error: { category: 'calculation', effect: 'varies' },
+  error_calc_error: { category: 'calculation', effect: 'none' },
+} as const satisfies Record<
+  string,
+  { category: Category; effect: 'high' | 'low' | 'varies' | 'none' }
+>;
+
+export type Category = 'procedure' | 'readings' | 'graph' | 'calculation' | 'viva';
+export type MistakeTag = keyof typeof MISTAKES;
+export const MISTAKE_TAGS = Object.keys(MISTAKES) as MistakeTag[];
+
+export interface MistakeEvent {
+  tag: MistakeTag;
+  /** simulated time, s */
+  t: number;
+  /** optional numeric detail (e.g. degrees of parallax, seconds late) */
+  detail?: number;
+}

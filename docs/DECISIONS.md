@@ -38,3 +38,34 @@ precache at ~100 KB of fonts (woff2).
 
 `refarances/` is git-ignored at the user's request. The brief's section 6–8 is the source of truth;
 the scan was read to confirm terminology, the procedure and the precautions list.
+
+## D8 — 2026-12-16 — Sim parameters tuned within the brief's realism limits
+
+Pass rules were fixed before tuning (brief §6). First runs gave a −4.5 % mean bias (glass −6 %),
+failing ±5 %. Bias budget: the sheet's (θ₁+θ₂)/2 correction under-corrects by ~3.5 % (the rise is
+fast, ~80 s to the peak, so most heat is lost near the peak excess, while the correction adds only
+half the extrapolation), and the chute loss gives ~1.4 %. Changes, all still inside the brief:
+chute loss 0.35 °C/s (3 s + 0.4 s fall ≈ 1.2 °C), heat-loss coefficient 0.33–0.48 W/K (median fall
+0.6 °C over 4.5 min), tap water 1–2.5 °C below room, glass mixing τ 24 s (small pieces are
+water-film limited, not conduction limited), larger samples (5–7 °C rise). Result: mean −2.8 to
+−3.4 %, worst −4.88 % over 1200 ideal runs. The ~3 % low bias is a real feature of the sheet's
+method and is listed in OPEN_QUESTIONS.md as a teaching point. Slower mixing made it worse.
+
+## D9 — 2026-12-16 — Sample masses: larger than the brief's example range
+
+The brief says "e.g. 60–150 g". Lead (S = 128) needs 320–480 g to give a 5 °C rise that a 0.1 °C
+thermometer can measure well; copper/brass 140–240 g; aluminium/glass 70–110 g. The four-beam
+balance therefore reads up to 799.99 g (100 g beam 0–700 g).
+
+## D10 — 2026-12-16 — Thermometer bulb leads the sample bulk while heating
+
+The sample thermometer reads between the steam-heated tube and the pieces (weight 0.5, τ 8 s). So
+before steady state the thermometer reads higher than the pieces, and an early transfer gives a
+too-low S, as the brief expects. At steady state both equal the steam temperature.
+
+## D11 — 2026-12-16 — Corrected error formula: factor-by-factor worst case
+
+ΔS/S = ΔC/C + ΔR/R + ΔM/M + ΔF/F with R = θm − θR, F = θs − θm, ΔR = 2·0.1 °C,
+ΔF = 0.5 + 0.1 °C, ΔW = ΔM = 2·0.01 g, ΔC = S_w·ΔW + S_c·Δm. This is the method A/L students use
+(sum of relative errors), and it equals the partial-derivative worst case because θm's terms
+1/R + 1/F appear in both. The sheet formula is kept literally behind `errorFormula: "sheet"`.

@@ -1,0 +1,79 @@
+# Architecture
+
+> Sections on the app shell, stage machine and scene are completed in later milestones.
+
+## Simulation (`src/sim`, pure TypeScript)
+
+Deterministic from a 32-bit seed (mulberry32 with named sub-streams, `rng.fork(label)`), fixed step
+`DT = 0.05 s` of simulated time, explicit Euler. Fast-forward only runs more steps per frame.
+
+### Bodies and equations
+
+| Body                    | Symbol | Equation                                                                      |
+| ----------------------- | ------ | ----------------------------------------------------------------------------- |
+| Heater water            | T_hw   | burner on: rises at 0.3 °C/s up to T_steam; off: relaxes to T_room (τ 1500 s) |
+| Sample (in heater)      | T_s    | dT_s/dt = (T_hw − T_s)/τ_h                                                    |
+| Sample thermometer bulb | T_th   | dT_th/dt = (0.5·T_hw + 0.5·T_s − T_th)/τ_th                                   |
+| Chute                   | —      | T_s ← T_s − k_x·(t_pour + t_fall); fast pour may splash water                 |
+| Sample (in water)       | T_s    | m_s·S·dT_s/dt = −K·(T_s − θ)                                                  |
+| Calorimeter + water     | θ      | C·dθ/dt = K·(T_s − θ) − h·(θ − T_room) − P_evap + P_rad                       |
+
+C = m_w·S_w + m_c·S_c·(0.6 + 0.4·wetted fraction); K = m_s·S/τ_mix when just stirred, decaying
+to K/6 with τ 8 s after the last stir; P_evap = e·(θ − T_room + 4) with e = 0.03 W/K (lid on) or
+0.25 W/K (lid off), and the evaporated mass P_evap/L is removed from the water;
+P_rad = 1.6 W while the burner is on and the asbestos screen is missing. T_steam = 100 − altitude/300.
+
+### Parameters (see `params.ts`, `materials.ts`; every value is labelled brief / textbook / estimated)
+
+| Parameter                                        | Value                                   | Source                                        |
+| ------------------------------------------------ | --------------------------------------- | --------------------------------------------- |
+| S of copper, aluminium, brass, iron, lead, glass | 385, 900, 380, 450, 128, 840 J kg⁻¹ K⁻¹ | brief                                         |
+| S_w, S_c (copper calorimeter)                    | 4200, 385 J kg⁻¹ K⁻¹                    | brief                                         |
+| Room temperature                                 | 29 ± 1 °C                               | brief                                         |
+| Tap water                                        | 1–2.5 °C below room                     | estimated                                     |
+| τ_h (heater)                                     | 60–120 s by material                    | estimated                                     |
+| τ_mix (stirred)                                  | 20–24 s                                 | estimated                                     |
+| k_x chute loss                                   | 0.35 °C/s, fall 0.4 s                   | estimated (brief: 3 s ≈ 1–2 °C)               |
+| h heat loss                                      | 0.33–0.48 W/K                           | estimated (brief: 0.5–1.5 °C fall in 4–5 min) |
+| Calorimeter                                      | 50–80 g, 62 mm × 75 mm inside           | brief / estimated                             |
+| Sample mass                                      | 70–480 g by material (m·S ≈ 50–95 J/K)  | estimated, see D9                             |
+| Thermometers                                     | 0–110 °C / 0.5 °C, 0–50 °C / 0.1 °C     | brief                                         |
+| Balance                                          | 0.01 g, 799.99 g                        | brief / estimated                             |
+
+### Accuracy (ideal scripted procedure, 200 seeds per material)
+
+| material  | mean error | min    | max    | mean rise |
+| --------- | ---------- | ------ | ------ | --------- |
+| copper    | −2.8 %     | −4.5 % | −0.8 % | 6.4 °C    |
+| aluminium | −3.1 %     | −4.5 % | −1.5 % | 7.4 °C    |
+| brass     | −2.9 %     | −4.3 % | −0.8 % | 6.3 °C    |
+| iron      | −3.0 %     | −4.5 % | −1.6 % | 6.2 °C    |
+| lead      | −3.0 %     | −4.9 % | −0.7 % | 5.0 °C    |
+| glass     | −3.4 %     | −4.8 % | −2.1 % | 7.0 °C    |
+
+The systematic ~−3 % comes from the sheet's (θ₁ + θ₂)/2 correction under-correcting a fast rise
+and from the chute loss (D8). Mean effect of each mistake (paired with the ideal run, 90 attempts):
+
+| mistake                                   | mean shift in S |
+| ----------------------------------------- | --------------- |
+| no cooling correction                     | −2.8 %          |
+| early transfer (1 min after boiling)      | −7.1 %          |
+| stopwatch 10 s late                       | −0.2 %          |
+| poor stirring (every 60 s)                | −4.5 %          |
+| lid off                                   | −1.6 %          |
+| slow transfer (5 s)                       | −2.0 %          |
+| no asbestos screen                        | +1.7 %          |
+| overfilled to the rim (spill)             | +11.8 %         |
+| fast dump 0.1 s (splash on most attempts) | +2.8 %          |
+| parallax, eye 25° above, on θR            | +1.9 %          |
+
+Model checks in `tests/unit/sim.accuracy.test.ts`: energy balance after mixing closes within 0.5 %;
+running at DT/4 changes the true θ by < 0.02 °C and S by < 0.5 %.
+
+### Calculation (`calc.ts`)
+
+θ₁ = observed maximum; θ₂ = least-squares cooling line at t = 0; θm = (θ₁ + θ₂)/2;
+S = [(m₂ − m₁)·S_w + m₁·S_c]·(θm − θR) / [(m₃ − m₂)·(θ_s − θm)].
+Error formula behind `errorFormula: "sheet" | "corrected"` (default `corrected`, D11).
+Hand-worked example used in the tests: m₁ = 60, m₂ = 160, m₃ = 260 g, θR = 28.0, θs = 100.0,
+θm = 33.0 °C → C = 443.1 J/K, S = 330.67 J kg⁻¹ K⁻¹; corrected ΔS/S = 0.0494, sheet ΔS/S = 0.0087.
