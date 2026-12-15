@@ -1,0 +1,52 @@
+# PhysicsGURU — conventions for Claude sessions
+
+Free, offline-first 3D virtual physics lab for Sri Lankan G.C.E. A/L students (Sinhala first).
+Phase 0 = Experiment 26 (specific heat capacity of a solid, method of mixtures). The full brief is
+`docs/phase0-BREIF.md`; the original Sinhala lab sheet is `refarances/Scan document.pdf` (git-ignored).
+
+## Stack
+
+pnpm · Vite · React 19 · TypeScript (strict, 6.0.x — typescript-eslint does not support TS 7 yet) ·
+three + @react-three/fiber + drei · zustand · idb · vite-plugin-pwa (Workbox) · Vitest · Playwright ·
+ESLint + Prettier. Ask before adding any other major dependency. No analytics, trackers or runtime
+network calls; fonts are self-hosted via @fontsource.
+
+## Folder rules
+
+- `src/sim/` — **pure TypeScript only** (ESLint enforces: no React, three, DOM or app-layer imports).
+  Deterministic from a seed, fixed timestep. Every physics value lives here.
+- `src/engine/` — generic stage state machine and experiment registry (shared by all experiments).
+- `src/apparatus/` — shared 3D apparatus components. Each takes props, exposes named moving parts,
+  and can be swapped for a glTF model without touching game logic.
+- `src/experiments/<id>/` — per-experiment content, stages, scene layout, scoring config, locales.
+- `src/ui/` — shared HTML UI (panels, number pad, SVG graph, toasts).
+- `src/storage/` — typed, versioned attempt record (= future sync payload), IndexedDB, export.
+- `src/i18n/` — tiny typed translator; `si.json` is the master key set.
+- `src/debug/` — `?debug=1` tools, loaded only when the flag is set.
+- Tests: `tests/unit` (Vitest), `tests/e2e` (Playwright, runs against `pnpm build` output).
+
+## Hard rules
+
+- **No text inside WebGL.** All words are HTML/React overlays (Sinhala needs the browser's shaper).
+  Instrument scale markings are canvas textures with digits only.
+- **Rendering reads simulation state; it never owns physics values.**
+- Time compression (fast-forward) only changes how many fixed sim steps run per frame.
+- i18n: every visible string goes through `t()`. New Sinhala strings drafted by Claude get
+  `"_review": true`. Use the glossary in `src/i18n/glossary.json` exactly. English is the fallback
+  and dev language; `ta` is a placeholder.
+- Touch targets ≥ 44 px, body text ≥ 16 px, never convey information by colour alone.
+- Performance budgets: 30 fps on a low-end Android phone (check with Chrome 4× CPU throttle),
+  DPR capped at 1.5 (1.0 in lite mode), lite mode = no shadows / fewer effects, few draw calls
+  (reuse materials, merge static geometry), home screen does not load three.js.
+
+## Commands
+
+`pnpm dev` (LAN via --host) · `pnpm build` · `pnpm preview` · `pnpm lint` · `pnpm test` ·
+`pnpm test:e2e` (after `pnpm build`) · `pnpm icons` (regenerate PWA icons from public/icons/logo.svg) ·
+`node scripts/screenshot.mjs <url> <out.png> [w h]`.
+
+## Commits
+
+`pnpm lint && pnpm test && pnpm build` must pass before every commit. Small, clear messages in the
+imperative, prefixed with the area, e.g. `sim: add cooling correction fit`. Record notable choices
+in `docs/DECISIONS.md` (dated; amend by adding a new entry that names the old one).

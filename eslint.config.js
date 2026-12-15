@@ -1,0 +1,49 @@
+import js from '@eslint/js';
+import globals from 'globals';
+import reactHooks from 'eslint-plugin-react-hooks';
+import reactRefresh from 'eslint-plugin-react-refresh';
+import tseslint from 'typescript-eslint';
+import prettier from 'eslint-config-prettier';
+
+export default tseslint.config(
+  { ignores: ['dist', 'dev-dist', 'coverage', 'test-results', 'playwright-report', 'refarances'] },
+  {
+    extends: [js.configs.recommended, ...tseslint.configs.recommended],
+    files: ['**/*.{ts,tsx}'],
+    languageOptions: { ecmaVersion: 2023, globals: { ...globals.browser, ...globals.node } },
+    plugins: { 'react-hooks': reactHooks, 'react-refresh': reactRefresh },
+    rules: {
+      ...reactHooks.configs.recommended.rules,
+      'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
+      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+    },
+  },
+  {
+    // The simulation core must stay pure TypeScript: no React, no three.js, no DOM.
+    files: ['src/sim/**/*.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['react', 'react-*', 'three', 'three/*', '@react-three/*'],
+              message: 'src/sim must stay pure TypeScript.',
+            },
+            {
+              group: [
+                '**/app/**',
+                '**/ui/**',
+                '**/apparatus/**',
+                '**/experiments/**',
+                '**/storage/**',
+              ],
+              message: 'src/sim must not depend on app layers.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  prettier,
+);

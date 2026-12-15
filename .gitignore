@@ -1,0 +1,10 @@
+ref/
+refarances/
+node_modules/
+dist/
+dev-dist/
+coverage/
+test-results/
+playwright-report/
+*.tsbuildinfo
+.wrangler/

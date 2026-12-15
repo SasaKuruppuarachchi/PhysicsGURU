@@ -1,0 +1,133 @@
+import { useNav } from './nav';
+import { useSettings } from './settings';
+import { usePwa } from './pwa';
+import { useT } from '../i18n';
+import { LANGS } from '../i18n/translator';
+import { steamTemperature } from '../sim/environment';
+
+export function Settings() {
+  const t = useT();
+  const go = useNav((s) => s.go);
+  const s = useSettings();
+  const persisted = usePwa((p) => p.persisted);
+
+  return (
+    <main className="screen">
+      <TopBar
+        title={t('settings.title')}
+        onBack={() => go({ name: 'home' })}
+        backLabel={t('nav.back')}
+      />
+
+      <section className="card">
+        <h3 id="lang-label">{t('settings.language')}</h3>
+        <div className="segmented" role="radiogroup" aria-labelledby="lang-label">
+          {LANGS.map((l) => (
+            <button
+              key={l}
+              role="radio"
+              aria-checked={s.lang === l}
+              disabled={l === 'ta'}
+              className={'btn' + (s.lang === l ? ' selected' : '')}
+              onClick={() => s.set({ lang: l })}
+            >
+              {t(`settings.lang.${l}`)}
+              {l === 'ta' && <small> ({t('settings.comingSoon')})</small>}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section className="card">
+        <h3 id="mode-label">{t('settings.mode')}</h3>
+        <div className="segmented vertical" role="radiogroup" aria-labelledby="mode-label">
+          {(['practice', 'exam'] as const).map((m) => (
+            <button
+              key={m}
+              role="radio"
+              aria-checked={s.mode === m}
+              className={'btn' + (s.mode === m ? ' selected' : '')}
+              onClick={() => s.set({ mode: m })}
+            >
+              {t(`settings.mode.${m}`)}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section className="card">
+        <Toggle
+          label={t('settings.lite')}
+          on={s.liteMode}
+          onChange={(v) => s.set({ liteMode: v })}
+          t={t}
+        />
+        <p className="muted">{t('settings.lite.help')}</p>
+        <Toggle
+          label={t('settings.sound')}
+          on={s.sound}
+          onChange={(v) => s.set({ sound: v })}
+          t={t}
+        />
+      </section>
+
+      <section className="card">
+        <label className="field">
+          <span>{t('settings.altitude')}</span>
+          <input
+            type="number"
+            inputMode="numeric"
+            min={0}
+            max={2500}
+            step={50}
+            value={s.altitudeM}
+            onChange={(e) =>
+              s.set({ altitudeM: Math.max(0, Math.min(2500, Number(e.target.value) || 0)) })
+            }
+          />
+        </label>
+        <p className="muted">{t('settings.altitude.help')}</p>
+        <p>{t('settings.boilingPoint', { t: steamTemperature(s.altitudeM).toFixed(1) })}</p>
+      </section>
+
+      <section className="card">
+        <h3>{t('settings.storage')}</h3>
+        <p>{persisted ? t('settings.storage.persisted') : t('settings.storage.notPersisted')}</p>
+        <p className="muted">
+          {t('settings.version')}: {__APP_VERSION__}
+        </p>
+      </section>
+    </main>
+  );
+}
+
+export function TopBar(props: { title: string; onBack: () => void; backLabel: string }) {
+  return (
+    <header className="topbar">
+      <button className="btn icon" onClick={props.onBack} aria-label={props.backLabel}>
+        ←
+      </button>
+      <h1>{props.title}</h1>
+    </header>
+  );
+}
+
+function Toggle(props: {
+  label: string;
+  on: boolean;
+  onChange: (v: boolean) => void;
+  t: ReturnType<typeof useT>;
+}) {
+  return (
+    <button
+      className="toggle"
+      role="switch"
+      aria-checked={props.on}
+      onClick={() => props.onChange(!props.on)}
+    >
+      <span>{props.label}</span>
+      <span className={'switch' + (props.on ? ' on' : '')} aria-hidden="true" />
+      <span className="switch-text">{props.on ? props.t('on.on') : props.t('on.off')}</span>
+    </button>
+  );
+}
