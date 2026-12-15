@@ -25,6 +25,11 @@ export default tseslint.config(
     rules: { 'react-hooks/immutability': 'off', 'react-refresh/only-export-components': 'off' },
   },
   {
+    // Stage modules and shared UI files export a module object or helpers next to their panels.
+    files: ['src/experiments/*/stages/**/*.tsx', 'src/ui/**/*.tsx'],
+    rules: { 'react-refresh/only-export-components': 'off' },
+  },
+  {
     // The simulation core must stay pure TypeScript: no React, no three.js, no DOM.
     files: ['src/sim/**/*.ts'],
     rules: {

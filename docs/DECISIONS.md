@@ -84,3 +84,24 @@ model with the same node names can replace any component. Static props are merge
 vertex-coloured mesh per prop. The camera uses a view offset so the subject stays in the part of
 the screen the stage panel does not cover (bottom 40 % in portrait, right 38 % in landscape).
 The react-hooks immutability rule is off for 3D folders, since R3F mutates objects in useFrame.
+
+## D14 — 2026-12-16 — Stage engine and stage panel
+
+Each stage is a `StageModule` (`src/engine/stages.ts`): camera preset, title/instruction/hint
+keys, `enter`, `useCanAdvance`, `beforeNext(confirm)`, `autoFill` (debug and tests) and a React
+`Panel`. On entering a stage a snapshot of the lab, run and game state is stored, so practice
+mode can "restart this step". Practice-mode confirmations ("you have not placed the screen —
+continue?") are safety nets that teach; in exam mode every confirmation answers yes and the
+mistake is simply recorded. Mistakes are recorded once per tag (first stage and detail kept).
+The panel is a bottom sheet (40 % height) in portrait and a side panel (38 % width) in
+landscape, matching the camera view offset (D13). On narrow panels (container query < 470 px)
+the hint and restart buttons show icons only (with translated aria-labels), and the stage
+instruction can be folded away so the controls fit on short landscape screens.
+
+## D15 — 2026-12-16 — Procedure and readings scores
+
+Procedure score = 1 − Σ per-tag penalties (CONFIG.procedurePenalty, each tag once) − hints used
+× 0.02 (at most 0.1), clamped to 0..1. Readings score = share of readings within tolerance:
+masses balanced and within 0.01 g, scale readings within one division of an eye-level reading
+(0.5 °C steam, 0.1 °C calorimeter). A missing m₁/m₂/m₃ or θR counts as wrong. The penalty
+values are estimates for the teacher to review (OPEN_QUESTIONS Q2).

@@ -95,11 +95,20 @@ export interface LabState {
   energy: { fromSample: number; toEnvironment: number; fromRadiant: number };
 }
 
+export interface LabSnapshot {
+  state: LabState;
+  splashDraws: number;
+  stirGapStart: number;
+  risePhase: boolean;
+}
+
 export class MixturesLab {
   readonly hidden: Hidden;
   readonly state: LabState;
   readonly dt: number;
-  private readonly rngSplash: Rng;
+  private rngSplash: Rng;
+  private splashDraws = 0;
+  private readonly seed: number;
   private stirGapStart = 0;
   private risePhase = false;
 
@@ -125,6 +134,7 @@ export class MixturesLab {
       lossCoefficient: r.uniform(PARAMS.lossCoefficient[0], PARAMS.lossCoefficient[1]),
       initialWaterTemp: roomTemp - r.uniform(PARAMS.waterBelowRoom[0], PARAMS.waterBelowRoom[1]),
     };
+    this.seed = cfg.seed;
     this.rngSplash = rng.fork('splash');
     this.state = {
       t: 0,
@@ -234,6 +244,26 @@ export class MixturesLab {
     return tags;
   }
 
+  /** Snapshot of everything that changes (for "restart this step" in practice mode). */
+  snapshot(): LabSnapshot {
+    return {
+      state: structuredClone(this.state),
+      splashDraws: this.splashDraws,
+      stirGapStart: this.stirGapStart,
+      risePhase: this.risePhase,
+    };
+  }
+
+  restore(snap: LabSnapshot): void {
+    Object.assign(this.state, structuredClone(snap.state));
+    this.stirGapStart = snap.stirGapStart;
+    this.risePhase = snap.risePhase;
+    // replay the splash stream so later draws stay deterministic
+    this.rngSplash = createRng(this.seed).fork('splash');
+    for (let i = 0; i < snap.splashDraws; i++) this.rngSplash.next();
+    this.splashDraws = snap.splashDraws;
+  }
+
   // ---------- actions ----------
 
   setBurner(on: boolean): void {
@@ -295,7 +325,9 @@ export class MixturesLab {
     let splashed = false;
     if (duration < PARAMS.splashBelowS) {
       const p = PARAMS.splashMaxProbability * (1 - duration / PARAMS.splashBelowS);
+      this.splashDraws++;
       if (this.rngSplash.chance(p)) {
+        this.splashDraws++;
         const m = Math.min(
           s.waterMass,
           this.rngSplash.uniform(PARAMS.splashMass[0], PARAMS.splashMass[1]),

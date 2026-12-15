@@ -1,21 +1,592 @@
 {
-  "title": { "text": "පරීක්ෂණ අංකය 26", "_review": true },
+  "title": {
+    "text": "පරීක්ෂණ අංකය 26",
+    "_review": true
+  },
   "lite.suggest": {
     "text": "මෙම දුරකථනයේ රූප සෙමින් දිස්වේ. සැහැල්ලු ප්‍රකාරය සක්‍රීය කරන්නද?",
     "_review": true
   },
-  "lite.enable": { "text": "සක්‍රීය කරන්න", "_review": true },
-  "lite.dismiss": { "text": "එපා", "_review": true },
-  "time.sim": { "text": "කාලය", "_review": true },
-  "speed.label": { "text": "කාල වේගය", "_review": true },
-  "zoom.close": { "text": "පාඨාංකය ගැනීම නවත්වන්න", "_review": true },
-  "zoom.eye": { "text": "ඇස උස් / පහත් කරන්න", "_review": true },
+  "lite.enable": {
+    "text": "සක්‍රීය කරන්න",
+    "_review": true
+  },
+  "lite.dismiss": {
+    "text": "එපා",
+    "_review": true
+  },
+  "time.sim": {
+    "text": "කාලය",
+    "_review": true
+  },
+  "speed.label": {
+    "text": "කාල වේගය",
+    "_review": true
+  },
+  "zoom.close": {
+    "text": "පාඨාංකය ගැනීම නවත්වන්න",
+    "_review": true
+  },
+  "zoom.eye": {
+    "text": "ඇස උස් / පහත් කරන්න",
+    "_review": true
+  },
   "zoom.eyeHelp": {
     "text": "දෝෂ වළක්වා ගැනීමට, ඔබේ ඇස රසදිය කඳේ මට්ටමට සමතලව තබා කියවන්න.",
     "_review": true
   },
   "webgl.missing": {
     "text": "මෙම බ්‍රව්සරය ත්‍රිමාණ රූප පෙන්වීමට සහාය නොදක්වයි. Chrome හි නවතම අනුවාදය භාවිතා කරන්න.",
+    "_review": true
+  },
+  "panel.stageOf": {
+    "text": "පියවර {{n}} / {{total}}",
+    "_review": true
+  },
+  "panel.hint": {
+    "text": "ඉඟිය",
+    "_review": true
+  },
+  "panel.hideHint": {
+    "text": "ඉඟිය වසන්න",
+    "_review": true
+  },
+  "panel.undo": {
+    "text": "නැවත අරඹන්න",
+    "_review": true
+  },
+  "panel.next": {
+    "text": "ඊළඟ පියවර →",
+    "_review": true
+  },
+  "panel.examNoHints": {
+    "text": "විභාග ප්‍රකාරය: ඉඟි නැත",
+    "_review": true
+  },
+  "confirm.yes": {
+    "text": "ඔව්, ඉදිරියට",
+    "_review": true
+  },
+  "confirm.no": {
+    "text": "නැහැ, ආපසු",
+    "_review": true
+  },
+  "leave.confirm": {
+    "text": "පරීක්ෂණයෙන් ඉවත් වුවහොත් මෙම උත්සාහයේ ප්‍රගතිය නැති වේ. ඉවත් වන්නද?",
+    "_review": true
+  },
+  "stopwatch": {
+    "text": "විරාම ඔරලෝසුව",
+    "_review": true
+  },
+  "reading.read": {
+    "text": "කියවන්න",
+    "_review": true
+  },
+  "reading.prompt": {
+    "text": "උෂ්ණත්වමානයේ පාඨාංකය (°C)",
+    "_review": true
+  },
+  "reading.massPrompt": {
+    "text": "{{name}} (g)",
+    "_review": true
+  },
+  "reading.confirm": {
+    "text": "තහවුරු කරන්න",
+    "_review": true
+  },
+  "reading.invalid": {
+    "text": "අංකයක් ඇතුළත් කරන්න.",
+    "_review": true
+  },
+  "reading.checkAgain": {
+    "text": "මෙම පාඨාංකය නිවැරදි නැති බව පෙනේ. නැවත පරීක්ෂා කර ඇතුළත් කරන්න.",
+    "_review": true
+  },
+  "reading.ok": {
+    "text": "හොඳයි! ✓",
+    "_review": true
+  },
+  "numpad.del": {
+    "text": "මකන්න",
+    "_review": true
+  },
+  "numpad.clear": {
+    "text": "හිස් කරන්න",
+    "_review": true
+  },
+  "readings.title": {
+    "text": "පාඨාංක",
+    "_review": true
+  },
+  "readings.time": "t (s)",
+  "readings.temp": "θ (°C)",
+  "readings.minute": {
+    "text": "මිනිත්තුව",
+    "_review": true
+  },
+  "item.heaterTripod": {
+    "text": "තෙපාව සහ කම්බි දැල (තාපකයට)",
+    "_review": true
+  },
+  "item.burner": {
+    "text": "බන්සන් දාහකය",
+    "_review": true
+  },
+  "item.heater": {
+    "text": "නිකල්සන් තාපකය",
+    "_review": true
+  },
+  "item.screen": {
+    "text": "ඇස්බැස්ටස් වැට",
+    "_review": true
+  },
+  "item.calTripod": {
+    "text": "කුඩා තෙපාව සහ කම්බි දැල (කැලරිමීටරයට)",
+    "_review": true
+  },
+  "item.calorimeter": {
+    "text": "මන්ථය සහිත කැලරිමීටරය",
+    "_review": true
+  },
+  "stage.setup.title": {
+    "text": "උපකරණ ඇටවීම",
+    "_review": true
+  },
+  "stage.setup.instr": {
+    "text": "රූපයේ ආකාරයට උපකරණ ඇටවන්න. පහත ලැයිස්තුවේ හෝ මේසය මත ඇති උපකරණයක් තට්ටු කළ විට එය නියමිත ස්ථානයට යයි (ඇදගෙන ගොස් තැබීමටද හැක).",
+    "_review": true
+  },
+  "stage.setup.hint": {
+    "text": "මුලින්ම තෙපාව තබන්න; නිකල්සන් තාපකය එය මත, බන්සන් දාහකය එයට යටින්. කැලරිමීටරය කෙණිය යටින් කුඩා තෙපාව මත. තාපකය සහ කැලරිමීටරය අතර ඇස්බැස්ටස් වැට අමතක කරන්න එපා: එය දාහකයේ විකිරණ තාපය කැලරිමීටරයට ළඟා වීම වළක්වයි.",
+    "_review": true
+  },
+  "setup.place": {
+    "text": "තබන්න",
+    "_review": true
+  },
+  "setup.placed": {
+    "text": "තැබුවා ✓",
+    "_review": true
+  },
+  "setup.needTripod": {
+    "text": "පළමුව ඊට අදාළ තෙපාව තබන්න.",
+    "_review": true
+  },
+  "setup.confirmMissing": {
+    "text": "සියලුම උපකරණ තබා නැත. එසේම ඉදිරියට යන්නද?",
+    "_review": true
+  },
+  "stage.m1.title": {
+    "text": "හිස් කැලරිමීටරයේ ස්කන්ධය (m₁)",
+    "_review": true
+  },
+  "stage.m1.instr": {
+    "text": "මන්ථය සහිත හිස් කැලරිමීටරය සිව්දඬු තුලාවේ තබා ඇත. දර්ශකය ශුන්‍යයට එන තුරු දඬු මත ඇති සර්පණ බර චලනය කරන්න. ඉන්පසු ස්කන්ධය ඇතුළත් කරන්න.",
+    "_review": true
+  },
+  "stage.m1.hint": {
+    "text": "දර්ශකය ඉහළට නම් පාත්‍රය බර වැඩියි: සර්පණ බර දකුණට ගෙන යන්න. විශාලතම දණ්ඩෙන් පටන්ගෙන කුඩාම දණ්ඩට යන්න. පාඨාංකය = දඬු හතරේම අගයන්ගේ එකතුව.",
+    "_review": true
+  },
+  "balance.beam": {
+    "text": "{{step}} g දණ්ඩ",
+    "_review": true
+  },
+  "balance.heavy": {
+    "text": "පාත්‍රය බරයි ↑ — සර්පණ බර වැඩි කරන්න",
+    "_review": true
+  },
+  "balance.light": {
+    "text": "සර්පණ බර වැඩියි ↓ — අඩු කරන්න",
+    "_review": true
+  },
+  "balance.ok": {
+    "text": "සමතුලිතයි ✓",
+    "_review": true
+  },
+  "balance.notBalanced": {
+    "text": "තුලාව තවම සමතුලිත නැත.",
+    "_review": true
+  },
+  "balance.less": {
+    "text": "අඩු කරන්න",
+    "_review": true
+  },
+  "balance.more": {
+    "text": "වැඩි කරන්න",
+    "_review": true
+  },
+  "stage.m2.title": {
+    "text": "ජලය දමා ස්කන්ධය (m₂)",
+    "_review": true
+  },
+  "stage.m2.instr": {
+    "text": "සාම්පලය එකතු කළ පසු ජල මට්ටම කැලරිමීටරයේ කටට 1 cm – 1.5 cm පමණ පහළින් පවතින ලෙස ජලය දමන්න. ඉන්පසු ස්කන්ධය කිරා ගන්න.",
+    "_review": true
+  },
+  "stage.m2.ghost": {
+    "text": "කහ ඉර: සාම්පලය දැමූ පසු ජල මට්ටම 1.25 cm පහළින් පැවතීමට දැන් ජලය පිරවිය යුතු මට්ටම.",
+    "_review": true
+  },
+  "stage.m2.hint": {
+    "text": "සාම්පලය දැමූ විට ජල මට්ටම ඉහළ යයි. කැලරිමීටරය කට ආසන්නය දක්වා පිරවීමෙන් මුළු කැලරිමීටරයම එකම උෂ්ණත්වයක පවතී (එහි තාප ධාරිතාව ගණනයට ගන්නා නිසා). නමුත් පිටාර නොයන්න.",
+    "_review": true
+  },
+  "pour.hold": {
+    "text": "ජලය දැමීමට ඔබාගෙන සිටින්න",
+    "_review": true
+  },
+  "pour.back": {
+    "text": "ජලය ටිකක් ඉවත් කරන්න",
+    "_review": true
+  },
+  "pour.level": {
+    "text": "ජල මට්ටම කටට {{cm}} cm පහළින්",
+    "_review": true
+  },
+  "weigh.button": {
+    "text": "තුලාවේ තබා කිරන්න",
+    "_review": true
+  },
+  "weigh.back": {
+    "text": "නැවත ස්ථානයට",
+    "_review": true
+  },
+  "stage.heat.title": {
+    "text": "සාම්පලය රත් කිරීම (θs)",
+    "_review": true
+  },
+  "stage.heat.instr": {
+    "text": "බන්සන් දාහකය දල්වන්න. ජලය නටන්නට පටන් ගත් පසු සෑම මිනිත්තුවකට වරක් සාම්පලය තුළ ඇති උෂ්ණත්වමානය කියවන්න. පාඨාංකය නොවෙනස් වූ විට (අනවරත උෂ්ණත්වය) ඉදිරියට යන්න.",
+    "_review": true
+  },
+  "stage.heat.hint": {
+    "text": "අනුයාත පාඨාංක දෙකක් සමාන වන තුරු රැඳී සිටින්න. ඉක්මනින් එකතු කළොත් සාම්පලය ඔබ සටහන් කළ තරම් උණුසුම් නොවන නිසා S අගය අඩු වේ.",
+    "_review": true
+  },
+  "heat.light": {
+    "text": "දාහකය දල්වන්න",
+    "_review": true
+  },
+  "heat.waitBoil": {
+    "text": "ජලය නටන තුරු රැඳී සිටින්න… කාලය වේගවත් කළ හැක.",
+    "_review": true
+  },
+  "heat.readPrompt": {
+    "text": "මිනිත්තුව {{n}}: උෂ්ණත්වමානය කියවන්න",
+    "_review": true
+  },
+  "heat.waitMinute": {
+    "text": "ඊළඟ පාඨාංකය මිනිත්තුවකින්…",
+    "_review": true
+  },
+  "heat.steady": {
+    "text": "උෂ්ණත්වය අනවරතයි — ඉදිරියට",
+    "_review": true
+  },
+  "heat.confirmNotSteady": {
+    "text": "අවසන් පාඨාංක දෙක සමාන නැත. උෂ්ණත්වය තවම ඉහළ යමින් තිබිය හැක. එසේම ඉදිරියට යන්නද?",
+    "_review": true
+  },
+  "heat.thetaS": {
+    "text": "සාම්පලයේ අනවරත උෂ්ණත්වය θs = {{t}} °C",
+    "_review": true
+  },
+  "stage.transfer.title": {
+    "text": "θR සටහන් කර සාම්පලය එකතු කිරීම",
+    "_review": true
+  },
+  "stage.transfer.instr": {
+    "text": "පළමුව කැලරිමීටරයේ ජලයේ උෂ්ණත්වය (θR) කියවන්න. ඉන්පසු පියන ඉවත් කර, කොපුව ඇරෙන මොහොතේම විරාම ඔරලෝසුව පණගන්වන්න. සාම්පලය ක්ෂණිකව, නමුත් ජලය නොවිසිරෙන සේ, කැලරිමීටරයට දමන්න.",
+    "_review": true
+  },
+  "stage.transfer.hint": {
+    "text": "ඉතා වේගයෙන් හැලුවොත් ජලය විසිරේ; සෙමින් දැම්මොත් සාම්පලය කෙණිය දිගේ යන අතර වාතයට තාපය හානි කරයි. තත්පර 1–2 ක් හොඳයි. විරාම ඔරලෝසුව කොපුව අරින මොහොතේම පටන් ගත යුතුය.",
+    "_review": true
+  },
+  "transfer.readThetaR": {
+    "text": "θR කියවන්න",
+    "_review": true
+  },
+  "transfer.thetaR": {
+    "text": "θR = {{t}} °C",
+    "_review": true
+  },
+  "transfer.lidOff": {
+    "text": "පියන ඉවත් කරන්න",
+    "_review": true
+  },
+  "transfer.startWatch": {
+    "text": "▶ විරාම ඔරලෝසුව",
+    "_review": true
+  },
+  "transfer.hold": {
+    "text": "කොපුව විවෘත කිරීමට ඔබාගෙන සිටින්න",
+    "_review": true
+  },
+  "transfer.holdHelp": {
+    "text": "තත්පර 1–2 ක් ඔබාගෙන සිට අතහරින්න.",
+    "_review": true
+  },
+  "transfer.done": {
+    "text": "සාම්පලය කැලරිමීටරයට වැටුණා.",
+    "_review": true
+  },
+  "transfer.splashed": {
+    "text": "අහෝ! ජලය ටිකක් පිටතට විසිරුණා.",
+    "_review": true
+  },
+  "transfer.spilled": {
+    "text": "ජලය කැලරිමීටරයෙන් පිටාර ගැලුවා!",
+    "_review": true
+  },
+  "stage.mix.title": {
+    "text": "මන්ථනය කර තත්පර 15 කට වරක් θ සටහන් කිරීම",
+    "_review": true
+  },
+  "stage.mix.instr": {
+    "text": "පියන නැවත තබන්න. ජලය හොඳින් මන්ථනය කරමින් සෑම තත්පර 15 කට වරක් උෂ්ණත්වය සටහන් කරන්න. උපරිම උෂ්ණත්වයට ළඟා වූ පසුද මිනිත්තු 4–5 ක් පාඨාංක ගන්න.",
+    "_review": true
+  },
+  "stage.mix.hint": {
+    "text": "මන්ථනය නොකළහොත් තාප හුවමාරුව සෙමින් සිදු වී වැඩි තාපයක් පරිසරයට හානි වේ. උපරිමයෙන් පසු පාඨාංක (සිසිලන කොටස) ප්‍රස්තාරයේ සිසිලන නිවැරදි කිරීමට අවශ්‍යයි.",
+    "_review": true
+  },
+  "mix.lidOn": {
+    "text": "පියන තබන්න",
+    "_review": true
+  },
+  "mix.stir": {
+    "text": "මන්ථනය කරන්න",
+    "_review": true
+  },
+  "mix.stirHelp": {
+    "text": "තට්ටු කරන්න හෝ ඔබාගෙන සිටින්න",
+    "_review": true
+  },
+  "mix.readPrompt": {
+    "text": "t = {{t}} s: උෂ්ණත්වමානය කියවන්න",
+    "_review": true
+  },
+  "mix.waitNext": {
+    "text": "ඊළඟ පාඨාංකය t = {{t}} s දී",
+    "_review": true
+  },
+  "mix.finish": {
+    "text": "පාඨාංක ගැනීම අවසන්",
+    "_review": true
+  },
+  "mix.confirmShort": {
+    "text": "උපරිම උෂ්ණත්වයෙන් පසු මිනිත්තු 4 ක් තවම ගත වී නැත. සිසිලන රේඛාව ඇඳීමට ප්‍රමාණවත් පාඨාංක නොමැති විය හැක. අවසන් කරන්නද?",
+    "_review": true
+  },
+  "mix.burnerOff": {
+    "text": "දාහකය නිවන්න",
+    "_review": true
+  },
+  "stage.m3.title": {
+    "text": "ස්කන්ධය (m₃) කිරා ගැනීම",
+    "_review": true
+  },
+  "stage.m3.instr": {
+    "text": "සාම්පලය සහ ජලය සහිත කැලරිමීටරය සිසිල් වූ පසු එහි ස්කන්ධය කිරා ගන්න.",
+    "_review": true
+  },
+  "stage.m3.hint": {
+    "text": "පෙර පරිදිම: දර්ශකය ශුන්‍යයට ගෙනවිත් දඬු හතරේ අගයන් එකතු කරන්න.",
+    "_review": true
+  },
+  "stage.next.title": {
+    "text": "ඊළඟ කොටස",
+    "_review": true
+  },
+  "stage.next.instr": {
+    "text": "ප්‍රස්තාරය, ගණනය සහ වාචික ප්‍රශ්න ඊළඟ අනුවාදයේ.",
+    "_review": true
+  },
+  "mistake.missing_screen.title": {
+    "text": "ඇස්බැස්ටස් වැට තැබුවේ නැත",
+    "_review": true
+  },
+  "mistake.missing_screen.why": {
+    "text": "දාහකයේ විකිරණ තාපය කැලරිමීටරය රත් කළ නිසා ජලයේ උෂ්ණත්වය වැඩි විය; S අගය වැඩි වේ.",
+    "_review": true
+  },
+  "mistake.wrong_placement.title": {
+    "text": "උපකරණ වැරදි පිළිවෙළට තැබීමට උත්සාහ කළා",
+    "_review": true
+  },
+  "mistake.wrong_placement.why": {
+    "text": "තෙපාව නොමැතිව තාපකය හෝ කැලරිමීටරය තැබිය නොහැක.",
+    "_review": true
+  },
+  "mistake.balance_misread.title": {
+    "text": "ස්කන්ධ පාඨාංකයක් වැරදියි",
+    "_review": true
+  },
+  "mistake.balance_misread.why": {
+    "text": "දර්ශකය ශුන්‍යයේ තිබියදී දඬු හතරේම අගයන් එකතු කර කියවන්න.",
+    "_review": true
+  },
+  "mistake.overfill.title": {
+    "text": "කැලරිමීටරය ඕනෑවට වඩා පිරවුවා",
+    "_review": true
+  },
+  "mistake.overfill.why": {
+    "text": "සාම්පලය දැමූ විට හෝ මන්ථනයේදී ජලය පිටාර යා හැක.",
+    "_review": true
+  },
+  "mistake.underfill.title": {
+    "text": "ජලය ප්‍රමාණවත් නැත",
+    "_review": true
+  },
+  "mistake.underfill.why": {
+    "text": "ජල මට්ටම කටට බොහෝ පහළින් තිබූ නිසා කැලරිමීටරයේ ඉහළ කොටස ජලයේ උෂ්ණත්වයට නොපැමිණේ.",
+    "_review": true
+  },
+  "mistake.early_transfer.title": {
+    "text": "සාම්පලය අනවරත උෂ්ණත්වයට පැමිණීමට පෙර එකතු කළා",
+    "_review": true
+  },
+  "mistake.early_transfer.why": {
+    "text": "සාම්පලය සටහන් කළ θs ට වඩා සීතල වූ නිසා S අගය අඩු වේ.",
+    "_review": true
+  },
+  "mistake.steady_not_checked.title": {
+    "text": "අනවරත උෂ්ණත්වය තහවුරු නොකර ඉදිරියට ගියා",
+    "_review": true
+  },
+  "mistake.steady_not_checked.why": {
+    "text": "අනවරත බව තහවුරු කිරීමට අනුයාත පාඨාංක දෙකක් සමාන විය යුතුයි.",
+    "_review": true
+  },
+  "mistake.late_stopwatch.title": {
+    "text": "විරාම ඔරලෝසුව නියම මොහොතේ පණගැන්වූයේ නැත",
+    "_review": true
+  },
+  "mistake.late_stopwatch.why": {
+    "text": "t = 0 කොපුව අරින මොහොත විය යුතුයි; නැතිනම් සිසිලන රේඛාව වැරදි කාලයකට දික් කෙරේ.",
+    "_review": true
+  },
+  "mistake.splash.title": {
+    "text": "ජලය විසිරුණා",
+    "_review": true
+  },
+  "mistake.splash.why": {
+    "text": "සාම්පලය ඉතා වේගයෙන් හැලූ නිසා ජලය ටිකක් පිටතට ගියා; m₃ අඩු වී S අගය වැඩි වේ.",
+    "_review": true
+  },
+  "mistake.spill.title": {
+    "text": "ජලය පිටාර ගැලුවා",
+    "_review": true
+  },
+  "mistake.spill.why": {
+    "text": "කැලරිමීටරය කට දක්වාම පිරවූ නිසා ජලය පිටතට ගියා; ගණනයට ගන්නා ජල සහ සාම්පල ස්කන්ධ වැරදි වේ.",
+    "_review": true
+  },
+  "mistake.slow_transfer.title": {
+    "text": "සාම්පලය සෙමින් එකතු කළා",
+    "_review": true
+  },
+  "mistake.slow_transfer.why": {
+    "text": "කෙණිය දිගේ යන අතරතුර සාම්පලය වාතයට තාපය හානි කළා; S අගය අඩු වේ.",
+    "_review": true
+  },
+  "mistake.poor_stirring.title": {
+    "text": "ප්‍රමාණවත් ලෙස මන්ථනය කළේ නැත",
+    "_review": true
+  },
+  "mistake.poor_stirring.why": {
+    "text": "මන්ථනය නොකළ විට තාප හුවමාරුව සෙමින් සිදු වී වැඩි තාපයක් පරිසරයට හානි වේ; S අගය අඩු වේ.",
+    "_review": true
+  },
+  "mistake.lid_off.title": {
+    "text": "පියන නොමැතිව පාඨාංක ගත්තා",
+    "_review": true
+  },
+  "mistake.lid_off.why": {
+    "text": "විවෘත ජල පෘෂ්ඨයෙන් වාෂ්පීභවනය මගින් තාපය හානි වේ; S අගය අඩු වේ.",
+    "_review": true
+  },
+  "mistake.parallax.title": {
+    "text": "ඇසේ පිහිටීමේ දෝෂය (parallax)",
+    "_review": true
+  },
+  "mistake.parallax.why": {
+    "text": "ඇස රසදිය කඳේ මට්ටමට සමතලව නොතබා කියවූ නිසා පාඨාංකය වෙනස් විය.",
+    "_review": true
+  },
+  "mistake.reading_error.title": {
+    "text": "උෂ්ණත්වමාන පාඨාංක කිහිපයක් වැරදියි",
+    "_review": true
+  },
+  "mistake.reading_error.why": {
+    "text": "සලකුණු ගණන් කර, ආසන්නතම කොටසට කියවන්න.",
+    "_review": true
+  },
+  "mistake.missed_reading.title": {
+    "text": "පාඨාංකයක් මඟ හැරුණා",
+    "_review": true
+  },
+  "mistake.missed_reading.why": {
+    "text": "සෑම නියමිත වේලාවකම පාඨාංකය ගන්න.",
+    "_review": true
+  },
+  "mistake.short_cooling.title": {
+    "text": "උපරිමයෙන් පසු ප්‍රමාණවත් කාලයක් පාඨාංක ගත්තේ නැත",
+    "_review": true
+  },
+  "mistake.short_cooling.why": {
+    "text": "සිසිලන රේඛාව නිවැරදිව දික් කිරීමට උපරිමයෙන් පසු මිනිත්තු 4–5 ක පාඨාංක අවශ්‍යයි.",
+    "_review": true
+  },
+  "mistake.graph_rise_points.title": {
+    "text": "සිසිලන රේඛාවට නැගීමේ ලක්ෂ්‍ය තෝරා ගත්තා",
+    "_review": true
+  },
+  "mistake.graph_rise_points.why": {
+    "text": "සිසිලන රේඛාව ඇඳිය යුත්තේ උපරිමයෙන් පසු ලක්ෂ්‍ය පමණි.",
+    "_review": true
+  },
+  "mistake.graph_theta1_wrong.title": {
+    "text": "θ₁ වැරදියි",
+    "_review": true
+  },
+  "mistake.graph_theta1_wrong.why": {
+    "text": "θ₁ යනු නිරීක්ෂිත උපරිම උෂ්ණත්වයයි.",
+    "_review": true
+  },
+  "mistake.no_cooling_correction.title": {
+    "text": "සිසිලන නිවැරදි කිරීම කළේ නැත",
+    "_review": true
+  },
+  "mistake.no_cooling_correction.why": {
+    "text": "θm = (θ₁ + θ₂)/2 භාවිතා නොකළ නිසා මිශ්‍රණය අතරතුර පරිසරයට හානි වූ තාපය ගණනයට නොගැනේ; S අගය අඩු වේ.",
+    "_review": true
+  },
+  "mistake.calc_error.title": {
+    "text": "ගණනයේ වැරැද්දක්",
+    "_review": true
+  },
+  "mistake.calc_error.why": {
+    "text": "එක් එක් පියවර ඔබේම පාඨාංක භාවිතා කර නැවත ගණනය කරන්න.",
+    "_review": true
+  },
+  "mistake.error_calc_error.title": {
+    "text": "දෝෂ ගණනයේ වැරැද්දක්",
+    "_review": true
+  },
+  "mistake.error_calc_error.why": {
+    "text": "එක් එක් සාපේක්ෂ දෝෂය වෙන වෙනම ගණනය කර එකතු කරන්න.",
+    "_review": true
+  },
+  "panel.showInstr": {
+    "text": "උපදෙස් පෙන්වන්න",
+    "_review": true
+  },
+  "panel.hideInstr": {
+    "text": "උපදෙස් සඟවන්න",
     "_review": true
   }
 }

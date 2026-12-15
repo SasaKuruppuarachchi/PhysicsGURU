@@ -9,6 +9,10 @@ import { FOV } from './scene/cameras';
 import { useRun } from './run';
 import { useExpT } from './i18n';
 import { ReadingOverlay } from './ReadingOverlay';
+import { StagePanel } from './ui/StagePanel';
+import { startAttempt } from './flow';
+import { askConfirm, useGame } from './game';
+import { formatClock } from '../../ui/controls';
 import './exp26.css';
 
 const DebugPanel = DEBUG ? lazy(() => import('../../debug/ScenePanel')) : null;
@@ -30,13 +34,18 @@ export default function Exp26() {
   const lite = useSettings((s) => s.liteMode);
   const liteSuggested = useSettings((s) => s.liteSuggested);
   const setSettings = useSettings((s) => s.set);
-  const altitude = useSettings((s) => s.altitudeM);
   const suggestLite = useRun((s) => s.suggestLite);
-  const reset = useRun((s) => s.reset);
 
   useEffect(() => {
-    reset(undefined, altitude);
-  }, [reset, altitude]);
+    startAttempt(
+      DEBUG ? Number(new URLSearchParams(location.search).get('seed')) || undefined : undefined,
+    );
+  }, []);
+
+  const leave = async () => {
+    const g = useGame.getState();
+    if (g.stage === 'setup' || (await askConfirm('leave.confirm'))) go({ name: 'home' });
+  };
 
   const dpr = lite ? 1 : Math.min(1.5, window.devicePixelRatio || 1);
 
@@ -61,15 +70,18 @@ export default function Exp26() {
       <header className="exp-top">
         <button
           className="btn icon"
-          onClick={() => go({ name: 'home' })}
+          data-testid="leave"
+          onClick={() => void leave()}
           aria-label={t('nav.back')}
         >
           ←
         </button>
         <h1>{et('title')}</h1>
+        <StopwatchHud />
       </header>
 
       <ReadingOverlay />
+      <StagePanel />
 
       {suggestLite && !lite && !liteSuggested && (
         <div className="toast" role="status">
@@ -92,5 +104,17 @@ export default function Exp26() {
         </Suspense>
       )}
     </div>
+  );
+}
+
+function StopwatchHud() {
+  const et = useExpT();
+  const start = useRun((s) => s.stopwatchStart);
+  const t = useRun((s) => s.hudTick);
+  if (start === null) return null;
+  return (
+    <output className="hud-stopwatch" aria-label={et('stopwatch')} data-testid="hud-stopwatch">
+      ⏱ {formatClock(t - start)}
+    </output>
   );
 }

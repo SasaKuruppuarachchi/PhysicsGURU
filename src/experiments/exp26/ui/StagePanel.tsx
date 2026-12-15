@@ -1,0 +1,152 @@
+import { useState } from 'react';
+import { STAGES } from '../stages';
+import { STAGE_IDS } from '../content';
+import { useGame } from '../game';
+import { nextStage, restartStage, useHint } from '../flow';
+import { useExpT, type Exp26Key } from '../i18n';
+import { ReadingPad } from './ReadingPad';
+
+/** Bottom sheet (portrait) / side panel (landscape) for the current stage. */
+export function StagePanel() {
+  const et = useExpT();
+  const stage = useGame((s) => s.stage);
+  const mode = useGame((s) => s.mode);
+  const hintOpen = useGame((s) => s.hintOpen);
+  const reading = useGame((s) => s.reading);
+  const feedback = useGame((s) => s.feedback);
+  const confirm = useGame((s) => s.confirm);
+  const mod = STAGES[stage];
+  const total = STAGE_IDS.length - 1;
+  const n = STAGE_IDS.indexOf(stage) + 1;
+  const practice = mode === 'practice';
+  // The instruction can be folded away (short landscape screens); it opens again on each new stage.
+  const [foldedFor, setFoldedFor] = useState<string | null>(null);
+  const instrOpen = foldedFor !== stage;
+
+  return (
+    <section
+      className="stage-panel"
+      aria-labelledby="stage-title"
+      data-testid="stage-panel"
+      data-stage={stage}
+    >
+      <header className="stage-head">
+        <div className="stage-head-text">
+          <span className="stage-n">{et('panel.stageOf', { n: Math.min(n, total), total })}</span>
+          <h2 id="stage-title">{et(mod.titleKey as Exp26Key)}</h2>
+        </div>
+        <button
+          className="btn small icon"
+          data-testid="instr-toggle"
+          aria-expanded={instrOpen}
+          aria-controls="stage-instr"
+          aria-label={instrOpen ? et('panel.hideInstr') : et('panel.showInstr')}
+          title={instrOpen ? et('panel.hideInstr') : et('panel.showInstr')}
+          onClick={() => setFoldedFor(instrOpen ? stage : null)}
+        >
+          {instrOpen ? '▾' : 'ⓘ'}
+        </button>
+      </header>
+
+      {confirm ? (
+        <div className="confirm" role="alertdialog" aria-live="assertive" data-testid="confirm">
+          <p>⚠ {et(confirm.key as Exp26Key)}</p>
+          <div className="row two">
+            <button
+              className="btn"
+              data-testid="confirm-no"
+              onClick={() => {
+                confirm.resolve(false);
+                useGame.setState({ confirm: null });
+              }}
+            >
+              {et('confirm.no')}
+            </button>
+            <button
+              className="btn primary"
+              data-testid="confirm-yes"
+              onClick={() => {
+                confirm.resolve(true);
+                useGame.setState({ confirm: null });
+              }}
+            >
+              {et('confirm.yes')}
+            </button>
+          </div>
+        </div>
+      ) : reading ? (
+        <ReadingPad task={reading} key={JSON.stringify(reading)} />
+      ) : (
+        <>
+          {instrOpen && (
+            <p className="instr" id="stage-instr">
+              {et(mod.instrKey as Exp26Key)}
+            </p>
+          )}
+          {hintOpen && (
+            <p className="hint" role="note" data-testid="hint">
+              💡 {et(mod.hintKey as Exp26Key)}
+            </p>
+          )}
+          {feedback && (
+            <p className={'feedback ' + feedback.tone} role="status">
+              {feedback.tone === 'ok' ? '✓ ' : '⚠ '}
+              {et(feedback.key as Exp26Key, feedback.vars)}
+            </p>
+          )}
+          <div className="stage-body">
+            <mod.Panel />
+          </div>
+          <footer className="stage-foot">
+            {practice ? (
+              <>
+                <button
+                  className="btn small"
+                  data-testid="hint-btn"
+                  onClick={useHint}
+                  aria-expanded={hintOpen}
+                  aria-label={hintOpen ? et('panel.hideHint') : et('panel.hint')}
+                >
+                  <span aria-hidden="true">💡</span>
+                  <span className="foot-label">
+                    {' '}
+                    {hintOpen ? et('panel.hideHint') : et('panel.hint')}
+                  </span>
+                </button>
+                <button
+                  className="btn small"
+                  data-testid="restart-stage"
+                  onClick={restartStage}
+                  aria-label={et('panel.undo')}
+                >
+                  <span aria-hidden="true">↺</span>
+                  <span className="foot-label"> {et('panel.undo')}</span>
+                </button>
+              </>
+            ) : (
+              <span className="muted">{et('panel.examNoHints')}</span>
+            )}
+            {stage !== 'next' && (
+              <NextButton key={stage} useCanAdvance={mod.useCanAdvance} label={et('panel.next')} />
+            )}
+          </footer>
+        </>
+      )}
+    </section>
+  );
+}
+
+/** Keyed by stage so each stage's own hooks keep a stable order. */
+function NextButton({ useCanAdvance, label }: { useCanAdvance: () => boolean; label: string }) {
+  const canAdvance = useCanAdvance();
+  return (
+    <button
+      className="btn primary"
+      data-testid="next-stage"
+      disabled={!canAdvance}
+      onClick={() => void nextStage()}
+    >
+      {label}
+    </button>
+  );
+}

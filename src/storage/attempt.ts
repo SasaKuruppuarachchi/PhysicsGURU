@@ -1,0 +1,115 @@
+/**
+ * The attempt record. This is exactly what the Phase 1 backend will store (sync payload), so it is
+ * versioned, typed, self-contained and small (~2–3 KB as JSON). Never change a field's meaning:
+ * add fields, bump ATTEMPT_SCHEMA, and keep `migrate` able to read old records.
+ */
+import type { MaterialId } from '../sim/materials';
+import type { Category, MistakeTag } from '../sim/mistakes';
+import type { ErrorFormula } from '../sim/calc';
+import type { Lang } from '../i18n/translator';
+
+export const ATTEMPT_SCHEMA = 1 as const;
+
+export interface TimedReading {
+  /** seconds (since boiling for heating readings; stopwatch time for the θ–t table) */
+  t: number;
+  /** what the student entered, °C */
+  value: number;
+  /** what a careful reading (eye level) would give, °C */
+  truth: number;
+  /** eye angle, degrees (+ above) */
+  eye: number;
+}
+
+export interface MassReading {
+  /** entered, g */
+  value: number;
+  /** true mass rounded to the balance resolution, g */
+  truth: number;
+  balanced: boolean;
+}
+
+export interface AttemptRecord {
+  schema: typeof ATTEMPT_SCHEMA;
+  id: string;
+  experimentId: string;
+  experimentVersion: string;
+  appVersion: string;
+  mode: 'practice' | 'exam';
+  lang: Lang;
+  seed: number;
+  altitudeM: number;
+  hidden: {
+    material: MaterialId;
+    trueS: number;
+    sampleMassG: number;
+    calorimeterMassG: number;
+    roomTemp: number;
+    steamTemp: number;
+  };
+  readings: {
+    m1: MassReading | null;
+    m2: MassReading | null;
+    m3: MassReading | null;
+    thetaS: number | null;
+    thetaR: TimedReading | null;
+    heating: TimedReading[];
+    table: TimedReading[];
+  };
+  procedure: {
+    transferDuration: number | null;
+    stopwatchOffset: number | null;
+    gapBelowRimCm: number | null;
+  };
+  graph: {
+    /** t values of the points chosen for the cooling line */
+    coolingPoints: number[];
+    theta1: number | null;
+    theta2: number | null;
+    thetaM: number | null;
+  };
+  calc: {
+    errorFormula: ErrorFormula;
+    entered: Record<string, number>;
+    /** index of the first wrong step at the first check (−1 = all right) */
+    firstWrong: number;
+    S: number | null;
+    dS: number | null;
+  };
+  viva: { answers: number[]; correct: number };
+  scores: Record<Category, number>;
+  stars: Record<Category, 0 | 1 | 2 | 3>;
+  total: number;
+  xp: number;
+  precisionBadge: boolean;
+  mistakes: { tag: MistakeTag; stage: string; detail?: number }[];
+  hintsUsed: number;
+  restarts: number;
+  startedAt: string;
+  finishedAt: string | null;
+}
+
+/** Light structural check for records read back from storage or imported. */
+export function isAttemptRecord(x: unknown): x is AttemptRecord {
+  if (typeof x !== 'object' || x === null) return false;
+  const r = x as Partial<AttemptRecord>;
+  return (
+    r.schema === ATTEMPT_SCHEMA &&
+    typeof r.id === 'string' &&
+    typeof r.experimentId === 'string' &&
+    typeof r.seed === 'number' &&
+    typeof r.readings === 'object' &&
+    Array.isArray(r.mistakes)
+  );
+}
+
+/** Upgrade older records (none yet). */
+export function migrate(x: unknown): AttemptRecord | null {
+  return isAttemptRecord(x) ? x : null;
+}
+
+export function newAttemptId(): string {
+  return typeof crypto !== 'undefined' && 'randomUUID' in crypto
+    ? crypto.randomUUID()
+    : `a-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+}

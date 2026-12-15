@@ -325,12 +325,10 @@ p {
   }
 }
 @media (orientation: landscape) {
+  /* left of the stage side panel (38 %) */
   .debug-panel {
-    left: auto;
-    right: 4px;
-    top: 60px;
-    bottom: 4px;
-    width: 37vw;
+    max-width: 58vw;
+    max-height: 70vh;
     overflow: auto;
   }
 }

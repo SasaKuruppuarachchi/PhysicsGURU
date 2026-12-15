@@ -1,0 +1,69 @@
+import { useEffect } from 'react';
+
+const KEYS = ['7', '8', '9', '4', '5', '6', '1', '2', '3', '.', '0', '⌫'] as const;
+
+/**
+ * Big-key numeric keypad (no OS keyboard popping up over the 3D view). Also accepts a physical
+ * keyboard on PCs. Value is a string so "36." can be typed.
+ */
+export function NumPad(props: {
+  label: string;
+  unit: string;
+  value: string;
+  onChange: (v: string) => void;
+  onSubmit: () => void;
+  submitLabel: string;
+  deleteLabel: string;
+  maxLength?: number;
+}) {
+  const { value, onChange, onSubmit } = props;
+  const max = props.maxLength ?? 7;
+  const press = (k: string) => {
+    if (k === '⌫') return onChange(value.slice(0, -1));
+    if (k === '.' && value.includes('.')) return;
+    if (value.length >= max) return;
+    onChange(value === '0' && k !== '.' ? k : value + k);
+  };
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (/^[0-9.]$/.test(e.key)) press(e.key);
+      else if (e.key === 'Backspace') press('⌫');
+      else if (e.key === 'Enter') onSubmit();
+      else return;
+      e.preventDefault();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+  return (
+    <div className="numpad" data-testid="numpad">
+      <div className="numpad-display" aria-live="polite">
+        <span className="numpad-label">{props.label}</span>
+        <output data-testid="numpad-value">
+          {value || ' '}
+          <small> {props.unit}</small>
+        </output>
+      </div>
+      <div className="numpad-keys">
+        {KEYS.map((k) => (
+          <button
+            key={k}
+            className="btn numpad-key"
+            onClick={() => press(k)}
+            aria-label={k === '⌫' ? props.deleteLabel : k}
+          >
+            {k}
+          </button>
+        ))}
+      </div>
+      <button
+        className="btn primary big"
+        data-testid="numpad-ok"
+        onClick={onSubmit}
+        disabled={!value}
+      >
+        {props.submitLabel}
+      </button>
+    </div>
+  );
+}

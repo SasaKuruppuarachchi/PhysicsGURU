@@ -18,7 +18,8 @@ import {
   balancePointer,
   riderSum,
 } from '../../../sim/instruments';
-import { DT } from '../../../sim/params';
+import { driveFrame } from '../driver';
+import { thermoTemp, READ_DISTANCE } from '../truth';
 import { useRun } from '../run';
 import { CAMERA_PRESETS, insetFor, presetPose } from './cameras';
 import {
@@ -34,19 +35,16 @@ import {
   type SetupItem,
 } from './layout';
 import { PerfProbe } from './PerfProbe';
+import { useGame } from '../game';
+import { placeItem } from '../stages/s1Setup';
 
 /** Advances the simulation in fixed steps: real time × speed, capped per frame. */
 function SimDriver() {
-  const acc = useRef(0);
+  const acc = useRef({ v: 0 });
   const lastHud = useRef(0);
   useFrame((_, delta) => {
+    driveFrame(delta, acc.current);
     const run = useRun.getState();
-    if (run.running) {
-      acc.current += Math.min(delta, 0.1) * run.speed;
-      const n = Math.min(Math.floor(acc.current / DT), 2000);
-      for (let i = 0; i < n; i++) run.lab.step();
-      acc.current -= n * DT;
-    }
     const now = performance.now();
     if (now - lastHud.current > 100) {
       lastHud.current = now;
@@ -62,9 +60,8 @@ function ViewBinder({ views }: { views: LabViews }) {
     const run = useRun.getState();
     const s = run.lab.state;
     const h = run.lab.hidden;
-    views.steamThermo.temp = s.sampleLocation === 'heater' ? s.sampleThermoTemp : s.heaterWaterTemp;
-    views.calThermo.temp =
-      run.calorimeterAt === 'stand' && s.waterMass > 0 ? s.waterTemp : h.roomTemp;
+    views.steamThermo.temp = thermoTemp(run.lab, 'steam');
+    views.calThermo.temp = thermoTemp(run.lab, 'calorimeter', run.calorimeterAt === 'stand');
     views.heater.steam = s.heaterWaterTemp >= h.steamTemp - 0.3 && s.burnerOn ? 1 : 0;
     views.heater.stopperOpen = run.stopperOpen;
     views.burner.lit = s.burnerOn;
@@ -74,6 +71,7 @@ function ViewBinder({ views }: { views: LabViews }) {
     views.calorimeter.stirOffset = stirring
       ? 0.014 * (0.5 + 0.5 * Math.sin(clock.elapsedTime * 9))
       : 0;
+    views.calorimeter.ghostLevel = run.calorimeterAt === 'stand' ? run.ghostLevel : null;
     views.calorimeter.piecesInside = run.pieces.where === 'calorimeter';
     views.pieces.where = run.pieces.where;
     views.pieces.progress = run.pieces.progress;
@@ -119,7 +117,7 @@ function CameraRig({ views }: { views: LabViews }) {
       const base = run.zoom === 'steam' ? STEAM_THERMO_POS : CAL_THERMO_POS;
       const temp = run.zoom === 'steam' ? views.steamThermo.temp : views.calThermo.temp;
       pose.target.set(base.x, base.y + threadTopY(spec, temp), base.z);
-      const dist = run.zoom === 'steam' ? 0.05 : 0.045;
+      const dist = READ_DISTANCE[run.zoom];
       pose.position.set(pose.target.x + 0.002, pose.target.y + run.eyeOffset, pose.target.z + dist);
     } else {
       presetPose(CAMERA_PRESETS[run.camera], aspect, pose, inset);
@@ -134,27 +132,85 @@ function CameraRig({ views }: { views: LabViews }) {
 }
 
 /** An apparatus group that sits at its snap zone when placed, or in the tray when not. */
+const benchPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+const SNAP_DISTANCE = 0.12;
+
+/**
+ * An apparatus group that sits at its snap zone when placed, or in the tray when not.
+ * During set-up it can be tapped (tap-to-place) or dragged onto its zone.
+ */
 function Placeable({
   item,
   at,
   children,
+  onTap,
 }: {
   item: SetupItem;
   at: THREE.Vector3;
   children: React.ReactNode;
+  /** tap handler outside the set-up stage (e.g. light the burner) */
+  onTap?: () => void;
 }) {
   const ref = useRef<THREE.Group>(null);
   const first = useRef(true);
+  const drag = useRef<{ id: number; moved: number; pos: THREE.Vector3 } | null>(null);
+  const hit = useMemo(() => new THREE.Vector3(), []);
   useFrame((_, delta) => {
     const g = ref.current;
     if (!g) return;
+    if (drag.current && drag.current.moved > 0.01) {
+      g.position.set(drag.current.pos.x, 0.03, drag.current.pos.z);
+      return;
+    }
     const placed = useRun.getState().placed[item];
     const target = placed ? at : TRAY[item];
     const k = first.current ? 1 : 1 - Math.exp(-delta * 6);
     first.current = false;
     g.position.lerp(target, k);
   });
-  return <group ref={ref}>{children}</group>;
+  const settable = () => useGame.getState().stage === 'setup' && !useRun.getState().placed[item];
+  return (
+    <group
+      ref={ref}
+      onPointerDown={(e) => {
+        if (!settable()) return;
+        e.stopPropagation();
+        (e.target as unknown as Element).setPointerCapture?.(e.pointerId);
+        drag.current = { id: e.pointerId, moved: 0, pos: (ref.current?.position ?? at).clone() };
+      }}
+      onPointerMove={(e) => {
+        const d = drag.current;
+        if (!d || d.id !== e.pointerId) return;
+        if (e.ray.intersectPlane(benchPlane, hit)) {
+          d.moved += hit.distanceTo(d.pos);
+          d.pos.copy(hit);
+        }
+      }}
+      onPointerUp={(e) => {
+        const d = drag.current;
+        if (!d || d.id !== e.pointerId) return;
+        drag.current = null;
+        e.stopPropagation();
+        const tapped = d.moved < 0.02;
+        const near = Math.hypot(d.pos.x - at.x, d.pos.z - at.z) < SNAP_DISTANCE;
+        if (tapped || near) placeItem(item);
+      }}
+      onClick={(e) => {
+        if (onTap && !settable()) {
+          e.stopPropagation();
+          onTap();
+        }
+      }}
+      onPointerOver={() => {
+        if (settable() || onTap) document.body.style.cursor = 'pointer';
+      }}
+      onPointerOut={() => {
+        document.body.style.cursor = '';
+      }}
+    >
+      {children}
+    </group>
+  );
 }
 
 function CalorimeterGroup({
@@ -181,7 +237,14 @@ function CalorimeterGroup({
     g.position.y += lift;
   });
   return (
-    <group ref={groupRef}>
+    <group
+      ref={groupRef}
+      onClick={(e) => {
+        if (useGame.getState().stage !== 'setup' || useRun.getState().placed.calorimeter) return;
+        e.stopPropagation();
+        placeItem('calorimeter');
+      }}
+    >
       <Calorimeter view={views.calorimeter} />
     </group>
   );
@@ -225,11 +288,20 @@ export function Scene({ lite }: { lite: boolean }) {
       <Placeable item="heaterTripod" at={LAYOUT.heaterTripod}>
         <Tripod height={HEATER_TRIPOD_H} />
       </Placeable>
-      <Placeable item="burner" at={LAYOUT.burner}>
+      <Placeable
+        item="burner"
+        at={LAYOUT.burner}
+        onTap={() => {
+          if (useGame.getState().stage === 'heat') useRun.getState().lab.setBurner(true);
+        }}
+      >
         <Burner view={views.burner} lite={lite} />
       </Placeable>
       <Placeable item="heater" at={LAYOUT.heater}>
         <Heater view={views.heater} />
+        <group position={[0, STEAM_THERMO_POS.y - LAYOUT.heater.y, 0]}>
+          <Thermometer spec={STEAM_THERMOMETER} view={views.steamThermo} />
+        </group>
       </Placeable>
       <Placeable item="screen" at={LAYOUT.screen}>
         <AsbestosScreen />
@@ -238,10 +310,6 @@ export function Scene({ lite }: { lite: boolean }) {
         <Tripod height={CAL_TRIPOD_H} ringRadius={0.04} />
       </Placeable>
       <CalorimeterGroup views={views} groupRef={calGroup} />
-
-      <group position={STEAM_THERMO_POS.toArray()}>
-        <Thermometer spec={STEAM_THERMOMETER} view={views.steamThermo} />
-      </group>
       <group position={LAYOUT.clampStand.toArray()}>
         <ClampStand armLength={LAYOUT.clampStand.x - CAL_THERMO_POS.x} clampY={CLAMP_Y} />
       </group>

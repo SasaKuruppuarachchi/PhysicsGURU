@@ -34,6 +34,14 @@ export interface RunState {
   splashCount: number;
   /** stopwatch: sim time it was started at */
   stopwatchStart: number | null;
+  /** practice-mode target water level (water only), m, or null */
+  ghostLevel: number | null;
+  /** sim time the heater water started boiling */
+  boilT: number | null;
+  /** the active stage's next reading mark (sim time), or null; the driver pauses there */
+  nextMark: (() => number | null) | null;
+  /** paused at a reading mark */
+  atMark: boolean;
   /** frame time was poor for several seconds: offer lite mode */
   suggestLite: boolean;
   /** bumps ~10×/s so the HUD can re-render with fresh sim values */
@@ -51,7 +59,7 @@ function fresh(seed: number, altitudeM: number) {
     camera: 'overview' as CameraPresetId,
     zoom: null as ZoomTarget,
     eyeOffset: 0,
-    placed: Object.fromEntries(SETUP_ITEMS.map((k) => [k, true])) as Record<SetupItem, boolean>,
+    placed: Object.fromEntries(SETUP_ITEMS.map((k) => [k, false])) as Record<SetupItem, boolean>,
     lidOpen: false,
     calorimeterAt: 'stand' as const,
     riders: [0, 0, 0, 0],
@@ -64,6 +72,10 @@ function fresh(seed: number, altitudeM: number) {
     stopwatchStart: null,
     hudTick: 0,
     suggestLite: false,
+    boilT: null as number | null,
+    ghostLevel: null as number | null,
+    nextMark: null as (() => number | null) | null,
+    atMark: false,
   };
 }
 
