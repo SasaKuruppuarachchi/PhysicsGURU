@@ -1,0 +1,100 @@
+# Open questions for the teacher
+
+Each question names where the choice lives in the code, so a change is one edit. The current
+choice is marked **(now)**.
+
+## Q1 — Which error formula should students learn?
+
+Two versions are built in (`CONFIG.errorFormula` in `src/experiments/exp26/content.ts`):
+
+- **sheet**: ΔS/S = Δm/m₂ + 2Δm/m₁ + Δm/(m₃−m₂) + Δm/(m₃−m₂) + Δθ/θm + Δθ/θR + Δθ/(θs−θm),
+  with Δθ = 0.1 °C everywhere. Issues: the relative errors of the differences (m₂ − m₁, θm − θR)
+  are taken against the single readings, and Δθ/θm, Δθ/θR use temperatures in °C rather than
+  temperature differences, so the error comes out far too small (typically ΔS/S ≈ 0.9 %).
+- **corrected** (now): ΔS/S = ΔC/C + ΔR/R + ΔM/M + ΔF/F, with C = (m₂ − m₁)·Sw + m₁·Sc,
+  R = θm − θR (ΔR = 2 × 0.1 °C), M = m₃ − m₂ (ΔM = 2 × 0.01 g), F = θs − θm
+  (ΔF = 0.5 + 0.1 °C). Typically ΔS/S ≈ 4–5 %.
+
+Effect on the game: with the corrected formula a careful student earns the "precision badge"
+(true value inside their S ± ΔS) in about 9 of 10 attempts; with the sheet formula almost never,
+because the real result is about 3 % low (Q6). Which should we teach and score?
+
+## Q2 — Scoring weights and penalties
+
+Weights per category (now, from the brief): procedure 25 %, readings 20 %, graph 20 %,
+calculation and error 25 %, viva 10 %. Stars: 3 at ≥ 90 %, 2 at ≥ 70 %, 1 at ≥ 40 %.
+
+Penalties (estimates, `CONFIG.procedurePenalty` / `graphPenalty`): early transfer 0.20;
+missing screen, overfill, splash, spill, poor stirring 0.15; underfill, steady temperature not
+checked, late stopwatch, slow transfer, lid off 0.10; wrong placement 0.05; each hint 0.02 (at
+most 0.10). Graph: wrong θ₁, rising points in the cooling line, no cooling correction 0.30;
+too short cooling record 0.20; wrong first θm 0.20. Are these sensible? Which mistakes matter
+most in the real practical exam?
+
+## Q3 — Review of all Sinhala text
+
+All Sinhala strings were drafted by Claude and are marked `"_review": true`:
+60 in `src/i18n/si.json` (app) and 263 in `src/experiments/exp26/locales/si.json` (experiment:
+instructions, hints, mistakes, graph, calculation, viva, results). The glossary terms from the
+brief are used exactly (`src/i18n/glossary.json`). Please check in particular:
+
+- the rim of the calorimeter: we wrote "කැලරිමීටරයේ කට" (mouth);
+- "සැලකිය යුතුයි" (glossary term for precautions) inside the viva instruction;
+- the viva questions and the "why" explanations (`viva.*`), and the mistake explanations
+  (`mistake.*.why`);
+- the material names (තඹ, ඇලුමිනියම්, පිත්තල, යකඩ, ඊයම්, වීදුරු).
+
+After review, remove `_review` from each string you have approved.
+
+## Q4 — Which written exam questions test this practical?
+
+For exam mode and the viva we would like the past-paper questions (structured or MCQ) that test
+Experiment 26, with the marking scheme points.
+
+## Q5 — Keep the name "Nicholson heater" (නිකල්සන් තාපකය)?
+
+The sheet's steam heater is called a Nicholson heater. Is that the name students know, or is
+"steam heater" / another Sinhala name better?
+
+## Q6 — The result is about 3 % low on purpose: how should we present it?
+
+The simulation includes real heat losses (walls, evaporation, cooling in the chute), so even a
+perfect procedure gives S about 2.5–3 % below the textbook value (range −0.8 % to −4.6 % over
+300 attempts; every material within ±5 %). The results screen says that real experiments usually
+come out a little low. Should the simulation keep this realism, or be tuned closer to the true
+value?
+
+## Q7 — Sample masses and materials
+
+To give a temperature rise of 5–7 °C that the 0.1 °C thermometer can read well, the samples are
+larger than the brief's example (60–150 g): lead 320–480 g, copper/brass 140–240 g, iron
+120–200 g, aluminium/glass 70–110 g (the balance reads up to 799.99 g). Are these realistic for
+school labs? Is glass (beads) a good choice, or should it be replaced?
+
+## Q8 — Starting water temperature
+
+Tap water starts 1–2.5 °C below room temperature. The sheet's ideal is to start about 5 °C below
+room and end about 5 °C above (viva question "room"). Should students be asked to cool the water
+first (an extra step), or is tap water fine?
+
+## Q9 — Calculation checker tolerances
+
+A step is marked right within: masses ± 0.006 g, temperature differences ± 0.06 °C, S ± 1 %,
+ΔS ± 5 % (`CONFIG.calcTolerance`). Do students round to a fixed number of significant figures
+that we should require instead?
+
+## Q10 — Thermometers and balance
+
+Sample thermometer 0–110 °C in 0.5 °C divisions; calorimeter thermometer 0–50 °C in 0.1 °C
+divisions; four-beam balance 100 g / 10 g / 1 g / 0.01 g beams. Do these match the instruments in
+your school?
+
+## Q11 — Exam mode
+
+Exam mode is a stub: no hints, no restart, no safety questions, no viva explanations, wrong
+entries are accepted and carried on. Should it be timed, and how long?
+
+## Q12 — Altitude
+
+Settings has an altitude field (steam ≈ 100 − altitude/300 °C, default 0 m). Is that useful for
+hill-country schools, or should it be hidden?

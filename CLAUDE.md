@@ -19,8 +19,11 @@ network calls; fonts are self-hosted via @fontsource.
 - `src/apparatus/` — shared 3D apparatus components. Each takes props, exposes named moving parts,
   and can be swapped for a glTF model without touching game logic.
 - `src/experiments/<id>/` — per-experiment content, stages, scene layout, scoring config, locales.
+  Each stage is a `StageModule` (`src/engine/stages.ts`) with an `autoFill` for tests; the game
+  store (`game.ts`) holds the attempt, the run store (`run.ts`) the lab and apparatus state.
 - `src/ui/` — shared HTML UI (panels, number pad, SVG graph, toasts).
 - `src/storage/` — typed, versioned attempt record (= future sync payload), IndexedDB, export.
+  Add fields only; bump `ATTEMPT_SCHEMA` and extend `migrate()` for a change of meaning.
 - `src/i18n/` — tiny typed translator; `si.json` is the master key set.
 - `src/debug/` — `?debug=1` tools, loaded only when the flag is set.
 - Tests: `tests/unit` (Vitest), `tests/e2e` (Playwright, runs against `pnpm build` output).
@@ -43,7 +46,16 @@ network calls; fonts are self-hosted via @fontsource.
 
 `pnpm dev` (LAN via --host) · `pnpm build` · `pnpm preview` · `pnpm lint` · `pnpm test` ·
 `pnpm test:e2e` (after `pnpm build`) · `pnpm icons` (regenerate PWA icons from public/icons/logo.svg) ·
-`node scripts/screenshot.mjs <url> <out.png> [w h]`.
+`node scripts/screenshot.mjs <url> <out.png> [w h]` · `node scripts/scene-shots.mjs <url> <dir> [w h]
+[click:<text>|tid:<testid>|wait:<ms>|shot:<name>]…` · `node scripts/perf.mjs <url>`.
+`?debug=1` (+ `&seed=N`) shows fps and the dev panel (skip to stage, auto-fill); it is a lazy chunk.
+Stop only preview servers you started, by PID (a `pkill -f` pattern also matches your own shell).
+
+## Docs
+
+`docs/ARCHITECTURE.md` (modules, stage machine, sim equations and parameters), `docs/DECISIONS.md`,
+`docs/OPEN_QUESTIONS.md` (teacher), `docs/PERFORMANCE.md` (measured fps, bundle size). The brief
+`docs/phase0-BREIF.md` is the user's file: never reformat it (it is in `.prettierignore`).
 
 ## Commits
 

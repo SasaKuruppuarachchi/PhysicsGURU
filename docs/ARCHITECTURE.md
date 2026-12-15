@@ -1,6 +1,23 @@
 # Architecture
 
-> Sections on the app shell, stage machine and scene are completed in later milestones.
+```
+src/
+  app/          shell: screens (home, settings, history), settings store, PWA hooks, install card
+  i18n/         typed translator, si.json (master keys), en.json, ta.json (placeholder), glossary
+  sim/          pure TS physics, instruments, calculation, error formulas, mistakes, scoring
+  engine/       generic StageModule type + experiment registry (shared by all experiments)
+  apparatus/    shared 3D apparatus (thermometer, balance, heater, calorimeter, …) + effects
+  experiments/
+    exp26/      content (config, viva, formulas), stages/, scene/, ui/, locales/, game & run stores
+  ui/           shared HTML UI: number pad, SVG graph, stars, controls, sounds, styles
+  storage/      attempt record (schema 1), IndexedDB store, JSON export
+  debug/        ?debug=1 panel (lazy chunk, loaded only with the flag)
+```
+
+Data flow: **sim → stores → views**. `MixturesLab` (sim) is the only owner of physics values.
+`useRun` (zustand) holds the lab and the apparatus state the student controls (placement, riders,
+lid, pouring, stopwatch); `useGame` holds the attempt (stage, readings, mistakes, graph, calc,
+viva, record). The 3D scene reads both every frame; HTML panels subscribe to them.
 
 ## Simulation (`src/sim`, pure TypeScript)
 
@@ -96,3 +113,48 @@ Hand-worked example used in the tests: m₁ = 60, m₂ = 160, m₃ = 260 g, θR 
 - **PerfProbe** publishes fps, p95 frame time and draw calls on `window.__pgPerf` and suggests lite
   mode after 3 slow seconds (> 40 ms per frame). Measured numbers: `docs/perf-milestone3.md`
   (`node scripts/perf.mjs`).
+
+## Stage machine (`src/engine/stages.ts`, `src/experiments/exp26/flow.ts`)
+
+An experiment is an ordered list of `StageModule`s:
+
+| field             | meaning                                                                       |
+| ----------------- | ----------------------------------------------------------------------------- |
+| `camera`          | camera preset to move to on entry                                             |
+| `titleKey` …      | instruction, hint (i18n keys in the experiment bundle)                        |
+| `enter()`         | set up the stage (speed, positions, draw viva questions, build the record)    |
+| `useCanAdvance()` | hook: may the student press "Next"?                                           |
+| `beforeNext(c)`   | last checks; may ask `c('key')` (practice: a real question; exam: always yes) |
+| `autoFill()`      | ideal actions, synchronous (debug skip-to-stage, unit and e2e tests)          |
+| `Panel`           | the stage's controls in the bottom sheet / side panel                         |
+| `Overlay`         | optional HTML over the 3D area (graph, lab notebook); the 3D view then pauses |
+| `fullScreen`      | the Panel fills the screen (results)                                          |
+
+Exp26 stages: `setup → m1 → m2 → heat → transfer → mix → m3 → graph → calc → viva → results`.
+On entry a snapshot of lab + run + game state is stored; practice-mode "restart step" restores
+it. `nextStage()` runs `beforeNext`, tags reading mistakes (outside one division, parallax eye
+angle) and collects the lab's own mistake tags (splash, spill, early transfer, …), once per tag.
+
+Scores (`exp26/scoring.ts`, weights in `content.ts`): procedure = 1 − tag penalties − hints;
+readings = share within tolerance; graph = 1 − graph tag penalties − wrong first θm;
+calculation = share of the six steps right at the first check; viva = right answers / 5.
+Stars 3/2/1 at ≥ 90/70/40 %; XP = 100 + 300·total + 50 for the precision badge.
+
+## Attempt record and storage (`src/storage`)
+
+`AttemptRecord` (schema 1, about 3 KB as JSON) is the Phase 1 sync payload: ids and versions, mode,
+language, seed, altitude, the hidden truth (material, true S, masses, room and steam
+temperature), every entered reading with its eye-level truth and eye angle, procedure timings,
+graph choices, calculation entries and first-check result, viva answers, scores, stars, XP,
+badge, mistakes (tag, stage, detail), hints, restarts, timestamps. It is saved to IndexedDB
+(`physicsguru` → `attempts`) on the results screen; History lists it; "Export my results" writes
+`{format: "physicsguru-attempts", schema, appVersion, exportedAt, attempts[]}` as a file.
+Add fields only; bump `ATTEMPT_SCHEMA` and extend `migrate()` when the meaning must change.
+
+## Adding an experiment
+
+1. `src/experiments/<id>/`: content/config, locales (si master keys), stage modules, scene
+   layout reusing `src/apparatus` components (add new apparatus there, with named moving parts).
+2. A sim model in `src/sim/` (pure TS, seeded, fixed step) with accuracy tests in `tests/unit`.
+3. Register it in `src/engine/registry.ts` and add a home card; it loads as its own chunk.
+4. Give every stage an `autoFill` so `?debug=1` skip-to-stage and the e2e run work.

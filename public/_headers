@@ -1,0 +1,13 @@
+# Cloudflare Pages headers (copied to dist/). The service worker and the shell must be revalidated
+# so updates arrive; hashed assets never change and can be cached for a year.
+/sw.js
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/manifest.webmanifest
+  Cache-Control: no-cache
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer

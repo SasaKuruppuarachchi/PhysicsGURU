@@ -41,8 +41,9 @@ async function measure({ label, args, throttle, lite }) {
   await p.goto(base + '/?debug=1');
   await p.getByTestId('start-exp26').click();
   await p.getByTestId('debug-panel').waitFor();
-  // worst case: burner lit, heater boiling (steam), water in, sample falling later
-  await p.getByRole('button', { name: 'fill', exact: true }).click();
+  await p.getByRole('button', { name: 'debug ▸', exact: true }).click();
+  // worst case: everything placed (auto-filled up to heating), burner lit, heater boiling (steam)
+  await p.getByTestId('debug-skip-heat').click();
   await p.getByRole('button', { name: 'burner', exact: true }).click();
   await p.getByRole('button', { name: '×30', exact: true }).click();
   await p.waitForTimeout(12000);
@@ -84,6 +85,7 @@ console.log('| setup | view | fps | mean frame ms | worst p95 ms | draw calls | 
 console.log('| --- | --- | --- | --- | --- | --- | --- | --- |');
 for (const r of runs) {
   const m = await measure(r);
+  console.error('renderer:', m.label, '→', m.renderer);
   for (const [view, x] of Object.entries(m.results))
     console.log(
       `| ${m.label} | ${view} | ${x.fps.toFixed(0)} | ${x.frameMs.toFixed(1)} | ${x.p95Ms.toFixed(1)} | ${x.calls} | ${x.triangles} | ${x.dpr} |`,

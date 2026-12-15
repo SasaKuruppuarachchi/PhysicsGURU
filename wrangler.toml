@@ -1,0 +1,6 @@
+# Cloudflare Pages (static hosting) for the PhysicsGURU PWA — PREPARED, NOT DEPLOYED.
+# Deploy later:  pnpm build && npx wrangler pages deploy dist --project-name physicsguru
+# Phase 1 adds Workers + D1 (class codes, attempt sync) to this project.
+name = "physicsguru"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-12-01"
