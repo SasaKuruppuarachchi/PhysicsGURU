@@ -77,3 +77,22 @@ S = [(m₂ − m₁)·S_w + m₁·S_c]·(θm − θR) / [(m₃ − m₂)·(θ_s 
 Error formula behind `errorFormula: "sheet" | "corrected"` (default `corrected`, D11).
 Hand-worked example used in the tests: m₁ = 60, m₂ = 160, m₃ = 260 g, θR = 28.0, θs = 100.0,
 θm = 33.0 °C → C = 443.1 J/K, S = 330.67 J kg⁻¹ K⁻¹; corrected ΔS/S = 0.0494, sheet ΔS/S = 0.0087.
+
+## 3D scene (`src/apparatus`, `src/experiments/exp26/scene`)
+
+- **Apparatus** (shared): Thermometer, Heater (Nicholson, with chute and stopper), Burner (flame),
+  Tripod + gauze, AsbestosScreen, Calorimeter (water, lid, stirrer, ghost level line), Balance
+  (four beams, riders, pointer, pan), Stopwatch, Beaker (tilt + stream), Room (bench, wall, shelf,
+  chart — one merged mesh), ClampStand, Effects (steam sprites, splash, instanced sample pieces).
+- Each reads a **view** object (`views.ts`); the experiment's `ViewBinder` fills views from the
+  simulation every frame. glTF replacements must expose the node names in `PART_NAMES`.
+- **Textures** (`textures.ts`) are drawn in code with digits and ticks only: thermometer scales in
+  tiles (≤ 2048 px each, 20–36 px per division), stopwatch face, beam markings, gauze, sprites.
+- **Parallax** is real: the scale plane sits `scaleGapMm` behind the thread, and the reading view
+  moves the eye up/down; the sim's `parallaxShift` uses the same geometry.
+- **SimDriver** advances the sim in fixed 0.05 s steps (real time × speed 1/10/30).
+- **CameraRig**: presets per stage (`cameras.ts`) fit a w × h region to any aspect, smooth
+  exponential transitions, and a zoomed reading view that follows the thread top.
+- **PerfProbe** publishes fps, p95 frame time and draw calls on `window.__pgPerf` and suggests lite
+  mode after 3 slow seconds (> 40 ms per frame). Measured numbers: `docs/perf-milestone3.md`
+  (`node scripts/perf.mjs`).

@@ -1,0 +1,12 @@
+{
+  "title": "Experiment 26",
+  "lite.suggest": "Graphics are slow on this phone. Turn on lite mode?",
+  "lite.enable": "Turn on",
+  "lite.dismiss": "No",
+  "time.sim": "Time",
+  "speed.label": "Time speed",
+  "zoom.close": "Stop reading",
+  "zoom.eye": "Move your eye up / down",
+  "zoom.eyeHelp": "To avoid parallax error, keep your eye level with the top of the thread.",
+  "webgl.missing": "This browser cannot show 3D graphics. Please use an up-to-date Chrome."
+}

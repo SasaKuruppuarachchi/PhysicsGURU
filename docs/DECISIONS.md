@@ -69,3 +69,18 @@ too-low S, as the brief expects. At steady state both equal the steam temperatur
 ΔF = 0.5 + 0.1 °C, ΔW = ΔM = 2·0.01 g, ΔC = S_w·ΔW + S_c·Δm. This is the method A/L students use
 (sum of relative errors), and it equals the partial-derivative worst case because θm's terms
 1/R + 1/F appear in both. The sheet formula is kept literally behind `errorFormula: "sheet"`.
+
+## D12 — 2026-12-16 — No drei for now
+
+The scene needs only basic geometry, a hand-written camera rig and its own perf probe, so
+@react-three/drei was removed (it was unused). Re-add it if a later feature needs it.
+
+## D13 — 2026-12-16 — Scene architecture
+
+Apparatus components read mutable view objects (`src/apparatus/views.ts`) inside `useFrame`; a
+binder copies simulation state into them every frame, so animation never re-renders React and
+the 3D layer never owns physics values. Moving parts are named groups (`PART_NAMES`) so a glTF
+model with the same node names can replace any component. Static props are merged into one
+vertex-coloured mesh per prop. The camera uses a view offset so the subject stays in the part of
+the screen the stage panel does not cover (bottom 40 % in portrait, right 38 % in landscape).
+The react-hooks immutability rule is off for 3D folders, since R3F mutates objects in useFrame.

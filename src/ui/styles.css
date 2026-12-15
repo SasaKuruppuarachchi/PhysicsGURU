@@ -299,3 +299,38 @@ p {
     animation: none !important;
   }
 }
+
+/* developer panel (?debug=1) */
+.debug-panel {
+  position: fixed;
+  left: 4px;
+  bottom: 4px;
+  z-index: 100;
+  max-width: calc(100vw - 8px);
+  font: 12px/1.4 monospace;
+  background: rgb(0 0 0 / 72%);
+  color: #fff;
+  padding: 6px;
+  border-radius: 6px;
+}
+.debug-panel button {
+  font: 12px monospace;
+  min-height: 28px;
+  margin: 2px;
+}
+@media (orientation: portrait) {
+  .debug-panel {
+    max-height: 38vh;
+    overflow: auto;
+  }
+}
+@media (orientation: landscape) {
+  .debug-panel {
+    left: auto;
+    right: 4px;
+    top: 60px;
+    bottom: 4px;
+    width: 37vw;
+    overflow: auto;
+  }
+}

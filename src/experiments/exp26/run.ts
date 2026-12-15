@@ -1,0 +1,74 @@
+/**
+ * Run store for one attempt of Experiment 26: the simulation instance, time control, camera and
+ * interaction state. The stage machine (milestone 4) builds on this.
+ */
+import { create } from 'zustand';
+import { MixturesLab } from '../../sim/mixturesLab';
+import { randomSeed } from '../../sim/rng';
+import type { CameraPresetId } from './scene/cameras';
+import type { SetupItem } from './scene/layout';
+import { SETUP_ITEMS } from './scene/layout';
+
+export type Speed = 1 | 10 | 30;
+export type ZoomTarget = 'steam' | 'calorimeter' | null;
+
+export interface RunState {
+  seed: number;
+  lab: MixturesLab;
+  speed: Speed;
+  /** sim runs only when true */
+  running: boolean;
+  camera: CameraPresetId;
+  zoom: ZoomTarget;
+  /** eye height relative to the thread top in the reading view, m */
+  eyeOffset: number;
+  placed: Record<SetupItem, boolean>;
+  lidOpen: boolean;
+  calorimeterAt: 'stand' | 'balance';
+  riders: number[];
+  beakerTilt: number;
+  pouring: boolean;
+  stopperOpen: number;
+  pieces: { where: 'heater' | 'falling' | 'calorimeter'; progress: number };
+  stirUntil: number;
+  splashCount: number;
+  /** stopwatch: sim time it was started at */
+  stopwatchStart: number | null;
+  /** frame time was poor for several seconds: offer lite mode */
+  suggestLite: boolean;
+  /** bumps ~10×/s so the HUD can re-render with fresh sim values */
+  hudTick: number;
+  set: (p: Partial<RunState>) => void;
+  reset: (seed?: number, altitudeM?: number) => void;
+}
+
+function fresh(seed: number, altitudeM: number) {
+  return {
+    seed,
+    lab: new MixturesLab({ seed, altitudeM }),
+    speed: 1 as Speed,
+    running: true,
+    camera: 'overview' as CameraPresetId,
+    zoom: null as ZoomTarget,
+    eyeOffset: 0,
+    placed: Object.fromEntries(SETUP_ITEMS.map((k) => [k, true])) as Record<SetupItem, boolean>,
+    lidOpen: false,
+    calorimeterAt: 'stand' as const,
+    riders: [0, 0, 0, 0],
+    beakerTilt: 0,
+    pouring: false,
+    stopperOpen: 0,
+    pieces: { where: 'heater' as const, progress: 0 },
+    stirUntil: -1,
+    splashCount: 0,
+    stopwatchStart: null,
+    hudTick: 0,
+    suggestLite: false,
+  };
+}
+
+export const useRun = create<RunState>()((set) => ({
+  ...fresh(randomSeed(), 0),
+  set: (p) => set(p),
+  reset: (seed = randomSeed(), altitudeM = 0) => set(fresh(seed, altitudeM)),
+}));

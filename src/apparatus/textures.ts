@@ -1,0 +1,231 @@
+/**
+ * Canvas textures generated in code. DIGITS AND TICKS ONLY — never words: all language text is
+ * HTML (Sinhala needs the browser's shaper). Generated once and cached.
+ */
+import * as THREE from 'three';
+import type { ThermometerSpec } from '../sim/instruments';
+
+const DIGIT_FONT = '"Noto Sans", system-ui, sans-serif';
+
+function canvas(w: number, h: number): [HTMLCanvasElement, CanvasRenderingContext2D] {
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  const ctx = c.getContext('2d');
+  if (!ctx) throw new Error('2D canvas unavailable');
+  return [c, ctx];
+}
+
+function toTexture(c: HTMLCanvasElement): THREE.CanvasTexture {
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  t.generateMipmaps = true;
+  t.minFilter = THREE.LinearMipmapLinearFilter;
+  return t;
+}
+
+// ---------------- thermometer scale ----------------
+
+export interface ScaleTile {
+  texture: THREE.CanvasTexture;
+  /** temperature at the bottom and top edge of the tile */
+  from: number;
+  to: number;
+}
+
+export interface ScaleStyle {
+  /** pixels per division */
+  pxPerDiv: number;
+  /** divisions per tile */
+  divsPerTile: number;
+  /** a long tick + label every N divisions */
+  labelEvery: number;
+  /** a medium tick every N divisions */
+  midEvery: number;
+  width: number;
+}
+
+export function scaleStyleFor(spec: ThermometerSpec): ScaleStyle {
+  return spec.division <= 0.1
+    ? { pxPerDiv: 20, divsPerTile: 100, labelEvery: 10, midEvery: 5, width: 256 }
+    : { pxPerDiv: 36, divsPerTile: 40, labelEvery: 10, midEvery: 2, width: 256 };
+}
+
+const scaleCache = new Map<string, ScaleTile[]>();
+
+/**
+ * The scale strip is split into tiles so each texture stays ≤ 2048 px tall (cheap phones) while a
+ * zoomed view still shows crisp 0.1 °C ticks. Ticks run from the left edge to the middle (the
+ * thread sits in front of them); numbers are on the right.
+ */
+export function thermometerScaleTiles(spec: ThermometerSpec): ScaleTile[] {
+  const key = `${spec.id}`;
+  const cached = scaleCache.get(key);
+  if (cached) return cached;
+  const st = scaleStyleFor(spec);
+  const totalDivs = Math.round((spec.max - spec.min) / spec.division);
+  const tiles: ScaleTile[] = [];
+  for (let d0 = 0; d0 < totalDivs; d0 += st.divsPerTile) {
+    const divs = Math.min(st.divsPerTile, totalDivs - d0);
+    const h = divs * st.pxPerDiv;
+    const [c, ctx] = canvas(st.width, h);
+    ctx.fillStyle = '#fbfbf7';
+    ctx.fillRect(0, 0, st.width, h);
+    ctx.fillStyle = '#1e2a3a';
+    ctx.strokeStyle = '#1e2a3a';
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+    const fontPx = Math.round(st.pxPerDiv * (spec.division <= 0.1 ? 3.2 : 2.0));
+    ctx.font = `700 ${fontPx}px ${DIGIT_FONT}`;
+    // include one division beyond each edge so labels cut at a tile boundary appear on both tiles
+    for (let i = -st.labelEvery; i <= divs + st.labelEvery; i++) {
+      const div = d0 + i;
+      if (div < 0 || div > totalDivs) continue;
+      const y = h - i * st.pxPerDiv;
+      const long = div % st.labelEvery === 0;
+      const mid = !long && div % st.midEvery === 0;
+      const len = long ? st.width * 0.5 : mid ? st.width * 0.36 : st.width * 0.24;
+      ctx.lineWidth = long ? 4 : 2.5;
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(len, y);
+      ctx.stroke();
+      if (long) {
+        const value = spec.min + div * spec.division;
+        ctx.fillText(String(Math.round(value)), st.width * 0.56, y);
+      }
+    }
+    tiles.push({
+      texture: toTexture(c),
+      from: spec.min + d0 * spec.division,
+      to: spec.min + (d0 + divs) * spec.division,
+    });
+  }
+  scaleCache.set(key, tiles);
+  return tiles;
+}
+
+// ---------------- stopwatch face ----------------
+
+let stopwatchFace: THREE.CanvasTexture | null = null;
+
+export function stopwatchFaceTexture(): THREE.CanvasTexture {
+  if (stopwatchFace) return stopwatchFace;
+  const s = 512;
+  const [c, ctx] = canvas(s, s);
+  const r = s / 2;
+  ctx.fillStyle = '#fbfbf7';
+  ctx.beginPath();
+  ctx.arc(r, r, r - 4, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#1e2a3a';
+  ctx.fillStyle = '#1e2a3a';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = `700 44px ${DIGIT_FONT}`;
+  for (let i = 0; i < 300; i++) {
+    // 0.2 s ticks, longer each second, label every 5 s
+    const a = (i / 300) * Math.PI * 2 - Math.PI / 2;
+    const sec = i % 5 === 0;
+    const five = i % 25 === 0;
+    const r1 = r - 10;
+    const r0 = five ? r - 52 : sec ? r - 34 : r - 22;
+    ctx.lineWidth = five ? 5 : sec ? 3 : 1.5;
+    ctx.beginPath();
+    ctx.moveTo(r + Math.cos(a) * r0, r + Math.sin(a) * r0);
+    ctx.lineTo(r + Math.cos(a) * r1, r + Math.sin(a) * r1);
+    ctx.stroke();
+    if (five) {
+      const label = String((i / 5) % 60 === 0 ? 60 : i / 5);
+      ctx.fillText(label, r + Math.cos(a) * (r - 90), r + Math.sin(a) * (r - 90));
+    }
+  }
+  stopwatchFace = toTexture(c);
+  return stopwatchFace;
+}
+
+// ---------------- balance beam markings ----------------
+
+const beamCache = new Map<string, THREE.CanvasTexture>();
+
+/** Notches and numbers for one beam: `positions` notches, labelled with `labelStep` units. */
+export function beamTexture(
+  positions: number,
+  labelEvery: number,
+  labelValue: (i: number) => string,
+): THREE.CanvasTexture {
+  const key = `${positions}:${labelEvery}:${labelValue(labelEvery)}`;
+  const hit = beamCache.get(key);
+  if (hit) return hit;
+  const w = 2048;
+  const h = 96;
+  const [c, ctx] = canvas(w, h);
+  ctx.fillStyle = '#e8edf1';
+  ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = '#1e2a3a';
+  ctx.fillStyle = '#1e2a3a';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'top';
+  ctx.font = `700 40px ${DIGIT_FONT}`;
+  const margin = 40;
+  for (let i = 0; i < positions; i++) {
+    const x = margin + (i / (positions - 1)) * (w - 2 * margin);
+    const labelled = i % labelEvery === 0;
+    ctx.lineWidth = labelled ? 5 : 2;
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, labelled ? 40 : 22);
+    ctx.stroke();
+    if (labelled) ctx.fillText(labelValue(i), x, 44);
+  }
+  const t = toTexture(c);
+  beamCache.set(key, t);
+  return t;
+}
+
+// ---------------- soft round sprite (steam, splash) ----------------
+
+let soft: THREE.CanvasTexture | null = null;
+
+export function softSpriteTexture(): THREE.CanvasTexture {
+  if (soft) return soft;
+  const s = 64;
+  const [c, ctx] = canvas(s, s);
+  const g = ctx.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
+  g.addColorStop(0, 'rgba(255,255,255,1)');
+  g.addColorStop(0.5, 'rgba(255,255,255,0.5)');
+  g.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, s, s);
+  soft = toTexture(c);
+  return soft;
+}
+
+// ---------------- wire gauze ----------------
+
+let gauze: THREE.CanvasTexture | null = null;
+
+export function gauzeTexture(): THREE.CanvasTexture {
+  if (gauze) return gauze;
+  const s = 256;
+  const [c, ctx] = canvas(s, s);
+  ctx.fillStyle = '#8a949e';
+  ctx.fillRect(0, 0, s, s);
+  ctx.strokeStyle = '#5d6772';
+  ctx.lineWidth = 2;
+  for (let i = 0; i <= s; i += 12) {
+    ctx.beginPath();
+    ctx.moveTo(i, 0);
+    ctx.lineTo(i, s);
+    ctx.moveTo(0, i);
+    ctx.lineTo(s, i);
+    ctx.stroke();
+  }
+  ctx.fillStyle = '#e9e4da'; // ceramic centre
+  ctx.beginPath();
+  ctx.arc(s / 2, s / 2, s * 0.28, 0, Math.PI * 2);
+  ctx.fill();
+  gauze = toTexture(c);
+  return gauze;
+}

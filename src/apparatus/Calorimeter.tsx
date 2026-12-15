@@ -1,0 +1,132 @@
+import { useMemo, useRef } from 'react';
+import * as THREE from 'three';
+import { useFrame } from '@react-three/fiber';
+import type { CalorimeterView } from './views';
+import { COLORS, ghostLine, lambert, water } from './palette';
+import { Highlight } from './Highlight';
+import { PARAMS } from '../sim/params';
+
+export const CAL = {
+  innerRadius: PARAMS.calorimeterInnerDiameter / 2,
+  innerHeight: PARAMS.calorimeterInnerHeight,
+  wall: 0.0015,
+  bottom: 0.002,
+  /** stirrer rod x offset and thermometer hole x offset (local) */
+  stirrerX: -0.017,
+  thermoX: 0.013,
+};
+export const CAL_HEIGHT = CAL.innerHeight + CAL.bottom;
+
+const waterGeom = new THREE.CylinderGeometry(1, 1, 1, 28).translate(0, 0.5, 0);
+
+/**
+ * Polished copper calorimeter with stirrer and lid. Origin = centre of the outside bottom.
+ * Parts: calorimeter_body, calorimeter_water, calorimeter_lid, calorimeter_stirrer.
+ */
+export function Calorimeter({ view }: { view: CalorimeterView }) {
+  const waterRef = useRef<THREE.Mesh>(null);
+  const lid = useRef<THREE.Group>(null);
+  const stirrer = useRef<THREE.Group>(null);
+  const ghost = useRef<THREE.Mesh>(null);
+  const r = CAL.innerRadius + CAL.wall;
+  const bodyMat = useMemo(
+    () =>
+      new THREE.MeshLambertMaterial({
+        color: COLORS.copper,
+        side: THREE.DoubleSide,
+        emissive: '#3a1a08',
+      }),
+    [],
+  );
+
+  useFrame(() => {
+    const w = waterRef.current;
+    if (w) {
+      const h = Math.max(0, Math.min(CAL.innerHeight + 0.004, view.waterLevel));
+      w.visible = h > 0.0005;
+      w.scale.set(CAL.innerRadius * 0.995, Math.max(h, 0.0001), CAL.innerRadius * 0.995);
+    }
+    const l = lid.current;
+    if (l) {
+      const o = view.lidOpen;
+      l.position.set(
+        0.06 * o,
+        CAL_HEIGHT + 0.0015 + 0.05 * Math.sin(Math.min(1, o) * Math.PI * 0.5),
+        0,
+      );
+      l.rotation.z = -0.5 * o;
+    }
+    const s = stirrer.current;
+    if (s) s.position.y = view.stirOffset;
+    const g = ghost.current;
+    if (g) {
+      g.visible = view.ghostLevel !== null;
+      if (view.ghostLevel !== null) g.position.y = CAL.bottom + view.ghostLevel;
+    }
+  });
+
+  return (
+    <group>
+      <group name="calorimeter_body">
+        <mesh position={[0, CAL_HEIGHT / 2, 0]} material={bodyMat} castShadow>
+          <cylinderGeometry args={[r, r, CAL_HEIGHT, 28, 1, true]} />
+        </mesh>
+        <mesh position={[0, CAL.bottom / 2, 0]} material={bodyMat}>
+          <cylinderGeometry args={[r, r, CAL.bottom, 28]} />
+        </mesh>
+        <mesh
+          position={[0, CAL_HEIGHT, 0]}
+          rotation={[Math.PI / 2, 0, 0]}
+          material={lambert(COLORS.copperDark)}
+        >
+          <torusGeometry args={[r, 0.0018, 6, 28]} />
+        </mesh>
+      </group>
+      <mesh
+        name="calorimeter_water"
+        ref={waterRef}
+        geometry={waterGeom}
+        material={water()}
+        position={[0, CAL.bottom, 0]}
+        renderOrder={1}
+      />
+      <mesh
+        ref={ghost}
+        material={ghostLine()}
+        rotation={[Math.PI / 2, 0, 0]}
+        renderOrder={6}
+        visible={false}
+      >
+        <torusGeometry args={[r + 0.001, 0.0009, 4, 32]} />
+      </mesh>
+      <group name="calorimeter_stirrer" ref={stirrer}>
+        <mesh position={[CAL.stirrerX, 0.075, 0]} material={lambert(COLORS.copperDark)}>
+          <cylinderGeometry args={[0.0014, 0.0014, 0.13, 6]} />
+        </mesh>
+        <mesh
+          position={[0, 0.008, 0]}
+          rotation={[Math.PI / 2, 0, 0]}
+          material={lambert(COLORS.copperDark)}
+        >
+          <torusGeometry args={[CAL.innerRadius * 0.78, 0.0014, 4, 24]} />
+        </mesh>
+        <mesh position={[CAL.stirrerX, 0.141, 0]} material={lambert(COLORS.black)}>
+          <sphereGeometry args={[0.004, 8, 6]} />
+        </mesh>
+      </group>
+      <group name="calorimeter_lid" ref={lid} position={[0, CAL_HEIGHT + 0.0015, 0]}>
+        <mesh material={lambert(COLORS.black)} castShadow>
+          <cylinderGeometry args={[r + 0.003, r + 0.003, 0.003, 28]} />
+        </mesh>
+        <mesh position={[0.0, 0.004, -0.012]} material={lambert(COLORS.black)}>
+          <boxGeometry args={[0.012, 0.005, 0.006]} />
+        </mesh>
+      </group>
+      <Highlight
+        view={view}
+        position={[0, CAL_HEIGHT / 2, 0]}
+        size={[0.085, CAL_HEIGHT + 0.02, 0.085]}
+      />
+    </group>
+  );
+}

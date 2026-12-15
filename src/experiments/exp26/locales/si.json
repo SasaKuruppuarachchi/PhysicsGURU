@@ -1,0 +1,21 @@
+{
+  "title": { "text": "පරීක්ෂණ අංකය 26", "_review": true },
+  "lite.suggest": {
+    "text": "මෙම දුරකථනයේ රූප සෙමින් දිස්වේ. සැහැල්ලු ප්‍රකාරය සක්‍රීය කරන්නද?",
+    "_review": true
+  },
+  "lite.enable": { "text": "සක්‍රීය කරන්න", "_review": true },
+  "lite.dismiss": { "text": "එපා", "_review": true },
+  "time.sim": { "text": "කාලය", "_review": true },
+  "speed.label": { "text": "කාල වේගය", "_review": true },
+  "zoom.close": { "text": "පාඨාංකය ගැනීම නවත්වන්න", "_review": true },
+  "zoom.eye": { "text": "ඇස උස් / පහත් කරන්න", "_review": true },
+  "zoom.eyeHelp": {
+    "text": "දෝෂ වළක්වා ගැනීමට, ඔබේ ඇස රසදිය කඳේ මට්ටමට සමතලව තබා කියවන්න.",
+    "_review": true
+  },
+  "webgl.missing": {
+    "text": "මෙම බ්‍රව්සරය ත්‍රිමාණ රූප පෙන්වීමට සහාය නොදක්වයි. Chrome හි නවතම අනුවාදය භාවිතා කරන්න.",
+    "_review": true
+  }
+}
