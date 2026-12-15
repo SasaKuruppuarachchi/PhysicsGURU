@@ -676,3 +676,39 @@ body:has(.exp) .toast {
   z-index: 30;
   background: var(--bg);
 }
+
+/* ---------- game feel ---------- */
+.stage-anim {
+  animation: stage-in 260ms ease-out both;
+}
+@keyframes stage-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.stars.pop .star {
+  display: inline-block;
+  animation: star-pop 420ms cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+@keyframes star-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.2) rotate(-40deg);
+  }
+}
+.pop-in {
+  animation: star-pop 520ms 1.9s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.xp-gain {
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+.mode-chip {
+  background: var(--ink);
+  color: #fff;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}

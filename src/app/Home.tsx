@@ -1,6 +1,8 @@
 import { useNav } from './nav';
 import { useT } from '../i18n';
+import { useEffect, useState } from 'react';
 import { InstallCard } from './InstallCard';
+import { listAttempts } from '../storage/db';
 
 /** Warm the experiment chunk so tapping "Start" is instant (it is precached anyway). */
 function prefetchExp26() {
@@ -10,6 +12,16 @@ function prefetchExp26() {
 export function Home() {
   const go = useNav((s) => s.go);
   const t = useT();
+  const [xp, setXp] = useState<number | null>(null);
+  useEffect(() => {
+    let live = true;
+    void listAttempts().then((l) => {
+      if (live && l.length) setXp(l.reduce((a, r) => a + r.xp, 0));
+    });
+    return () => {
+      live = false;
+    };
+  }, []);
   return (
     <main className="screen home">
       <header className="home-header">
@@ -18,6 +30,16 @@ export function Home() {
           <h1 lang="en">PhysicsGURU</h1>
           <p className="tagline">{t('app.tagline')}</p>
         </div>
+        {xp !== null && (
+          <button
+            className="xp-chip"
+            data-testid="home-xp"
+            onClick={() => go({ name: 'history' })}
+            aria-label={t('history.totalXp', { xp })}
+          >
+            ⭐ {xp} XP
+          </button>
+        )}
       </header>
 
       <InstallCard />

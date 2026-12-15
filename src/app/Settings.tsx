@@ -2,6 +2,7 @@ import { useNav } from './nav';
 import { useSettings } from './settings';
 import { usePwa } from './pwa';
 import { useT } from '../i18n';
+import { play } from '../ui/sound';
 import { LANGS } from '../i18n/translator';
 import { steamTemperature } from '../sim/environment';
 
@@ -66,7 +67,10 @@ export function Settings() {
         <Toggle
           label={t('settings.sound')}
           on={s.sound}
-          onChange={(v) => s.set({ sound: v })}
+          onChange={(v) => {
+            s.set({ sound: v });
+            if (v) play('ok'); // a short sample of what the cues sound like
+          }}
           t={t}
         />
       </section>

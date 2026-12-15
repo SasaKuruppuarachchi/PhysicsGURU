@@ -364,3 +364,21 @@ p {
 .toast.passive {
   pointer-events: none;
 }
+.xp-chip {
+  margin-left: auto;
+  flex: none;
+  white-space: nowrap;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  background: #fff6dc;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.stars .star {
+  color: #c98a00;
+}

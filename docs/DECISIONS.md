@@ -136,3 +136,20 @@ probe; readings → graph fit → θm → calculation) give S error mean −2.7 
 (per material means −2.5 to −3.1 %), consistent with the sim-only test. With the corrected ΔS
 formula the precision badge is earned in 274/300 perfect runs; with the sheet formula
 (ΔS/S ≈ 0.9 %) it would almost never be (OPEN_QUESTIONS Q1).
+
+## D17 — 2026-12-16 — Polish (game feel)
+
+- Sounds are synthesised with WebAudio (`src/ui/sound.ts`): no audio files, nothing to
+  precache. OFF by default; turning them on in Settings plays a sample cue. Cues: right/wrong
+  feedback, new stage, results fanfare.
+- Stage panel content slides in on each stage; results stars pop in one category after
+  another, then the precision badge; XP counts up. `prefers-reduced-motion` turns all of it off
+  (global CSS rule; the XP counter shows the final value at once).
+- Total XP is shown on the home screen (from IndexedDB) and opens the history.
+- The "new version — reload" toast is not shown during an experiment (a reload would lose the
+  attempt); it appears on the next visit to home/settings/history. Information-only toasts
+  ("ready to work offline") have `pointer-events: none` so they never block a tap.
+- The install card also appears on the results screen, where "installing keeps your results
+  safe" matters most (it hides itself once installed or dismissed).
+- Exam mode (stub): a header chip shows it; hints, restarts, practice confirmations, viva
+  explanations and retry-on-wrong are off.

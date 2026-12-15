@@ -8,7 +8,10 @@ import { startAttempt } from '../flow';
 import { saveAttempt } from '../../../storage/db';
 import { downloadJson, exportFileName, exportPayload } from '../../../storage/export';
 import { CATEGORIES } from '../../../sim/scoring';
-import { Stars, fmtSig } from '../../../ui/Stars';
+import { Stars, fmtSig, useCountUp } from '../../../ui/Stars';
+import { InstallCard } from '../../../app/InstallCard';
+import { play } from '../../../ui/sound';
+import { useEffect } from 'react';
 
 function Results() {
   const t = useT();
@@ -16,6 +19,10 @@ function Results() {
   const go = useNav((s) => s.go);
   const rec = useGame((s) => s.record);
   const saved = useGame((s) => s.saved);
+  const xp = useCountUp(rec?.xp ?? 0, 1200, 900);
+  useEffect(() => {
+    if (rec) play('done');
+  }, [rec]);
   if (!rec) return null;
   const { S, dS } = rec.calc;
   const trueS = rec.hidden.trueS;
@@ -40,7 +47,7 @@ function Results() {
           <p>{et('results.diff', { p: (diff < 0 ? '−' : '+') + Math.abs(diff).toFixed(1) })}</p>
         )}
         {rec.precisionBadge ? (
-          <p className="badge" data-testid="precision-badge">
+          <p className="badge pop-in" data-testid="precision-badge">
             🎯 {et('results.badge')}
           </p>
         ) : (
@@ -52,11 +59,15 @@ function Results() {
       <section className="card">
         <h3>{et('results.stars')}</h3>
         <ul className="star-list">
-          {CATEGORIES.map((c) => (
+          {CATEGORIES.map((c, i) => (
             <li key={c}>
               <span>{et(`results.cat.${c}` as Exp26Key)}</span>
               <span className="star-score">
-                <Stars n={rec.stars[c]} label={et('results.starsAria', { n: rec.stars[c] })} />
+                <Stars
+                  n={rec.stars[c]}
+                  label={et('results.starsAria', { n: rec.stars[c] })}
+                  delay={300 + i * 380}
+                />
                 <span className="muted"> {Math.round(rec.scores[c] * 100)} %</span>
               </span>
             </li>
@@ -64,7 +75,13 @@ function Results() {
         </ul>
         <p className="total">
           {et('results.total', { p: Math.round(rec.total * 100) })} ·{' '}
-          <strong data-testid="results-xp">{et('results.xp', { xp: rec.xp })}</strong>
+          <strong
+            data-testid="results-xp"
+            className="xp-gain"
+            aria-label={et('results.xp', { xp: rec.xp })}
+          >
+            {et('results.xp', { xp })}
+          </strong>
         </p>
       </section>
 
@@ -87,6 +104,7 @@ function Results() {
       <p className="muted" role="status" data-testid="results-saved">
         {saved === null ? '' : saved ? et('results.saved') : et('results.notSaved')}
       </p>
+      <InstallCard />
       <div className="results-actions">
         <button className="btn primary" data-testid="again" onClick={() => startAttempt()}>
           ↻ {et('results.again')}

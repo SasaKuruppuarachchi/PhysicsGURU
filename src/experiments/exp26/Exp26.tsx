@@ -14,6 +14,7 @@ import { startAttempt } from './flow';
 import { askConfirm, useGame } from './game';
 import { formatClock } from '../../ui/controls';
 import { STAGES } from './stages';
+import { play } from '../../ui/sound';
 import { STAGE_IDS } from './content';
 import './exp26.css';
 
@@ -38,9 +39,21 @@ export default function Exp26() {
   const setSettings = useSettings((s) => s.set);
   const suggestLite = useRun((s) => s.suggestLite);
   const stage = useGame((s) => s.stage);
+  const mode = useGame((s) => s.mode);
   const mod = STAGES[stage];
   // The graph, notebook and results cover the 3D view: stop rendering (and the sim) meanwhile.
   const paused = !!mod.Overlay || !!mod.fullScreen;
+
+  // Optional sound cues (off by default): feedback, new stage.
+  useEffect(
+    () =>
+      useGame.subscribe((g, prev) => {
+        if (g.feedback && g.feedback !== prev.feedback)
+          play(g.feedback.tone === 'ok' ? 'ok' : 'warn');
+        if (g.stage !== prev.stage && g.stage !== 'setup' && g.stage !== 'results') play('stage');
+      }),
+    [],
+  );
 
   useEffect(() => {
     startAttempt(
@@ -85,6 +98,7 @@ export default function Exp26() {
           ←
         </button>
         <h1>{et('title')}</h1>
+        {mode === 'exam' && <span className="mode-chip">{t('history.mode.exam')}</span>}
         {STAGE_IDS.indexOf(stage) < STAGE_IDS.indexOf('graph') && <StopwatchHud />}
       </header>
 

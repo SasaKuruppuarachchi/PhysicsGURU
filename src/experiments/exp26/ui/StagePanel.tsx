@@ -30,7 +30,7 @@ export function StagePanel() {
       data-testid="stage-panel"
       data-stage={stage}
     >
-      <header className="stage-head">
+      <header className="stage-head stage-anim" key={stage}>
         <div className="stage-head-text">
           <span className="stage-n">{et('panel.stageOf', { n: Math.min(n, total), total })}</span>
           <h2 id="stage-title">{et(mod.titleKey as Exp26Key)}</h2>
@@ -94,7 +94,7 @@ export function StagePanel() {
               {et(feedback.key as Exp26Key, feedback.vars)}
             </p>
           )}
-          <div className="stage-body">
+          <div className="stage-body stage-anim" key={stage}>
             <mod.Panel />
           </div>
           <footer className="stage-foot">
