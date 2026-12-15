@@ -6,7 +6,7 @@ import { create } from 'zustand';
 import type { MistakeTag } from '../../sim/mistakes';
 import type { AttemptRecord, MassReading, TimedReading } from '../../storage/attempt';
 import type { Mode } from '../../app/settings';
-import type { StageId } from './content';
+import { CONFIG, type StageId } from './content';
 import type { ThermoId } from './truth';
 import type { LabSnapshot } from '../../sim/mixturesLab';
 
@@ -23,7 +23,10 @@ export interface Feedback {
 export interface StageSnapshot {
   lab: LabSnapshot;
   run: Record<string, unknown>;
-  game: Pick<GameState, 'readings' | 'procedure' | 'mistakes' | 'setupTried' | 'mixFinished'>;
+  game: Pick<
+    GameState,
+    'readings' | 'procedure' | 'mistakes' | 'setupTried' | 'mixFinished' | 'graph' | 'calc' | 'viva'
+  >;
 }
 
 export interface GameState {
@@ -33,6 +36,13 @@ export interface GameState {
   readings: AttemptRecord['readings'];
   procedure: AttemptRecord['procedure'];
   mistakes: AttemptRecord['mistakes'];
+  graph: AttemptRecord['graph'];
+  calc: AttemptRecord['calc'];
+  viva: AttemptRecord['viva'];
+  /** the finished attempt, once built (results stage) */
+  record: AttemptRecord | null;
+  /** saved to IndexedDB? null = not tried yet */
+  saved: boolean | null;
   hintsUsed: number;
   restarts: number;
   hintOpen: boolean;
@@ -50,6 +60,33 @@ export function emptyReadings(): AttemptRecord['readings'] {
   return { m1: null, m2: null, m3: null, thetaS: null, thetaR: null, heating: [], table: [] };
 }
 
+export function emptyGraph(): AttemptRecord['graph'] {
+  return {
+    coolingPoints: [],
+    theta1T: null,
+    theta1: null,
+    theta2: null,
+    thetaM: null,
+    thetaMFirstOk: null,
+  };
+}
+
+export function emptyCalc(): AttemptRecord['calc'] {
+  return {
+    errorFormula: CONFIG.errorFormula,
+    entered: {},
+    firstWrong: -2,
+    firstCorrect: 0,
+    checks: 0,
+    S: null,
+    dS: null,
+  };
+}
+
+export function emptyViva(): AttemptRecord['viva'] {
+  return { ids: [], answers: [], correct: 0 };
+}
+
 export const useGame = create<GameState>()((set) => ({
   stage: 'setup',
   mode: 'practice',
@@ -57,6 +94,11 @@ export const useGame = create<GameState>()((set) => ({
   readings: emptyReadings(),
   procedure: { transferDuration: null, stopwatchOffset: null, gapBelowRimCm: null },
   mistakes: [],
+  graph: emptyGraph(),
+  calc: emptyCalc(),
+  viva: emptyViva(),
+  record: null,
+  saved: null,
   hintsUsed: 0,
   restarts: 0,
   hintOpen: false,

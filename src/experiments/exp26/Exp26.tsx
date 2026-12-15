@@ -13,6 +13,8 @@ import { StagePanel } from './ui/StagePanel';
 import { startAttempt } from './flow';
 import { askConfirm, useGame } from './game';
 import { formatClock } from '../../ui/controls';
+import { STAGES } from './stages';
+import { STAGE_IDS } from './content';
 import './exp26.css';
 
 const DebugPanel = DEBUG ? lazy(() => import('../../debug/ScenePanel')) : null;
@@ -35,6 +37,10 @@ export default function Exp26() {
   const liteSuggested = useSettings((s) => s.liteSuggested);
   const setSettings = useSettings((s) => s.set);
   const suggestLite = useRun((s) => s.suggestLite);
+  const stage = useGame((s) => s.stage);
+  const mod = STAGES[stage];
+  // The graph, notebook and results cover the 3D view: stop rendering (and the sim) meanwhile.
+  const paused = !!mod.Overlay || !!mod.fullScreen;
 
   useEffect(() => {
     startAttempt(
@@ -44,7 +50,8 @@ export default function Exp26() {
 
   const leave = async () => {
     const g = useGame.getState();
-    if (g.stage === 'setup' || (await askConfirm('leave.confirm'))) go({ name: 'home' });
+    if (g.stage === 'setup' || g.stage === 'results' || (await askConfirm('leave.confirm')))
+      go({ name: 'home' });
   };
 
   const dpr = lite ? 1 : Math.min(1.5, window.devicePixelRatio || 1);
@@ -55,6 +62,7 @@ export default function Exp26() {
         <Canvas
           className="exp-canvas"
           dpr={dpr}
+          frameloop={paused ? 'never' : 'always'}
           shadows={!lite}
           gl={{ antialias: !lite, powerPreference: 'high-performance', alpha: false }}
           camera={{ fov: FOV, near: 0.005, far: 6, position: [0, 0.5, 1] }}
@@ -77,11 +85,24 @@ export default function Exp26() {
           ←
         </button>
         <h1>{et('title')}</h1>
-        <StopwatchHud />
+        {STAGE_IDS.indexOf(stage) < STAGE_IDS.indexOf('graph') && <StopwatchHud />}
       </header>
 
-      <ReadingOverlay />
-      <StagePanel />
+      {mod.fullScreen ? (
+        <div className="results-screen">
+          <mod.Panel />
+        </div>
+      ) : (
+        <>
+          <ReadingOverlay />
+          {mod.Overlay && (
+            <div className="stage-overlay">
+              <mod.Overlay />
+            </div>
+          )}
+          <StagePanel />
+        </>
+      )}
 
       {suggestLite && !lite && !liteSuggested && (
         <div className="toast" role="status">

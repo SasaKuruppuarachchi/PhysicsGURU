@@ -28,16 +28,63 @@ test('setup by hand; leaving out the screen asks first and is recorded', async (
   await expect(page.getByTestId('debug-panel')).toContainText('missing_screen');
 });
 
-test('auto-filled run reaches the end of stage 7 with no mistakes', async ({ page }) => {
+test('auto-filled run: results, saved to history, JSON export', async ({ page }) => {
   await openExp(page, '?debug=1&seed=11');
   await page.getByRole('button', { name: 'debug ▸' }).click();
-  await page.getByTestId('debug-skip-next').click();
-  await expect(page.getByTestId('stage-panel')).toHaveAttribute('data-stage', 'next', {
-    timeout: 30_000,
-  });
-  const summary = await page.getByTestId('summary').innerText();
-  expect(summary).toMatch(/m₁ \d+\.\d+ g · m₂ \d+\.\d+ g · m₃ \d+\.\d+ g/);
-  await expect(page.getByTestId('debug-panel')).toContainText('mistakes: —');
+  await page.getByTestId('debug-skip-results').click();
+  await page.getByRole('button', { name: 'debug ▾' }).click();
+  await expect(page.getByTestId('results')).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByTestId('results-S')).toContainText(/S = \d+ ± \d+/);
+  await expect(page.getByTestId('results-saved')).not.toBeEmpty();
+  await expect(page.getByTestId('results-mistakes')).toHaveCount(0);
+
+  const download = page.waitForEvent('download');
+  await page.getByTestId('export').click();
+  const file = await download;
+  expect(file.suggestedFilename()).toMatch(/^physicsguru-results-\d{4}-\d{2}-\d{2}\.json$/);
+  const json = JSON.parse(
+    await new Promise<string>((res, rej) => {
+      let buf = '';
+      void file.createReadStream().then((s) => {
+        s.on('data', (c) => (buf += c));
+        s.on('end', () => res(buf));
+        s.on('error', rej);
+      });
+    }),
+  );
+  expect(json.format).toBe('physicsguru-attempts');
+  expect(json.attempts[0].seed).toBe(11);
+  expect(json.attempts[0].mistakes).toEqual([]);
+
+  // History lists the saved attempt (IndexedDB), also after a reload.
+  await page.goto('/');
+  await page.getByTestId('nav-history').click();
+  await expect(page.getByTestId('history-item')).toHaveCount(1);
+});
+
+test('graph stage by tapping: θ₁, cooling line, θm', async ({ page }) => {
+  await openExp(page, '?debug=1&seed=11');
+  await page.getByRole('button', { name: 'debug ▸' }).click();
+  await page.getByTestId('debug-skip-graph').click();
+  await page.getByRole('button', { name: 'debug ▾' }).click();
+  await expect(page.getByTestId('graph')).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByTestId('graph-step')).toHaveAttribute('data-step', 'graph.stepMax');
+
+  // Tap the triangle-to-be: find the highest point from the drawn circles.
+  const pts = await page.locator('[data-testid="graph"] circle').evaluateAll((els) =>
+    els.map((e) => {
+      const r = e.getBoundingClientRect();
+      return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+    }),
+  );
+  const top = pts.reduce((a, b) => (b.y < a.y ? b : a));
+  await page.mouse.click(top.x, top.y);
+  await expect(page.locator('[data-mark="max"]')).toHaveCount(1);
+  // Two late points on the cooling part (the last two drawn).
+  for (const p of pts.slice(-2)) await page.mouse.click(p.x, p.y);
+  await expect(page.locator('[data-mark="line"]')).toHaveCount(2);
+  await expect(page.getByTestId('fit-line')).toBeVisible();
+  await expect(page.getByTestId('graph-step')).toHaveAttribute('data-step', 'graph.stepThetaM');
 });
 
 test('hint opens in practice mode', async ({ page }) => {

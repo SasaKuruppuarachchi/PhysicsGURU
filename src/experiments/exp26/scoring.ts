@@ -4,7 +4,7 @@
  */
 import type { AttemptRecord } from '../../storage/attempt';
 import { clamp01 } from '../../sim/scoring';
-import { CONFIG } from './content';
+import { CALC_STEPS, CONFIG } from './content';
 import { massReadingOk, thermoReadingOk } from './truth';
 
 type Mistakes = AttemptRecord['mistakes'];
@@ -55,4 +55,27 @@ export function readingTally(r: Readings): ReadingTally {
 export function readingsScore(r: Readings): number {
   const { ok, total } = readingTally(r);
   return total > 0 ? ok / total : 0;
+}
+
+/** 1 − graph penalties (tags) − a wrong first θm entry (unless that was θ₁, already tagged). */
+export function graphScore(
+  mistakes: Mistakes,
+  graph: AttemptRecord['graph'],
+  config = CONFIG,
+): number {
+  const tags = new Set(mistakes.map((m) => m.tag));
+  let penalty = 0;
+  for (const t of tags) penalty += config.graphPenalty[t] ?? 0;
+  if (graph.thetaMFirstOk === false && !tags.has('no_cooling_correction'))
+    penalty += config.thetaMWrongPenalty;
+  return clamp01(1 - penalty);
+}
+
+/** Share of calculation steps right at the first check. */
+export function calcScore(calc: AttemptRecord['calc']): number {
+  return calc.checks > 0 ? clamp01(calc.firstCorrect / CALC_STEPS.length) : 0;
+}
+
+export function vivaScore(viva: AttemptRecord['viva'], config = CONFIG): number {
+  return clamp01(viva.correct / config.vivaCount);
 }

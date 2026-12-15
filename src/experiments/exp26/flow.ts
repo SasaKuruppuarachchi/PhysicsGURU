@@ -2,7 +2,16 @@
  * Stage flow: enter / next / restart, snapshots for practice-mode restarts, and attempt start.
  */
 import { useRun } from './run';
-import { emptyReadings, useGame, addMistake, askConfirm, type StageSnapshot } from './game';
+import {
+  emptyCalc,
+  emptyGraph,
+  emptyReadings,
+  emptyViva,
+  useGame,
+  addMistake,
+  askConfirm,
+  type StageSnapshot,
+} from './game';
 import { STAGE_IDS, type StageId } from './content';
 import { STAGES } from './stages';
 import { useSettings } from '../../app/settings';
@@ -38,6 +47,9 @@ function takeSnapshot(): StageSnapshot {
       mistakes: g.mistakes,
       setupTried: g.setupTried,
       mixFinished: g.mixFinished,
+      graph: g.graph,
+      calc: g.calc,
+      viva: g.viva,
     }),
   };
 }
@@ -120,6 +132,11 @@ export function startAttempt(seed?: number): void {
     restarts: 0,
     setupTried: [],
     mixFinished: false,
+    graph: emptyGraph(),
+    calc: emptyCalc(),
+    viva: emptyViva(),
+    record: null,
+    saved: null,
   });
   enterStage('setup');
 }

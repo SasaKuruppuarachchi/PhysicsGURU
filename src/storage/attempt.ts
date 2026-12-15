@@ -64,19 +64,29 @@ export interface AttemptRecord {
   graph: {
     /** t values of the points chosen for the cooling line */
     coolingPoints: number[];
+    /** t of the point picked as the maximum */
+    theta1T: number | null;
     theta1: number | null;
     theta2: number | null;
+    /** θm the student entered (accepted) */
     thetaM: number | null;
+    /** was the first θm entry right? */
+    thetaMFirstOk: boolean | null;
   };
   calc: {
     errorFormula: ErrorFormula;
+    /** the student's final entries per step */
     entered: Record<string, number>;
     /** index of the first wrong step at the first check (−1 = all right) */
     firstWrong: number;
+    /** steps right at the first check */
+    firstCorrect: number;
+    checks: number;
+    /** S and ΔS computed correctly from the student's own readings and θm */
     S: number | null;
     dS: number | null;
   };
-  viva: { answers: number[]; correct: number };
+  viva: { ids: string[]; answers: number[]; correct: number };
   scores: Record<Category, number>;
   stars: Record<Category, 0 | 1 | 2 | 3>;
   total: number;

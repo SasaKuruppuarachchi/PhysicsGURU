@@ -39,7 +39,7 @@ export function Home() {
       <p className="muted">{t('home.comingSoon')}</p>
 
       <nav className="bottom-nav">
-        <button className="btn" onClick={() => go({ name: 'history' })}>
+        <button className="btn" data-testid="nav-history" onClick={() => go({ name: 'history' })}>
           {t('nav.history')}
         </button>
         <button className="btn" onClick={() => go({ name: 'settings' })}>

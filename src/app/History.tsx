@@ -1,18 +1,85 @@
+import { useEffect, useState } from 'react';
 import { useNav } from './nav';
-import { useT } from '../i18n';
+import { useSettings } from './settings';
+import { useT, type CommonKey } from '../i18n';
 import { TopBar } from './Settings';
+import { listAttempts } from '../storage/db';
+import { downloadJson, exportFileName, exportPayload } from '../storage/export';
+import type { AttemptRecord } from '../storage/attempt';
+import { Stars, fmtSig } from '../ui/Stars';
 
+/** Attempt history (IndexedDB) and "Export my results (JSON)". Does not load three.js. */
 export function History() {
   const t = useT();
   const go = useNav((s) => s.go);
+  const lang = useSettings((s) => s.lang);
+  const [list, setList] = useState<AttemptRecord[] | null>(null);
+  useEffect(() => {
+    let live = true;
+    void listAttempts().then((l) => live && setList(l));
+    return () => {
+      live = false;
+    };
+  }, []);
+  const locale = lang === 'si' ? 'si-LK' : lang === 'ta' ? 'ta-LK' : 'en-GB';
+  const totalXp = list?.reduce((a, r) => a + r.xp, 0) ?? 0;
+
   return (
-    <main className="screen">
+    <main className="screen" data-testid="history">
       <TopBar
         title={t('history.title')}
         onBack={() => go({ name: 'home' })}
         backLabel={t('nav.back')}
       />
-      <p className="muted">{t('history.empty')}</p>
+      {list === null ? (
+        <p className="muted">{t('history.loading')}</p>
+      ) : list.length === 0 ? (
+        <p className="muted">{t('history.empty')}</p>
+      ) : (
+        <>
+          <p className="history-xp">
+            <strong>{t('history.totalXp', { xp: totalXp })}</strong>
+          </p>
+          <ul className="history-list">
+            {list.map((r) => {
+              const starSum = Object.values(r.stars).reduce<number>((a, b) => a + b, 0);
+              return (
+                <li key={r.id} className="card history-item" data-testid="history-item">
+                  <div className="history-head">
+                    <strong>{t(`material.${r.hidden.material}` as CommonKey)}</strong>
+                    <span className="muted">
+                      {new Date(r.finishedAt ?? r.startedAt).toLocaleString(locale, {
+                        dateStyle: 'medium',
+                        timeStyle: 'short',
+                      })}
+                    </span>
+                  </div>
+                  {r.calc.S !== null && r.calc.dS !== null && (
+                    <p className="history-s">
+                      S = {fmtSig(r.calc.S)} ± {fmtSig(r.calc.dS)} J kg⁻¹ K⁻¹{' '}
+                      <span className="muted">({fmtSig(r.hidden.trueS)})</span>
+                      {r.precisionBadge && ' 🎯'}
+                    </p>
+                  )}
+                  <p className="history-meta">
+                    <Stars n={Math.round(starSum / 5)} label={t('history.stars', { n: starSum })} />{' '}
+                    {t('history.stars', { n: starSum })} · +{r.xp} XP ·{' '}
+                    {t(`history.mode.${r.mode}` as CommonKey)}
+                  </p>
+                </li>
+              );
+            })}
+          </ul>
+        </>
+      )}
+      <button
+        className="btn primary"
+        data-testid="export-all"
+        disabled={!list || list.length === 0}
+        onClick={() => list && downloadJson(exportFileName(), exportPayload(list))}
+      >
+        ⤓ {t('history.export')}
+      </button>
     </main>
   );
 }

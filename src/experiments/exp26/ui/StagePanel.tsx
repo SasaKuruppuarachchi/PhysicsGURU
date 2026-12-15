@@ -126,9 +126,7 @@ export function StagePanel() {
             ) : (
               <span className="muted">{et('panel.examNoHints')}</span>
             )}
-            {stage !== 'next' && (
-              <NextButton key={stage} useCanAdvance={mod.useCanAdvance} label={et('panel.next')} />
-            )}
+            <NextButton key={stage} useCanAdvance={mod.useCanAdvance} label={et('panel.next')} />
           </footer>
         </>
       )}

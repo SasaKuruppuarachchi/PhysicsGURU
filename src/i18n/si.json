@@ -1,40 +1,103 @@
 {
-  "app.tagline": { "text": "A/L භෞතික විද්‍යා අතථ්‍ය විද්‍යාගාරය", "_review": true },
-  "home.experiments": { "text": "පරීක්ෂණ", "_review": true },
-  "home.exp26.number": { "text": "පරීක්ෂණ අංකය 26", "_review": true },
+  "app.tagline": {
+    "text": "A/L භෞතික විද්‍යා අතථ්‍ය විද්‍යාගාරය",
+    "_review": true
+  },
+  "home.experiments": {
+    "text": "පරීක්ෂණ",
+    "_review": true
+  },
+  "home.exp26.number": {
+    "text": "පරීක්ෂණ අංකය 26",
+    "_review": true
+  },
   "home.exp26.title": {
     "text": "මිශ්‍රණ ක්‍රමයෙන් ඝන ද්‍රව්‍යයක විශිෂ්ට තාප ධාරිතාව සෙවීම",
     "_review": true
   },
-  "home.start": { "text": "ආරම්භ කරන්න", "_review": true },
-  "home.loading": { "text": "පූරණය වෙමින්…", "_review": true },
-  "home.comingSoon": { "text": "තවත් පරීක්ෂණ ඉක්මනින්", "_review": true },
-  "nav.home": { "text": "මුල් පිටුව", "_review": true },
-  "nav.history": { "text": "මගේ ප්‍රතිඵල", "_review": true },
-  "nav.settings": { "text": "සැකසුම්", "_review": true },
-  "nav.back": { "text": "ආපසු", "_review": true },
-  "settings.title": { "text": "සැකසුම්", "_review": true },
-  "settings.language": { "text": "භාෂාව", "_review": true },
+  "home.start": {
+    "text": "ආරම්භ කරන්න",
+    "_review": true
+  },
+  "home.loading": {
+    "text": "පූරණය වෙමින්…",
+    "_review": true
+  },
+  "home.comingSoon": {
+    "text": "තවත් පරීක්ෂණ ඉක්මනින්",
+    "_review": true
+  },
+  "nav.home": {
+    "text": "මුල් පිටුව",
+    "_review": true
+  },
+  "nav.history": {
+    "text": "මගේ ප්‍රතිඵල",
+    "_review": true
+  },
+  "nav.settings": {
+    "text": "සැකසුම්",
+    "_review": true
+  },
+  "nav.back": {
+    "text": "ආපසු",
+    "_review": true
+  },
+  "settings.title": {
+    "text": "සැකසුම්",
+    "_review": true
+  },
+  "settings.language": {
+    "text": "භාෂාව",
+    "_review": true
+  },
   "settings.lang.si": "සිංහල",
   "settings.lang.en": "English",
   "settings.lang.ta": "தமிழ்",
-  "settings.comingSoon": { "text": "ඉක්මනින්", "_review": true },
-  "settings.mode": { "text": "ප්‍රකාරය", "_review": true },
-  "settings.mode.practice": { "text": "පුහුණු ප්‍රකාරය (ඉඟි සහ ආපසු හැරවීම)", "_review": true },
-  "settings.mode.exam": { "text": "විභාග ප්‍රකාරය (ඉඟි නැත)", "_review": true },
-  "settings.lite": { "text": "සැහැල්ලු ප්‍රකාරය (පැරණි දුරකථන සඳහා)", "_review": true },
+  "settings.comingSoon": {
+    "text": "ඉක්මනින්",
+    "_review": true
+  },
+  "settings.mode": {
+    "text": "ප්‍රකාරය",
+    "_review": true
+  },
+  "settings.mode.practice": {
+    "text": "පුහුණු ප්‍රකාරය (ඉඟි සහ ආපසු හැරවීම)",
+    "_review": true
+  },
+  "settings.mode.exam": {
+    "text": "විභාග ප්‍රකාරය (ඉඟි නැත)",
+    "_review": true
+  },
+  "settings.lite": {
+    "text": "සැහැල්ලු ප්‍රකාරය (පැරණි දුරකථන සඳහා)",
+    "_review": true
+  },
   "settings.lite.help": {
     "text": "සෙවණැලි සහ අමතර ප්‍රයෝග අක්‍රිය කර දුරකථනය වේගවත් කරයි.",
     "_review": true
   },
-  "settings.sound": { "text": "ශබ්ද", "_review": true },
-  "settings.altitude": { "text": "ඔබේ ප්‍රදේශයේ උන්නතාංශය (මීටර)", "_review": true },
+  "settings.sound": {
+    "text": "ශබ්ද",
+    "_review": true
+  },
+  "settings.altitude": {
+    "text": "ඔබේ ප්‍රදේශයේ උන්නතාංශය (මීටර)",
+    "_review": true
+  },
   "settings.altitude.help": {
     "text": "උස් ප්‍රදේශවල ජලය 100 °C ට අඩු උෂ්ණත්වයකදී නටයි. (මීටර 300 කට ආසන්න වශයෙන් 1 °C)",
     "_review": true
   },
-  "settings.boilingPoint": { "text": "හුමාලයේ උෂ්ණත්වය ≈ {{t}} °C", "_review": true },
-  "settings.storage": { "text": "සුරකින ලද දත්ත", "_review": true },
+  "settings.boilingPoint": {
+    "text": "හුමාලයේ උෂ්ණත්වය ≈ {{t}} °C",
+    "_review": true
+  },
+  "settings.storage": {
+    "text": "සුරකින ලද දත්ත",
+    "_review": true
+  },
   "settings.storage.persisted": {
     "text": "ඔබේ ප්‍රතිඵල මෙම උපාංගයේ ස්ථිරව සුරැකේ.",
     "_review": true
@@ -43,39 +106,140 @@
     "text": "බ්‍රව්සරයට ඔබේ ප්‍රතිඵල මකා දැමිය හැක. ස්ථාපනය කිරීමෙන් ඒවා ආරක්ෂා වේ.",
     "_review": true
   },
-  "settings.version": { "text": "අනුවාදය", "_review": true },
-  "on.on": { "text": "සක්‍රීය", "_review": true },
-  "on.off": { "text": "අක්‍රීය", "_review": true },
-  "update.available": { "text": "නව අනුවාදයක් තිබේ.", "_review": true },
-  "update.reload": { "text": "යළි පූරණය", "_review": true },
-  "update.later": { "text": "පසුව", "_review": true },
+  "settings.version": {
+    "text": "අනුවාදය",
+    "_review": true
+  },
+  "on.on": {
+    "text": "සක්‍රීය",
+    "_review": true
+  },
+  "on.off": {
+    "text": "අක්‍රීය",
+    "_review": true
+  },
+  "update.available": {
+    "text": "නව අනුවාදයක් තිබේ.",
+    "_review": true
+  },
+  "update.reload": {
+    "text": "යළි පූරණය",
+    "_review": true
+  },
+  "update.later": {
+    "text": "පසුව",
+    "_review": true
+  },
   "offline.ready": {
     "text": "දැන් අන්තර්ජාලය නොමැතිව වුවද මෙය භාවිතා කළ හැක.",
     "_review": true
   },
-  "install.title": { "text": "PhysicsGURU ස්ථාපනය කරන්න", "_review": true },
+  "install.title": {
+    "text": "PhysicsGURU ස්ථාපනය කරන්න",
+    "_review": true
+  },
   "install.why": {
     "text": "ස්ථාපනය කළ විට අන්තර්ජාලය නොමැතිව ක්‍රියා කරන අතර ඔබේ ප්‍රතිඵල ආරක්ෂිතව සුරැකේ.",
     "_review": true
   },
-  "install.button": { "text": "ස්ථාපනය කරන්න", "_review": true },
-  "install.dismiss": { "text": "දැන් නොවේ", "_review": true },
-  "install.ios.title": { "text": "iPhone / iPad මත ස්ථාපනය කිරීම", "_review": true },
-  "install.ios.step1": { "text": "Safari හි පහළ ඇති බෙදාගැනීමේ (Share) බොත්තම ඔබන්න.", "_review": true },
-  "install.ios.step2": { "text": "\"Add to Home Screen\" තෝරන්න.", "_review": true },
-  "install.ios.step3": { "text": "ඉහළ දකුණේ \"Add\" ඔබන්න.", "_review": true },
+  "install.button": {
+    "text": "ස්ථාපනය කරන්න",
+    "_review": true
+  },
+  "install.dismiss": {
+    "text": "දැන් නොවේ",
+    "_review": true
+  },
+  "install.ios.title": {
+    "text": "iPhone / iPad මත ස්ථාපනය කිරීම",
+    "_review": true
+  },
+  "install.ios.step1": {
+    "text": "Safari හි පහළ ඇති බෙදාගැනීමේ (Share) බොත්තම ඔබන්න.",
+    "_review": true
+  },
+  "install.ios.step2": {
+    "text": "\"Add to Home Screen\" තෝරන්න.",
+    "_review": true
+  },
+  "install.ios.step3": {
+    "text": "ඉහළ දකුණේ \"Add\" ඔබන්න.",
+    "_review": true
+  },
   "install.ios.why": {
     "text": "ස්ථාපනය නොකළහොත්, ටික කලක් භාවිතා නොකළ විට Safari ඔබේ සුරකින ලද ප්‍රතිඵල මකා දැමිය හැක.",
     "_review": true
   },
-  "history.title": { "text": "මගේ ප්‍රතිඵල", "_review": true },
-  "history.empty": { "text": "තවම සම්පූර්ණ කළ පරීක්ෂණ නැත.", "_review": true },
-  "history.export": { "text": "මගේ ප්‍රතිඵල අපනයනය කරන්න (JSON)", "_review": true },
+  "history.title": {
+    "text": "මගේ ප්‍රතිඵල",
+    "_review": true
+  },
+  "history.empty": {
+    "text": "තවම සම්පූර්ණ කළ පරීක්ෂණ නැත.",
+    "_review": true
+  },
+  "history.export": {
+    "text": "මගේ ප්‍රතිඵල අපනයනය කරන්න (JSON)",
+    "_review": true
+  },
   "lite.suggest": {
     "text": "මෙම දුරකථනයේ රූප සෙමින් දිස්වේ. සැහැල්ලු ප්‍රකාරය සක්‍රීය කරන්නද?",
     "_review": true
   },
-  "lite.enable": { "text": "සක්‍රීය කරන්න", "_review": true },
-  "common.ok": { "text": "හරි", "_review": true },
-  "common.cancel": { "text": "අවලංගු කරන්න", "_review": true }
+  "lite.enable": {
+    "text": "සක්‍රීය කරන්න",
+    "_review": true
+  },
+  "common.ok": {
+    "text": "හරි",
+    "_review": true
+  },
+  "common.cancel": {
+    "text": "අවලංගු කරන්න",
+    "_review": true
+  },
+  "material.copper": {
+    "text": "තඹ",
+    "_review": true
+  },
+  "material.aluminium": {
+    "text": "ඇලුමිනියම්",
+    "_review": true
+  },
+  "material.brass": {
+    "text": "පිත්තල",
+    "_review": true
+  },
+  "material.iron": {
+    "text": "යකඩ",
+    "_review": true
+  },
+  "material.lead": {
+    "text": "ඊයම්",
+    "_review": true
+  },
+  "material.glass": {
+    "text": "වීදුරු",
+    "_review": true
+  },
+  "history.totalXp": {
+    "text": "මුළු XP: {{xp}}",
+    "_review": true
+  },
+  "history.stars": {
+    "text": "තරු 15 න් {{n}}",
+    "_review": true
+  },
+  "history.mode.practice": {
+    "text": "පුහුණුව",
+    "_review": true
+  },
+  "history.mode.exam": {
+    "text": "විභාගය",
+    "_review": true
+  },
+  "history.loading": {
+    "text": "පූරණය වෙමින්…",
+    "_review": true
+  }
 }

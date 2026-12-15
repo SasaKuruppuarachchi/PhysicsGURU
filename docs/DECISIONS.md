@@ -105,3 +105,34 @@ Procedure score = 1 − Σ per-tag penalties (CONFIG.procedurePenalty, each tag 
 masses balanced and within 0.01 g, scale readings within one division of an eye-level reading
 (0.5 °C steam, 0.1 °C calorimeter). A missing m₁/m₂/m₃ or θR counts as wrong. The penalty
 values are estimates for the teacher to review (OPEN_QUESTIONS Q2).
+
+## D16 — 2026-12-16 — Graph, calculation, viva and results (stages 8–10)
+
+- **Everything is checked against the student's own numbers.** The graph uses the entered θ–t
+  readings; the calculation checker computes the expected value of each step from the entered
+  m₁, m₂, m₃, θR, θs and the student's accepted θm. A careful calculation on poor readings is
+  marked right; poor readings are scored under "readings".
+- **Graph:** tap θ₁ (must be a highest reading), then ≥ 2 cooling points; least-squares line,
+  extrapolated to t = 0 → θ₂ (2 d.p.); the student then enters θm = (θ₁ + θ₂)/2 (± 0.06 °C).
+  Entering θ₁ itself tags `no_cooling_correction`. In practice mode wrong picks/entries are
+  tagged and the student tries again; in exam mode they are accepted and carried on.
+  θ₁/θ₂ values are shown in the legend, not on the plot, so labels never hide points.
+- **Calculation:** six steps (sample mass, water mass, fall, rise, S, ΔS). Tolerances: masses
+  ± 0.006 g, temperature differences ± 0.06 °C, S ± 1 %, ΔS ± 5 % (rounding of many terms).
+  Only the first "Check" counts for the score (share of steps right); later checks only help.
+- **Shown result:** S ± ΔS on the results screen is computed correctly from the student's own
+  readings and θm (not their typed S), so an arithmetic slip costs calculation stars but does not
+  hide what the experiment measured. The typed values are kept in the record (`calc.entered`).
+- **Viva:** 8 questions written from the sheet's precautions; 5 drawn per attempt by seed
+  (forked RNG stream, so the physics draws do not change).
+- **Results** is a full-screen stage; the attempt record is built on entry and saved to
+  IndexedDB (`physicsguru` / `attempts`, keyPath id). Export = Blob download of
+  `{format, schema, appVersion, exportedAt, attempts[]}`; no network. The 3D view stops
+  rendering (`frameloop="never"`) while the graph, notebook or results cover it.
+- Maths notation (formulas, units, symbols) is not translated; it is the same in every language.
+
+Check (engineering): 300 auto-filled attempts through the UI logic path (`tests/unit`
+probe; readings → graph fit → θm → calculation) give S error mean −2.7 %, range −4.6 % to −0.8 %
+(per material means −2.5 to −3.1 %), consistent with the sim-only test. With the corrected ΔS
+formula the precision badge is earned in 274/300 perfect runs; with the sheet formula
+(ΔS/S ≈ 0.9 %) it would almost never be (OPEN_QUESTIONS Q1).

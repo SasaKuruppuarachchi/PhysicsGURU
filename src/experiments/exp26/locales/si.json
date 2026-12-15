@@ -397,14 +397,6 @@
     "text": "පෙර පරිදිම: දර්ශකය ශුන්‍යයට ගෙනවිත් දඬු හතරේ අගයන් එකතු කරන්න.",
     "_review": true
   },
-  "stage.next.title": {
-    "text": "ඊළඟ කොටස",
-    "_review": true
-  },
-  "stage.next.instr": {
-    "text": "ප්‍රස්තාරය, ගණනය සහ වාචික ප්‍රශ්න ඊළඟ අනුවාදයේ.",
-    "_review": true
-  },
   "mistake.missing_screen.title": {
     "text": "ඇස්බැස්ටස් වැට තැබුවේ නැත",
     "_review": true
@@ -587,6 +579,499 @@
   },
   "panel.hideInstr": {
     "text": "උපදෙස් සඟවන්න",
+    "_review": true
+  },
+  "stage.graph.title": {
+    "text": "සිසිලන ශෝධන ප්‍රස්තාරය",
+    "_review": true
+  },
+  "stage.graph.instr": {
+    "text": "මෙය ඔබේම θ–t පාඨාංකවල ප්‍රස්තාරයයි. ඉහළම ලක්ෂ්‍යය (θ₁) තට්ටු කරන්න. ඉන්පසු සිසිල් වන සරල කොටසේ ලක්ෂ්‍ය දෙකක් හෝ වැඩි ගණනක් තට්ටු කරන්න. එම රේඛාව t = 0 දක්වා දික් කළ විට θ₂ ලැබේ.",
+    "_review": true
+  },
+  "stage.graph.hint": {
+    "text": "උපරිමයට වඩා පසුව, පාඨාංක ඒකාකාරව අඩු වන ලක්ෂ්‍ය තෝරන්න. නැඟෙන කොටසේ ලක්ෂ්‍ය භාවිතා නොකරන්න.",
+    "_review": true
+  },
+  "graph.xLabel": {
+    "text": "t / s"
+  },
+  "graph.yLabel": {
+    "text": "θ / °C"
+  },
+  "graph.aria": {
+    "text": "කාලය t ට එදිරිව උෂ්ණත්වය θ ප්‍රස්තාරය",
+    "_review": true
+  },
+  "graph.stepMax": {
+    "text": "ප්‍රස්තාරයේ ඉහළම ලක්ෂ්‍යය (θ₁) තට්ටු කරන්න.",
+    "_review": true
+  },
+  "graph.stepLine": {
+    "text": "දැන් සිසිල් වන සරල කොටසේ ලක්ෂ්‍ය දෙකක් හෝ වැඩි ගණනක් තට්ටු කරන්න.",
+    "_review": true
+  },
+  "graph.stepThetaM": {
+    "text": "රේඛාව t = 0 හමු වන්නේ θ₂ හිදීය. දැන් θm සොයන්න.",
+    "_review": true
+  },
+  "graph.done": {
+    "text": "අවසන්. දැන් ගණනය කිරීමට යන්න.",
+    "_review": true
+  },
+  "graph.notMax": {
+    "text": "එය ඉහළම පාඨාංකය නොවේ. θ₁ යනු නිරීක්ෂිත උපරිම උෂ්ණත්වයයි.",
+    "_review": true
+  },
+  "graph.risePoint": {
+    "text": "එම ලක්ෂ්‍යය නැඟෙන කොටසේ ඇත. සිසිලන රේඛාවට උපරිමයෙන් පසු ලක්ෂ්‍ය පමණක් ගන්න. එය ඉවත් කිරීමට නැවත තට්ටු කරන්න.",
+    "_review": true
+  },
+  "graph.theta1": {
+    "text": "θ₁ = {{v}} °C"
+  },
+  "graph.theta2": {
+    "text": "θ₂ = {{v}} °C"
+  },
+  "graph.thetaM": {
+    "text": "θm = {{v}} °C"
+  },
+  "graph.points": {
+    "text": "සිසිලන රේඛාවේ ලක්ෂ්‍ය: {{n}}",
+    "_review": true
+  },
+  "graph.legendReading": {
+    "text": "ඔබේ පාඨාංකය",
+    "_review": true
+  },
+  "graph.legendLine": {
+    "text": "සිසිලන රේඛාව",
+    "_review": true
+  },
+  "graph.enterThetaM": {
+    "text": "θm = (θ₁ + θ₂)/2 ඇතුළත් කරන්න",
+    "_review": true
+  },
+  "graph.padThetaM": {
+    "text": "θm = (θ₁ + θ₂)/2"
+  },
+  "graph.changeMax": {
+    "text": "θ₁ නැවත තෝරන්න",
+    "_review": true
+  },
+  "graph.clearLine": {
+    "text": "රේඛාව මකන්න",
+    "_review": true
+  },
+  "graph.thetaMOk": {
+    "text": "නිවැරදියි: θm යනු ශෝධිත අවසාන උෂ්ණත්වයයි.",
+    "_review": true
+  },
+  "graph.noCorrection": {
+    "text": "එය θ₁ ම වේ. සිසිලන ශෝධනය යොදන්න: θm = (θ₁ + θ₂)/2.",
+    "_review": true
+  },
+  "graph.thetaMWrong": {
+    "text": "නිවැරදි නැත. θ₁ හා θ₂ එකතු කර 2න් බෙදන්න.",
+    "_review": true
+  },
+  "stage.calc.title": {
+    "text": "ගණනය කිරීම",
+    "_review": true
+  },
+  "stage.calc.instr": {
+    "text": "සටහන් පොතේ ඇති ඔබේම පාඨාංක භාවිතා කරන්න. එක් එක් පියවර පුරවා \"පරීක්ෂා කරන්න\" ඔබන්න.",
+    "_review": true
+  },
+  "stage.calc.hint": {
+    "text": "සාම්පලය හානි කළ තාපය = ජලය හා කැලරිමීටරය ලබාගත් තාපය. එබැවින් S = [(m₂ − m₁)·Sw + m₁·Sc]·(θm − θR) / [(m₃ − m₂)·(θs − θm)].",
+    "_review": true
+  },
+  "calc.sampleMass": {
+    "text": "සාම්පලයේ ස්කන්ධය (m₃ − m₂)",
+    "_review": true
+  },
+  "calc.waterMass": {
+    "text": "ජලයේ ස්කන්ධය (m₂ − m₁)",
+    "_review": true
+  },
+  "calc.sampleFall": {
+    "text": "සාම්පලයේ උෂ්ණත්ව අඩුවීම (θs − θm)",
+    "_review": true
+  },
+  "calc.waterRise": {
+    "text": "ජලයේ හා කැලරිමීටරයේ උෂ්ණත්ව ඉහළ යාම (θm − θR)",
+    "_review": true
+  },
+  "calc.S": {
+    "text": "විශිෂ්ට තාප ධාරිතාව S",
+    "_review": true
+  },
+  "calc.dS": {
+    "text": "දෝෂය ΔS",
+    "_review": true
+  },
+  "calc.check": {
+    "text": "පරීක්ෂා කරන්න",
+    "_review": true
+  },
+  "calc.allRight": {
+    "text": "සියලු පියවර නිවැරදියි!",
+    "_review": true
+  },
+  "calc.wrong.sampleMass": {
+    "text": "පියවර 1 වැරදියි: සාම්පලයේ ස්කන්ධය = m₃ − m₂.",
+    "_review": true
+  },
+  "calc.wrong.waterMass": {
+    "text": "පියවර 2 වැරදියි: ජලයේ ස්කන්ධය = m₂ − m₁.",
+    "_review": true
+  },
+  "calc.wrong.sampleFall": {
+    "text": "පියවර 3 වැරදියි: සාම්පලයේ උෂ්ණත්ව අඩුවීම = θs − θm (ශෝධිත θm භාවිතා කරන්න).",
+    "_review": true
+  },
+  "calc.wrong.waterRise": {
+    "text": "පියවර 4 වැරදියි: උෂ්ණත්ව ඉහළ යාම = θm − θR.",
+    "_review": true
+  },
+  "calc.wrong.S": {
+    "text": "පියවර 5 වැරදියි: සටහන් පොතේ සමීකරණයෙන් S නැවත ගණනය කරන්න (ස්කන්ධ ග්‍රෑම්වලින් තිබීම ගැටලුවක් නොවේ; ඒකක කැපී යයි).",
+    "_review": true
+  },
+  "calc.wrong.dS": {
+    "text": "පියවර 6 වැරදියි: සාපේක්ෂ දෝෂ එකතු කර ΔS = S × (ΔS/S) ලෙස ගන්න.",
+    "_review": true
+  },
+  "calc.markRight": {
+    "text": "නිවැරදියි",
+    "_review": true
+  },
+  "calc.markWrong": {
+    "text": "වැරදියි",
+    "_review": true
+  },
+  "calc.readingsTitle": {
+    "text": "ඔබේ පාඨාංක",
+    "_review": true
+  },
+  "calc.formulaTitle": {
+    "text": "සමීකරණය",
+    "_review": true
+  },
+  "calc.errorTitle": {
+    "text": "දෝෂ ගණනය",
+    "_review": true
+  },
+  "stage.viva.title": {
+    "text": "වාචික ප්‍රශ්න",
+    "_review": true
+  },
+  "stage.viva.instr": {
+    "text": "සැලකිය යුතුයි කොටසේ කරුණු හා දෝෂ ප්‍රභව ගැන ප්‍රශ්න පහකට පිළිතුරු දෙන්න.",
+    "_review": true
+  },
+  "stage.viva.hint": {
+    "text": "කැලරිමීටරයට තාපය ඇතුළු වන හෝ ඉන් පිටවන ආකාර ගැන සිතන්න.",
+    "_review": true
+  },
+  "viva.qOf": {
+    "text": "ප්‍රශ්නය {{n}} / {{total}}",
+    "_review": true
+  },
+  "viva.right": {
+    "text": "නිවැරදියි!",
+    "_review": true
+  },
+  "viva.wrong": {
+    "text": "නිවැරදි නැත. නිවැරදි පිළිතුර:",
+    "_review": true
+  },
+  "viva.next": {
+    "text": "ඊළඟ ප්‍රශ්නය",
+    "_review": true
+  },
+  "viva.done": {
+    "text": "ඔබ ප්‍රශ්න {{n}} න් {{c}} කට නිවැරදිව පිළිතුරු දුන්නා.",
+    "_review": true
+  },
+  "viva.doneExam": {
+    "text": "සියලු ප්‍රශ්නවලට පිළිතුරු දී ඇත.",
+    "_review": true
+  },
+  "viva.walls.q": {
+    "text": "මෙම පරීක්ෂණයේ ප්‍රධාන දෝෂ ප්‍රභවය කුමක්ද?",
+    "_review": true
+  },
+  "viva.walls.o0": {
+    "text": "තුලාව ප්‍රමාණවත් තරම් නිවැරදි නොවීම.",
+    "_review": true
+  },
+  "viva.walls.o1": {
+    "text": "සංවහනය හා විකිරණය මගින් කැලරිමීටරයේ බිත්තිවලින් තාපය හානි වීම.",
+    "_review": true
+  },
+  "viva.walls.o2": {
+    "text": "රත් වූ විට ජලය ප්‍රසාරණය වීම.",
+    "_review": true
+  },
+  "viva.walls.o3": {
+    "text": "විරාම ඔරලෝසුව වේගයෙන් දිවීම.",
+    "_review": true
+  },
+  "viva.walls.why": {
+    "text": "බොහෝ වේලාවක් කැලරිමීටරය කාමරයට වඩා උණුසුම් බැවින් එය වටපිටාවට තාපය හානි කරයි. සිසිලන ශෝධනයෙන් මෙය සලකා බලයි.",
+    "_review": true
+  },
+  "viva.evaporation.q": {
+    "text": "කැලරිමීටරයේ ජලය වාෂ්ප වීම ප්‍රතිඵලයට බලපාන්නේ කෙසේද?",
+    "_review": true
+  },
+  "viva.evaporation.o0": {
+    "text": "එයින් බලපෑමක් නැත.",
+    "_review": true
+  },
+  "viva.evaporation.o1": {
+    "text": "ජලය බර වන බැවින් S වැඩි අගයක් ලැබේ.",
+    "_review": true
+  },
+  "viva.evaporation.o2": {
+    "text": "වාෂ්පීකරණයට ගුප්ත තාපය වැය වන බැවින් උෂ්ණත්ව ඉහළ යාම අඩු වී S අඩු අගයක් ලැබේ.",
+    "_review": true
+  },
+  "viva.evaporation.o3": {
+    "text": "මාරු කිරීමට පෙර සාම්පලය සිසිල් කරයි.",
+    "_review": true
+  },
+  "viva.evaporation.why": {
+    "text": "වාෂ්ප වන ජලය ගුප්ත තාපය රැගෙන යයි. පියන වසා තැබීමෙන් මෙය අඩු වේ.",
+    "_review": true
+  },
+  "viva.fill.q": {
+    "text": "සාම්පලය දැමූ පසු ජල මට්ටම කට්ටයට 1–1.5 cm පමණ පහළින් තිබිය යුත්තේ ඇයි?",
+    "_review": true
+  },
+  "viva.fill.o0": {
+    "text": "සාම්පලය සම්පූර්ණයෙන් ජලයෙන් වැසී, දැමීමේදී හා මන්ථනයේදී ජලය පිටතට නොයාමට.",
+    "_review": true
+  },
+  "viva.fill.o1": {
+    "text": "කැලරිමීටරය වඩා බර වීමට.",
+    "_review": true
+  },
+  "viva.fill.o2": {
+    "text": "ජලය ඉක්මනින් නටන්නට.",
+    "_review": true
+  },
+  "viva.fill.o3": {
+    "text": "කොපමණ ජලය භාවිතා කළත් වැදගත් නොවේ.",
+    "_review": true
+  },
+  "viva.fill.why": {
+    "text": "ජලය අඩු නම් සාම්පලයෙන් කොටසක් ජලයෙන් පිටත ඉතිරි වේ; වැඩි නම් සාම්පලය වැටෙන විට ජලය පිටතට යයි, එවිට තාපය හා ස්කන්ධය අහිමි වේ.",
+    "_review": true
+  },
+  "viva.transfer.q": {
+    "text": "උණු සාම්පලය කැලරිමීටරයට මාරු කළ යුත්තේ කෙසේද?",
+    "_review": true
+  },
+  "viva.transfer.o0": {
+    "text": "සෙමින්, කැබලි කිහිපය බැගින්.",
+    "_review": true
+  },
+  "viva.transfer.o1": {
+    "text": "විනාඩියක් සිසිල් වීමට ඉඩ හැර.",
+    "_review": true
+  },
+  "viva.transfer.o2": {
+    "text": "ඉක්මනින් ගිලෙන ලෙස ඉහළ සිට අතහැරීමෙන්.",
+    "_review": true
+  },
+  "viva.transfer.o3": {
+    "text": "ඉක්මනින්, නමුත් ජලය ඉවතට නොවිසිරෙන සේ ප්‍රවේශමෙන්.",
+    "_review": true
+  },
+  "viva.transfer.why": {
+    "text": "මාරු කරන අතරතුර සාම්පලය සිසිල් වේ; එබැවින් සෙමින් මාරු කිරීමෙන් S අඩු වේ. විසිරෙන ජලය තාපය හා ස්කන්ධය රැගෙන යයි.",
+    "_review": true
+  },
+  "viva.pieces.q": {
+    "text": "ඝන ද්‍රව්‍යය කුඩා කැබලි (ගුලි) ලෙස භාවිතා කරන්නේ ඇයි?",
+    "_review": true
+  },
+  "viva.pieces.o0": {
+    "text": "කුඩා කැබලි කිරා ගැනීම පහසු නිසා.",
+    "_review": true
+  },
+  "viva.pieces.o1": {
+    "text": "විශාල පෘෂ්ඨ වර්ගඵලය නිසා තාපය ඉක්මනින් හුවමාරු වේ; ඒවා ඒකාකාරව රත් වන අතර මිශ්‍ර වීම ඉක්මන් වේ.",
+    "_review": true
+  },
+  "viva.pieces.o2": {
+    "text": "කුඩා කැබලිවල විශිෂ්ට තාප ධාරිතාව වැඩි නිසා.",
+    "_review": true
+  },
+  "viva.pieces.o3": {
+    "text": "ඒවා සෙමින් ගිලෙන නිසා.",
+    "_review": true
+  },
+  "viva.pieces.why": {
+    "text": "තාප හුවමාරුව ඉක්මන් වන තරමට කාමරයට තාපය හානි වීමට ඇති කාලය අඩු වේ.",
+    "_review": true
+  },
+  "viva.polish.q": {
+    "text": "කැලරිමීටරය ඔප දමා පියනකින් වසන්නේ ඇයි?",
+    "_review": true
+  },
+  "viva.polish.o0": {
+    "text": "විකිරණයෙන් ද, සංවහනයෙන් හා වාෂ්පීකරණයෙන් ද වන තාප හානිය අඩු කිරීමට.",
+    "_review": true
+  },
+  "viva.polish.o1": {
+    "text": "පිරිසිදුව පෙනීමට.",
+    "_review": true
+  },
+  "viva.polish.o2": {
+    "text": "එහි තාප ධාරිතාව වැඩි කිරීමට.",
+    "_review": true
+  },
+  "viva.polish.o3": {
+    "text": "උෂ්ණත්වමානය පහසුවෙන් කියවීමට.",
+    "_review": true
+  },
+  "viva.polish.why": {
+    "text": "දිලිසෙන පෘෂ්ඨයක් දුර්වල විකිරකයකි. පියන මගින් ජල පෘෂ්ඨයෙන් වන සංවහන ධාරා හා වාෂ්පීකරණය නවතී.",
+    "_review": true
+  },
+  "viva.room.q": {
+    "text": "කාමර උෂ්ණත්වයට අංශක කිහිපයක් පහළින් පටන් ගෙන අංශක කිහිපයක් ඉහළින් අවසන් කිරීම වඩාත් සුදුසු ඇයි?",
+    "_review": true
+  },
+  "viva.room.o0": {
+    "text": "සීතල ජලයේ සාම්පලය අඩුවෙන් දිය වන නිසා.",
+    "_review": true
+  },
+  "viva.room.o1": {
+    "text": "උෂ්ණත්වමානය එහි පරාසය තුළ පවතින නිසා.",
+    "_review": true
+  },
+  "viva.room.o2": {
+    "text": "කාමර උෂ්ණත්වයට පහළින් සිටියදී කාමරයෙන් ලබාගන්නා තාපය, ඉහළින් සිටියදී හානි වන තාපයට තුලනය වේ.",
+    "_review": true
+  },
+  "viva.room.o3": {
+    "text": "අඩු උෂ්ණත්වවලදී ජලයේ ඝනත්වය වැඩිම නිසා.",
+    "_review": true
+  },
+  "viva.room.why": {
+    "text": "එවිට ලාභය හා හානිය දළ වශයෙන් එකිනෙක කැපී යන බැවින් ප්‍රතිඵලයට අවශ්‍ය ශෝධනය අඩු වේ.",
+    "_review": true
+  },
+  "viva.repeat.q": {
+    "text": "පරීක්ෂණය නැවත නැවත කර ප්‍රතිඵලවල සාමාන්‍යය ගත යුත්තේ ඇයි?",
+    "_review": true
+  },
+  "viva.repeat.o0": {
+    "text": "තාප හානි දෝෂය ඉවත් කිරීමට.",
+    "_review": true
+  },
+  "viva.repeat.o1": {
+    "text": "පළමු උත්සාහය සෑම විටම වැරදි නිසා.",
+    "_review": true
+  },
+  "viva.repeat.o2": {
+    "text": "ජලය සියල්ල භාවිතා කිරීමට.",
+    "_review": true
+  },
+  "viva.repeat.o3": {
+    "text": "පාඨාංකවල සසම්භාවී දෝෂ අඩු කිරීමට.",
+    "_review": true
+  },
+  "viva.repeat.why": {
+    "text": "සාමාන්‍යය ගැනීමෙන් සසම්භාවී දෝෂ අඩු වේ. නමුත් තාප හානිය වැනි ක්‍රමානුකූල දෝෂ ඉන් ඉවත් නොවේ.",
+    "_review": true
+  },
+  "results.title": {
+    "text": "ප්‍රතිඵල",
+    "_review": true
+  },
+  "results.material": {
+    "text": "සාම්පලය වූයේ: {{name}}",
+    "_review": true
+  },
+  "results.trueS": {
+    "text": "සත්‍ය අගය: S = {{s}} J kg⁻¹ K⁻¹",
+    "_review": true
+  },
+  "results.diff": {
+    "text": "ඔබේ අගය එයින් {{p}} % කින් වෙනස් වේ.",
+    "_review": true
+  },
+  "results.badge": {
+    "text": "නිරවද්‍යතා පදක්කම: සත්‍ය අගය ඔබේ S ± ΔS තුළ පිහිටයි!",
+    "_review": true
+  },
+  "results.noBadge": {
+    "text": "සත්‍ය අගය ඔබේ S ± ΔS ට පිටතින් ඇත.",
+    "_review": true
+  },
+  "results.lowNote": {
+    "text": "සැබෑ පරීක්ෂණවලදී S සාමාන්‍යයෙන් මඳක් අඩුවෙන් ලැබේ: මිශ්‍ර කිරීමට පෙර හා අතරතුර යම් තාපයක් සැමවිටම කාමරයට ගිලිහී යයි.",
+    "_review": true
+  },
+  "results.stars": {
+    "text": "තරු",
+    "_review": true
+  },
+  "results.cat.procedure": {
+    "text": "ක්‍රියා පිළිවෙළ",
+    "_review": true
+  },
+  "results.cat.readings": {
+    "text": "පාඨාංක",
+    "_review": true
+  },
+  "results.cat.graph": {
+    "text": "ප්‍රස්තාරය",
+    "_review": true
+  },
+  "results.cat.calculation": {
+    "text": "ගණනය හා දෝෂය",
+    "_review": true
+  },
+  "results.cat.viva": {
+    "text": "වාචික ප්‍රශ්න",
+    "_review": true
+  },
+  "results.starsAria": {
+    "text": "තරු 3 න් {{n}}",
+    "_review": true
+  },
+  "results.total": {
+    "text": "මුළු ලකුණු {{p}} %",
+    "_review": true
+  },
+  "results.xp": {
+    "text": "+{{xp}} XP"
+  },
+  "results.mistakes": {
+    "text": "වැඩිදියුණු කළ යුතු දේ",
+    "_review": true
+  },
+  "results.noMistakes": {
+    "text": "කිසිදු වැරැද්දක් නැත. විශිෂ්ටයි!",
+    "_review": true
+  },
+  "results.saved": {
+    "text": "මෙම දුරකථනයේ සුරකින ලදී.",
+    "_review": true
+  },
+  "results.notSaved": {
+    "text": "මෙම දුරකථනයේ සුරැකීමට නොහැකි විය.",
+    "_review": true
+  },
+  "results.again": {
+    "text": "නැවත උත්සාහ කරන්න (නව සාම්පලයක්)",
     "_review": true
   }
 }

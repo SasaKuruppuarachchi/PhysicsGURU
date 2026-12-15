@@ -332,3 +332,35 @@ p {
     overflow: auto;
   }
 }
+
+/* history */
+.history-list {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.history-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.history-s,
+.history-meta {
+  margin: 4px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+.history-item .stars {
+  font-size: 1.1rem;
+  color: #c98a00;
+}
+.history-item .stars-off {
+  color: #9aa5b1;
+}
+/* information-only toasts never block taps on what is underneath */
+.toast.passive {
+  pointer-events: none;
+}

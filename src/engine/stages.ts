@@ -22,6 +22,10 @@ export interface StageModule<Id extends string = string> {
   /** extra checks before leaving (may ask for confirmation in practice mode); return false to stay */
   beforeNext?: (confirm: (key: string) => Promise<boolean>) => Promise<boolean>;
   Panel: ComponentType;
+  /** HTML drawn over the 3D area beside the panel (graph, notebook); the 3D view then pauses */
+  Overlay?: ComponentType;
+  /** the Panel fills the whole screen (results) and the 3D view pauses */
+  fullScreen?: boolean;
 }
 
 export interface StageProgress<Id extends string> {

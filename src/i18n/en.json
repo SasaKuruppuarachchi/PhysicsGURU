@@ -50,5 +50,16 @@
   "lite.suggest": "Graphics are slow on this phone. Turn on lite mode?",
   "lite.enable": "Turn on",
   "common.ok": "OK",
-  "common.cancel": "Cancel"
+  "common.cancel": "Cancel",
+  "material.copper": "copper",
+  "material.aluminium": "aluminium",
+  "material.brass": "brass",
+  "material.iron": "iron",
+  "material.lead": "lead",
+  "material.glass": "glass",
+  "history.totalXp": "Total XP: {{xp}}",
+  "history.stars": "{{n}} of 15 stars",
+  "history.mode.practice": "Practice",
+  "history.mode.exam": "Exam",
+  "history.loading": "Loading…"
 }

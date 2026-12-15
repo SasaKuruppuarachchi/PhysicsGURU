@@ -27,7 +27,7 @@ export function UpdateToast() {
   }
   if (offlineReady) {
     return (
-      <div className="toast" role="status" data-testid="offline-ready">
+      <div className="toast passive" role="status" data-testid="offline-ready">
         <span>{t('offline.ready')}</span>
       </div>
     );
