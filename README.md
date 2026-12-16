@@ -70,6 +70,9 @@ performance and bundle size: `docs/PERFORMANCE.md`.
 
 ## Add a new experiment
 
+The full guide, with the review checklist every experiment must pass, is
+[`docs/EXPERIMENT_PLAYBOOK.md`](docs/EXPERIMENT_PLAYBOOK.md). In short:
+
 1. Write its model in `src/sim/` (pure TS, seeded, fixed step) with accuracy tests in
    `tests/unit/` (the result must come out right for an ideal procedure, and each mistake must
    push it the physically expected way).
@@ -79,7 +82,9 @@ performance and bundle size: `docs/PERFORMANCE.md`.
    `src/engine/stages.ts`), each with an `autoFill` for tests.
 3. Register it in `src/engine/registry.ts` and add a card on the home screen; it is loaded as
    its own chunk, so the home screen stays small.
-4. Extend `tests/e2e/` with a `?debug=1` skip-to-results run.
+4. Name its apparatus groups `part:<id>` and declare `LAYOUT_RULES`; give every stage a
+   `useWaitingFor` and an `autoFill`. `tests/e2e/review-rules.spec.ts` then checks it
+   automatically; add its own flows in `tests/e2e/`.
 
 ## Hosting (prepared, not deployed)
 

@@ -123,7 +123,7 @@ An experiment is an ordered list of `StageModule`s:
 | `camera`          | camera preset to move to on entry                                             |
 | `titleKey` …      | instruction, hint (i18n keys in the experiment bundle)                        |
 | `enter()`         | set up the stage (speed, positions, draw viva questions, build the record)    |
-| `useCanAdvance()` | hook: may the student press "Next"?                                           |
+| `useWaitingFor()` | hook: what Next still waits for (an i18n key shown beside it), or null        |
 | `beforeNext(c)`   | last checks; may ask `c('key')` (practice: a real question; exam: always yes) |
 | `autoFill()`      | ideal actions, synchronous (debug skip-to-stage, unit and e2e tests)          |
 | `Panel`           | the stage's controls in the bottom sheet / side panel                         |
@@ -158,3 +158,16 @@ Add fields only; bump `ATTEMPT_SCHEMA` and extend `migrate()` when the meaning m
 2. A sim model in `src/sim/` (pure TS, seeded, fixed step) with accuracy tests in `tests/unit`.
 3. Register it in `src/engine/registry.ts` and add a home card; it loads as its own chunk.
 4. Give every stage an `autoFill` so `?debug=1` skip-to-stage and the e2e run work.
+
+The full guide and the review checklist: `docs/EXPERIMENT_PLAYBOOK.md`.
+
+## Layout check (`src/apparatus/layoutCheck.ts`)
+
+Top-level apparatus groups are named `part:<id>` (a nested part, e.g. the balance pan, sets
+`userData.part`). With `?debug=1`, `<LayoutProbe>` publishes `window.__pgLayout()`: oriented boxes
+for every mesh, and for every piece of a merged mesh (`mergeColored` keeps them in
+`geometry.userData.pieces`), are tested pairwise, except pairs declared in the experiment's
+`LAYOUT_RULES.touching`; each part must rest on one of its `supports` (bench, another part's top,
+or `held`), on its `userData.base` meshes if it has any; nothing may reach below the bench.
+Non-solid effects carry `userData.noCollide`. `tests/e2e/review-rules.spec.ts` runs it in the
+tray, half set up, and in every stage.

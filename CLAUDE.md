@@ -48,15 +48,25 @@ network calls; fonts are self-hosted via @fontsource.
 
 `pnpm dev` (LAN via --host) · `pnpm build` · `pnpm preview` · `pnpm lint` · `pnpm test` ·
 `pnpm test:e2e` (after `pnpm build`) · `pnpm icons` (regenerate PWA icons from branding/logo.png) ·
+`node scripts/demo/exp26.mjs <dir>` + `scripts/video.sh <in.webm> <out.mp4>` (demo video) ·
 `node scripts/screenshot.mjs <url> <out.png> [w h]` · `node scripts/scene-shots.mjs <url> <dir> [w h]
 [click:<text>|tid:<testid>|wait:<ms>|shot:<name>]…` · `node scripts/perf.mjs <url>`.
 `?debug=1` (+ `&seed=N`) shows fps and the dev panel (skip to stage, auto-fill); it is a lazy chunk.
 Stop only preview servers you started, by PID (a `pkill -f` pattern also matches your own shell).
 
+## New experiments and review rounds
+
+Follow `docs/EXPERIMENT_PLAYBOOK.md`: folder layout, workflow, and the **review checklist**
+(the owner's review comments as rules; it is the definition of done). After each review round,
+fix what was reported, add or sharpen the matching checklist rule, and automate it where a test
+can see it (`tests/e2e/review-rules.spec.ts` runs for every experiment on the home screen).
+Before the second experiment copies anything from exp26, extract it first (playbook section 7).
+
 ## Docs
 
 `docs/ARCHITECTURE.md` (modules, stage machine, sim equations and parameters), `docs/DECISIONS.md`,
-`docs/OPEN_QUESTIONS.md` (teacher), `docs/PERFORMANCE.md` (measured fps, bundle size). The brief
+`docs/OPEN_QUESTIONS.md` (teacher), `docs/PERFORMANCE.md` (measured fps, bundle size),
+`docs/EXPERIMENT_PLAYBOOK.md` (how to build and review an experiment). The brief
 `docs/phase0-BREIF.md` is the user's file: never reformat it (it is in `.prettierignore`).
 
 ## Commits

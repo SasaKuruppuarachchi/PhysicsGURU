@@ -327,3 +327,33 @@ Feedback from the first PC test:
   overflow is recorded as a mistake; carry on.
 - For this the game store keeps the snapshot taken on entering each stage (`snapshots`), not
   only the current one; `redoFrom(id)` in `flow.ts` restores one.
+
+## D29 — 2026-12-16 — A system for the next experiments: playbook, checks, shared pieces
+
+- Owner: "develop a layout and a system so that when new experiments come you can implement them
+  well in accordance with the comments you got from me with regard to reviews".
+- `docs/EXPERIMENT_PLAYBOOK.md`: folder layout, workflow, the stage contract, and a review
+  checklist with one rule per owner comment (where it came from, how it is checked), demo-video
+  rules and the way to grow the checklist after each review round.
+- Engine: `useCanAdvance(): boolean` is replaced by `useWaitingFor(): Waiting` (an i18n key or
+  null); the panel shows the reason beside a disabled Next, so Next can no longer be blocked
+  silently. Exp26 got a reason for every stage (`wait.*`; this replaces the step 3 line of D27).
+- `src/apparatus/placement.ts` (`usePlaceDrag`): one drag/tap-to-place for every set-up item.
+- `src/apparatus/layoutCheck.ts` + `LayoutProbe`: intersections, floating and sinking checked on
+  the real meshes (oriented boxes per piece) against each experiment's `LAYOUT_RULES`. Its first
+  run found, and this entry fixes: the heater's chute through the bench and the asbestos screen
+  in the tray (the heater now waits turned, chute back, leaning on its chute tip), the
+  calorimeter tripod's tray spot on the stopwatch (moved forward), the stopwatch 5 mm into the
+  bench (raised), the balance pan's fixed stem poking through the heavy pan (the stem now moves
+  with the pan), and the opened stopper dropping into the calorimeter beside the thermometer (it
+  is now lifted aside).
+- `tests/e2e/review-rules.spec.ts`: for every experiment on the home screen and every stage:
+  layout clean, touch targets ≥ 44 px, text ≥ 15 px in paragraphs and ≥ 12 px in labels (the
+  sizes in use after the owner asked for a smaller UI; CLAUDE.md's 16 px body rule is stricter,
+  open question for the owner), nothing wider than the panel, no silent disabled Next. Checked
+  that it fails when the stopwatch is put back into the bench.
+- Demo video tooling is in the repo: `scripts/demo/lib.mjs`, `scripts/demo/exp26.mjs`,
+  `scripts/video.sh`.
+- Not done yet, on purpose: moving exp26's panel, flow and shell into shared code. With one
+  experiment the seams would be guesses; the playbook (section 7) lists what to extract first
+  when the second experiment starts.

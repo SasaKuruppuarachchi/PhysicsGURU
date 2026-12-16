@@ -1,0 +1,187 @@
+# Experiment playbook
+
+How to build the next experiment so that it meets what the owner asked for in the Experiment 26
+reviews. Read it before starting an experiment and before each review round. The **review
+checklist** (section 4) is the definition of done; section 6 says how to grow it.
+
+## 1. Folder layout
+
+Every experiment has the same shape (Experiment 26 is the reference implementation):
+
+```
+src/sim/<model>.ts                 physics: pure TS, seeded, fixed step (params labelled)
+src/experiments/<id>/
+  content.ts                       stage ids, config, viva questions, scoring weights
+  locales/si.json en.json sien.json  si = master keys; sien = English app words only
+  i18n.ts                          typed translator for this bundle
+  run.ts  game.ts  flow.ts         lab/apparatus state, attempt state, stage flow
+  stages/sN<Name>.tsx  index.ts    one StageModule per stage (src/engine/stages.ts)
+  scene/layout.ts                  positions, tray, snap zones, LAYOUT_RULES
+  scene/cameras.ts  scene/Scene.tsx  camera presets per stage; the 3D scene
+  ui/                              experiment-only panels (cut parts, balance controls, …)
+  <Id>.tsx  <id>.css               entry point (lazy chunk) and styles
+tests/unit/<id>.*.test.ts          sim accuracy, flow, scoring, layout geometry
+tests/e2e/<id>.spec.ts             the experiment's own flows
+scripts/demo/<id>.mjs              the demo video story
+```
+
+Shared building blocks to reuse, not copy:
+
+| need                                | use                                                       |
+| ----------------------------------- | --------------------------------------------------------- |
+| stage contract, registry            | `src/engine/stages.ts`, `src/engine/registry.ts`          |
+| apparatus (thermometer, balance, …) | `src/apparatus/*` (props in, named parts, view objects)   |
+| drag / tap to place in set-up       | `usePlaceDrag` in `src/apparatus/placement.ts`            |
+| nothing intersects, nothing floats  | `part:<id>` names + `LAYOUT_RULES` + `<LayoutProbe>`      |
+| cross-sections with eye buttons     | `src/apparatus/cutaway.ts`, `exp26/ui/CutButtons.tsx`     |
+| look around / zoom                  | `src/apparatus/viewControls.ts`                           |
+| number pad, graph, buttons, stars   | `src/ui/NumPad.tsx`, `Graph.tsx`, `controls.tsx`, `Stars` |
+| attempt record, history, export     | `src/storage/*` (add fields only)                         |
+| demo video                          | `scripts/demo/lib.mjs`, `scripts/video.sh`                |
+
+Still inside exp26 but meant for every experiment: the stage panel / bottom sheet, the reading
+pad, restart and redo-from-step, the stopwatch HUD, the low-fps toast. See section 7 before the
+second experiment copies any of them.
+
+## 2. Workflow
+
+1. **Read the lab sheet** (original Sinhala, `refarances/`) and write down the stages, the
+   readings and the precautions. Unclear teaching points go to `docs/OPEN_QUESTIONS.md`.
+2. **Simulation first** (`src/sim/`): accuracy tests for the ideal procedure (the result must be
+   right) and for each mistake (it must push the result the physically expected way).
+3. **Apparatus**: reuse what exists; a new piece goes in `src/apparatus/` with named moving
+   parts, its own materials when it fades or is cut, `userData.base` on the mesh it stands on
+   and `userData.noCollide` on flames and other non-solid effects.
+4. **Layout**: positions, tray, snap zones and `LAYOUT_RULES` in `scene/layout.ts`; name every
+   top-level apparatus group `part:<id>`; render `{DEBUG && <LayoutProbe rules={LAYOUT_RULES} />}`.
+5. **Stages**: one `StageModule` each, with `useWaitingFor` (what Next waits for), `autoFill`
+   (the ideal actions), `beforeNext` checks that confirm in practice mode, and a camera preset.
+6. **Words**: every string through `t()`; Sinhala drafts `"_review": true`; glossary terms
+   exactly; app words in `sien.json` (rules in `docs/LANGUAGE.md`).
+7. **Register** in `src/engine/registry.ts` with a `start-<id>` home card.
+8. **Checks**: `pnpm lint && pnpm test && pnpm build && pnpm test:e2e`. The generic e2e
+   `tests/e2e/review-rules.spec.ts` covers every experiment on the home screen automatically.
+9. **Look at it**: screenshots at 390 × 844 of every stage (`scripts/scene-shots.mjs`), then the
+   demo video (section 5), then go through the checklist by hand for what tests cannot see.
+10. **Record** choices in `docs/DECISIONS.md`.
+
+## 3. Stage contract in one screen
+
+```ts
+export const pourStage: StageModule = {
+  id: 'm2',
+  camera: 'pour',
+  titleKey: 'stage.m2.title',
+  instrKey: 'stage.m2.instr',
+  hintKey: 'stage.m2.hint',
+  enter: () => useRun.setState({ calorimeterAt: 'stand' }),
+  // never block Next silently: return what is missing (shown beside Next), or null
+  useWaitingFor: () => {
+    const weighed = useGame((s) => s.readings.m2 !== null); // select primitives only
+    return weighed ? null : { key: 'wait.weigh', vars: { m: 'm₂' } };
+  },
+  beforeNext: async (confirm) => true, // confirm('key') asks in practice, is "yes" in exam
+  autoFill: () => {
+    /* the ideal actions, synchronous */
+  },
+  Panel,
+};
+```
+
+A zustand selector must return a primitive or a stable object: building `{ key, vars }` inside
+the selector re-renders forever (it crashed m1 once).
+
+## 4. Review checklist
+
+Each rule names the review it came from. **Auto** = a test fails when it is broken.
+
+### Scene
+
+| #   | rule                                                                                                                                                    | from the owner                                                                       | check                                                                  |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------- |
+| S1  | Nothing intersects, floats or sinks into the bench: in the tray, half set up, and in every stage.                                                       | "the bottom container is floating"; "water beaker and the stopwatch intersect"       | Auto: `review-rules.spec.ts` via `LAYOUT_RULES`                        |
+| S2  | Moving parts keep clear on their whole path (stirrer vs chute, stopper, pouring beaker). Where oriented boxes are too coarse, add a geometry unit test. | "stirrer … too close to the outlet of the heater and they intersect"                 | Auto: `layout.test.ts`; add one per new moving part                    |
+| S3  | Every placeable item can be tapped, touch-dragged and mouse-dragged; the camera does not orbit while it is held.                                        | "calorimeter cannot be placed by mouse. camera rotates"                              | `usePlaceDrag` for every item; e2e mouse drag in the experiment's spec |
+| S4  | While the student places items, the apparatus stays in view (sheet collapsed in set-up, tray inside the set-up camera).                                 | "the placing of the objects need to be visible"                                      | Manual: video, step 1                                                  |
+| S5  | Hidden processes are shown: a cross-section or transparent view toggled by a floating eye button beside the part, only in the steps where it helps.     | "show a cross section … and show the student the sample transfer"; eye buttons       | `CUT_PARTS` per stage; e2e: eye buttons only in those steps            |
+| S6  | Guides fade in and out, never pop; drop a 3D guide when a number with a text cue does the job.                                                          | "fade in and fade out the water level marker"; later "the water level is not needed" | Manual                                                                 |
+| S7  | Every reading can be read: a zoomed reading view or a printed value; timers as a small 2D face beside the scene, never over the apparatus.              | "temperature reading … cannot read"; "small 2d stopwatch face"                       | Manual: screenshots                                                    |
+| S8  | Look around feels natural for the current view size: drag to orbit, pinch or wheel to zoom, double-tap to reset.                                        | "the 3d view need to pan out and zoom in and out intuitively"                        | Auto: `viewControls.test.ts`                                           |
+
+### Flow and panel
+
+| #   | rule                                                                                                                                                                                                                                            | from the owner                                                         | check                                      |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------ |
+| F1  | A disabled Next always says what it waits for (`useWaitingFor`).                                                                                                                                                                                | "the next button is disabled even when the water level is within …"    | Auto: the type, and `review-rules.spec.ts` |
+| F2  | Every warning tells the student what to do next. A mistake that spoils the run offers, in practice mode, a way back to the step where it can be fixed (`redoFrom`); exam mode records it and carries on. "Restart step" must be able to fix it. | "when ජලය කැලරිමීටරයෙන් පිටාර ගැලුවා! what to do next"                      | e2e per mistake that spoils the run        |
+| F3  | Live feedback while doing (practice): a value turns red **with** a ⚠ word when out of range, ✓ when right; never colour alone.                                                                                                                  | "just make the water level number red if too much"                     | e2e for each such value                    |
+| F4  | The bottom sheet is compact, expands when swiped up from its top edge, and the number pad always shows the value and the whole keypad.                                                                                                          | bottom panel review (video 2)                                          | Auto: `stages.spec.ts` sheet and pad test  |
+| F5  | Touch targets ≥ 44 px; text ≥ 15 px in paragraphs, ≥ 12 px in labels; nothing wider than the panel at 390 × 844.                                                                                                                                | "the font and ui elements can be smaller to fit everything nicely"     | Auto: `review-rules.spec.ts`               |
+| F6  | Icons for trivial app actions instead of words (✥ move, green ✓ when done).                                                                                                                                                                     | "replace … 'place it' with move symbol and after moved green tick"     | Manual                                     |
+| F7  | A screen that people read on a phone (About, results) fits it without needless scrolling; the most important item comes first.                                                                                                                  | About: "created by need to be on the top … fit a regular phone screen" | Manual: screenshot                         |
+
+### Language
+
+| #   | rule                                                                                                                                              | from the owner                                                              | check                            |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | -------------------------------- |
+| L1  | `sien` (default): everyday English for app words, all teaching in Sinhala (`docs/LANGUAGE.md`). The app name is "Physicsගුරු" in the Sinhala modes. | "everyday english for things that are trivial to the app"; "GURU … sinhala" | Auto: `sien.test.ts`, i18n tests |
+| L2  | Never write a button's name into a sentence: pass it as a parameter (`{{next}}`, `{{check}}`), because each mode words the button differently.    | (found in the step 3 fix)                                                   | Manual                           |
+| L3  | Sinhala drafted by Claude carries `"_review": true`; glossary terms exactly; names as the owner writes them (සසංක කුරුප්පු ආරච්චිගේ, රන්ජන් ජයරත්න).       | credits                                                                     | Auto: i18n tests (glossary)      |
+
+### Demo video
+
+| #   | rule                                                                                                                                                 | from the owner                                                        |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| V1  | MP4 sent to the remote device, under 30 MiB (1600 kbit/s for 4–5 min), cropped to the phone screen.                                                  | "Give it to me in mp4"; "Crop the unused space"                       |
+| V2  | Show the whole run including weighing; length does not matter. Unhurried: hold every key moment (release, stopwatch start, a cross-section) ≥ 1.5 s. | "include weighing do not worry about the length"; "step 4,5 … rushed" |
+| V3  | Keep the sheet collapsed while placing; expand it to show the viva questions; end on the About screen.                                               | video reviews 3–5                                                     |
+| V4  | A change that only affects the end: replace the last seconds instead of recording again (section 5).                                                 | "just edit the final few frames with about screen"                    |
+
+## 5. Demo video
+
+```sh
+pnpm build && pnpm preview &                       # http://localhost:4173
+node scripts/demo/<id>.mjs /tmp/demo               # prints: video /tmp/demo/<hash>.webm
+scripts/video.sh /tmp/demo/<hash>.webm demo.mp4    # crop, scale, H.264, ≤ 30 MiB
+```
+
+`scripts/demo/lib.mjs` gives the story helpers (debug skip and auto-fill, typing a reading,
+balancing the four beams, swiping the sheet, the lite-mode toast). Software rendering runs at a
+few fps, so fast-forward is slower than on a phone: let auto-fill do long waits, but do the
+readings a student must see by hand.
+
+Replacing only the end (V4): cut the old recording with Playwright's ffmpeg
+(`~/.cache/ms-playwright/ffmpeg-*/ffmpeg-linux -i old.webm -t <s> -c copy a.webm`), record the
+new ending, re-encode it from its first useful second (`-ss <s> -c:v libvpx-vp9`), then decode
+both through GStreamer to raw I420 frames on one pipe into a single `x264enc ! mp4mux`
+(`fdsink fd=1` → `fdsrc fd=0 ! rawvideoparse width=780 height=1688 format=i420
+framerate=25/1`). GStreamer's `concat` element froze the last frame instead; the Python bindings
+stalled. Check the join frame by frame before sending.
+
+## 6. After each review round
+
+1. Fix what the owner reported.
+2. Generalise it: add or sharpen a rule in section 4, naming the review it came from.
+3. Automate it where a test can see it (layout rule, e2e check, unit test); say "Manual"
+   otherwise.
+4. Record the decision in `docs/DECISIONS.md`.
+
+## 7. Before the second experiment: extract, do not copy
+
+With one experiment the right seams are guesses, so these still live in `src/experiments/exp26`.
+When the second experiment starts, move them first (keeping exp26's tests green), then build on
+them:
+
+| exp26 file                                | becomes                   | generic part                                                  |
+| ----------------------------------------- | ------------------------- | ------------------------------------------------------------- |
+| `flow.ts`                                 | `src/engine/flow.ts`      | enter / next / restart, per-stage snapshots, `redoFrom`       |
+| `game.ts` (session fields)                | `src/engine/session.ts`   | stage, mode, hints, restarts, feedback, confirm, snapshots    |
+| `ui/StagePanel.tsx`, sheet CSS            | `src/ui/StagePanel.tsx`   | bottom sheet / side panel, hint, restart, Next and its reason |
+| `ui/ReadingPad.tsx`, `ReadingOverlay.tsx` | `src/ui/`                 | reading pad and zoomed reading view                           |
+| `ui/CutButtons.tsx`                       | `src/ui/CutButtons.tsx`   | eye buttons that follow 3D anchors                            |
+| `Exp26.tsx` (shell)                       | `src/engine/LabShell.tsx` | canvas, header, stopwatch HUD, low-fps toast, debug panel     |
+| `driver.ts`, `scene/PerfProbe.tsx`        | `src/engine/`             | fixed-step driver and perf probe                              |
+
+The attempt record (`src/storage/attempt.ts`) is exp26-shaped: give the second experiment its
+own `readings` type under the same envelope, and bump `ATTEMPT_SCHEMA` only for a change of
+meaning.
