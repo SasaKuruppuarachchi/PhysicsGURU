@@ -407,24 +407,41 @@ p {
   margin: 0;
   color: var(--primary);
 }
-.about-creator .creator {
+.about-credit {
+  padding: 10px 12px;
+  margin: 10px 0;
+}
+.about-credit .credit {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: 8px;
+  gap: 12px;
+  min-height: 64px;
   color: var(--ink);
   text-decoration: none;
-  border-radius: 12px;
 }
-.about-creator .creator img {
-  width: 96px;
-  height: 96px;
+.about-credit img {
+  flex: none;
+  width: 64px;
+  height: 64px;
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid var(--primary);
+  border: 2px solid var(--primary);
 }
-.creator-name {
+.credit-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.credit-heading {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+.credit-name {
   font-weight: 700;
-  font-size: 1.1rem;
+}
+.credit-link {
+  color: var(--primary);
+  font-weight: 600;
 }

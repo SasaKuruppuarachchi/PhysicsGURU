@@ -33,20 +33,20 @@ export function About() {
       </section>
 
       <Credit
-        heading={t('about.concept')}
-        name={t('about.conceptName')}
-        photo="/credits/concept.webp"
-        href={CONCEPT_URL}
-        linkLabel={t('about.facebook')}
-        testId="concept"
-      />
-      <Credit
         heading={t('about.createdBy')}
         name={t('about.creatorName')}
         photo="/credits/creator.webp"
         href={PORTFOLIO_URL}
         linkLabel={t('about.portfolio')}
         testId="creator"
+      />
+      <Credit
+        heading={t('about.concept')}
+        name={t('about.conceptName')}
+        photo="/credits/concept.webp"
+        href={CONCEPT_URL}
+        linkLabel={t('about.facebook')}
+        testId="concept"
       />
 
       <section className="card">
@@ -67,21 +67,25 @@ function Credit(props: {
   testId: string;
 }) {
   return (
-    <section className="card about-creator" data-testid={`about-${props.testId}`}>
-      <h3 {...enLang(props.heading)}>{props.heading}</h3>
+    <section className="card about-credit" data-testid={`about-${props.testId}`}>
       <a
-        className="creator"
+        className="credit"
         href={props.href}
         target="_blank"
         rel="noopener noreferrer"
         data-testid={`${props.testId}-link`}
       >
-        <img src={props.photo} alt="" width={96} height={96} />
-        <span className="creator-name" {...enLang(props.name)}>
-          {props.name}
-        </span>
-        <span className="btn small" {...enLang(props.linkLabel)}>
-          {props.linkLabel}
+        <img src={props.photo} alt="" width={64} height={64} />
+        <span className="credit-text">
+          <span className="credit-heading" {...enLang(props.heading)}>
+            {props.heading}
+          </span>
+          <span className="credit-name" {...enLang(props.name)}>
+            {props.name}
+          </span>
+          <span className="credit-link" {...enLang(props.linkLabel)}>
+            {props.linkLabel}
+          </span>
         </span>
       </a>
     </section>
