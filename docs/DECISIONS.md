@@ -179,3 +179,16 @@ Feedback from the first PC test:
   zero on arrival at any frame rate. Checked on a GPU at 60 fps.
 - Heater and overview presets were raised so the whole steam thermometer (top ≈ 0.61 m) fits
   below the header in portrait, landscape and desktop windows.
+
+## D19 — 2026-12-16 — Taps only reach objects that are drawn
+
+- Bug (reported): in set-up, a tap anywhere on the bench placed the Bunsen burner, then tried
+  the Nicholson heater. Cause: each apparatus has a hidden highlight box whose size was only
+  set while it was visible, so when hidden it stayed a 1 m unit cube; three.js ray-tests hidden
+  meshes, and the burner's cube was the nearest hit.
+- Fix: the highlight is sized from the start, and the Canvas uses an event filter
+  (`src/apparatus/pickFilter.ts`) that drops hits on objects that are hidden or inside a hidden
+  group. Any future hidden helper mesh is covered too.
+- Regression test: e2e "taps on empty parts of the bench place nothing" (fails on the old build).
+- The look-around hint now spans the canvas width in portrait (it had shrunk to a round blob),
+  uses 16 px text, and hides while an app toast occupies the same spot.

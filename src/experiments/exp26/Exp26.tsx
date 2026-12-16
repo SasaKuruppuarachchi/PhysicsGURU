@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { Canvas } from '@react-three/fiber';
+import { Canvas, events } from '@react-three/fiber';
 import { useNav } from '../../app/nav';
 import { useSettings } from '../../app/settings';
 import { DEBUG } from '../../app/debug';
@@ -16,6 +16,7 @@ import { formatClock } from '../../ui/controls';
 import { STAGES } from './stages';
 import { play } from '../../ui/sound';
 import { resetUserView } from '../../apparatus/viewControls';
+import { onlyRendered } from '../../apparatus/pickFilter';
 import { STAGE_IDS } from './content';
 import './exp26.css';
 
@@ -86,6 +87,7 @@ export default function Exp26() {
           frameloop={paused ? 'never' : 'always'}
           shadows={!lite}
           gl={{ antialias: !lite, powerPreference: 'high-performance', alpha: false }}
+          events={(store) => ({ ...events(store), filter: onlyRendered })}
           camera={{ fov: FOV, near: 0.005, far: 6, position: [0, 0.5, 1] }}
           // key: remount the renderer when lite mode changes (antialias is fixed at creation)
           key={lite ? 'lite' : 'full'}

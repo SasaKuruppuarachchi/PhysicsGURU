@@ -33,6 +33,8 @@ export function Highlight(props: {
       geometry={geom}
       material={mat}
       position={props.position}
+      // sized from the start: a hidden unit cube (1 m) would still be hit by taps
+      scale={props.size}
       renderOrder={5}
       visible={false}
     />

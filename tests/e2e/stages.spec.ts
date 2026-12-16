@@ -28,6 +28,24 @@ test('setup by hand; leaving out the screen asks first and is recorded', async (
   await expect(page.getByTestId('debug-panel')).toContainText('missing_screen');
 });
 
+test('taps on empty parts of the bench place nothing', async ({ page }) => {
+  await openExp(page, '?seed=7');
+  const places = page.locator('[data-testid^="place-"]');
+  await expect(places).toHaveCount(6);
+  await page.waitForTimeout(2500); // let the scene render its first frames so taps reach it
+  const box = (await page.locator('.exp-canvas').boundingBox())!;
+  // The front edge of the bench and the bench top beside the tray (no apparatus there).
+  for (const [fx, fy] of [
+    [0.5, 0.53],
+    [0.1, 0.475],
+    [0.97, 0.44],
+  ])
+    await page.mouse.click(box.x + fx * box.width, box.y + fy * box.height);
+  await page.waitForTimeout(300);
+  await expect(places).toHaveCount(6);
+  await expect(page.getByTestId('stage-panel')).not.toContainText('⚠');
+});
+
 test('auto-filled run: results, saved to history, JSON export', async ({ page }) => {
   await openExp(page, '?debug=1&seed=11');
   await page.getByRole('button', { name: 'debug ▸' }).click();

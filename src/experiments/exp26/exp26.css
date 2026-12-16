@@ -727,14 +727,20 @@ body:has(.exp) .toast {
   transform: translateX(-50%);
   top: calc(64px + env(safe-area-inset-top));
   margin: 0;
+  /* max-content: with left: 50% the shrink-to-fit width would stop at half the canvas */
+  width: max-content;
   max-width: calc(100% - 24px);
-  padding: 6px 12px;
-  border-radius: 999px;
+  padding: 6px 14px;
+  border-radius: 16px;
   background: rgb(30 42 58 / 82%);
   color: #fff;
-  font-size: 0.95rem;
+  font-size: 1rem;
   text-align: center;
   pointer-events: none;
+}
+/* app toasts use the same spot: the hint waits behind them instead of stacking */
+body:has(.toast) .view-hint {
+  visibility: hidden;
 }
 @media (orientation: landscape) and (min-aspect-ratio: 115/100) {
   .view-hint {
