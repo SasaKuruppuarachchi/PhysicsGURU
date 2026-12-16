@@ -1,5 +1,7 @@
 {
-  "app.tagline": "A/L Physics virtual lab",
+  "app.guru": "GURU",
+  "app.subject": "A/L Physics",
+  "app.labs": "Virtual Labs",
   "home.experiments": "Experiments",
   "home.exp26.number": "Experiment 26",
   "home.exp26.title": "Specific heat capacity of a solid by the method of mixtures",
@@ -37,7 +39,7 @@
   "update.reload": "Reload",
   "update.later": "Later",
   "offline.ready": "Ready to work offline.",
-  "install.title": "Install PhysicsGURU",
+  "install.title": "Install {{app}}",
   "install.why": "Installed, it works offline and keeps your results safe.",
   "install.button": "Install",
   "install.dismiss": "Not now",

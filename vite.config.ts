@@ -14,7 +14,7 @@ export default defineConfig({
       // "prompt": a new service worker waits until the user taps "reload" in the update toast.
       registerType: 'prompt',
       injectRegister: false,
-      includeAssets: ['icons/*.png', 'icons/*.svg'],
+      includeAssets: ['icons/*.png', 'icons/*.webp'],
       manifest: {
         name: 'PhysicsGURU',
         short_name: 'PhysicsGURU',
@@ -40,7 +40,7 @@ export default defineConfig({
       },
       workbox: {
         // Precache everything needed to play offline: shell, lazy experiment chunks, fonts, icons.
-        globPatterns: ['**/*.{js,css,html,woff2,png,svg,webmanifest,json}'],
+        globPatterns: ['**/*.{js,css,html,woff2,png,webp,svg,webmanifest,json}'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,

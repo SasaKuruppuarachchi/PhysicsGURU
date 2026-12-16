@@ -47,7 +47,7 @@ network calls; fonts are self-hosted via @fontsource.
 ## Commands
 
 `pnpm dev` (LAN via --host) · `pnpm build` · `pnpm preview` · `pnpm lint` · `pnpm test` ·
-`pnpm test:e2e` (after `pnpm build`) · `pnpm icons` (regenerate PWA icons from public/icons/logo.svg) ·
+`pnpm test:e2e` (after `pnpm build`) · `pnpm icons` (regenerate PWA icons from branding/logo.png) ·
 `node scripts/screenshot.mjs <url> <out.png> [w h]` · `node scripts/scene-shots.mjs <url> <dir> [w h]
 [click:<text>|tid:<testid>|wait:<ms>|shot:<name>]…` · `node scripts/perf.mjs <url>`.
 `?debug=1` (+ `&seed=N`) shows fps and the dev panel (skip to stage, auto-fill); it is a lazy chunk.

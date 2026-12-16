@@ -248,3 +248,20 @@ Feedback from the first PC test:
 - The water-level ghost ring fades (≈ 0.25 s) instead of popping.
 - Transfer auto-fill does nothing once the sample is already in the calorimeter (debug skip
   after a manual transfer threw "sample already transferred").
+
+## D23 — 2026-12-16 — "Physicsගුරු" in the Sinhala modes; interim logo
+
+- Feedback: the "GURU" of the app name should be Sinhala in the Sinhala modes.
+- New key `app.guru`: si "ගුරු" (sien inherits it), en "GURU". The home title is
+  "Physics" (lang="en") + `app.guru`; the tab title and the install card use the same name
+  (`install.title` takes `{{app}}`, so the sien string stays a plain English label).
+  The web-app manifest name stays "PhysicsGURU": it is static and has one language.
+- Logo (interim, "for now"): the project owner's image, cropped to its circle with a transparent
+  outside, kept at branding/logo.png (outside public/, so the 230 KB source is not precached).
+  `pnpm icons` builds the PWA icons from it into public/icons (black background for the
+  maskable and Apple icons); the 56 px home-header copy is public/icons/logo-128.webp (webp is
+  now precached). Replaces the teal SVG logo of the first milestone.
+- Tagline: "අතථ්‍ය විද්‍යාගාරය" becomes "Virtual Labs" in the sien mode (feedback). The tagline is
+  now `app.subject` + `app.labs`, so the English words are a separate label (lang="en") and no
+  sien string mixes scripts. Pure Sinhala keeps "අතථ්‍ය විද්‍යාගාරය"; en reads "A/L Physics Virtual Labs".
+- The debug panel also shows the steam thermometer's true reading (`steam=`), for demos.

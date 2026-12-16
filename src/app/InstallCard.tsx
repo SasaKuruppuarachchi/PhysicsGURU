@@ -15,7 +15,7 @@ export function InstallCard() {
   if (installEvent) {
     return (
       <section className="card install-card" aria-live="polite">
-        <h3>{t('install.title')}</h3>
+        <h3>{t('install.title', { app: 'Physics' + t('app.guru') })}</h3>
         <p>{t('install.why')}</p>
         <div className="row">
           <button

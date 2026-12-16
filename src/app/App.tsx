@@ -18,7 +18,8 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.lang = htmlLang(lang);
-  }, [lang]);
+    document.title = 'Physics' + t('app.guru');
+  }, [lang, t]);
 
   return (
     <>

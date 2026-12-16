@@ -26,10 +26,15 @@ export function Home() {
   return (
     <main className="screen home">
       <header className="home-header">
-        <img src="/icons/logo.svg" alt="" width={56} height={56} />
+        <img src="/icons/logo-128.webp" alt="" width={56} height={56} />
         <div>
-          <h1 lang="en">PhysicsGURU</h1>
-          <p className="tagline">{t('app.tagline')}</p>
+          <h1>
+            <span lang="en">Physics</span>
+            <span {...enLang(t('app.guru'))}>{t('app.guru')}</span>
+          </h1>
+          <p className="tagline">
+            {t('app.subject')} <span {...enLang(t('app.labs'))}>{t('app.labs')}</span>
+          </p>
         </div>
         {xp !== null && (
           <button

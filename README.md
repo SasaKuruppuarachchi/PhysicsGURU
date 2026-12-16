@@ -27,7 +27,7 @@ pnpm dev          # development server, also on your LAN (--host)
 | `pnpm format`                                 | Prettier write                                            |
 | `pnpm test`                                   | Vitest unit tests (physics, instruments, scoring, flow)   |
 | `pnpm test:e2e`                               | Playwright tests against the build (run `pnpm build` 1st) |
-| `pnpm icons`                                  | regenerate PWA icons from `public/icons/logo.svg`         |
+| `pnpm icons`                                  | regenerate PWA icons from `branding/logo.png`             |
 | `node scripts/perf.mjs http://localhost:4173` | fps / draw calls, with 4× CPU throttle (needs preview)    |
 | `node scripts/screenshot.mjs <url> <out.png>` | one screenshot                                            |
 

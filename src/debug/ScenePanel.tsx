@@ -6,6 +6,7 @@ import { CAMERA_PRESETS, type CameraPresetId } from '../experiments/exp26/scene/
 import { STAGE_IDS } from '../experiments/exp26/content';
 import { STAGES } from '../experiments/exp26/stages';
 import { skipTo } from '../experiments/exp26/flow';
+import { trueReading } from '../experiments/exp26/truth';
 
 export default function ScenePanel() {
   const run = useRun();
@@ -31,7 +32,8 @@ export default function ScenePanel() {
         <>
           <div>
             t={s.t.toFixed(1)}s hw={s.heaterWaterTemp.toFixed(1)} Ts={s.sampleTemp.toFixed(2)} θ=
-            {s.waterTemp.toFixed(2)} {run.lab.hidden.material} seed={run.seed}
+            {s.waterTemp.toFixed(2)} steam={trueReading(run.lab, 'steam')} {run.lab.hidden.material}{' '}
+            seed={run.seed}
           </div>
           <div>mistakes: {mistakes.map((m) => m.tag).join(', ') || '—'}</div>
           <div className="row">

@@ -1,4 +1,5 @@
 {
+  "app.labs": "Virtual Labs",
   "home.start": "Start",
   "home.loading": "Loading…",
   "home.comingSoon": "More coming soon",
@@ -22,7 +23,7 @@
   "update.reload": "Update",
   "update.later": "Later",
   "offline.ready": "Ready offline ✓",
-  "install.title": "Install PhysicsGURU",
+  "install.title": "Install {{app}}",
   "install.button": "Install",
   "install.dismiss": "Not now",
   "install.ios.title": "Install on iPhone / iPad",

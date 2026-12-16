@@ -1,6 +1,15 @@
 {
-  "app.tagline": {
-    "text": "A/L භෞතික විද්‍යා අතථ්‍ය විද්‍යාගාරය",
+  "app.guru": {
+    "text": "ගුරු",
+    "_review": true,
+    "note": "The GURU part of the app name PhysicsGURU (Physics stays in English)."
+  },
+  "app.subject": {
+    "text": "A/L භෞතික විද්‍යා",
+    "_review": true
+  },
+  "app.labs": {
+    "text": "අතථ්‍ය විද්‍යාගාරය",
     "_review": true
   },
   "home.experiments": {
@@ -140,7 +149,7 @@
     "_review": true
   },
   "install.title": {
-    "text": "PhysicsGURU ස්ථාපනය කරන්න",
+    "text": "{{app}} ස්ථාපනය කරන්න",
     "_review": true
   },
   "install.why": {

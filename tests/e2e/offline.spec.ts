@@ -18,7 +18,7 @@ test('home and Experiment 26 load offline after one online visit', async ({ page
   await context.setOffline(true);
   await page.reload();
   await expect(page.getByTestId('exp26-card')).toBeVisible();
-  await expect(page.locator('h1')).toHaveText('PhysicsGURU');
+  await expect(page.locator('h1')).toHaveText('Physicsගුරු');
 
   // The lazily loaded experiment chunk must come from the precache too.
   await page.getByTestId('start-exp26').click();
