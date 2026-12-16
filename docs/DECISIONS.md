@@ -301,3 +301,15 @@ Feedback from the first PC test:
 - The concept credit now uses the photo supplied by the owner (source kept at
   branding/ranjan.jpg, cropped around the face to public/credits/concept.webp, 256 px),
   replacing the logo portrait stand-in of D25.
+
+## D27 — 2026-12-16 — Step 3 without the marker ring; calorimeter drag (amends D22)
+
+- Owner: the yellow water-level ring is not needed in step 3. Practice mode now states the
+  level to fill to now (in cm below the rim), and the level line turns red with "⚠ too much
+  water" (text as well as colour) when the level would end less than 1 cm below the rim once
+  the sample is in, and shows "✓ level is right" (weigh button highlighted) inside 1–1.5 cm.
+  Exam mode shows neither. The Calorimeter apparatus keeps its optional ghost line, unused.
+- Next in step 3 still opens only once m₂ is weighed: the step records that mass. A line under
+  the level now says so, because a correct level with a disabled Next looked like a fault.
+- The calorimeter could only be tapped into place in set-up; a mouse drag on it orbited the
+  camera. It now shares the drag-to-place code of the other set-up items.

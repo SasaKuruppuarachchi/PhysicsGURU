@@ -90,7 +90,6 @@ function ViewBinder({ views }: { views: LabViews }) {
     views.calorimeter.stirOffset = stirring
       ? 0.014 * (0.5 + 0.5 * Math.sin(clock.elapsedTime * 9))
       : 0;
-    views.calorimeter.ghostLevel = run.calorimeterAt === 'stand' ? run.ghostLevel : null;
     views.calorimeter.piecesInside = run.pieces.where === 'calorimeter';
     views.pieces.where = run.pieces.where;
     views.pieces.progress = run.pieces.progress;

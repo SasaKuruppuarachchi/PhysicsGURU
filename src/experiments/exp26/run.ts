@@ -34,8 +34,6 @@ export interface RunState {
   splashCount: number;
   /** stopwatch: sim time it was started at */
   stopwatchStart: number | null;
-  /** practice-mode target water level (water only), m, or null */
-  ghostLevel: number | null;
   /** cross-section switched on per part (eye buttons; only shown in the steps that use them) */
   cut: { heater: boolean; calorimeter: boolean };
   /** sim time the heater water started boiling */
@@ -78,7 +76,6 @@ function fresh(seed: number, altitudeM: number) {
     suggestLite: false,
     viewChanged: false,
     boilT: null as number | null,
-    ghostLevel: null as number | null,
     cut: { heater: false, calorimeter: false },
     nextMark: null as (() => number | null) | null,
     atMark: false,

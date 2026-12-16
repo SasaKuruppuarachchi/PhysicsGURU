@@ -123,6 +123,33 @@ test('graph stage by tapping: θ₁, cooling line, θm', async ({ page }) => {
   await expect(page.getByTestId('graph-step')).toHaveAttribute('data-step', 'graph.stepThetaM');
 });
 
+test('step 3 (practice): no marker ring; the level turns red when too full; says to weigh', async ({
+  page,
+}) => {
+  await openExp(page, '?debug=1&seed=7');
+  await page.getByRole('button', { name: 'debug ▸' }).click();
+  await page.getByTestId('debug-skip-m2').click();
+  await page.getByRole('button', { name: 'debug ▾' }).click();
+  const level = page.getByTestId('water-level');
+  await expect(level).toBeVisible();
+  await expect(page.getByTestId('weigh-next')).toHaveCount(0);
+  // pour until it would overfill once the sample is in
+  const pour = page.getByTestId('pour');
+  await pour.hover();
+  await page.mouse.down();
+  await expect(level).toHaveAttribute('data-too-much', 'true', { timeout: 30_000 });
+  await page.mouse.up();
+  await expect(level).toHaveClass(/too-much/);
+  await expect(level).toContainText('⚠');
+  await expect(page.getByTestId('weigh-next')).toBeVisible();
+  // take a little out at a time until the level is right
+  const back = page.getByRole('button', { name: 'ජලය ටිකක් ඉවත් කරන්න' });
+  for (let i = 0; i < 40 && !(await level.textContent())!.includes('✓'); i++) await back.click();
+  await expect(level).toContainText('✓');
+  await expect(level).not.toHaveClass(/too-much/);
+  await expect(page.getByTestId('weigh')).toHaveClass(/primary/);
+});
+
 test('hint opens in practice mode', async ({ page }) => {
   await openExp(page);
   await page.getByTestId('hint-btn').click();

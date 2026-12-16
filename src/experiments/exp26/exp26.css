@@ -908,3 +908,9 @@ body:has(.toast) .view-hint {
   background: var(--primary);
   color: #fff;
 }
+
+/* step 3: the level line turns red, with a ⚠ word, when the sample would overfill it */
+.water-level.too-much {
+  color: var(--danger);
+  font-weight: 700;
+}

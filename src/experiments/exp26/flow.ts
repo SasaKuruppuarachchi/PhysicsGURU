@@ -32,7 +32,6 @@ const RUN_KEYS = [
   'boilT',
   'speed',
   'running',
-  'ghostLevel',
 ] as const;
 
 function takeSnapshot(): StageSnapshot {

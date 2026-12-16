@@ -1,5 +1,4 @@
 import type { StageModule } from '../../../engine/stages';
-import { DENSITY_WATER } from '../../../sim/materials';
 import { useRun } from '../run';
 import { useGame } from '../game';
 import { CONFIG } from '../content';
@@ -8,11 +7,9 @@ import { HoldButton } from '../../../ui/controls';
 import { WeighPanel, autoWeigh } from './weigh';
 
 const IDEAL_GAP = 0.0125;
-
-function targetWaterLevel(): number {
-  const lab = useRun.getState().lab;
-  return lab.waterMassForGap(IDEAL_GAP) / DENSITY_WATER / lab.calorimeterArea;
-}
+/** the lab sheet's limits for the level once the sample is in: 1 cm – 1.5 cm below the rim */
+const MIN_GAP = 0.01;
+const MAX_GAP = 0.015;
 
 function Panel() {
   const et = useExpT();
@@ -21,7 +18,14 @@ function Panel() {
   useRun((s) => s.hudTick); // refresh the level text
   const practice = useGame((s) => s.mode === 'practice');
   const lab = useRun.getState().lab;
-  const gapCm = (lab.gapBelowRim(false) * 100).toFixed(1);
+  const gapNow = lab.gapBelowRim(false);
+  const gapCm = (gapNow * 100).toFixed(1);
+  // how far the sample will raise the level: fill to this much below the rim now
+  const targetCm = ((IDEAL_GAP + gapNow - lab.gapBelowRim(true)) * 100).toFixed(1);
+  const hasWater = lab.state.waterMass > 0;
+  const gapAfter = lab.gapBelowRim(true);
+  const tooMuch = practice && hasWater && gapAfter < MIN_GAP;
+  const levelOk = practice && hasWater && gapAfter >= MIN_GAP && gapAfter <= MAX_GAP;
   if (at === 'balance') {
     return (
       <>
@@ -37,8 +41,21 @@ function Panel() {
   }
   return (
     <div className="stack">
-      {practice && <p className="muted">{et('stage.m2.ghost')}</p>}
-      <p data-testid="water-level">{et('pour.level', { cm: gapCm })}</p>
+      {practice && <p className="muted">{et('stage.m2.target', { cm: targetCm })}</p>}
+      <p
+        data-testid="water-level"
+        className={tooMuch ? 'water-level too-much' : 'water-level'}
+        data-too-much={tooMuch || undefined}
+      >
+        {et('pour.level', { cm: gapCm })}
+        {tooMuch && <strong> · ⚠ {et('pour.tooMuch')}</strong>}
+        {levelOk && <strong> · ✓ {et('pour.levelOk')}</strong>}
+      </p>
+      {hasWater && (
+        <p className="muted" data-testid="weigh-next">
+          {et('pour.weighNext', { next: et('panel.next').replace(/\s*→$/, '') })}
+        </p>
+      )}
       <div className="row">
         <HoldButton
           className={'primary' + (pouring ? ' active' : '')}
@@ -57,7 +74,7 @@ function Panel() {
         </button>
       </div>
       <button
-        className="btn"
+        className={levelOk ? 'btn primary' : 'btn'}
         data-testid="weigh"
         disabled={lab.state.waterMass <= 0}
         onClick={() => {
@@ -82,14 +99,10 @@ export const waterStage: StageModule = {
   titleKey: 'stage.m2.title',
   instrKey: 'stage.m2.instr',
   hintKey: 'stage.m2.hint',
-  enter: () =>
-    useRun.setState({
-      calorimeterAt: 'stand',
-      ghostLevel: useGame.getState().mode === 'practice' ? targetWaterLevel() : null,
-    }),
+  enter: () => useRun.setState({ calorimeterAt: 'stand' }),
   useCanAdvance: () => useGame((s) => s.readings.m2 !== null),
   beforeNext: async () => {
-    useRun.setState({ calorimeterAt: 'stand', ghostLevel: null, pouring: false });
+    useRun.setState({ calorimeterAt: 'stand', pouring: false });
     return true;
   },
   autoFill: () => {
