@@ -32,6 +32,8 @@ export interface CalorimeterView {
   waterLevel: number;
   /** 0 on … 1 lifted off */
   lidOpen: number;
+  /** 0 on the calorimeter … 1 set aside on the bench (while water is poured in) */
+  lidAside: number;
   /** stirrer height offset, m (animated by the experiment) */
   stirOffset: number;
   /** pieces inside (visible when the lid is open) */
@@ -54,6 +56,9 @@ export interface BalanceView {
   pointer: number;
   /** what sits on the pan */
   load: 'none' | 'calorimeter';
+  /** current height of the pan above its level position (m), written by the renderer so
+   *  whatever sits on the pan rides up and down with it */
+  panOffset: number;
   highlight: boolean;
 }
 
@@ -99,13 +104,14 @@ export function createViews(): LabViews {
     calorimeter: {
       waterLevel: 0,
       lidOpen: 0,
+      lidAside: 0,
       stirOffset: 0,
       piecesInside: false,
       ghostLevel: null,
       highlight: false,
     },
     pieces: { where: 'heater', progress: 0 },
-    balance: { riders: [0, 0, 0, 0], pointer: 0, load: 'none', highlight: false },
+    balance: { riders: [0, 0, 0, 0], pointer: 0, load: 'none', panOffset: 0, highlight: false },
     stopwatch: { elapsed: 0, running: false, highlight: false },
     beaker: { tilt: 0, fill: 1, pouring: false },
     splash: { count: 0 },

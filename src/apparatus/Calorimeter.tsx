@@ -23,7 +23,14 @@ const waterGeom = new THREE.CylinderGeometry(1, 1, 1, 28).translate(0, 0.5, 0);
  * Polished copper calorimeter with stirrer and lid. Origin = centre of the outside bottom.
  * Parts: calorimeter_body, calorimeter_water, calorimeter_lid, calorimeter_stirrer.
  */
-export function Calorimeter({ view }: { view: CalorimeterView }) {
+export function Calorimeter({
+  view,
+  lidRest = [0.075, -0.1, 0.085],
+}: {
+  view: CalorimeterView;
+  /** where the lid lies when set aside (local coordinates, on the bench) */
+  lidRest?: [number, number, number];
+}) {
   const waterRef = useRef<THREE.Mesh>(null);
   const lid = useRef<THREE.Group>(null);
   const stirrer = useRef<THREE.Group>(null);
@@ -49,12 +56,16 @@ export function Calorimeter({ view }: { view: CalorimeterView }) {
     const l = lid.current;
     if (l) {
       const o = view.lidOpen;
+      const a = Math.min(1, Math.max(0, view.lidAside));
+      // lifted / tilted open (transfer), blended towards lying flat on the bench (pouring water)
+      const ox = 0.06 * o;
+      const oy = CAL_HEIGHT + 0.0015 + 0.05 * Math.sin(Math.min(1, o) * Math.PI * 0.5);
       l.position.set(
-        0.06 * o,
-        CAL_HEIGHT + 0.0015 + 0.05 * Math.sin(Math.min(1, o) * Math.PI * 0.5),
-        0,
+        ox + (lidRest[0] - ox) * a,
+        oy + (lidRest[1] - oy) * a + 0.06 * Math.sin(Math.PI * a),
+        lidRest[2] * a,
       );
-      l.rotation.z = -0.5 * o;
+      l.rotation.z = -0.5 * o * (1 - a);
     }
     const s = stirrer.current;
     if (s) s.position.y = view.stirOffset;

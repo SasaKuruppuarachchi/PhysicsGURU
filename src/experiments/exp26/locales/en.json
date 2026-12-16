@@ -146,6 +146,8 @@
   "mistake.error_calc_error.why": "Work out each relative error separately and add them.",
   "panel.showInstr": "Show instructions",
   "panel.hideInstr": "Hide instructions",
+  "panel.expand": "Expand panel",
+  "panel.collapse": "Collapse panel",
   "stage.graph.title": "Cooling-correction graph",
   "stage.graph.instr": "This is a graph of your own θ–t readings. Tap the highest point (θ₁), then at least two points on the straight cooling part. The line is extended back to t = 0 to give θ₂.",
   "stage.graph.hint": "Choose points well after the peak, where the readings fall steadily. Do not use points from the rising part.",

@@ -210,3 +210,22 @@ Feedback from the first PC test:
 - Symbols added in components for shorter labels (▶ Start, 📊 My results, ⚙️ Settings, 🏠 Home).
   "Precision badge" and "Try again" were split into a label key and a Sinhala sentence key.
   Removed the doubled ✓ in the "reading accepted" feedback.
+
+## D21 — 2026-12-16 — Compact bottom sheet, number pad, balance tilt, pouring
+
+- Feedback: the bottom panel hid controls below the fold, the number pad did not fit, "place"
+  should be a move symbol with a green tick, the calorimeter should move with the balance, and
+  the water seemed to spill.
+- Bottom sheet (portrait): a 44 px grab bar on its top edge: swipe up to expand (header stays
+  visible), down to collapse, tap to toggle; it collapses on each new stage. In the collapsed
+  sheet the instruction is clamped to 3 lines (a tap expands). While a reading is typed the sheet
+  grows to fit the pad. Tighter padding, 1rem titles, 44 px buttons, one line per balance beam.
+  Body text stays at 16 px and touch targets at 44 px (CLAUDE.md hard rules).
+- Number pad: 4 × 3 keys (7 8 9 ⌫ / 4 5 6 . / 1 2 3 0) with the value and ✕ in one row, so the
+  value, every key and Confirm are on screen at once (e2e test).
+- Setup list: a four-way-arrow move icon (aria-label "තබන්න") and a green ✓ once placed.
+- Balance: the beams tipped the wrong way (pan heavier → pan up, pointer down), contradicting
+  "pointer up = pan heavier". Fixed the sign; the calorimeter now rides on the pan.
+- Pouring: the beaker lip was 3.6 cm from the calorimeter axis with a 3.1 cm inner radius, so the
+  stream fell outside the wall, and the lid was still on. The lip is now over the water, clear of
+  the thermometer and stirrer (unit test), and the lid is set aside on the bench during step 3.

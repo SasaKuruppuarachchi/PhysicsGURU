@@ -74,6 +74,9 @@ function ViewBinder({ views }: { views: LabViews }) {
     views.burner.lit = s.burnerOn;
     views.calorimeter.waterLevel = run.lab.waterLevel();
     views.calorimeter.lidOpen += ((run.lidOpen ? 1 : 0) - views.calorimeter.lidOpen) * 0.15;
+    // step 3: the lid is set aside while water is poured in, and goes back on for weighing
+    const aside = useGame.getState().stage === 'm2' && run.calorimeterAt === 'stand' ? 1 : 0;
+    views.calorimeter.lidAside += (aside - views.calorimeter.lidAside) * 0.1;
     const stirring = s.t < run.stirUntil;
     views.calorimeter.stirOffset = stirring
       ? 0.014 * (0.5 + 0.5 * Math.sin(clock.elapsedTime * 9))
@@ -167,6 +170,8 @@ function CameraRig({ views }: { views: LabViews }) {
 /** An apparatus group that sits at its snap zone when placed, or in the tray when not. */
 const benchPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
 const SNAP_DISTANCE = 0.12;
+/** lid set aside on the bench beside the calorimeter tripod (calorimeter-local coordinates) */
+const LID_REST: [number, number, number] = [0.078, -LAYOUT.calorimeterStand.y + 0.0015, 0.085];
 
 /**
  * An apparatus group that sits at its snap zone when placed, or in the tray when not.
@@ -275,6 +280,9 @@ function CalorimeterGroup({
     const away = Math.hypot(base.x - target.x, base.z - target.z);
     g.position.copy(base);
     g.position.y += Math.min(0.04, away * 0.5);
+    // on the balance it rides on the pan as the beams tip
+    if (run.calorimeterAt === 'balance' && run.placed.calorimeter)
+      g.position.y += views.balance.panOffset;
   });
   return (
     <group
@@ -286,7 +294,7 @@ function CalorimeterGroup({
         placeItem('calorimeter');
       }}
     >
-      <Calorimeter view={views.calorimeter} />
+      <Calorimeter view={views.calorimeter} lidRest={LID_REST} />
     </group>
   );
 }

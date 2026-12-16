@@ -76,11 +76,15 @@
   box-shadow: 0 -4px 18px rgb(30 42 58 / 16%);
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   touch-action: pan-y;
+}
+/* the sheet scrolls: its parts keep their natural height instead of being squeezed */
+.stage-panel > * {
+  flex-shrink: 0;
 }
 @media (orientation: portrait), (max-aspect-ratio: 115/100) {
   .stage-panel {
@@ -89,7 +93,63 @@
     bottom: 0;
     height: 40%;
     border-radius: 18px 18px 0 0;
+    padding-top: 0;
+    transition: height 0.22s ease;
   }
+  /* pulled up: everything in view, the header (back button) stays visible */
+  .stage-panel.expanded {
+    height: calc(100% - 60px - env(safe-area-inset-top));
+  }
+  .stage-panel:not(.expanded) .instr {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  /* typing a reading: grow just enough for the value, all keys and Confirm */
+  .stage-panel:has(.reading-pad):not(.expanded) {
+    height: auto;
+    min-height: 40%;
+    max-height: calc(100% - 60px - env(safe-area-inset-top));
+  }
+}
+/* grab bar on the sheet's top edge (44 px tall; the header overlaps its lower part) */
+.sheet-handle {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  flex: none;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  height: 44px;
+  margin: 0 -12px -34px;
+  padding: 7px 0 0;
+  border: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+}
+.sheet-handle span {
+  width: 44px;
+  height: 5px;
+  border-radius: 3px;
+  background: #b9c2cb;
+}
+.sheet-handle:focus-visible span {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+.stage-head {
+  position: relative;
+  z-index: 3;
+  padding-top: 12px;
+  pointer-events: none;
+}
+.stage-head button {
+  pointer-events: auto;
 }
 @media (orientation: landscape) and (min-aspect-ratio: 115/100) {
   .stage-panel {
@@ -98,7 +158,13 @@
     bottom: 0;
     width: 38%;
     border-radius: 18px 0 0 18px;
-    padding-top: max(12px, env(safe-area-inset-top));
+    padding-top: max(10px, env(safe-area-inset-top));
+  }
+  .sheet-handle {
+    display: none;
+  }
+  .stage-head {
+    padding-top: 0;
   }
   .reading-overlay {
     right: calc(38% + 8px);
@@ -109,13 +175,18 @@
   flex-direction: column;
 }
 .stage-n {
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-weight: 700;
   color: var(--primary);
 }
 .stage-head h2 {
   margin: 0;
-  font-size: 1.1rem;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+.stage-panel .btn {
+  min-height: 44px;
+  padding: 6px 14px;
 }
 .instr {
   margin: 0;
@@ -153,7 +224,7 @@
   position: sticky;
   bottom: calc(-12px - env(safe-area-inset-bottom));
   background: var(--surface);
-  padding: 8px 0 4px;
+  padding: 6px 0 2px;
   border-top: 1px solid var(--line);
 }
 .stage-foot .btn.primary {
@@ -167,9 +238,10 @@
 .row.two > * {
   flex: 1;
 }
-.btn.small {
+.btn.small,
+.stage-panel .btn.small {
   min-height: 44px;
-  padding: 6px 12px;
+  padding: 4px 10px;
   font-size: 0.95rem;
 }
 .btn.active {
@@ -201,7 +273,7 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 0;
 }
 .item-list li {
   display: flex;
@@ -211,10 +283,21 @@
   min-height: 48px;
   border-bottom: 1px solid var(--line);
 }
+.stage-panel .btn.place-btn {
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+}
 .done-tag {
+  width: 44px;
+  text-align: center;
   color: var(--ok);
+  font-size: 1.6rem;
   font-weight: 700;
-  white-space: nowrap;
+  line-height: 1;
 }
 
 /* balance */
@@ -225,7 +308,7 @@
 }
 .pointer-state {
   margin: 0;
-  padding: 6px 10px;
+  padding: 4px 10px;
   border-radius: 10px;
   font-weight: 700;
   text-align: center;
@@ -238,14 +321,20 @@
 .beam-row {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
 }
 .beam-label {
-  flex: 1;
-  font-size: 0.95rem;
+  flex: 0 0 5.4em;
+  font-size: 0.9rem;
+  line-height: 1.2;
+}
+.stage-panel .beam-row .btn {
+  min-width: 44px;
+  padding: 0 6px;
 }
 .beam-value {
-  min-width: 5.5em;
+  flex: 1;
+  min-width: 4.4em;
   text-align: center;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -260,30 +349,40 @@
 .numpad {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 .numpad-display {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
+  align-items: center;
   gap: 8px;
-  padding: 6px 12px;
+  min-height: 48px;
+  padding: 2px 2px 2px 12px;
   border: 2px solid var(--primary);
   border-radius: 12px;
 }
+.numpad-label {
+  flex: 1;
+}
 .numpad-display output {
-  font-size: 1.6rem;
+  font-size: 1.5rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 .numpad-keys {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
 }
+.stage-panel .numpad-key,
 .numpad-key {
-  min-height: 48px;
-  font-size: 1.3rem;
+  min-height: 44px;
+  padding: 0;
+  font-size: 1.25rem;
+}
+.stage-panel .numpad .btn.big {
+  min-height: 46px;
+  padding: 6px 14px;
+  font-size: 1.05rem;
 }
 
 /* readings table */
@@ -370,16 +469,6 @@ body:has(.exp) .toast {
   .stage-foot .btn.small {
     min-width: 48px;
     font-size: 1.2rem;
-  }
-}
-@container (max-width: 470px) {
-  .beam-row {
-    flex-wrap: wrap;
-    justify-content: center;
-    row-gap: 0;
-  }
-  .beam-label {
-    flex-basis: 100%;
   }
 }
 @media (orientation: landscape) and (min-aspect-ratio: 115/100) {

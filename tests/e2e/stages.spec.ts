@@ -110,3 +110,37 @@ test('hint opens in practice mode', async ({ page }) => {
   await page.getByTestId('hint-btn').click();
   await expect(page.getByTestId('hint')).toBeVisible();
 });
+
+test('bottom sheet expands from its handle; the number pad fits without scrolling', async ({
+  page,
+}) => {
+  await openExp(page, '?debug=1&seed=7');
+  const panel = page.getByTestId('stage-panel');
+  const handle = page.getByTestId('sheet-handle');
+  await handle.click();
+  await expect(panel).toHaveClass(/expanded/);
+  await expect(page.getByTestId('place-calorimeter')).toBeInViewport({ ratio: 1 });
+  await handle.click();
+  await expect(panel).not.toHaveClass(/expanded/);
+
+  // m1: open the mass pad; the value, every key and Confirm are on screen at once
+  await page.getByRole('button', { name: 'debug ▸' }).click();
+  await page.getByTestId('debug-skip-m1').click();
+  await page.getByRole('button', { name: 'debug ▾' }).click();
+  await expect(panel).toHaveAttribute('data-stage', 'm1');
+  await page.getByTestId('enter-mass').click();
+  await expect(page.getByTestId('numpad')).toBeVisible();
+  const view = page.viewportSize()!;
+  const box = (await panel.boundingBox())!;
+  for (const el of [
+    page.getByTestId('numpad-value'),
+    page.locator('.numpad-key').first(),
+    page.locator('.numpad-key').last(),
+    page.getByTestId('numpad-ok'),
+  ]) {
+    const b = (await el.boundingBox())!;
+    expect(b.y).toBeGreaterThanOrEqual(box.y);
+    expect(b.y + b.height).toBeLessThanOrEqual(Math.min(view.height, box.y + box.height) + 1);
+  }
+  expect(await panel.evaluate((el) => el.scrollTop)).toBe(0);
+});

@@ -19,7 +19,9 @@ export const LAYOUT = {
   balance: new THREE.Vector3(0.38, 0, 0.02),
   stopwatch: new THREE.Vector3(0.16, 0.036, 0.2),
   beakerRest: new THREE.Vector3(0.12, 0.092, 0.17),
-  beakerPour: new THREE.Vector3(0.036, CAL_TRIPOD_H + CAL_HEIGHT + 0.07, 0.004),
+  // lip over the inside of the calorimeter (inner radius 3.1 cm), clear of the thermometer
+  // (x 1.3 cm) and the stirrer (x −1.7 cm): the stream lands in the water, not beside the wall
+  beakerPour: new THREE.Vector3(0.022, CAL_TRIPOD_H + CAL_HEIGHT + 0.07, -0.012),
   clampStand: new THREE.Vector3(0.1, 0, -0.06),
 };
 

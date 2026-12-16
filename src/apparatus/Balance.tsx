@@ -91,11 +91,12 @@ export function Balance({ view }: { view: BalanceView }) {
   useFrame(() => {
     const g = beams.current;
     if (g) {
-      // pan heavy (pointer > 0) → pan side down, pointer end up
-      const target = -0.07 * view.pointer;
+      // pan heavy (pointer > 0) → the pan (left of the pivot) goes down and the pointer end on
+      // the right goes up: a positive (anticlockwise) tilt.
+      const target = 0.07 * view.pointer;
       g.rotation.z += (target - g.rotation.z) * 0.15;
-      if (pan.current)
-        pan.current.position.y = BALANCE.pan.y + Math.sin(g.rotation.z) * BALANCE.pan.x * -1 * -1;
+      view.panOffset = Math.sin(g.rotation.z) * (BALANCE.pan.x - BALANCE.pivot.x);
+      if (pan.current) pan.current.position.y = BALANCE.pan.y + view.panOffset;
     }
     view.riders.forEach((n, b) => {
       const m = riders.current[b];

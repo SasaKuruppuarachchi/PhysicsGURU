@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { STAGES } from '../stages';
 import { STAGE_IDS } from '../content';
 import { useGame } from '../game';
@@ -23,14 +23,23 @@ export function StagePanel() {
   // The instruction can be folded away (short landscape screens); it opens again on each new stage.
   const [foldedFor, setFoldedFor] = useState<string | null>(null);
   const instrOpen = foldedFor !== stage;
+  // Portrait: the sheet can be pulled up to see all its content; it drops back on each new stage.
+  const [expandedFor, setExpandedFor] = useState<string | null>(null);
+  const expanded = expandedFor === stage;
+  const setExpanded = (v: boolean) => setExpandedFor(v ? stage : null);
 
   return (
     <section
-      className="stage-panel"
+      className={'stage-panel' + (expanded ? ' expanded' : '')}
       aria-labelledby="stage-title"
       data-testid="stage-panel"
       data-stage={stage}
     >
+      <SheetHandle
+        expanded={expanded}
+        onChange={setExpanded}
+        label={expanded ? et('panel.collapse') : et('panel.expand')}
+      />
       <header className="stage-head stage-anim" key={stage}>
         <div className="stage-head-text">
           <span className="stage-n" {...enLang(et('panel.stageOf'))}>
@@ -86,7 +95,8 @@ export function StagePanel() {
       ) : (
         <>
           {instrOpen && (
-            <p className="instr" id="stage-instr">
+            // collapsed sheet: clamped to 3 lines; a tap pulls the sheet up to show all of it
+            <p className="instr" id="stage-instr" onClick={() => setExpanded(true)}>
               {et(mod.instrKey as Exp26Key)}
             </p>
           )}
@@ -146,6 +156,53 @@ export function StagePanel() {
 }
 
 /** Keyed by stage so each stage's own hooks keep a stable order. */
+/**
+ * Grab bar on the top edge of the bottom sheet: swipe up to expand, down to collapse, tap to
+ * toggle. Hidden in landscape, where the panel already has the full height.
+ */
+function SheetHandle({
+  expanded,
+  onChange,
+  label,
+}: {
+  expanded: boolean;
+  onChange: (v: boolean) => void;
+  label: string;
+}) {
+  const start = useRef<{ id: number; y: number } | null>(null);
+  return (
+    <button
+      className="sheet-handle"
+      data-testid="sheet-handle"
+      aria-expanded={expanded}
+      aria-label={label}
+      title={label}
+      onPointerDown={(e) => {
+        start.current = { id: e.pointerId, y: e.clientY };
+        e.currentTarget.setPointerCapture(e.pointerId);
+      }}
+      onPointerUp={(e) => {
+        const s = start.current;
+        start.current = null;
+        if (!s || s.id !== e.pointerId) return;
+        const dy = e.clientY - s.y;
+        if (dy < -24) onChange(true);
+        else if (dy > 24) onChange(false);
+        else onChange(!expanded);
+      }}
+      onPointerCancel={() => (start.current = null)}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onChange(!expanded);
+        }
+      }}
+    >
+      <span aria-hidden="true" />
+    </button>
+  );
+}
+
 function NextButton({ useCanAdvance, label }: { useCanAdvance: () => boolean; label: string }) {
   const canAdvance = useCanAdvance();
   return (

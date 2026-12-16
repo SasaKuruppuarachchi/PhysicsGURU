@@ -2,6 +2,7 @@ import type { StageModule } from '../../../engine/stages';
 import { useRun } from '../run';
 import { addMistake, useGame } from '../game';
 import { SETUP_ITEMS, type SetupItem } from '../scene/layout';
+import { MoveIcon } from '../../../ui/icons';
 import { useExpT, type Exp26Key } from '../i18n';
 
 /** Which item must already be placed before this one. */
@@ -37,14 +38,18 @@ function Panel() {
         <li key={item}>
           <span>{et(`item.${item}` as Exp26Key)}</span>
           {placed[item] ? (
-            <span className="done-tag">{et('setup.placed')}</span>
+            <span className="done-tag" role="img" aria-label={et('setup.placed')}>
+              ✓
+            </span>
           ) : (
             <button
-              className="btn small primary"
+              className="btn small primary icon place-btn"
               data-testid={`place-${item}`}
+              aria-label={et('setup.place')}
+              title={et('setup.place')}
               onClick={() => placeItem(item)}
             >
-              {et('setup.place')}
+              <MoveIcon />
             </button>
           )}
         </li>

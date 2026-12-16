@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 
-const KEYS = ['7', '8', '9', '4', '5', '6', '1', '2', '3', '.', '0', '⌫'] as const;
+// 4 × 3: short enough that the value, every key and Confirm fit in the bottom sheet at once.
+const KEYS = ['7', '8', '9', '⌫', '4', '5', '6', '.', '1', '2', '3', '0'] as const;
 
 /**
  * Big-key numeric keypad (no OS keyboard popping up over the 3D view). Also accepts a physical
@@ -15,6 +16,9 @@ export function NumPad(props: {
   submitLabel: string;
   deleteLabel: string;
   maxLength?: number;
+  /** optional ✕ in the display row */
+  onCancel?: () => void;
+  cancelLabel?: string;
 }) {
   const { value, onChange, onSubmit } = props;
   const max = props.maxLength ?? 7;
@@ -43,6 +47,16 @@ export function NumPad(props: {
           {value || ' '}
           <small> {props.unit}</small>
         </output>
+        {props.onCancel && (
+          <button
+            className="btn small icon numpad-cancel"
+            onClick={props.onCancel}
+            aria-label={props.cancelLabel}
+            title={props.cancelLabel}
+          >
+            ✕
+          </button>
+        )}
       </div>
       <div className="numpad-keys">
         {KEYS.map((k) => (

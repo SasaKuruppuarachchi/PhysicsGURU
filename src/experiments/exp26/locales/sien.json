@@ -43,5 +43,7 @@
   "results.again": "Try again",
   "results.badgeName": "Precision badge",
   "view.reset": "Reset view",
-  "view.hint": "Drag to look around · pinch or scroll to zoom · double-tap to reset"
+  "view.hint": "Drag to look around · pinch or scroll to zoom · double-tap to reset",
+  "panel.expand": "Expand",
+  "panel.collapse": "Collapse"
 }

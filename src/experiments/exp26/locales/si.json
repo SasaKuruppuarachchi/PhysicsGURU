@@ -581,6 +581,14 @@
     "text": "උපදෙස් සඟවන්න",
     "_review": true
   },
+  "panel.expand": {
+    "text": "පුවරුව ඉහළට අදින්න",
+    "_review": true
+  },
+  "panel.collapse": {
+    "text": "පුවරුව පහළට දමන්න",
+    "_review": true
+  },
   "stage.graph.title": {
     "text": "සිසිලන ශෝධන ප්‍රස්තාරය",
     "_review": true

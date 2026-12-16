@@ -4,6 +4,7 @@ import { useRun } from '../run';
 import { useGame, type ReadingTask } from '../game';
 import { submitReading } from '../readings';
 import { useExpT } from '../i18n';
+import { useT } from '../../../i18n';
 import { thermoTemp, type ThermoId } from '../truth';
 
 export function ThermoReadingButton(props: {
@@ -83,6 +84,7 @@ const NAMES = { m1: 'm₁', m2: 'm₂', m3: 'm₃' } as const;
 /** The number pad for the pending reading (replaces the stage controls while open). */
 export function ReadingPad({ task }: { task: ReadingTask }) {
   const et = useExpT();
+  const t = useT();
   const [value, setValue] = useState('');
   const [msg, setMsg] = useState<string | null>(null);
   const close = () => {
@@ -125,12 +127,9 @@ export function ReadingPad({ task }: { task: ReadingTask }) {
         onSubmit={submit}
         submitLabel={et('reading.confirm')}
         deleteLabel={et('numpad.del')}
+        onCancel={task.kind === 'mass' ? close : undefined}
+        cancelLabel={t('common.cancel')}
       />
-      {task.kind === 'mass' && (
-        <button className="btn small" onClick={close}>
-          ✕
-        </button>
-      )}
     </div>
   );
 }
