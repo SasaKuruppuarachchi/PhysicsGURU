@@ -3,7 +3,7 @@ import { useSettings } from './settings';
 import { usePwa } from './pwa';
 import { useT } from '../i18n';
 import { play } from '../ui/sound';
-import { LANGS } from '../i18n/translator';
+import { LANGS, enLang } from '../i18n/translator';
 import { steamTemperature } from '../sim/environment';
 
 export function Settings() {
@@ -21,7 +21,9 @@ export function Settings() {
       />
 
       <section className="card">
-        <h3 id="lang-label">{t('settings.language')}</h3>
+        <h3 id="lang-label" {...enLang(t('settings.language'))}>
+          {t('settings.language')}
+        </h3>
         <div className="segmented" role="radiogroup" aria-labelledby="lang-label">
           {LANGS.map((l) => (
             <button
@@ -37,10 +39,13 @@ export function Settings() {
             </button>
           ))}
         </div>
+        {s.lang === 'sien' && <p className="muted">{t('settings.lang.sienHelp')}</p>}
       </section>
 
       <section className="card">
-        <h3 id="mode-label">{t('settings.mode')}</h3>
+        <h3 id="mode-label" {...enLang(t('settings.mode'))}>
+          {t('settings.mode')}
+        </h3>
         <div className="segmented vertical" role="radiogroup" aria-labelledby="mode-label">
           {(['practice', 'exam'] as const).map((m) => (
             <button
@@ -48,6 +53,7 @@ export function Settings() {
               role="radio"
               aria-checked={s.mode === m}
               className={'btn' + (s.mode === m ? ' selected' : '')}
+              {...enLang(t(`settings.mode.${m}`))}
               onClick={() => s.set({ mode: m })}
             >
               {t(`settings.mode.${m}`)}
@@ -111,7 +117,7 @@ export function TopBar(props: { title: string; onBack: () => void; backLabel: st
       <button className="btn icon" onClick={props.onBack} aria-label={props.backLabel}>
         ←
       </button>
-      <h1>{props.title}</h1>
+      <h1 {...enLang(props.title)}>{props.title}</h1>
     </header>
   );
 }
@@ -129,7 +135,7 @@ function Toggle(props: {
       aria-checked={props.on}
       onClick={() => props.onChange(!props.on)}
     >
-      <span>{props.label}</span>
+      <span {...enLang(props.label)}>{props.label}</span>
       <span className={'switch' + (props.on ? ' on' : '')} aria-hidden="true" />
       <span className="switch-text">{props.on ? props.t('on.on') : props.t('on.off')}</span>
     </button>

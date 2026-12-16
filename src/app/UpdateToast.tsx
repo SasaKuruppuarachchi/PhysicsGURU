@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { usePwa } from './pwa';
 import { useT } from '../i18n';
+import { enLang } from '../i18n/translator';
 import { useNav } from './nav';
 
 export function UpdateToast() {
@@ -19,11 +20,15 @@ export function UpdateToast() {
   if (needRefresh && !inExperiment) {
     return (
       <div className="toast" role="status" data-testid="update-toast">
-        <span>{t('update.available')}</span>
-        <button className="btn primary" onClick={() => void update?.()}>
+        <span {...enLang(t('update.available'))}>{t('update.available')}</span>
+        <button
+          className="btn primary"
+          {...enLang(t('update.reload'))}
+          onClick={() => void update?.()}
+        >
           {t('update.reload')}
         </button>
-        <button className="btn" onClick={dismissRefresh}>
+        <button className="btn" onClick={dismissRefresh} {...enLang(t('update.later'))}>
           {t('update.later')}
         </button>
       </div>
@@ -32,7 +37,7 @@ export function UpdateToast() {
   if (offlineReady) {
     return (
       <div className="toast passive" role="status" data-testid="offline-ready">
-        <span>{t('offline.ready')}</span>
+        <span {...enLang(t('offline.ready'))}>{t('offline.ready')}</span>
       </div>
     );
   }

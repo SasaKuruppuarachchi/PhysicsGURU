@@ -192,3 +192,21 @@ Feedback from the first PC test:
 - Regression test: e2e "taps on empty parts of the bench place nothing" (fails on the old build).
 - The look-around hint now spans the canvas width in portrait (it had shrunk to a round blob),
   uses 16 px text, and hides while an app toast occupies the same spot.
+
+## D20 — 2026-12-16 — Default language "සිංහල + English" (sien)
+
+- Request: everyday English for app words, teaching in the selected language.
+- Evidence (docs/research/sinhala-english-ui.md): low-English smartphone users asked for English
+  keywords and native-language instructions (Karusala et al., CHI 2018); Google's Indian-language
+  playbook says avoid formal "academic" translations and mixed scripts within a string; Sri
+  Lankan users borrow English IT terms widely; mother-tongue science teaching is supported. No
+  study of Sinhala UI labels exists, so this is a design choice to test (Q14).
+- Implementation: a new language `sien`, first and default. Its bundles (`src/i18n/sien.json`,
+  `src/experiments/exp26/locales/sien.json`) hold only English labels and two re-worded Sinhala
+  sentences; lookup is sien → si → en → key. `<html lang>` stays `si`; `enLang()` marks English
+  labels `lang="en"`. Rules in docs/LANGUAGE.md, enforced by tests/unit/sien.test.ts.
+- Settings persist version 1 → 2: stored `si` (the old default) becomes `sien`. Pure Sinhala is
+  still available; a student who picks it keeps it.
+- Symbols added in components for shorter labels (▶ Start, 📊 My results, ⚙️ Settings, 🏠 Home).
+  "Precision badge" and "Try again" were split into a label key and a Sinhala sentence key.
+  Removed the doubled ✓ in the "reading accepted" feedback.

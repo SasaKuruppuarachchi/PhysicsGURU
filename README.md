@@ -1,6 +1,8 @@
 # PhysicsGURU
 
 A free, offline-first 3D virtual physics lab for Sri Lankan G.C.E. A/L students, Sinhala first.
+By default buttons and game words are in everyday English and all teaching is in Sinhala
+("සිංහල + English"); full Sinhala and English are in Settings. See `docs/LANGUAGE.md`.
 Phase 0 is one complete experiment: **Experiment 26 — specific heat capacity of a solid by the
 method of mixtures** (පරීක්ෂණ අංකය 26), playable in practice mode as an installable PWA that works
 in airplane mode after one online visit.

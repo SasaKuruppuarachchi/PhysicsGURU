@@ -105,3 +105,17 @@ Practice mode now shows "≈ 87 °C" (whole degrees) next to the "Look at the th
 so students can follow the heating and mixing. The exact reading still has to come from the
 scale, but for the steam thermometer (0.5 °C divisions) a whole-degree hint is already within
 the one-division tolerance. Keep it, make it coarser, or remove it? (Exam mode never shows it.)
+
+## Q14 — The "සිංහල + English" default (app words in English, lesson in Sinhala)
+
+The app now starts in a mixed mode: buttons and game words in English (Start, Next →, Score,
+Correct!), all teaching in Sinhala (see `docs/LANGUAGE.md`). No study of Sinhala UI-label
+preference exists, so please test it with the 5 students (`docs/research/sinhala-english-ui.md`,
+section 4, has 10 questions). Most important for the teacher:
+
+1. Is "Viva" right, or should the title be "වාචික ප්‍රශ්න"?
+2. Should anything scored stay Sinhala? (The score categories Procedure, Readings, Graph… are
+   Sinhala now.)
+3. Is a quoted English button name inside a Sinhala sentence acceptable (`"Check" ඔබන්න`)?
+4. Do the less-English students find Home and Results as quick in the mixed mode as in full
+   Sinhala? Full Sinhala stays one tap away in Settings.

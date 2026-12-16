@@ -3,6 +3,7 @@ import type { StageModule } from '../../../engine/stages';
 import { useGame } from '../game';
 import { useRun } from '../run';
 import { useExpT, type Exp26Key } from '../i18n';
+import { enLang } from '../../../i18n/translator';
 import { CONFIG, VIVA } from '../content';
 import { createRng } from '../../../sim/rng';
 
@@ -47,7 +48,11 @@ function Panel() {
     const right = chosen === q.correct;
     return (
       <div className="stack" data-testid="viva-review">
-        <p className={'feedback ' + (right ? 'ok' : 'warn')} role="status">
+        <p
+          className={'feedback ' + (right ? 'ok' : 'warn')}
+          role="status"
+          {...enLang(right ? et('viva.right') : et('viva.wrong'))}
+        >
           {right ? '✓ ' + et('viva.right') : '✗ ' + et('viva.wrong')}
         </p>
         {!right && (
@@ -57,7 +62,12 @@ function Panel() {
         )}
         <p className="hint">{et(`viva.${q.id}.why` as Exp26Key)}</p>
         {n < viva.ids.length && (
-          <button className="btn primary" data-testid="viva-next" onClick={() => setReview(null)}>
+          <button
+            className="btn primary"
+            data-testid="viva-next"
+            onClick={() => setReview(null)}
+            {...enLang(et('viva.next'))}
+          >
             {et('viva.next')}
           </button>
         )}
@@ -67,7 +77,7 @@ function Panel() {
 
   if (n >= viva.ids.length)
     return (
-      <p className="step-prompt" data-testid="viva-done">
+      <p className="step-prompt" data-testid="viva-done" {...enLang(et('viva.doneExam'))}>
         {practice ? et('viva.done', { c: viva.correct, n: viva.ids.length }) : et('viva.doneExam')}
       </p>
     );
@@ -75,7 +85,9 @@ function Panel() {
   const q = question(viva.ids[n]!);
   return (
     <div className="stack" data-testid="viva-question" data-qid={q.id}>
-      <span className="stage-n">{et('viva.qOf', { n: n + 1, total: viva.ids.length })}</span>
+      <span className="stage-n" {...enLang(et('viva.qOf'))}>
+        {et('viva.qOf', { n: n + 1, total: viva.ids.length })}
+      </span>
       <p className="viva-q">
         <strong>{et(`viva.${q.id}.q` as Exp26Key)}</strong>
       </p>

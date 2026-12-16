@@ -1,5 +1,6 @@
 import { useNav } from './nav';
 import { useT } from '../i18n';
+import { enLang } from '../i18n/translator';
 import { useEffect, useState } from 'react';
 import { InstallCard } from './InstallCard';
 import { listAttempts } from '../storage/db';
@@ -55,17 +56,19 @@ export function Home() {
           onFocus={prefetchExp26}
           onClick={() => go({ name: 'experiment', id: 'exp26' })}
         >
-          {t('home.start')}
+          ▶ <span {...enLang(t('home.start'))}>{t('home.start')}</span>
         </button>
       </article>
-      <p className="muted">{t('home.comingSoon')}</p>
+      <p className="muted" {...enLang(t('home.comingSoon'))}>
+        {t('home.comingSoon')}
+      </p>
 
       <nav className="bottom-nav">
         <button className="btn" data-testid="nav-history" onClick={() => go({ name: 'history' })}>
-          {t('nav.history')}
+          📊 <span {...enLang(t('nav.history'))}>{t('nav.history')}</span>
         </button>
         <button className="btn" onClick={() => go({ name: 'settings' })}>
-          {t('nav.settings')}
+          ⚙️ <span {...enLang(t('nav.settings'))}>{t('nav.settings')}</span>
         </button>
       </nav>
     </main>

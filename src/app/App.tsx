@@ -6,6 +6,7 @@ import { Settings } from './Settings';
 import { History } from './History';
 import { UpdateToast } from './UpdateToast';
 import { useT } from '../i18n';
+import { htmlLang } from '../i18n/translator';
 
 // The experiment (three.js, R3F, scene, stages) is a separate chunk, loaded from the home screen.
 const Exp26 = lazy(() => import('../experiments/exp26/Exp26'));
@@ -16,7 +17,7 @@ export function App() {
   const t = useT();
 
   useEffect(() => {
-    document.documentElement.lang = lang;
+    document.documentElement.lang = htmlLang(lang);
   }, [lang]);
 
   return (

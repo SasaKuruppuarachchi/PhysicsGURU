@@ -37,6 +37,8 @@ network calls; fonts are self-hosted via @fontsource.
 - i18n: every visible string goes through `t()`. New Sinhala strings drafted by Claude get
   `"_review": true`. Use the glossary in `src/i18n/glossary.json` exactly. English is the fallback
   and dev language; `ta` is a placeholder.
+- The default language is `sien` (සිංහල + English): app words in English, all teaching in Sinhala.
+  Rules in `docs/LANGUAGE.md`; new app-chrome strings also get a short label in `sien.json`.
 - Touch targets ≥ 44 px, body text ≥ 16 px, never convey information by colour alone.
 - Performance budgets: 30 fps on a low-end Android phone (check with Chrome 4× CPU throttle),
   DPR capped at 1.5 (1.0 in lite mode), lite mode = no shadows / fewer effects, few draw calls

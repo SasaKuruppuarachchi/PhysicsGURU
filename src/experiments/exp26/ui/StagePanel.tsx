@@ -4,6 +4,7 @@ import { STAGE_IDS } from '../content';
 import { useGame } from '../game';
 import { nextStage, restartStage, useHint } from '../flow';
 import { useExpT, type Exp26Key } from '../i18n';
+import { enLang } from '../../../i18n/translator';
 import { ReadingPad } from './ReadingPad';
 
 /** Bottom sheet (portrait) / side panel (landscape) for the current stage. */
@@ -32,8 +33,12 @@ export function StagePanel() {
     >
       <header className="stage-head stage-anim" key={stage}>
         <div className="stage-head-text">
-          <span className="stage-n">{et('panel.stageOf', { n: Math.min(n, total), total })}</span>
-          <h2 id="stage-title">{et(mod.titleKey as Exp26Key)}</h2>
+          <span className="stage-n" {...enLang(et('panel.stageOf'))}>
+            {et('panel.stageOf', { n: Math.min(n, total), total })}
+          </span>
+          <h2 id="stage-title" {...enLang(et(mod.titleKey as Exp26Key))}>
+            {et(mod.titleKey as Exp26Key)}
+          </h2>
         </div>
         <button
           className="btn small icon"
@@ -55,6 +60,7 @@ export function StagePanel() {
             <button
               className="btn"
               data-testid="confirm-no"
+              {...enLang(et('confirm.no'))}
               onClick={() => {
                 confirm.resolve(false);
                 useGame.setState({ confirm: null });
@@ -65,6 +71,7 @@ export function StagePanel() {
             <button
               className="btn primary"
               data-testid="confirm-yes"
+              {...enLang(et('confirm.yes'))}
               onClick={() => {
                 confirm.resolve(true);
                 useGame.setState({ confirm: null });
@@ -103,6 +110,7 @@ export function StagePanel() {
                 <button
                   className="btn small"
                   data-testid="hint-btn"
+                  {...enLang(et('panel.hint'))}
                   onClick={useHint}
                   aria-expanded={hintOpen}
                   aria-label={hintOpen ? et('panel.hideHint') : et('panel.hint')}
@@ -116,6 +124,7 @@ export function StagePanel() {
                 <button
                   className="btn small"
                   data-testid="restart-stage"
+                  {...enLang(et('panel.undo'))}
                   onClick={restartStage}
                   aria-label={et('panel.undo')}
                 >
@@ -124,7 +133,9 @@ export function StagePanel() {
                 </button>
               </>
             ) : (
-              <span className="muted">{et('panel.examNoHints')}</span>
+              <span className="muted" {...enLang(et('panel.examNoHints'))}>
+                {et('panel.examNoHints')}
+              </span>
             )}
             <NextButton key={stage} useCanAdvance={mod.useCanAdvance} label={et('panel.next')} />
           </footer>
@@ -141,6 +152,7 @@ function NextButton({ useCanAdvance, label }: { useCanAdvance: () => boolean; la
     <button
       className="btn primary"
       data-testid="next-stage"
+      {...enLang(label)}
       disabled={!canAdvance}
       onClick={() => void nextStage()}
     >

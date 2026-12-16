@@ -13,6 +13,8 @@
   "settings.title": "Settings",
   "settings.language": "Language",
   "settings.lang.si": "සිංහල",
+  "settings.lang.sien": "සිංහල + English",
+  "settings.lang.sienHelp": "Buttons and menus in English; the lesson and the lab work in Sinhala.",
   "settings.lang.en": "English",
   "settings.lang.ta": "தமிழ்",
   "settings.comingSoon": "coming soon",

@@ -104,7 +104,7 @@
     "_review": true
   },
   "reading.ok": {
-    "text": "හොඳයි! ✓",
+    "text": "හොඳයි!",
     "_review": true
   },
   "numpad.del": {
@@ -1007,8 +1007,12 @@
     "text": "ඔබේ අගය එයින් {{p}} % කින් වෙනස් වේ.",
     "_review": true
   },
-  "results.badge": {
-    "text": "නිරවද්‍යතා පදක්කම: සත්‍ය අගය ඔබේ S ± ΔS තුළ පිහිටයි!",
+  "results.badgeName": {
+    "text": "නිරවද්‍යතා පදක්කම",
+    "_review": true
+  },
+  "results.badgeWhy": {
+    "text": "සත්‍ය අගය ඔබේ S ± ΔS තුළ පිහිටයි!",
     "_review": true
   },
   "results.noBadge": {
@@ -1071,7 +1075,11 @@
     "_review": true
   },
   "results.again": {
-    "text": "නැවත උත්සාහ කරන්න (නව සාම්පලයක්)",
+    "text": "නැවත උත්සාහ කරන්න",
+    "_review": true
+  },
+  "results.againNote": {
+    "text": "නව සාම්පලයක්",
     "_review": true
   },
   "look.open": {

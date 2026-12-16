@@ -52,6 +52,11 @@
     "_review": true
   },
   "settings.lang.si": "සිංහල",
+  "settings.lang.sien": "සිංහල + English",
+  "settings.lang.sienHelp": {
+    "text": "බොත්තම් සහ මෙනු ඉංග්‍රීසියෙන්; පාඩම සහ පරීක්ෂණය සිංහලෙන්.",
+    "_review": true
+  },
   "settings.lang.en": "English",
   "settings.lang.ta": "தமிழ்",
   "settings.comingSoon": {

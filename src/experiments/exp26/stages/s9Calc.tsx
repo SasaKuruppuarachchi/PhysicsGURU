@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { StageModule } from '../../../engine/stages';
 import { addMistake, useGame } from '../game';
 import { useExpT, type Exp26Key } from '../i18n';
+import { enLang } from '../../../i18n/translator';
 import { CALC_STEPS, CONFIG, FORMULA, type CalcStep } from '../content';
 import { calcInputs, checkCalc, expectedSteps } from '../analysis';
 import { NumPad } from '../../../ui/NumPad';
@@ -124,6 +125,7 @@ function Panel() {
       <button
         className="btn primary"
         data-testid="calc-check"
+        {...enLang(et('calc.check'))}
         disabled={!all || locked}
         onClick={checkNow}
       >

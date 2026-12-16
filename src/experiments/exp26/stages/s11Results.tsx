@@ -2,6 +2,7 @@ import type { StageModule } from '../../../engine/stages';
 import { useGame } from '../game';
 import { useExpT, type Exp26Key } from '../i18n';
 import { useT, type CommonKey } from '../../../i18n';
+import { enLang } from '../../../i18n/translator';
 import { useNav } from '../../../app/nav';
 import { buildAttempt } from '../record';
 import { startAttempt } from '../flow';
@@ -31,7 +32,7 @@ function Results() {
 
   return (
     <div className="results" data-testid="results">
-      <h2>{et('results.title')}</h2>
+      <h2 {...enLang(et('results.title'))}>{et('results.title')}</h2>
 
       <section className="card result-main">
         <p className="reveal" data-testid="results-material">
@@ -48,7 +49,8 @@ function Results() {
         )}
         {rec.precisionBadge ? (
           <p className="badge pop-in" data-testid="precision-badge">
-            🎯 {et('results.badge')}
+            🎯 <b {...enLang(et('results.badgeName'))}>{et('results.badgeName')}</b> —{' '}
+            {et('results.badgeWhy')}
           </p>
         ) : (
           <p className="muted">{et('results.noBadge')}</p>
@@ -107,20 +109,21 @@ function Results() {
       <InstallCard />
       <div className="results-actions">
         <button className="btn primary" data-testid="again" onClick={() => startAttempt()}>
-          ↻ {et('results.again')}
+          ↻ <span {...enLang(et('results.again'))}>{et('results.again')}</span>{' '}
+          <small>({et('results.againNote')})</small>
         </button>
         <button
           className="btn"
           data-testid="export"
           onClick={() => downloadJson(exportFileName(), exportPayload([rec]))}
         >
-          ⤓ {t('history.export')}
+          ⤓ <span {...enLang(t('history.export'))}>{t('history.export')}</span>
         </button>
         <button className="btn" onClick={() => go({ name: 'history' })}>
-          {t('nav.history')}
+          📊 <span {...enLang(t('nav.history'))}>{t('nav.history')}</span>
         </button>
         <button className="btn" onClick={() => go({ name: 'home' })}>
-          {t('nav.home')}
+          🏠 <span {...enLang(t('nav.home'))}>{t('nav.home')}</span>
         </button>
       </div>
     </div>
