@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
-import { useFrame, useThree } from '@react-three/fiber';
+import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber';
 import { Room, ClampStand } from '../../../apparatus/Room';
 import { Tripod, AsbestosScreen } from '../../../apparatus/Tripod';
 import { Burner } from '../../../apparatus/Burner';
@@ -184,6 +184,51 @@ const TUBE_BOTTOM_WORLD = CHUTE_START_WORLD.clone();
 /** lid set aside on the bench beside the calorimeter tripod (calorimeter-local coordinates) */
 const LID_REST: [number, number, number] = [0.078, -LAYOUT.calorimeterStand.y + 0.0015, 0.085];
 
+type Drag = { id: number; moved: number; pos: THREE.Vector3 };
+
+/**
+ * Drag-to-place (mouse or touch) and tap-to-place for a set-up item. While the pointer
+ * holds an item the camera does not orbit; dropped near its zone, or tapped, it is placed.
+ */
+function useSetupDrag(
+  item: SetupItem,
+  at: THREE.Vector3,
+  groupRef: React.RefObject<THREE.Group | null>,
+) {
+  const drag = useRef<Drag | null>(null);
+  const hit = useMemo(() => new THREE.Vector3(), []);
+  const settable = () => useGame.getState().stage === 'setup' && !useRun.getState().placed[item];
+  const handlers = {
+    onPointerDown: (e: ThreeEvent<PointerEvent>) => {
+      if (!settable()) return;
+      e.stopPropagation();
+      pointerClaim.active = true; // the camera must not orbit while an item is dragged
+      (e.target as unknown as Element).setPointerCapture?.(e.pointerId);
+      drag.current = { id: e.pointerId, moved: 0, pos: (groupRef.current?.position ?? at).clone() };
+    },
+    onPointerMove: (e: ThreeEvent<PointerEvent>) => {
+      const d = drag.current;
+      if (!d || d.id !== e.pointerId) return;
+      if (e.ray.intersectPlane(benchPlane, hit)) {
+        d.moved += hit.distanceTo(d.pos);
+        d.pos.copy(hit);
+      }
+    },
+    onPointerUp: (e: ThreeEvent<PointerEvent>) => {
+      const d = drag.current;
+      if (!d || d.id !== e.pointerId) return;
+      drag.current = null;
+      e.stopPropagation();
+      const tapped = d.moved < 0.02;
+      const near = Math.hypot(d.pos.x - at.x, d.pos.z - at.z) < SNAP_DISTANCE;
+      if (tapped || near) placeItem(item);
+    },
+  };
+  /** where the pointer holds the item, once it has really moved */
+  const held = () => (drag.current && drag.current.moved > 0.01 ? drag.current.pos : null);
+  return { handlers, held, settable };
+}
+
 /**
  * An apparatus group that sits at its snap zone when placed, or in the tray when not.
  * During set-up it can be tapped (tap-to-place) or dragged onto its zone.
@@ -202,13 +247,13 @@ function Placeable({
 }) {
   const ref = useRef<THREE.Group>(null);
   const first = useRef(true);
-  const drag = useRef<{ id: number; moved: number; pos: THREE.Vector3 } | null>(null);
-  const hit = useMemo(() => new THREE.Vector3(), []);
+  const { handlers, held, settable } = useSetupDrag(item, at, ref);
   useFrame((_, delta) => {
     const g = ref.current;
     if (!g) return;
-    if (drag.current && drag.current.moved > 0.01) {
-      g.position.set(drag.current.pos.x, 0.03, drag.current.pos.z);
+    const h = held();
+    if (h) {
+      g.position.set(h.x, 0.03, h.z);
       return;
     }
     const placed = useRun.getState().placed[item];
@@ -217,34 +262,10 @@ function Placeable({
     first.current = false;
     g.position.lerp(target, k);
   });
-  const settable = () => useGame.getState().stage === 'setup' && !useRun.getState().placed[item];
   return (
     <group
       ref={ref}
-      onPointerDown={(e) => {
-        if (!settable()) return;
-        e.stopPropagation();
-        pointerClaim.active = true; // the camera must not orbit while an item is dragged
-        (e.target as unknown as Element).setPointerCapture?.(e.pointerId);
-        drag.current = { id: e.pointerId, moved: 0, pos: (ref.current?.position ?? at).clone() };
-      }}
-      onPointerMove={(e) => {
-        const d = drag.current;
-        if (!d || d.id !== e.pointerId) return;
-        if (e.ray.intersectPlane(benchPlane, hit)) {
-          d.moved += hit.distanceTo(d.pos);
-          d.pos.copy(hit);
-        }
-      }}
-      onPointerUp={(e) => {
-        const d = drag.current;
-        if (!d || d.id !== e.pointerId) return;
-        drag.current = null;
-        e.stopPropagation();
-        const tapped = d.moved < 0.02;
-        const near = Math.hypot(d.pos.x - at.x, d.pos.z - at.z) < SNAP_DISTANCE;
-        if (tapped || near) placeItem(item);
-      }}
+      {...handlers}
       onClick={(e) => {
         if (e.delta > 6) return; // the end of a look-around drag, not a tap
         if (onTap && !settable()) {
@@ -273,9 +294,21 @@ function CalorimeterGroup({
 }) {
   const first = useRef(true);
   const base = useMemo(() => new THREE.Vector3(), []);
+  const { handlers, held, settable } = useSetupDrag(
+    'calorimeter',
+    LAYOUT.calorimeterStand,
+    groupRef,
+  );
   useFrame((_, delta) => {
     const g = groupRef.current;
     if (!g) return;
+    const h = held();
+    if (h) {
+      // carried just above the bench, at the height it stands on its tripod
+      base.set(h.x, LAYOUT.calorimeterStand.y + 0.03, h.z);
+      g.position.copy(base);
+      return;
+    }
     const run = useRun.getState();
     const target = !run.placed.calorimeter
       ? TRAY.calorimeter
@@ -298,11 +331,12 @@ function CalorimeterGroup({
   return (
     <group
       ref={groupRef}
-      onClick={(e) => {
-        if (e.delta > 6) return;
-        if (useGame.getState().stage !== 'setup' || useRun.getState().placed.calorimeter) return;
-        e.stopPropagation();
-        placeItem('calorimeter');
+      {...handlers}
+      onPointerOver={() => {
+        if (settable()) document.body.style.cursor = 'pointer';
+      }}
+      onPointerOut={() => {
+        document.body.style.cursor = '';
       }}
     >
       <Calorimeter view={views.calorimeter} lidRest={LID_REST} />

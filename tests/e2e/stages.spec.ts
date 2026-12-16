@@ -46,6 +46,24 @@ test('taps on empty parts of the bench place nothing', async ({ page }) => {
   await expect(page.getByTestId('stage-panel')).not.toContainText('⚠');
 });
 
+test('the calorimeter can be dragged onto its tripod with a mouse', async ({ page }) => {
+  await openExp(page, '?seed=7');
+  await page.getByTestId('place-calTripod').click();
+  await page.waitForTimeout(2500); // let the scene render and the tripod settle
+  const box = (await page.locator('.exp-canvas').boundingBox())!;
+  const at = (fx: number, fy: number) => [box.x + fx * box.width, box.y + fy * box.height] as const;
+  // From the calorimeter in the tray to the small tripod (a drag, not a tap: the camera
+  // must not orbit while the item is held).
+  const [x0, y0] = at(0.888, 0.4);
+  const [x1, y1] = at(0.53, 0.3);
+  await page.mouse.move(x0, y0);
+  await page.mouse.down();
+  for (let i = 1; i <= 15; i++)
+    await page.mouse.move(x0 + ((x1 - x0) * i) / 15, y0 + ((y1 - y0) * i) / 15);
+  await page.mouse.up();
+  await expect(page.getByTestId('place-calorimeter')).toHaveCount(0);
+});
+
 test('auto-filled run: results, saved to history, JSON export', async ({ page }) => {
   await openExp(page, '?debug=1&seed=11');
   await page.getByRole('button', { name: 'debug ▸' }).click();
