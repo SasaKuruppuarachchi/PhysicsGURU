@@ -313,3 +313,17 @@ Feedback from the first PC test:
   the level now says so, because a correct level with a disabled Next looked like a fault.
 - The calorimeter could only be tapped into place in set-up; a mouse drag on it orbited the
   camera. It now shares the drag-to-place code of the other set-up items.
+
+## D28 — 2026-12-16 — What to do after an overflow in step 5
+
+- Owner asked what a student should do after "water overflowed" in step 5. Before, nothing
+  said, and "Restart step" could not help: the step 3 level was still too high, so the same
+  transfer overflowed again.
+- Now an explanation follows the warning. Practice mode: the masses and heat balance are wrong;
+  refill from step 3, or carry on and see the error in the results; a button "Fill the water
+  again (from step 3)" (with a confirm) restores the attempt as it was on entering step 3 (the
+  real lab redo: the sample is wet, so it is heated again too). It counts as a restart; the
+  overflow is not kept as a mistake, since that run's masses are thrown away. Exam mode: the
+  overflow is recorded as a mistake; carry on.
+- For this the game store keeps the snapshot taken on entering each stage (`snapshots`), not
+  only the current one; `redoFrom(id)` in `flow.ts` restores one.

@@ -8,6 +8,7 @@ import { HoldButton } from '../../../ui/controls';
 import { ThermoLook, ThermoReadingButton } from '../ui/ReadingPad';
 import { submitReading } from '../readings';
 import { trueReading } from '../truth';
+import { confirmIfPractice, redoFrom } from '../flow';
 
 /** Real-time state of a hold on the stopper (module-level: one transfer per attempt). */
 const hold = { startReal: 0, tOpen: 0, active: false };
@@ -53,6 +54,8 @@ function Panel() {
   const watch = useRun((s) => s.stopwatchStart);
   const where = useRun((s) => s.pieces.where);
   const cutHeater = useRun((s) => s.cut.heater);
+  const practice = useGame((s) => s.mode === 'practice');
+  const spilled = useRun((s) => s.pieces.where === 'calorimeter' && s.lab.state.spilledMass > 0);
   const [holding, setHolding] = useState(false);
   const raf = useRef(0);
 
@@ -77,6 +80,24 @@ function Panel() {
   }
   return (
     <div className="stack">
+      {spilled && (
+        <div className="stack" data-testid="spilled-help">
+          <p>{et(practice ? 'transfer.spilledPractice' : 'transfer.spilledExam')}</p>
+          {practice && (
+            <button
+              className="btn primary"
+              data-testid="redo-water"
+              onClick={() =>
+                void confirmIfPractice('transfer.redoConfirm').then((yes) => {
+                  if (yes) redoFrom('m2');
+                })
+              }
+            >
+              ↺ {et('transfer.redoWater')}
+            </button>
+          )}
+        </div>
+      )}
       <ThermoLook which="calorimeter" />
       <p>{et('transfer.thetaR', { t: thetaR.value.toFixed(1) })}</p>
       {!lidOpen && where === 'heater' && (

@@ -150,6 +150,42 @@ test('step 3 (practice): no marker ring; the level turns red when too full; says
   await expect(page.getByTestId('weigh')).toHaveClass(/primary/);
 });
 
+test('an overflow in step 5 explains itself and practice can refill from step 3', async ({
+  page,
+}) => {
+  await openExp(page, '?debug=1&seed=7');
+  const panel = page.getByTestId('stage-panel');
+  const debug = async (id: string) => {
+    await page.getByRole('button', { name: 'debug ▸' }).click();
+    await page.getByTestId(id).click();
+    await page.getByRole('button', { name: 'debug ▾' }).click();
+  };
+  await debug('debug-skip-m2');
+  // overfill well past "too much", so the sample makes it run over
+  await page.getByTestId('pour').hover();
+  await page.mouse.down();
+  await expect(page.getByTestId('water-level')).toHaveAttribute('data-too-much', 'true', {
+    timeout: 30_000,
+  });
+  await page.waitForTimeout(3000);
+  await page.mouse.up();
+  await debug('debug-skip-transfer'); // weighs this water as it is, heats the sample
+  await expect(panel).toHaveAttribute('data-stage', 'transfer');
+  await expect(page.getByTestId('spilled-help')).toHaveCount(0);
+  await debug('debug-autofill'); // release the sample
+  await expect(page.getByTestId('spilled-help')).toBeVisible();
+  await expect(page.getByTestId('next-stage')).toBeEnabled(); // carrying on is still allowed
+  await page.getByTestId('redo-water').click();
+  await page.getByTestId('confirm-yes').click();
+  await expect(panel).toHaveAttribute('data-stage', 'm2');
+  await expect(page.getByTestId('water-level')).not.toHaveAttribute('data-too-much', 'true');
+  await expect(page.getByTestId('weigh-next')).toHaveCount(0); // the calorimeter is empty again
+  // a clean run from here leaves no overflow (or any other mistake) in the results
+  await debug('debug-skip-results');
+  await expect(page.getByTestId('results')).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByTestId('results-mistakes')).toHaveCount(0);
+});
+
 test('hint opens in practice mode', async ({ page }) => {
   await openExp(page);
   await page.getByTestId('hint-btn').click();

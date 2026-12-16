@@ -53,6 +53,8 @@ export interface GameState {
   feedback: Feedback | null;
   confirm: { key: string; resolve: (yes: boolean) => void } | null;
   snapshot: StageSnapshot | null;
+  /** the state on entering each stage this attempt (practice: redo from an earlier step) */
+  snapshots: Partial<Record<StageId, StageSnapshot>>;
   set: (p: Partial<GameState>) => void;
 }
 
@@ -108,6 +110,7 @@ export const useGame = create<GameState>()((set) => ({
   feedback: null,
   confirm: null,
   snapshot: null,
+  snapshots: {},
   set: (p) => set(p),
 }));
 

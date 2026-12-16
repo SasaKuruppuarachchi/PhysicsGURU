@@ -66,7 +66,13 @@ export function enterStage(id: StageId, snapshot = true): void {
     running: true,
   });
   mod.enter?.();
-  if (snapshot) useGame.setState({ snapshot: takeSnapshot() });
+  if (snapshot) {
+    const snap = takeSnapshot();
+    useGame.setState({
+      snapshot: snap,
+      snapshots: { ...useGame.getState().snapshots, [id]: snap },
+    });
+  }
 }
 
 /** Practice-mode safety net: in exam mode every confirmation is an automatic "yes". */
@@ -109,6 +115,32 @@ export function restartStage(): void {
   enterStage(g.stage, false);
 }
 
+/**
+ * Practice: go back to the start of an earlier stage (e.g. refill after an overflow), as it was
+ * when the student first entered it. Counts as a restart.
+ */
+export function redoFrom(id: StageId): void {
+  const g = useGame.getState();
+  const snap = g.snapshots[id];
+  if (!snap) return;
+  useRun.getState().lab.restore(snap.lab);
+  useRun.setState({
+    ...(structuredClone(snap.run) as object),
+    cut: { heater: false, calorimeter: false },
+  });
+  useGame.setState({
+    ...structuredClone(snap.game),
+    restarts: g.restarts + 1,
+    snapshot: snap,
+    snapshots: Object.fromEntries(
+      Object.entries(g.snapshots).filter(
+        ([k]) => STAGE_IDS.indexOf(k as StageId) <= STAGE_IDS.indexOf(id),
+      ),
+    ),
+  });
+  enterStage(id, false);
+}
+
 export function useHint(): void {
   const g = useGame.getState();
   if (g.mode !== 'practice') return;
@@ -136,6 +168,7 @@ export function startAttempt(seed?: number): void {
     viva: emptyViva(),
     record: null,
     saved: null,
+    snapshots: {},
   });
   enterStage('setup');
 }
