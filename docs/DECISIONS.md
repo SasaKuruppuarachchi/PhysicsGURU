@@ -293,3 +293,11 @@ Feedback from the first PC test:
 - Photo: the requested Facebook photo is behind a login wall and could not be downloaded, so the
   portrait from the logo stands in (public/credits/concept.webp, cropped to the inner disc).
   Replace that file with the real photo (square, 256 px) when it is available.
+
+## D26 — 2026-12-16 — Real photo for the concept credit (amends D25)
+
+- The About screen lists "Created by" first, then "Concept & Educational Content", as compact
+  cards (64 px round photo beside heading, name and link) so the whole screen fits a phone.
+- The concept credit now uses the photo supplied by the owner (source kept at
+  branding/ranjan.jpg, cropped around the face to public/credits/concept.webp, 256 px),
+  replacing the logo portrait stand-in of D25.
