@@ -229,3 +229,22 @@ Feedback from the first PC test:
 - Pouring: the beaker lip was 3.6 cm from the calorimeter axis with a 3.1 cm inner radius, so the
   stream fell outside the wall, and the lid was still on. The lip is now over the water, clear of
   the thermometer and stirrer (unit test), and the lid is set aside on the bench during step 3.
+
+## D22 — 2026-12-16 — Cross-sections with eye buttons; fading water marker
+
+- Feedback: show a cross-section of the Nicholson heater and the calorimeter when the sample is
+  ready to be released, so the student sees the transfer; a floating eye button next to each
+  part where that view helps; fade the water-level marker in and out.
+- Cross-section: one world clipping plane per apparatus (keeps the half nearer the default
+  camera's back, z ≤ axis), swept in over about a second. Each apparatus clones its own
+  materials (double-sided so the inner walls show) so other objects are never clipped. Inside
+  the heater: the open sample tube, a funnel and the jacket water, drawn only while cut.
+- Eye buttons are HTML (no text in WebGL), placed beside the part by projecting a 3D anchor
+  each frame and written straight to the DOM (no React re-render). Steps: heater in step 4
+  (heat), both in step 5 (transfer), calorimeter in step 6 (mix). Taking the lid off in step 5
+  turns both on; the buttons turn them off. Hidden while a reading is being typed.
+- The pieces now visibly leave the tube, slide down the chute and fall into the water; they
+  are shown in the heater only while it is cut. Rendering only; the sim is unchanged.
+- The water-level ghost ring fades (≈ 0.25 s) instead of popping.
+- Transfer auto-fill does nothing once the sample is already in the calorimeter (debug skip
+  after a manual transfer threw "sample already transferred").

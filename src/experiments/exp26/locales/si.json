@@ -329,6 +329,18 @@
     "text": "තත්පර 1–2 ක් ඔබාගෙන සිට අතහරින්න.",
     "_review": true
   },
+  "cut.heater": {
+    "text": "නිකල්සන් තාපකයේ හරස්කඩ",
+    "_review": true
+  },
+  "cut.calorimeter": {
+    "text": "කැලරිමීටරයේ හරස්කඩ",
+    "_review": true
+  },
+  "transfer.cutawayHelp": {
+    "text": "හරස්කඩෙහි සාම්පලයේ කැබලි නළයේ පතුලේ ඇත. කොපුව විවෘත කළ විට ඒවා කෙණිය දිගේ ලිස්සා කැලරිමීටරයේ ජලයට වැටේ.",
+    "_review": true
+  },
   "transfer.done": {
     "text": "සාම්පලය කැලරිමීටරයට වැටුණා.",
     "_review": true

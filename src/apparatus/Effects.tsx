@@ -107,18 +107,29 @@ const PIECES = 22;
 
 /**
  * Sample pieces (one InstancedMesh). Neutral grey on purpose: colour must not reveal the hidden
- * material. Falling: from the chute outlet to the calorimeter, staggered; inside: a small pile.
+ * material. In the heater they rest at the bottom of the sample tube (seen in the cross-section);
+ * on release each piece runs down the tube into the chute, along the chute and falls from the
+ * outlet into the calorimeter, staggered; inside: a small pile.
  */
 export function Pieces({
   view,
+  tube,
+  chuteStart,
   from,
   to,
   visibleInside,
+  visibleInHeater,
 }: {
   view: PiecesView;
+  /** bottom centre of the sample tube (world) */
+  tube: THREE.Vector3;
+  /** where the chute leaves the tube (world) */
+  chuteStart: THREE.Vector3;
+  /** chute outlet (world) */
   from: THREE.Vector3;
   to: () => THREE.Vector3;
   visibleInside: () => boolean;
+  visibleInHeater: () => boolean;
 }) {
   const ref = useRef<THREE.InstancedMesh>(null);
   const tmp = useMemo(() => new THREE.Object3D(), []);
@@ -131,10 +142,28 @@ export function Pieces({
       }),
     [],
   );
+  const inTube = useMemo(
+    () =>
+      Array.from({ length: PIECES }, (_, i) => {
+        const a = i * 2.39996;
+        const r = 0.004 + 0.011 * Math.sqrt((i % 8) / 8);
+        return new THREE.Vector3(
+          Math.cos(a) * r,
+          0.005 + Math.floor(i / 8) * 0.008,
+          Math.sin(a) * r,
+        );
+      }),
+    [],
+  );
+  const a = useMemo(() => new THREE.Vector3(), []);
+  const b = useMemo(() => new THREE.Vector3(), []);
   useFrame(() => {
     const m = ref.current;
     if (!m) return;
-    if (view.where === 'heater' || (view.where === 'calorimeter' && !visibleInside())) {
+    if (
+      (view.where === 'heater' && !visibleInHeater()) ||
+      (view.where === 'calorimeter' && !visibleInside())
+    ) {
       m.visible = false;
       return;
     }
@@ -144,9 +173,31 @@ export function Pieces({
       if (view.where === 'calorimeter') {
         tmp.position.copy(dest).add(pile[i]!);
       } else {
-        const p = Math.max(0, Math.min(1, view.progress * 1.6 - (i / PIECES) * 0.6));
-        tmp.position.lerpVectors(from, dest.clone().add(pile[i]!), p);
-        tmp.position.y += Math.sin(p * Math.PI) * 0.01;
+        const q =
+          view.where === 'heater'
+            ? 0
+            : Math.max(0, Math.min(1, view.progress * 1.6 - (i / PIECES) * 0.6));
+        const side = ((i % 5) - 2) * 0.0018; // spread across the chute's width
+        if (q < 0.15) {
+          // down the tube to the chute mouth
+          a.copy(tube).add(inTube[i]!);
+          b.copy(chuteStart).setZ(chuteStart.z + side);
+          tmp.position.lerpVectors(a, b, q / 0.15);
+        } else if (q < 0.7) {
+          // along the chute
+          a.copy(chuteStart).setZ(chuteStart.z + side);
+          b.copy(from).setZ(from.z + side);
+          tmp.position.lerpVectors(a, b, (q - 0.15) / 0.55);
+        } else {
+          // out of the outlet and down into the water (accelerating)
+          const f = (q - 0.7) / 0.3;
+          b.copy(dest).add(pile[i]!);
+          tmp.position.set(
+            from.x + (b.x - from.x) * f,
+            from.y + (b.y - from.y) * f * f,
+            from.z + side + (b.z - from.z - side) * f,
+          );
+        }
       }
       tmp.scale.setScalar(1);
       tmp.updateMatrix();

@@ -21,6 +21,8 @@ import {
 import { driveFrame } from '../driver';
 import { thermoTemp, READ_DISTANCE } from '../truth';
 import { useRun } from '../run';
+import { CutAnchors } from '../ui/CutButtons';
+import { CUT_PARTS } from '../ui/cutParts';
 import { CAMERA_PRESETS, insetFor, presetPose } from './cameras';
 import {
   CAL_ON_BALANCE,
@@ -77,6 +79,13 @@ function ViewBinder({ views }: { views: LabViews }) {
     // step 3: the lid is set aside while water is poured in, and goes back on for weighing
     const aside = useGame.getState().stage === 'm2' && run.calorimeterAt === 'stand' ? 1 : 0;
     views.calorimeter.lidAside += (aside - views.calorimeter.lidAside) * 0.1;
+    // step 5: cross-section of the heater and calorimeter once the sample can be released
+    // (eye buttons next to the parts, only in the steps listed in CUT_PARTS)
+    const parts = CUT_PARTS[useGame.getState().stage] ?? [];
+    const cutH = parts.includes('heater') && run.cut.heater ? 1 : 0;
+    const cutC = parts.includes('calorimeter') && run.cut.calorimeter ? 1 : 0;
+    views.heater.cutaway += (cutH - views.heater.cutaway) * 0.06;
+    views.calorimeter.cutaway += (cutC - views.calorimeter.cutaway) * 0.06;
     const stirring = s.t < run.stirUntil;
     views.calorimeter.stirOffset = stirring
       ? 0.014 * (0.5 + 0.5 * Math.sin(clock.elapsedTime * 9))
@@ -170,6 +179,8 @@ function CameraRig({ views }: { views: LabViews }) {
 /** An apparatus group that sits at its snap zone when placed, or in the tray when not. */
 const benchPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
 const SNAP_DISTANCE = 0.12;
+const CHUTE_START_WORLD = LAYOUT.heater.clone().add(HEATER.chuteStart);
+const TUBE_BOTTOM_WORLD = CHUTE_START_WORLD.clone();
 /** lid set aside on the bench beside the calorimeter tripod (calorimeter-local coordinates) */
 const LID_REST: [number, number, number] = [0.078, -LAYOUT.calorimeterStand.y + 0.0015, 0.085];
 
@@ -301,6 +312,10 @@ function CalorimeterGroup({
 
 export function Scene({ lite }: { lite: boolean }) {
   const views = useMemo(() => createViews(), []);
+  const gl = useThree((s) => s.gl);
+  useEffect(() => {
+    gl.localClippingEnabled = true; // cross-section of the heater and calorimeter (step 5)
+  }, [gl]);
   const calGroup = useRef<THREE.Group>(null);
   const vent = useMemo(() => LAYOUT.heater.clone().add(HEATER.vent), []);
   const calBottom = useMemo(() => new THREE.Vector3(), []);
@@ -378,11 +393,15 @@ export function Scene({ lite }: { lite: boolean }) {
       {!lite && <Splash view={views.splash} origin={splashOrigin} />}
       <Pieces
         view={views.pieces}
+        tube={TUBE_BOTTOM_WORLD}
+        chuteStart={CHUTE_START_WORLD}
         from={CHUTE_OUTLET_WORLD}
         to={pieceDest}
-        visibleInside={() => views.calorimeter.lidOpen > 0.5}
+        visibleInside={() => views.calorimeter.lidOpen > 0.5 || views.calorimeter.cutaway > 0.3}
+        visibleInHeater={() => views.heater.cutaway > 0.3}
       />
 
+      <CutAnchors />
       <SimDriver />
       <ViewBinder views={views} />
       <CameraRig views={views} />

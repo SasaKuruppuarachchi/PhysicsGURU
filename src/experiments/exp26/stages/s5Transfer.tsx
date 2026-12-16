@@ -52,6 +52,7 @@ function Panel() {
   const lidOpen = useRun((s) => s.lidOpen);
   const watch = useRun((s) => s.stopwatchStart);
   const where = useRun((s) => s.pieces.where);
+  const cutHeater = useRun((s) => s.cut.heater);
   const [holding, setHolding] = useState(false);
   const raf = useRef(0);
 
@@ -82,10 +83,16 @@ function Panel() {
         <button
           className="btn"
           data-testid="lid-off"
-          onClick={() => useRun.setState({ lidOpen: true })}
+          // ready to release: show both cross-sections (the eye buttons turn them off)
+          onClick={() =>
+            useRun.setState({ lidOpen: true, cut: { heater: true, calorimeter: true } })
+          }
         >
           {et('transfer.lidOff')}
         </button>
+      )}
+      {lidOpen && where === 'heater' && cutHeater && (
+        <p className="hint">{et('transfer.cutawayHelp')}</p>
       )}
       {lidOpen && where !== 'calorimeter' && (
         <>
@@ -161,6 +168,7 @@ export const transferStage: StageModule = {
   },
   autoFill: () => {
     const run = useRun.getState();
+    if (run.pieces.where === 'calorimeter') return; // already transferred by hand
     submitReading(
       { kind: 'thermo', which: 'calorimeter', purpose: 'thetaR' },
       trueReading(run.lab, 'calorimeter'),

@@ -144,3 +144,20 @@ test('bottom sheet expands from its handle; the number pad fits without scrollin
   }
   expect(await panel.evaluate((el) => el.scrollTop)).toBe(0);
 });
+
+test('eye buttons show a cross-section only in the steps where it helps', async ({ page }) => {
+  await openExp(page, '?debug=1&seed=7');
+  await expect(page.getByTestId('cut-heater')).toHaveCount(0);
+  await page.getByRole('button', { name: 'debug ▸' }).click();
+  await page.getByTestId('debug-skip-heat').click();
+  await page.getByRole('button', { name: 'debug ▾' }).click();
+  await expect(page.getByTestId('stage-panel')).toHaveAttribute('data-stage', 'heat');
+  const eye = page.getByTestId('cut-heater');
+  await expect(eye).toBeVisible();
+  await expect(page.getByTestId('cut-calorimeter')).toHaveCount(0);
+  await expect(eye).toHaveAttribute('aria-pressed', 'false');
+  await eye.click();
+  await expect(eye).toHaveAttribute('aria-pressed', 'true');
+  await eye.click();
+  await expect(eye).toHaveAttribute('aria-pressed', 'false');
+});

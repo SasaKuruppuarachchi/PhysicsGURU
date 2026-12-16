@@ -19,6 +19,8 @@ export interface HeaterView {
   stopperOpen: number;
   /** 0 … 1 steam wisps from the vent */
   steam: number;
+  /** 0 whole … 1 front half cut away (cross-section of the sample tube and chute) */
+  cutaway: number;
   highlight: boolean;
 }
 
@@ -40,6 +42,8 @@ export interface CalorimeterView {
   piecesInside: boolean;
   /** ghost line: target water level, m, or null */
   ghostLevel: number | null;
+  /** 0 whole … 1 front half cut away */
+  cutaway: number;
   highlight: boolean;
 }
 
@@ -99,12 +103,13 @@ export function createViews(): LabViews {
   return {
     steamThermo: { temp: 29, highlight: false },
     calThermo: { temp: 29, highlight: false },
-    heater: { stopperOpen: 0, steam: 0, highlight: false },
+    heater: { stopperOpen: 0, steam: 0, cutaway: 0, highlight: false },
     burner: { lit: false, highlight: false },
     calorimeter: {
       waterLevel: 0,
       lidOpen: 0,
       lidAside: 0,
+      cutaway: 0,
       stirOffset: 0,
       piecesInside: false,
       ghostLevel: null,

@@ -9,6 +9,7 @@ import { FOV } from './scene/cameras';
 import { useRun } from './run';
 import { useExpT } from './i18n';
 import { ReadingOverlay } from './ReadingOverlay';
+import { CutButtons } from './ui/CutButtons';
 import { StagePanel } from './ui/StagePanel';
 import { startAttempt } from './flow';
 import { askConfirm, useGame } from './game';
@@ -133,6 +134,7 @@ export default function Exp26() {
       ) : (
         <>
           <ReadingOverlay />
+          <CutButtons />
           {mod.Overlay && (
             <div className="stage-overlay">
               <mod.Overlay />

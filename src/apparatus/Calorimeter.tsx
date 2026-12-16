@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { useFrame } from '@react-three/fiber';
 import type { CalorimeterView } from './views';
 import { COLORS, ghostLine, lambert, water } from './palette';
+import { applyCut, createCut } from './cutaway';
 import { Highlight } from './Highlight';
 import { PARAMS } from '../sim/params';
 
@@ -26,10 +27,13 @@ const waterGeom = new THREE.CylinderGeometry(1, 1, 1, 28).translate(0, 0.5, 0);
 export function Calorimeter({
   view,
   lidRest = [0.075, -0.1, 0.085],
+  axisZ = 0,
 }: {
   view: CalorimeterView;
   /** where the lid lies when set aside (local coordinates, on the bench) */
   lidRest?: [number, number, number];
+  /** world z of the calorimeter axis (for the cross-section plane) */
+  axisZ?: number;
 }) {
   const waterRef = useRef<THREE.Mesh>(null);
   const lid = useRef<THREE.Group>(null);
@@ -45,8 +49,20 @@ export function Calorimeter({
       }),
     [],
   );
+  // own materials: the cross-section clips only the calorimeter; the marker fades in and out
+  const cut = useMemo(() => createCut(axisZ), [axisZ]);
+  const mats = useMemo(() => {
+    const w = water().clone();
+    w.side = THREE.DoubleSide;
+    const rim = lambert(COLORS.copperDark).clone();
+    const ghostMat = ghostLine().clone();
+    const lidMat = lambert(COLORS.black).clone();
+    return { water: w, rim, lid: lidMat, ghost: ghostMat, ghostOpacity: ghostMat.opacity };
+  }, []);
+  const ghostFade = useRef({ a: 0, level: 0 });
 
-  useFrame(() => {
+  useFrame((_, delta) => {
+    applyCut(cut, view.cutaway, [bodyMat, mats.water, mats.rim, mats.lid]);
     const w = waterRef.current;
     if (w) {
       const h = Math.max(0, Math.min(CAL.innerHeight + 0.004, view.waterLevel));
@@ -71,8 +87,14 @@ export function Calorimeter({
     if (s) s.position.y = view.stirOffset;
     const g = ghost.current;
     if (g) {
-      g.visible = view.ghostLevel !== null;
-      if (view.ghostLevel !== null) g.position.y = CAL.bottom + view.ghostLevel;
+      const f = ghostFade.current;
+      if (view.ghostLevel !== null) f.level = view.ghostLevel;
+      const target = view.ghostLevel !== null ? 1 : 0;
+      f.a += (target - f.a) * (1 - Math.exp(-delta * 4)); // ≈ 0.5 s fade
+      if (Math.abs(target - f.a) < 0.01) f.a = target;
+      g.visible = f.a > 0.01;
+      g.position.y = CAL.bottom + f.level;
+      mats.ghost.opacity = mats.ghostOpacity * f.a;
     }
   });
 
@@ -85,11 +107,7 @@ export function Calorimeter({
         <mesh position={[0, CAL.bottom / 2, 0]} material={bodyMat}>
           <cylinderGeometry args={[r, r, CAL.bottom, 28]} />
         </mesh>
-        <mesh
-          position={[0, CAL_HEIGHT, 0]}
-          rotation={[Math.PI / 2, 0, 0]}
-          material={lambert(COLORS.copperDark)}
-        >
+        <mesh position={[0, CAL_HEIGHT, 0]} rotation={[Math.PI / 2, 0, 0]} material={mats.rim}>
           <torusGeometry args={[r, 0.0018, 6, 28]} />
         </mesh>
       </group>
@@ -97,13 +115,13 @@ export function Calorimeter({
         name="calorimeter_water"
         ref={waterRef}
         geometry={waterGeom}
-        material={water()}
+        material={mats.water}
         position={[0, CAL.bottom, 0]}
         renderOrder={1}
       />
       <mesh
         ref={ghost}
-        material={ghostLine()}
+        material={mats.ghost}
         rotation={[Math.PI / 2, 0, 0]}
         renderOrder={6}
         visible={false}
@@ -126,10 +144,10 @@ export function Calorimeter({
         </mesh>
       </group>
       <group name="calorimeter_lid" ref={lid} position={[0, CAL_HEIGHT + 0.0015, 0]}>
-        <mesh material={lambert(COLORS.black)} castShadow>
+        <mesh material={mats.lid} castShadow>
           <cylinderGeometry args={[r + 0.003, r + 0.003, 0.003, 28]} />
         </mesh>
-        <mesh position={[0.0, 0.004, -0.012]} material={lambert(COLORS.black)}>
+        <mesh position={[0.0, 0.004, -0.012]} material={mats.lid}>
           <boxGeometry args={[0.012, 0.005, 0.006]} />
         </mesh>
       </group>

@@ -2,7 +2,8 @@ import { useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { useFrame } from '@react-three/fiber';
 import type { HeaterView } from './views';
-import { COLORS, lambert, vertexColored } from './palette';
+import { COLORS, lambert, vertexColored, water } from './palette';
+import { applyCut, createCut } from './cutaway';
 import { mergeColored } from './geometry';
 import { Highlight } from './Highlight';
 
@@ -17,6 +18,10 @@ export const HEATER = {
   corkY: 0.228,
   /** bulb of the steam thermometer sits among the pieces (local y) */
   thermoBulbY: 0.115,
+  /** sample tube inside the steam jacket (seen in the cross-section) */
+  tubeRadius: 0.02,
+  /** jacket water depth (local y of its surface) */
+  waterTop: 0.062,
   vent: new THREE.Vector3(0.032, 0.25, 0),
 };
 
@@ -30,8 +35,19 @@ export function chuteOutlet(): THREE.Vector3 {
  * Nicholson (steam) heater with a sample tube that ends in a chute closed by a stopper.
  * Origin = centre of the base. Parts: heater_body, heater_chute, heater_stopper, heater_vent.
  */
-export function Heater({ view }: { view: HeaterView }) {
+export function Heater({ view, axisZ = 0 }: { view: HeaterView; axisZ?: number }) {
   const stopper = useRef<THREE.Group>(null);
+  const inside = useRef<THREE.Group>(null);
+  // own materials, so the cross-section clips only this heater
+  const cut = useMemo(() => createCut(axisZ), [axisZ]);
+  const mats = useMemo(() => {
+    const body = vertexColored().clone();
+    body.side = THREE.DoubleSide;
+    const tube = new THREE.MeshLambertMaterial({ color: COLORS.steel, side: THREE.DoubleSide });
+    const jacketWater = water().clone();
+    jacketWater.side = THREE.DoubleSide;
+    return { body, tube, jacketWater };
+  }, []);
   const body = useMemo(
     () =>
       mergeColored([
@@ -110,6 +126,8 @@ export function Heater({ view }: { view: HeaterView }) {
   );
 
   useFrame(() => {
+    applyCut(cut, view.cutaway, [mats.body, chuteMat, mats.tube, mats.jacketWater]);
+    if (inside.current) inside.current.visible = view.cutaway > 0.01;
     const s = stopper.current;
     if (!s) return;
     const o = view.stopperOpen;
@@ -122,13 +140,30 @@ export function Heater({ view }: { view: HeaterView }) {
 
   return (
     <group>
-      <mesh
-        name="heater_body"
-        geometry={body}
-        material={vertexColored()}
-        castShadow
-        receiveShadow
-      />
+      <mesh name="heater_body" geometry={body} material={mats.body} castShadow receiveShadow />
+      {/* inside, only drawn in the cross-section: sample tube and the boiling water of the jacket */}
+      <group name="heater_inside" ref={inside} visible={false}>
+        <mesh material={mats.tube} position={[0, (HEATER.chuteStart.y + HEATER.corkY) / 2, 0]}>
+          <cylinderGeometry
+            args={[
+              HEATER.tubeRadius,
+              HEATER.tubeRadius,
+              HEATER.corkY - HEATER.chuteStart.y,
+              20,
+              1,
+              true,
+            ]}
+          />
+        </mesh>
+        <mesh material={mats.tube} position={[0, HEATER.chuteStart.y - 0.004, 0]}>
+          <cylinderGeometry args={[HEATER.tubeRadius, 0.012, 0.008, 20, 1, true]} />
+        </mesh>
+        <mesh material={mats.jacketWater} position={[0, (0.008 + HEATER.waterTop) / 2, 0]}>
+          <cylinderGeometry
+            args={[HEATER.radius * 0.96, HEATER.radius * 0.96, HEATER.waterTop - 0.008, 24]}
+          />
+        </mesh>
+      </group>
       <mesh
         name="heater_chute"
         geometry={chute}
