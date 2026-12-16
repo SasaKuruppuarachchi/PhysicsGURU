@@ -289,5 +289,16 @@
   "look.close": "Back to the bench",
   "look.approx": "≈ {{t}} °C (read the exact value on the scale)",
   "view.reset": "Back to the step view",
-  "view.hint": "Drag to look around · scroll or pinch to zoom · double-click to reset"
+  "view.hint": "Drag to look around · scroll or pinch to zoom · double-click to reset",
+  "wait.setup": "Place all the apparatus first (the asbestos screen can be left out, but it is marked).",
+  "wait.weigh": "Balance the beams, then enter the mass {{m}}.",
+  "wait.pour": "Pour water into the calorimeter.",
+  "wait.heat": "Read the sample thermometer at least twice (until two readings agree).",
+  "wait.thetaR": "Read the water temperature θR first.",
+  "wait.transfer": "Take the lid off and release the sample into the calorimeter.",
+  "wait.stopwatch": "Start the stopwatch.",
+  "wait.mix": "Record at least {{need}} readings ({{n}} so far).",
+  "wait.graph": "Finish the graph: θ₁, the cooling line, then θm.",
+  "wait.calc": "Fill in the steps and press “{{check}}”.",
+  "wait.viva": "Answer all {{total}} questions."
 }

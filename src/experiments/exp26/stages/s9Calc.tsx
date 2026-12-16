@@ -193,7 +193,11 @@ export const calcStage: StageModule = {
     if (g.calc.errorFormula !== CONFIG.errorFormula)
       useGame.setState({ calc: { ...g.calc, errorFormula: CONFIG.errorFormula } });
   },
-  useCanAdvance: () => useGame((s) => s.calc.checks > 0),
+  useWaitingFor: () => {
+    const et = useExpT();
+    const checked = useGame((s) => s.calc.checks > 0);
+    return checked ? null : { key: 'wait.calc', vars: { check: et('calc.check') } };
+  },
   autoFill: () => {
     const exp = expected();
     if (!exp) return;

@@ -141,7 +141,7 @@ export const resultsStage: StageModule = {
     useGame.setState({ record: rec, saved: null });
     void saveAttempt(rec).then((ok) => useGame.setState({ saved: ok }));
   },
-  useCanAdvance: () => false,
+  useWaitingFor: () => null, // full screen: no Next
   Panel: Results,
   fullScreen: true,
 };

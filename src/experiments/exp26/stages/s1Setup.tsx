@@ -64,7 +64,7 @@ export const setupStage: StageModule = {
   titleKey: 'stage.setup.title',
   instrKey: 'stage.setup.instr',
   hintKey: 'stage.setup.hint',
-  useCanAdvance: () => useRun((s) => REQUIRED.every((i) => s.placed[i])),
+  useWaitingFor: () => useRun((s) => (REQUIRED.every((i) => s.placed[i]) ? null : 'wait.setup')),
   beforeNext: async (confirm) => {
     const run = useRun.getState();
     if (!run.placed.screen) {

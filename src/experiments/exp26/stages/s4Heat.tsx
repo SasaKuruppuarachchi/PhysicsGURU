@@ -73,7 +73,7 @@ export const heatStage: StageModule = {
   instrKey: 'stage.heat.instr',
   hintKey: 'stage.heat.hint',
   enter: () => useRun.setState({ calorimeterAt: 'stand', nextMark: nextHeatingMark }),
-  useCanAdvance: () => useGame((s) => s.readings.heating.length >= 2),
+  useWaitingFor: () => useGame((s) => (s.readings.heating.length >= 2 ? null : 'wait.heat')),
   beforeNext: async (confirm) => {
     const h = useGame.getState().readings.heating;
     const steady = h.length >= 2 && h[h.length - 1]!.value === h[h.length - 2]!.value;

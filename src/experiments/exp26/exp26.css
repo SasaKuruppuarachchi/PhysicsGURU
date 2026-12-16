@@ -469,7 +469,19 @@ body:has(.exp) .toast {
   top: calc(64px + env(safe-area-inset-top));
 }
 .stage-foot {
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
+}
+/* buttons stay on one row; the waiting line (when Next is disabled) sits above them */
+.stage-foot > .btn {
+  flex: 0 0 auto;
+}
+.next-why {
+  order: -1;
+  flex: 1 0 100%;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--ink-soft);
 }
 .stage-foot .btn.small {
   padding: 6px 10px;

@@ -167,10 +167,13 @@ export const transferStage: StageModule = {
   instrKey: 'stage.transfer.instr',
   hintKey: 'stage.transfer.hint',
   enter: () => useRun.setState({ speed: 1, calorimeterAt: 'stand' }),
-  useCanAdvance: () => {
-    const done = useRun((s) => s.pieces.where === 'calorimeter' && s.stopwatchStart !== null);
+  useWaitingFor: () => {
+    const inCal = useRun((s) => s.pieces.where === 'calorimeter');
+    const watch = useRun((s) => s.stopwatchStart !== null);
     const read = useGame((s) => s.readings.thetaR !== null);
-    return done && read;
+    if (!read) return 'wait.thetaR';
+    if (!inCal) return 'wait.transfer';
+    return watch ? null : 'wait.stopwatch';
   },
   beforeNext: async () => {
     const off = useGame.getState().procedure.stopwatchOffset;

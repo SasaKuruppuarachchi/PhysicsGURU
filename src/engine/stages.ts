@@ -5,6 +5,9 @@
  */
 import type { ComponentType } from 'react';
 
+/** an i18n key (experiment bundle), with optional interpolation values; null = nothing */
+export type Waiting = null | string | { key: string; vars?: Record<string, string | number> };
+
 export interface StageModule<Id extends string = string> {
   id: Id;
   /** camera preset to move to on entry */
@@ -17,8 +20,13 @@ export interface StageModule<Id extends string = string> {
   enter?: () => void;
   /** ?debug=1 and tests: perform the ideal actions for this stage, synchronously */
   autoFill?: () => void;
-  /** true when the student may press "Next" */
-  useCanAdvance: () => boolean;
+  /**
+   * Hook: what the stage still waits for before "Next" can be pressed, as an i18n key (with
+   * optional vars) shown beside the disabled button, or null when Next may be pressed. A stage
+   * can therefore never block Next without telling the student why (owner review, step 3).
+   * Full-screen stages have no Next and return null.
+   */
+  useWaitingFor: () => Waiting;
   /** extra checks before leaving (may ask for confirmation in practice mode); return false to stay */
   beforeNext?: (confirm: (key: string) => Promise<boolean>) => Promise<boolean>;
   Panel: ComponentType;

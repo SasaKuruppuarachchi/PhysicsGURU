@@ -122,8 +122,11 @@ export const vivaStage: StageModule = {
     if (g.viva.ids.length === 0)
       useGame.setState({ viva: { ...g.viva, ids: vivaIds(useRun.getState().seed) } });
   },
-  useCanAdvance: () =>
-    useGame((s) => s.viva.ids.length > 0 && s.viva.answers.length >= s.viva.ids.length),
+  useWaitingFor: () => {
+    const total = useGame((s) => s.viva.ids.length);
+    const answered = useGame((s) => s.viva.answers.length);
+    return total > 0 && answered >= total ? null : { key: 'wait.viva', vars: { total } };
+  },
   autoFill: () => {
     const g = useGame.getState();
     const answers = g.viva.ids.map((id) => question(id).correct);

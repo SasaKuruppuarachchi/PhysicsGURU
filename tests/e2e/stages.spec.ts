@@ -132,7 +132,8 @@ test('step 3 (practice): no marker ring; the level turns red when too full; says
   await page.getByRole('button', { name: 'debug ▾' }).click();
   const level = page.getByTestId('water-level');
   await expect(level).toBeVisible();
-  await expect(page.getByTestId('weigh-next')).toHaveCount(0);
+  const why = page.getByTestId('next-why');
+  await expect(why).toContainText('කැලරිමීටරයට ජලය දමන්න'); // pour first
   // pour until it would overfill once the sample is in
   const pour = page.getByTestId('pour');
   await pour.hover();
@@ -141,7 +142,7 @@ test('step 3 (practice): no marker ring; the level turns red when too full; says
   await page.mouse.up();
   await expect(level).toHaveClass(/too-much/);
   await expect(level).toContainText('⚠');
-  await expect(page.getByTestId('weigh-next')).toBeVisible();
+  await expect(why).toContainText('m₂'); // then weigh: Next waits for m₂
   // take a little out at a time until the level is right
   const back = page.getByRole('button', { name: 'ජලය ටිකක් ඉවත් කරන්න' });
   for (let i = 0; i < 40 && !(await level.textContent())!.includes('✓'); i++) await back.click();
@@ -179,7 +180,8 @@ test('an overflow in step 5 explains itself and practice can refill from step 3'
   await page.getByTestId('confirm-yes').click();
   await expect(panel).toHaveAttribute('data-stage', 'm2');
   await expect(page.getByTestId('water-level')).not.toHaveAttribute('data-too-much', 'true');
-  await expect(page.getByTestId('weigh-next')).toHaveCount(0); // the calorimeter is empty again
+  // the calorimeter is empty again
+  await expect(page.getByTestId('next-why')).toContainText('කැලරිමීටරයට ජලය දමන්න');
   // a clean run from here leaves no overflow (or any other mistake) in the results
   await debug('debug-skip-results');
   await expect(page.getByTestId('results')).toBeVisible({ timeout: 30_000 });

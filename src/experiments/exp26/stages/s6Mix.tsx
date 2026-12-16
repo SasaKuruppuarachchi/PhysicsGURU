@@ -11,6 +11,9 @@ import { advanceToMark } from '../driver';
 import { submitReading } from '../readings';
 import { trueReading } from '../truth';
 
+/** readings needed before Next (enough for the cooling line after the maximum) */
+const MIN_TABLE = 8;
+
 function nextTableMark(): number | null {
   const sw = useRun.getState().stopwatchStart;
   if (sw === null) return null;
@@ -98,7 +101,10 @@ export const mixStage: StageModule = {
   instrKey: 'stage.mix.instr',
   hintKey: 'stage.mix.hint',
   enter: () => useRun.setState({ nextMark: nextTableMark, calorimeterAt: 'stand' }),
-  useCanAdvance: () => useGame((s) => s.readings.table.length >= 8),
+  useWaitingFor: () => {
+    const n = useGame((s) => s.readings.table.length);
+    return n >= MIN_TABLE ? null : { key: 'wait.mix', vars: { need: MIN_TABLE, n } };
+  },
   beforeNext: async (confirm) => {
     if (coolingSeconds() < CONFIG.minCoolingMinutes * 60) {
       if (!(await confirm('mix.confirmShort'))) return false;

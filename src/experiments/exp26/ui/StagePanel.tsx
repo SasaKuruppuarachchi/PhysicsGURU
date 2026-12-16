@@ -6,6 +6,7 @@ import { nextStage, restartStage, useHint } from '../flow';
 import { useExpT, type Exp26Key } from '../i18n';
 import { enLang } from '../../../i18n/translator';
 import { ReadingPad } from './ReadingPad';
+import type { Waiting } from '../../../engine/stages';
 
 /** Bottom sheet (portrait) / side panel (landscape) for the current stage. */
 export function StagePanel() {
@@ -147,7 +148,7 @@ export function StagePanel() {
                 {et('panel.examNoHints')}
               </span>
             )}
-            <NextButton key={stage} useCanAdvance={mod.useCanAdvance} label={et('panel.next')} />
+            <NextButton key={stage} useWaitingFor={mod.useWaitingFor} label={et('panel.next')} />
           </footer>
         </>
       )}
@@ -203,17 +204,37 @@ function SheetHandle({
   );
 }
 
-function NextButton({ useCanAdvance, label }: { useCanAdvance: () => boolean; label: string }) {
-  const canAdvance = useCanAdvance();
+/**
+ * Next, and while it is disabled, what the stage still waits for (one line above the footer
+ * buttons): a disabled Next never appears without a reason.
+ */
+function NextButton({ useWaitingFor, label }: { useWaitingFor: () => Waiting; label: string }) {
+  const et = useExpT();
+  const waiting = useWaitingFor();
+  const why =
+    waiting === null
+      ? null
+      : typeof waiting === 'string'
+        ? et(waiting as Exp26Key)
+        : et(waiting.key as Exp26Key, waiting.vars);
   return (
-    <button
-      className="btn primary"
-      data-testid="next-stage"
-      {...enLang(label)}
-      disabled={!canAdvance}
-      onClick={() => void nextStage()}
-    >
-      {label}
-    </button>
+    <>
+      {why && (
+        <p className="next-why" data-testid="next-why" id="next-why" role="status">
+          <span aria-hidden="true">⏳ </span>
+          {why}
+        </p>
+      )}
+      <button
+        className="btn primary"
+        data-testid="next-stage"
+        {...enLang(label)}
+        disabled={why !== null}
+        aria-describedby={why ? 'next-why' : undefined}
+        onClick={() => void nextStage()}
+      >
+        {label}
+      </button>
+    </>
   );
 }

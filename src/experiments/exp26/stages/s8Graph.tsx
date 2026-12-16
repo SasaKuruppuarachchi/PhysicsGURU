@@ -201,7 +201,10 @@ export const graphStage: StageModule = {
   titleKey: 'stage.graph.title',
   instrKey: 'stage.graph.instr',
   hintKey: 'stage.graph.hint',
-  useCanAdvance: () => useGame((s) => s.graph.thetaM !== null && s.graph.coolingPoints.length >= 2),
+  useWaitingFor: () =>
+    useGame((s) =>
+      s.graph.thetaM !== null && s.graph.coolingPoints.length >= 2 ? null : 'wait.graph',
+    ),
   autoFill: () => {
     const table = useGame.getState().readings.table;
     const max = tableMax(table);

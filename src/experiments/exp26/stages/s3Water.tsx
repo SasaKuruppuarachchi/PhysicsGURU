@@ -4,7 +4,7 @@ import { useGame } from '../game';
 import { CONFIG } from '../content';
 import { useExpT } from '../i18n';
 import { HoldButton } from '../../../ui/controls';
-import { WeighPanel, autoWeigh } from './weigh';
+import { WeighPanel, autoWeigh, waitWeigh } from './weigh';
 
 const IDEAL_GAP = 0.0125;
 /** the lab sheet's limits for the level once the sample is in: 1 cm – 1.5 cm below the rim */
@@ -51,11 +51,6 @@ function Panel() {
         {tooMuch && <strong> · ⚠ {et('pour.tooMuch')}</strong>}
         {levelOk && <strong> · ✓ {et('pour.levelOk')}</strong>}
       </p>
-      {hasWater && (
-        <p className="muted" data-testid="weigh-next">
-          {et('pour.weighNext', { next: et('panel.next').replace(/\s*→$/, '') })}
-        </p>
-      )}
       <div className="row">
         <HoldButton
           className={'primary' + (pouring ? ' active' : '')}
@@ -100,7 +95,12 @@ export const waterStage: StageModule = {
   instrKey: 'stage.m2.instr',
   hintKey: 'stage.m2.hint',
   enter: () => useRun.setState({ calorimeterAt: 'stand' }),
-  useCanAdvance: () => useGame((s) => s.readings.m2 !== null),
+  useWaitingFor: () => {
+    const weighed = useGame((s) => s.readings.m2 !== null);
+    useRun((s) => s.hudTick); // the water mass is read from the lab
+    if (weighed) return null;
+    return useRun.getState().lab.state.waterMass > 0 ? waitWeigh('m2') : 'wait.pour';
+  },
   beforeNext: async () => {
     useRun.setState({ calorimeterAt: 'stand', pouring: false });
     return true;

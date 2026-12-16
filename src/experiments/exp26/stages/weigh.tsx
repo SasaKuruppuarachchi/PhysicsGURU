@@ -16,6 +16,11 @@ export function WeighPanel({ which }: { which: 'm1' | 'm2' | 'm3' }) {
   );
 }
 
+/** "balance the beams and enter m₁" (m₁, m₂ or m₃) */
+export function waitWeigh(which: 'm1' | 'm2' | 'm3') {
+  return { key: 'wait.weigh', vars: { m: { m1: 'm₁', m2: 'm₂', m3: 'm₃' }[which] } };
+}
+
 export function autoWeigh(which: 'm1' | 'm2' | 'm3'): void {
   useRun.setState({ calorimeterAt: 'balance' });
   const truth = massOnPan(which);
@@ -31,7 +36,11 @@ export function weighStage(which: 'm1' | 'm3'): StageModule {
     instrKey: `stage.${which}.instr`,
     hintKey: `stage.${which}.hint`,
     enter: () => useRun.setState({ calorimeterAt: 'balance', lidOpen: false }),
-    useCanAdvance: () => useGame((s) => s.readings[which] !== null),
+    useWaitingFor: () => {
+      // select a primitive: a selector returning a new object re-renders forever
+      const weighed = useGame((s) => s.readings[which] !== null);
+      return weighed ? null : waitWeigh(which);
+    },
     beforeNext: async () => {
       useRun.setState({ calorimeterAt: 'stand' });
       return true;
