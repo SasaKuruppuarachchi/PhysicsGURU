@@ -382,3 +382,49 @@ p {
 .stars .star {
   color: #c98a00;
 }
+
+/* About: (i) on the home header, creator credit with a round photo */
+.about-btn {
+  margin-left: auto;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+.xp-chip ~ .about-btn {
+  margin-left: 0;
+}
+.about-app {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.about-app h2 {
+  margin: 0;
+  color: var(--primary);
+}
+.about-creator .creator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  color: var(--ink);
+  text-decoration: none;
+  border-radius: 12px;
+}
+.about-creator .creator img {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--primary);
+}
+.creator-name {
+  font-weight: 700;
+  font-size: 1.1rem;
+}

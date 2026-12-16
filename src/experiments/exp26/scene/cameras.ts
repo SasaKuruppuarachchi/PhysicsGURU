@@ -18,7 +18,7 @@ export const CAMERA_PRESETS = {
   heater: { target: [-0.17, 0.35, 0], dir: [0.2, 0.22, 1], fit: { w: 0.58, h: 0.76 } },
   transfer: { target: [-0.1, 0.17, 0], dir: [0, 0.35, 1], fit: { w: 0.55, h: 0.36 } },
   calorimeter: { target: [0.02, 0.15, 0], dir: [0.1, 0.5, 1], fit: { w: 0.32, h: 0.3 } },
-  stopwatch: { target: [0.16, 0.04, 0.2], dir: [0, 0.35, 1], fit: { w: 0.14, h: 0.12 } },
+  stopwatch: { target: [0.23, 0.04, 0.2], dir: [0, 0.35, 1], fit: { w: 0.14, h: 0.12 } },
 } satisfies Record<string, CameraPreset>;
 
 export type CameraPresetId = keyof typeof CAMERA_PRESETS;

@@ -265,3 +265,21 @@ Feedback from the first PC test:
   now `app.subject` + `app.labs`, so the English words are a separate label (lang="en") and no
   sien string mixes scripts. Pure Sinhala keeps "අතථ්‍ය විද්‍යාගාරය"; en reads "A/L Physics Virtual Labs".
 - The debug panel also shows the steam thermometer's true reading (`steam=`), for demos.
+
+## D24 — 2026-12-16 — Stopwatch beside the beaker with a 2D face; stirrer turned; About screen
+
+- Feedback: the beaker and the stopwatch overlapped; show the stopwatch running at the side
+  after the release; the stirrer went through the heater's chute outlet; add an (i) About with
+  creator credits and a portfolio link.
+- Stopwatch moved right of the beaker (centres 11 cm apart, both 3.2 cm in radius). While it
+  runs (until the graph step) a small 2D face (SVG, 60 s per turn, as on the bench stopwatch)
+  with mm:ss.s digits sits at the top right of the 3D view; it replaces the header chip.
+- Stirrer: the user suggested turning the calorimeter about 15°, but the outlet axis was 0.8 mm
+  from the rod and the chute radius is 12 mm, so 15° moves the rod only 4.4 mm. The rod is turned
+  65° towards the back (only the stirrer: the body is round and the lid has no holes; the
+  thermometer stays in its clamp). Unit test: rod-to-chute-axis distance > chute + rod radius
+  - 3 mm (now 4.5 mm).
+- About screen from an (i) button on the home header: app name and tagline, "Created by" with the
+  creator's portfolio photo (256 px webp, round crop in CSS, bundled: no runtime network call)
+  linking to the portfolio (opens in a new tab only when tapped), a no-tracking line and the
+  main libraries. The creator's name stays in Latin letters until a Sinhala spelling is given.

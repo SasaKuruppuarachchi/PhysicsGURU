@@ -4,6 +4,7 @@ import { create } from 'zustand';
 export type Screen =
   | { name: 'home' }
   | { name: 'settings' }
+  | { name: 'about' }
   | { name: 'history' }
   | { name: 'experiment'; id: 'exp26' };
 

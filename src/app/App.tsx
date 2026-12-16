@@ -3,6 +3,7 @@ import { useNav } from './nav';
 import { useSettings } from './settings';
 import { Home } from './Home';
 import { Settings } from './Settings';
+import { About } from './About';
 import { History } from './History';
 import { UpdateToast } from './UpdateToast';
 import { useT } from '../i18n';
@@ -25,6 +26,7 @@ export function App() {
     <>
       {screen.name === 'home' && <Home />}
       {screen.name === 'settings' && <Settings />}
+      {screen.name === 'about' && <About />}
       {screen.name === 'history' && <History />}
       {screen.name === 'experiment' && (
         <Suspense fallback={<div className="loading">{t('home.loading')}</div>}>

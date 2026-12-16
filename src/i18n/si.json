@@ -36,6 +36,21 @@
     "text": "තවත් පරීක්ෂණ ඉක්මනින්",
     "_review": true
   },
+  "nav.about": { "text": "යෙදුම ගැන", "_review": true },
+  "about.createdBy": { "text": "නිර්මාණය කළේ", "_review": true },
+  "about.creatorName": {
+    "text": "Sasanka Kuruppu Arachchige",
+    "note": "Proper name, kept in Latin letters until the creator gives the Sinhala spelling."
+  },
+  "about.portfolio": { "text": "නිර්මාණකරුගේ වෙබ් අඩවිය ↗", "_review": true },
+  "about.free": {
+    "text": "නොමිලේ · අන්තර්ජාලය නැතිවත් ක්‍රියා කරයි · කිසිදු දත්තයක් එකතු නොකරයි",
+    "_review": true
+  },
+  "about.builtWith": {
+    "text": "React, three.js සහ Noto Sans Sinhala භාවිතයෙන් සාදා ඇත.",
+    "_review": true
+  },
   "nav.home": {
     "text": "මුල් පිටුව",
     "_review": true

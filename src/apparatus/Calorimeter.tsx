@@ -7,13 +7,20 @@ import { applyCut, createCut } from './cutaway';
 import { Highlight } from './Highlight';
 import { PARAMS } from '../sim/params';
 
+/**
+ * The stirrer rod is turned 65° about the calorimeter axis, towards the back: at −x it stood right
+ * under the heater's chute outlet and went through the chute (unit test: tests/unit/layout).
+ */
+const STIRRER_TURN = (65 * Math.PI) / 180;
+
 export const CAL = {
   innerRadius: PARAMS.calorimeterInnerDiameter / 2,
   innerHeight: PARAMS.calorimeterInnerHeight,
   wall: 0.0015,
   bottom: 0.002,
-  /** stirrer rod x offset and thermometer hole x offset (local) */
-  stirrerX: -0.017,
+  /** stirrer rod position (local x, z) and thermometer x offset (local) */
+  stirrerX: -0.017 * Math.cos(STIRRER_TURN),
+  stirrerZ: -0.017 * Math.sin(STIRRER_TURN),
   thermoX: 0.013,
 };
 export const CAL_HEIGHT = CAL.innerHeight + CAL.bottom;
@@ -129,7 +136,7 @@ export function Calorimeter({
         <torusGeometry args={[r + 0.001, 0.0009, 4, 32]} />
       </mesh>
       <group name="calorimeter_stirrer" ref={stirrer}>
-        <mesh position={[CAL.stirrerX, 0.075, 0]} material={lambert(COLORS.copperDark)}>
+        <mesh position={[CAL.stirrerX, 0.075, CAL.stirrerZ]} material={lambert(COLORS.copperDark)}>
           <cylinderGeometry args={[0.0014, 0.0014, 0.13, 6]} />
         </mesh>
         <mesh
@@ -139,7 +146,7 @@ export function Calorimeter({
         >
           <torusGeometry args={[CAL.innerRadius * 0.78, 0.0014, 4, 24]} />
         </mesh>
-        <mesh position={[CAL.stirrerX, 0.141, 0]} material={lambert(COLORS.black)}>
+        <mesh position={[CAL.stirrerX, 0.141, CAL.stirrerZ]} material={lambert(COLORS.black)}>
           <sphereGeometry args={[0.004, 8, 6]} />
         </mesh>
       </group>

@@ -161,3 +161,13 @@ test('eye buttons show a cross-section only in the steps where it helps', async 
   await eye.click();
   await expect(eye).toHaveAttribute('aria-pressed', 'false');
 });
+
+test('about screen credits the creator with a portfolio link', async ({ page }) => {
+  await page.goto('/');
+  await page.getByTestId('nav-about').click();
+  const link = page.getByTestId('creator-link');
+  await expect(link).toBeVisible();
+  await expect(link).toHaveAttribute('href', 'https://sasakuruppuarachchi.github.io/');
+  await expect(link).toHaveAttribute('target', '_blank');
+  await expect(link.locator('img')).toHaveJSProperty('complete', true);
+});

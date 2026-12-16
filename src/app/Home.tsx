@@ -46,6 +46,15 @@ export function Home() {
             ⭐ {xp} XP
           </button>
         )}
+        <button
+          className="btn icon about-btn"
+          data-testid="nav-about"
+          aria-label={t('nav.about')}
+          title={t('nav.about')}
+          onClick={() => go({ name: 'about' })}
+        >
+          <span aria-hidden="true">i</span>
+        </button>
       </header>
 
       <InstallCard />
