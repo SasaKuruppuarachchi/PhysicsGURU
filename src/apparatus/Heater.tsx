@@ -131,16 +131,26 @@ export function Heater({ view, axisZ = 0 }: { view: HeaterView; axisZ?: number }
     const s = stopper.current;
     if (!s) return;
     const o = view.stopperOpen;
-    // slide out along the chute, then drop and tilt away
+    // slide out along the chute, then lift it aside towards the student, clear of the
+    // calorimeter mouth below the outlet (it used to drop into the water, by the thermometer)
     const dir = new THREE.Vector3(Math.cos(HEATER.chuteAngle), -Math.sin(HEATER.chuteAngle), 0);
+    const aside = Math.max(0, o - 0.5) * 2;
     s.position.copy(outlet).addScaledVector(dir, 0.012 + 0.03 * Math.min(1, o * 2));
-    s.position.y -= 0.04 * Math.max(0, o - 0.5) * 2;
-    s.rotation.z = -HEATER.chuteAngle + Math.PI / 2 - 1.2 * Math.max(0, o - 0.5) * 2;
+    s.position.y += 0.02 * aside;
+    s.position.z += 0.07 * aside;
+    s.rotation.z = -HEATER.chuteAngle + Math.PI / 2 - 1.2 * aside;
   });
 
   return (
     <group>
-      <mesh name="heater_body" geometry={body} material={mats.body} castShadow receiveShadow />
+      <mesh
+        name="heater_body"
+        geometry={body}
+        material={mats.body}
+        castShadow
+        receiveShadow
+        userData={{ base: true }} // it stands on its body; the chute reaches lower, beside the tripod
+      />
       {/* inside, only drawn in the cross-section: sample tube and the boiling water of the jacket */}
       <group name="heater_inside" ref={inside} visible={false}>
         <mesh material={mats.tube} position={[0, (HEATER.chuteStart.y + HEATER.corkY) / 2, 0]}>

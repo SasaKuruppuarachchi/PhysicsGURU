@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
-import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import { Room, ClampStand } from '../../../apparatus/Room';
 import { Tripod, AsbestosScreen } from '../../../apparatus/Tripod';
 import { Burner } from '../../../apparatus/Burner';
@@ -33,19 +33,23 @@ import {
   HEATER_TRIPOD_H,
   LAYOUT,
   STEAM_THERMO_POS,
+  LAYOUT_RULES,
   TRAY,
+  TRAY_POSE,
   type SetupItem,
 } from './layout';
 import { PerfProbe } from './PerfProbe';
+import { LayoutProbe } from '../../../apparatus/LayoutProbe';
+import { DEBUG } from '../../../app/debug';
 import {
   applyUserView,
   attachViewControls,
-  pointerClaim,
   resetUserView,
   userView,
 } from '../../../apparatus/viewControls';
 import { useGame } from '../game';
 import { placeItem } from '../stages/s1Setup';
+import { usePlaceDrag } from '../../../apparatus/placement';
 
 /** Advances the simulation in fixed steps: real time × speed, capped per frame. */
 function SimDriver() {
@@ -175,57 +179,23 @@ function CameraRig({ views }: { views: LabViews }) {
   return null;
 }
 
-/** An apparatus group that sits at its snap zone when placed, or in the tray when not. */
-const benchPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
-const SNAP_DISTANCE = 0.12;
 const CHUTE_START_WORLD = LAYOUT.heater.clone().add(HEATER.chuteStart);
 const TUBE_BOTTOM_WORLD = CHUTE_START_WORLD.clone();
 /** lid set aside on the bench beside the calorimeter tripod (calorimeter-local coordinates) */
 const LID_REST: [number, number, number] = [0.078, -LAYOUT.calorimeterStand.y + 0.0015, 0.085];
 
-type Drag = { id: number; moved: number; pos: THREE.Vector3 };
-
-/**
- * Drag-to-place (mouse or touch) and tap-to-place for a set-up item. While the pointer
- * holds an item the camera does not orbit; dropped near its zone, or tapped, it is placed.
- */
+/** set-up drag/tap for one item: picked up only in the set-up stage, until placed */
 function useSetupDrag(
   item: SetupItem,
   at: THREE.Vector3,
   groupRef: React.RefObject<THREE.Group | null>,
 ) {
-  const drag = useRef<Drag | null>(null);
-  const hit = useMemo(() => new THREE.Vector3(), []);
-  const settable = () => useGame.getState().stage === 'setup' && !useRun.getState().placed[item];
-  const handlers = {
-    onPointerDown: (e: ThreeEvent<PointerEvent>) => {
-      if (!settable()) return;
-      e.stopPropagation();
-      pointerClaim.active = true; // the camera must not orbit while an item is dragged
-      (e.target as unknown as Element).setPointerCapture?.(e.pointerId);
-      drag.current = { id: e.pointerId, moved: 0, pos: (groupRef.current?.position ?? at).clone() };
-    },
-    onPointerMove: (e: ThreeEvent<PointerEvent>) => {
-      const d = drag.current;
-      if (!d || d.id !== e.pointerId) return;
-      if (e.ray.intersectPlane(benchPlane, hit)) {
-        d.moved += hit.distanceTo(d.pos);
-        d.pos.copy(hit);
-      }
-    },
-    onPointerUp: (e: ThreeEvent<PointerEvent>) => {
-      const d = drag.current;
-      if (!d || d.id !== e.pointerId) return;
-      drag.current = null;
-      e.stopPropagation();
-      const tapped = d.moved < 0.02;
-      const near = Math.hypot(d.pos.x - at.x, d.pos.z - at.z) < SNAP_DISTANCE;
-      if (tapped || near) placeItem(item);
-    },
-  };
-  /** where the pointer holds the item, once it has really moved */
-  const held = () => (drag.current && drag.current.moved > 0.01 ? drag.current.pos : null);
-  return { handlers, held, settable };
+  const { handlers, held, canPick } = usePlaceDrag(groupRef, {
+    at,
+    canPick: () => useGame.getState().stage === 'setup' && !useRun.getState().placed[item],
+    place: () => placeItem(item),
+  });
+  return { handlers, held, settable: canPick };
 }
 
 /**
@@ -245,25 +215,37 @@ function Placeable({
   onTap?: () => void;
 }) {
   const ref = useRef<THREE.Group>(null);
+  const turn = useRef<THREE.Group>(null);
+  const tilt = useRef<THREE.Group>(null);
   const first = useRef(true);
+  const pose = useRef(1); // 1 = lying in the tray pose, 0 = upright
+  const trayPose = TRAY_POSE[item];
   const { handlers, held, settable } = useSetupDrag(item, at, ref);
   useFrame((_, delta) => {
     const g = ref.current;
     if (!g) return;
+    const placed = useRun.getState().placed[item];
     const h = held();
+    const k = first.current ? 1 : 1 - Math.exp(-delta * 6);
+    first.current = false;
+    // stands up as soon as it is picked up or placed
+    pose.current += ((placed || h ? 0 : 1) - pose.current) * k;
+    if (trayPose && turn.current && tilt.current) {
+      turn.current.rotation.y = trayPose.turn * pose.current;
+      tilt.current.rotation.z = trayPose.tilt * pose.current;
+    }
     if (h) {
       g.position.set(h.x, 0.03, h.z);
       return;
     }
-    const placed = useRun.getState().placed[item];
-    const target = placed ? at : TRAY[item];
-    const k = first.current ? 1 : 1 - Math.exp(-delta * 6);
-    first.current = false;
-    g.position.lerp(target, k);
+    g.position.lerp(placed ? at : TRAY[item], k);
   });
+  // tilt about the base edge at x = -pivot (the item rests on that edge and its tip)
+  const pivot = trayPose?.pivot ?? 0;
   return (
     <group
       ref={ref}
+      name={'part:' + item}
       {...handlers}
       onClick={(e) => {
         if (e.delta > 6) return; // the end of a look-around drag, not a tap
@@ -279,7 +261,13 @@ function Placeable({
         document.body.style.cursor = '';
       }}
     >
-      {children}
+      <group ref={turn}>
+        <group position={[-pivot, 0, 0]}>
+          <group ref={tilt}>
+            <group position={[pivot, 0, 0]}>{children}</group>
+          </group>
+        </group>
+      </group>
     </group>
   );
 }
@@ -330,6 +318,7 @@ function CalorimeterGroup({
   return (
     <group
       ref={groupRef}
+      name="part:calorimeter"
       {...handlers}
       onPointerOver={() => {
         if (settable()) document.body.style.cursor = 'pointer';
@@ -407,17 +396,17 @@ export function Scene({ lite }: { lite: boolean }) {
         <Tripod height={CAL_TRIPOD_H} ringRadius={0.04} />
       </Placeable>
       <CalorimeterGroup views={views} groupRef={calGroup} />
-      <group position={LAYOUT.clampStand.toArray()}>
+      <group name="part:clampStand" position={LAYOUT.clampStand.toArray()}>
         <ClampStand armLength={LAYOUT.clampStand.x - CAL_THERMO_POS.x} clampY={CLAMP_Y} />
       </group>
-      <group position={CAL_THERMO_POS.toArray()}>
+      <group name="part:calThermo" position={CAL_THERMO_POS.toArray()}>
         <Thermometer spec={CALORIMETER_THERMOMETER} view={views.calThermo} />
       </group>
 
-      <group position={LAYOUT.balance.toArray()}>
+      <group name="part:balance" position={LAYOUT.balance.toArray()}>
         <Balance view={views.balance} />
       </group>
-      <group position={LAYOUT.stopwatch.toArray()}>
+      <group name="part:stopwatch" position={LAYOUT.stopwatch.toArray()}>
         <Stopwatch view={views.stopwatch} />
       </group>
       <BeakerGroup views={views} streamLength={streamLength} />
@@ -439,6 +428,7 @@ export function Scene({ lite }: { lite: boolean }) {
       <ViewBinder views={views} />
       <CameraRig views={views} />
       <PerfProbe />
+      {DEBUG && <LayoutProbe rules={LAYOUT_RULES} />}
     </>
   );
 }
@@ -455,7 +445,7 @@ function BeakerGroup({ views, streamLength }: { views: LabViews; streamLength: n
     );
   });
   return (
-    <group ref={ref} position={LAYOUT.beakerRest.toArray()}>
+    <group ref={ref} name="part:beaker" position={LAYOUT.beakerRest.toArray()}>
       <Beaker view={views.beaker} streamLength={streamLength} />
     </group>
   );

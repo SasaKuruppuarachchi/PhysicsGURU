@@ -68,11 +68,6 @@ export function Balance({ view }: { view: BalanceView }) {
           color: COLORS.steelDark,
           position: [0.215, 0.05, -0.036],
         },
-        {
-          geometry: new THREE.CylinderGeometry(0.004, 0.004, 0.05, 8),
-          color: COLORS.steelDark,
-          position: [BALANCE.pan.x, 0.047, 0],
-        },
       ]),
     [],
   );
@@ -113,9 +108,19 @@ export function Balance({ view }: { view: BalanceView }) {
         castShadow
         receiveShadow
       />
-      <group name="balance_pan" ref={pan} position={BALANCE.pan.toArray()}>
+      <group
+        name="balance_pan"
+        ref={pan}
+        position={BALANCE.pan.toArray()}
+        userData={{ part: 'balancePan' }} // its own part in the layout check (it carries loads)
+      >
         <mesh material={lambert(COLORS.steel)} castShadow>
           <cylinderGeometry args={[0.055, 0.05, 0.005, 24]} />
+        </mesh>
+        {/* the stem moves with the pan and slides into the base (a fixed stem poked through the
+            pan when it went down) */}
+        <mesh position={[0, -0.0325, 0]} material={lambert(COLORS.steelDark)}>
+          <cylinderGeometry args={[0.004, 0.004, 0.06, 8]} />
         </mesh>
       </group>
       <group name="balance_beams" ref={beams} position={BALANCE.pivot.toArray()}>

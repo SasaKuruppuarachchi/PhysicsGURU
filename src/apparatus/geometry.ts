@@ -10,7 +10,19 @@ export interface ColoredPart {
   scale?: [number, number, number];
 }
 
+/**
+ * One merged geometry's pieces, each as its local box and placement: the layout check tests
+ * these oriented boxes (a tripod leg, a clamp arm), not the box around the whole prop.
+ */
+export interface GeometryPiece {
+  min: [number, number, number];
+  max: [number, number, number];
+  /** Matrix4 elements: the piece's placement inside the merged geometry */
+  matrix: number[];
+}
+
 export function mergeColored(parts: ColoredPart[]): THREE.BufferGeometry {
+  const pieces: GeometryPiece[] = [];
   const geoms = parts.map((p) => {
     const g = (
       p.geometry.index ? p.geometry.toNonIndexed() : p.geometry.clone()
@@ -20,6 +32,9 @@ export function mergeColored(parts: ColoredPart[]): THREE.BufferGeometry {
       new THREE.Quaternion().setFromEuler(new THREE.Euler(...(p.rotation ?? [0, 0, 0]))),
       new THREE.Vector3(...(p.scale ?? [1, 1, 1])),
     );
+    if (!p.geometry.boundingBox) p.geometry.computeBoundingBox();
+    const b = p.geometry.boundingBox!;
+    pieces.push({ min: b.min.toArray(), max: b.max.toArray(), matrix: m.elements.slice() });
     g.applyMatrix4(m);
     const c = new THREE.Color(p.color);
     const n = g.getAttribute('position').count;
@@ -38,6 +53,7 @@ export function mergeColored(parts: ColoredPart[]): THREE.BufferGeometry {
   const merged = mergeGeometries(geoms, false);
   if (!merged) throw new Error('mergeColored failed');
   merged.computeBoundingSphere();
+  merged.userData.pieces = pieces;
   return merged;
 }
 

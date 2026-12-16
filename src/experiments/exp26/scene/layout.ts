@@ -1,5 +1,6 @@
 /** World layout of Experiment 26 (metres; bench top at y = 0, +z towards the student). */
 import * as THREE from 'three';
+import type { LayoutRules } from '../../../apparatus/layoutCheck';
 import { chuteOutlet, HEATER } from '../../../apparatus/Heater';
 import { CAL, CAL_HEIGHT } from '../../../apparatus/Calorimeter';
 import { BALANCE } from '../../../apparatus/Balance';
@@ -18,7 +19,7 @@ export const LAYOUT = {
   calorimeterStand: new THREE.Vector3(0, CAL_TRIPOD_H + 0.0015, 0),
   balance: new THREE.Vector3(0.38, 0, 0.02),
   // right of the beaker (radius 3.2 cm), clear of it and of the balance pan
-  stopwatch: new THREE.Vector3(0.23, 0.036, 0.2),
+  stopwatch: new THREE.Vector3(0.23, 0.0412, 0.2), // its stand on the bench (layout check)
   beakerRest: new THREE.Vector3(0.12, 0.092, 0.17),
   // lip over the inside of the calorimeter (inner radius 3.1 cm), clear of the thermometer
   // (x 1.3 cm) and the stirrer (x −1.7 cm): the stream lands in the water, not beside the wall
@@ -64,8 +65,50 @@ export const SETUP_ITEMS = Object.keys(SNAP_ZONES) as SetupItem[];
 export const TRAY: Record<SetupItem, THREE.Vector3> = {
   heaterTripod: new THREE.Vector3(-0.42, 0, 0.24),
   burner: new THREE.Vector3(-0.24, 0, 0.27),
-  heater: new THREE.Vector3(-0.08, 0, 0.26),
+  // in the gap between the screen and calorimeter-tripod zones: its chute points back along it
+  heater: new THREE.Vector3(-0.072, 0, 0.26),
   screen: new THREE.Vector3(0.08, 0, 0.27),
-  calTripod: new THREE.Vector3(0.22, 0, 0.26),
+  // forward of the stopwatch (they overlapped)
+  calTripod: new THREE.Vector3(0.22, 0, 0.3),
   calorimeter: new THREE.Vector3(0.34, 0, 0.27),
+};
+
+/**
+ * Items that wait in the tray in another pose (turned by `turn` about y, then tilted by `tilt`
+ * about the base edge at x = -pivot). The heater's chute reaches below its base: standing upright
+ * on the bench it went through the bench top, so in the tray it leans on its chute tip.
+ */
+export const TRAY_POSE: Partial<Record<SetupItem, { turn: number; tilt: number; pivot: number }>> =
+  {
+    heater: {
+      turn: Math.PI / 2,
+      tilt: Math.atan2(-chuteOutlet().y + 0.012 + 0.006, chuteOutlet().x + HEATER.radius),
+      pivot: HEATER.radius,
+    },
+  };
+
+/**
+ * What touches what, and what rests on what (checked on the real meshes by the e2e layout test
+ * through ?debug=1 window.__pgLayout). Add a pair only for real contact, with the reason.
+ */
+export const LAYOUT_RULES: LayoutRules = {
+  touching: [
+    ['clampStand', 'calThermo'], // the clamp holds the thermometer
+    ['calorimeter', 'calThermo'], // the thermometer stands in the calorimeter's water
+    ['balance', 'balancePan'], // the pan's stem slides into the base
+  ],
+  supports: {
+    heaterTripod: 'bench',
+    burner: 'bench',
+    heater: ['heaterTripod', 'bench'],
+    screen: 'bench',
+    calTripod: 'bench',
+    calorimeter: ['calTripod', 'bench', 'balancePan'],
+    balancePan: 'held', // hangs on the beams
+    clampStand: 'bench',
+    calThermo: 'held',
+    balance: 'bench',
+    stopwatch: 'bench',
+    beaker: 'bench',
+  },
 };

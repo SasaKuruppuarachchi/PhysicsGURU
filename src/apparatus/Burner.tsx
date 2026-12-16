@@ -56,7 +56,13 @@ export function Burner({ view, lite }: { view: BurnerView; lite: boolean }) {
   return (
     <group>
       <mesh name="burner_body" geometry={body} material={vertexColored()} castShadow />
-      <group name="burner_flame" ref={flame} position={[0, BURNER_TOP, 0]} visible={false}>
+      <group
+        name="burner_flame"
+        ref={flame}
+        position={[0, BURNER_TOP, 0]}
+        visible={false}
+        userData={{ noCollide: true }} // a flame is not solid: it plays on the gauze
+      >
         <mesh position={[0, 0.026, 0]} material={additive(COLORS.flameOuter, 0.55)}>
           <coneGeometry args={[0.012, 0.052, 12, 1, true]} />
         </mesh>
