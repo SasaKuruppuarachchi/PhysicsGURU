@@ -171,3 +171,12 @@ test('about screen credits the creator with a portfolio link', async ({ page }) 
   await expect(link).toHaveAttribute('target', '_blank');
   await expect(link.locator('img')).toHaveJSProperty('complete', true);
 });
+
+test('about screen credits the concept and educational content', async ({ page }) => {
+  await page.goto('/');
+  await page.getByTestId('nav-about').click();
+  const link = page.getByTestId('concept-link');
+  await expect(link).toHaveAttribute('href', 'https://www.facebook.com/RanjanPhysicsGuru/');
+  await expect(link).toContainText('රන්ජන් ජයරත්න');
+  await expect(page.getByTestId('creator-link')).toContainText('සසංක කුරුප්පු ආරච්චිගේ');
+});

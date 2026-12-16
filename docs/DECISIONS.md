@@ -283,3 +283,13 @@ Feedback from the first PC test:
   creator's portfolio photo (256 px webp, round crop in CSS, bundled: no runtime network call)
   linking to the portfolio (opens in a new tab only when tapped), a no-tracking line and the
   main libraries. The creator's name stays in Latin letters until a Sinhala spelling is given.
+
+## D25 — 2026-12-16 — Concept credit and the creator's Sinhala name (amends D24)
+
+- The creator's name in Sinhala is "සසංක කුරුප්පු ආරච්චිගේ" (given by the creator; replaces the
+  Latin-letters placeholder of D24 in the si and sien modes).
+- New About section "Concept & Educational Content" (si: "සංකල්පය සහ අධ්‍යාපනික අන්තර්ගතය"):
+  Ranjan Jayarathna (රන්ජන් ජයරත්න), linking to his Facebook page; shown above "Created by".
+- Photo: the requested Facebook photo is behind a login wall and could not be downloaded, so the
+  portrait from the logo stands in (public/credits/concept.webp, cropped to the inner disc).
+  Replace that file with the real photo (square, 256 px) when it is available.

@@ -5,11 +5,12 @@ import { TopBar } from './Settings';
 
 /** The creator's portfolio (opened only when the student taps it; the app itself makes no calls). */
 export const PORTFOLIO_URL = 'https://sasakuruppuarachchi.github.io/';
+/** Concept and educational content: Ranjan Jayarathna's page. */
+export const CONCEPT_URL = 'https://www.facebook.com/RanjanPhysicsGuru/';
 
 export function About() {
   const t = useT();
   const go = useNav((s) => s.go);
-  const name = t('about.creatorName');
   return (
     <main className="screen about">
       <TopBar
@@ -31,29 +32,58 @@ export function About() {
         </div>
       </section>
 
-      <section className="card about-creator" data-testid="about-creator">
-        <h3 {...enLang(t('about.createdBy'))}>{t('about.createdBy')}</h3>
-        <a
-          className="creator"
-          href={PORTFOLIO_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          data-testid="creator-link"
-        >
-          <img src="/credits/creator.webp" alt="" width={96} height={96} />
-          <span className="creator-name" {...enLang(name)}>
-            {name}
-          </span>
-          <span className="btn small" {...enLang(t('about.portfolio'))}>
-            {t('about.portfolio')}
-          </span>
-        </a>
-      </section>
+      <Credit
+        heading={t('about.concept')}
+        name={t('about.conceptName')}
+        photo="/credits/concept.webp"
+        href={CONCEPT_URL}
+        linkLabel={t('about.facebook')}
+        testId="concept"
+      />
+      <Credit
+        heading={t('about.createdBy')}
+        name={t('about.creatorName')}
+        photo="/credits/creator.webp"
+        href={PORTFOLIO_URL}
+        linkLabel={t('about.portfolio')}
+        testId="creator"
+      />
 
       <section className="card">
         <p>{t('about.free')}</p>
         <p className="muted">{t('about.builtWith')}</p>
       </section>
     </main>
+  );
+}
+
+/** A credit: heading, round photo, name and a link (opened in a new tab only when tapped). */
+function Credit(props: {
+  heading: string;
+  name: string;
+  photo: string;
+  href: string;
+  linkLabel: string;
+  testId: string;
+}) {
+  return (
+    <section className="card about-creator" data-testid={`about-${props.testId}`}>
+      <h3 {...enLang(props.heading)}>{props.heading}</h3>
+      <a
+        className="creator"
+        href={props.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-testid={`${props.testId}-link`}
+      >
+        <img src={props.photo} alt="" width={96} height={96} />
+        <span className="creator-name" {...enLang(props.name)}>
+          {props.name}
+        </span>
+        <span className="btn small" {...enLang(props.linkLabel)}>
+          {props.linkLabel}
+        </span>
+      </a>
+    </section>
   );
 }

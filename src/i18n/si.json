@@ -38,11 +38,11 @@
   },
   "nav.about": { "text": "යෙදුම ගැන", "_review": true },
   "about.createdBy": { "text": "නිර්මාණය කළේ", "_review": true },
-  "about.creatorName": {
-    "text": "Sasanka Kuruppu Arachchige",
-    "note": "Proper name, kept in Latin letters until the creator gives the Sinhala spelling."
-  },
+  "about.creatorName": "සසංක කුරුප්පු ආරච්චිගේ",
   "about.portfolio": { "text": "නිර්මාණකරුගේ වෙබ් අඩවිය ↗", "_review": true },
+  "about.concept": { "text": "සංකල්පය සහ අධ්‍යාපනික අන්තර්ගතය", "_review": true },
+  "about.conceptName": "රන්ජන් ජයරත්න",
+  "about.facebook": { "text": "ෆේස්බුක් පිටුව ↗", "_review": true },
   "about.free": {
     "text": "නොමිලේ · අන්තර්ජාලය නැතිවත් ක්‍රියා කරයි · කිසිදු දත්තයක් එකතු නොකරයි",
     "_review": true
