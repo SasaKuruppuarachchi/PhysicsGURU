@@ -4,7 +4,7 @@ import { useRun } from '../run';
 import { useGame, type ReadingTask } from '../game';
 import { submitReading } from '../readings';
 import { useExpT } from '../i18n';
-import type { ThermoId } from '../truth';
+import { thermoTemp, type ThermoId } from '../truth';
 
 export function ThermoReadingButton(props: {
   which: ThermoId;
@@ -24,6 +24,39 @@ export function ThermoReadingButton(props: {
     >
       🌡 {props.label}
     </button>
+  );
+}
+
+/**
+ * "Look at the thermometer" at any time (not only when a reading is due), plus — in practice mode
+ * only — an approximate live value in whole degrees so the student can follow the heating or the
+ * mixing. The exact reading must still be read off the scale (it is scored to one division).
+ */
+export function ThermoLook({ which }: { which: ThermoId }) {
+  const et = useExpT();
+  const zoom = useRun((s) => s.zoom);
+  const practice = useGame((s) => s.mode === 'practice');
+  const reading = useGame((s) => s.reading !== null);
+  const temp = useRun((s) =>
+    s.hudTick >= 0 ? thermoTemp(s.lab, which, s.calorimeterAt === 'stand') : 0,
+  );
+  const looking = zoom === which;
+  return (
+    <div className="row thermo-look">
+      <button
+        className={'btn small' + (looking ? ' active' : '')}
+        data-testid={`look-${which}`}
+        aria-pressed={looking}
+        onClick={() => useRun.setState({ zoom: looking ? null : which, eyeOffset: 0 })}
+      >
+        🔍 {looking ? et('look.close') : et('look.open')}
+      </button>
+      {practice && !reading && (
+        <output className="thermo-approx" data-testid={`approx-${which}`}>
+          {et('look.approx', { t: Math.round(temp) })}
+        </output>
+      )}
+    </div>
   );
 }
 

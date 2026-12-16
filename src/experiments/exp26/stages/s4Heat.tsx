@@ -4,7 +4,7 @@ import { addMistake, useGame } from '../game';
 import { CONFIG } from '../content';
 import { useExpT } from '../i18n';
 import { SpeedSelect } from '../../../ui/controls';
-import { ThermoReadingButton } from '../ui/ReadingPad';
+import { ThermoLook, ThermoReadingButton } from '../ui/ReadingPad';
 import { ReadingsList } from '../ui/ReadingsList';
 import { advanceToMark } from '../driver';
 import { submitReading } from '../readings';
@@ -25,6 +25,7 @@ function Panel() {
   const heating = useGame((s) => s.readings.heating);
   return (
     <div className="stack">
+      <ThermoLook which="steam" />
       {!lit ? (
         <button
           className="btn primary big"

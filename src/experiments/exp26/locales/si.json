@@ -1073,5 +1073,25 @@
   "results.again": {
     "text": "නැවත උත්සාහ කරන්න (නව සාම්පලයක්)",
     "_review": true
+  },
+  "look.open": {
+    "text": "උෂ්ණත්වමානය බලන්න",
+    "_review": true
+  },
+  "look.close": {
+    "text": "මේසය වෙත ආපසු",
+    "_review": true
+  },
+  "look.approx": {
+    "text": "≈ {{t}} °C (නිවැරදි අගය පරිමාණයෙන් කියවන්න)",
+    "_review": true
+  },
+  "view.reset": {
+    "text": "පියවරේ දර්ශනයට ආපසු",
+    "_review": true
+  },
+  "view.hint": {
+    "text": "වටපිට බැලීමට අදින්න · විශාලනයට අනුචලනය හෝ ඇඟිලි දෙකෙන් කරන්න · යළි සැකසීමට දෙවරක් ඔබන්න",
+    "_review": true
   }
 }

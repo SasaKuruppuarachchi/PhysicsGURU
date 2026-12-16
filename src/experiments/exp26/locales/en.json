@@ -270,5 +270,10 @@
   "results.noMistakes": "No mistakes. Excellent work!",
   "results.saved": "Saved on this phone.",
   "results.notSaved": "Could not save on this phone.",
-  "results.again": "Try again (new sample)"
+  "results.again": "Try again (new sample)",
+  "look.open": "Look at the thermometer",
+  "look.close": "Back to the bench",
+  "look.approx": "≈ {{t}} °C (read the exact value on the scale)",
+  "view.reset": "Back to the step view",
+  "view.hint": "Drag to look around · scroll or pinch to zoom · double-click to reset"
 }

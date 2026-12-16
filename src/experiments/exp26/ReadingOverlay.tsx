@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { useRun } from './run';
+import { useGame } from './game';
 import { useExpT } from './i18n';
 
 /** Max eye offset in the reading view, m (≈ ±30° at the reading distance). */
@@ -15,11 +16,21 @@ export function ReadingOverlay() {
   const eye = useRun((s) => s.eyeOffset);
   const set = useRun((s) => s.set);
   const drag = useRef<{ y: number; eye: number } | null>(null);
+  const reading = useGame((s) => s.reading !== null);
   if (!zoom) return null;
   const clamp = (v: number) => Math.max(-EYE_RANGE, Math.min(EYE_RANGE, v));
   return (
     <div className="reading-overlay">
       <p className="reading-help">{et('zoom.eyeHelp')}</p>
+      {!reading && (
+        <button
+          className="btn reading-close"
+          data-testid="look-close"
+          onClick={() => set({ zoom: null })}
+        >
+          ✕ {et('look.close')}
+        </button>
+      )}
       <div
         className="eye-strip"
         role="slider"

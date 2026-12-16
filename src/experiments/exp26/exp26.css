@@ -712,3 +712,45 @@ body:has(.exp) .toast {
   font-weight: 700;
   font-size: 0.9rem;
 }
+
+/* look-around + thermometer look */
+.exp-canvas canvas {
+  touch-action: none;
+}
+.view-reset {
+  font-size: 1.3rem;
+}
+.view-hint {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  transform: translateX(-50%);
+  top: calc(64px + env(safe-area-inset-top));
+  margin: 0;
+  max-width: calc(100% - 24px);
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgb(30 42 58 / 82%);
+  color: #fff;
+  font-size: 0.95rem;
+  text-align: center;
+  pointer-events: none;
+}
+@media (orientation: landscape) and (min-aspect-ratio: 115/100) {
+  .view-hint {
+    left: 31%;
+    max-width: 58%;
+  }
+}
+.thermo-look {
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.thermo-approx {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.reading-close {
+  align-self: flex-start;
+}

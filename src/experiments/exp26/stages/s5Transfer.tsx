@@ -5,7 +5,7 @@ import { useRun } from '../run';
 import { addMistake, useGame } from '../game';
 import { useExpT } from '../i18n';
 import { HoldButton } from '../../../ui/controls';
-import { ThermoReadingButton } from '../ui/ReadingPad';
+import { ThermoLook, ThermoReadingButton } from '../ui/ReadingPad';
 import { submitReading } from '../readings';
 import { trueReading } from '../truth';
 
@@ -76,6 +76,7 @@ function Panel() {
   }
   return (
     <div className="stack">
+      <ThermoLook which="calorimeter" />
       <p>{et('transfer.thetaR', { t: thetaR.value.toFixed(1) })}</p>
       {!lidOpen && where === 'heater' && (
         <button

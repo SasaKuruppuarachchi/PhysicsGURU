@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { useNav } from '../../app/nav';
 import { useSettings } from '../../app/settings';
@@ -15,6 +15,7 @@ import { askConfirm, useGame } from './game';
 import { formatClock } from '../../ui/controls';
 import { STAGES } from './stages';
 import { play } from '../../ui/sound';
+import { resetUserView } from '../../apparatus/viewControls';
 import { STAGE_IDS } from './content';
 import './exp26.css';
 
@@ -40,6 +41,13 @@ export default function Exp26() {
   const suggestLite = useRun((s) => s.suggestLite);
   const stage = useGame((s) => s.stage);
   const mode = useGame((s) => s.mode);
+  const viewChanged = useRun((s) => s.viewChanged);
+  // One short hint about looking around, until the first gesture (or 8 s).
+  const [viewHint, setViewHint] = useState(true);
+  useEffect(() => {
+    const id = window.setTimeout(() => setViewHint(false), 8000);
+    return () => window.clearTimeout(id);
+  }, []);
   const mod = STAGES[stage];
   // The graph, notebook and results cover the 3D view: stop rendering (and the sim) meanwhile.
   const paused = !!mod.Overlay || !!mod.fullScreen;
@@ -99,6 +107,20 @@ export default function Exp26() {
         </button>
         <h1>{et('title')}</h1>
         {mode === 'exam' && <span className="mode-chip">{t('history.mode.exam')}</span>}
+        {viewChanged && !paused && (
+          <button
+            className="btn icon view-reset"
+            data-testid="view-reset"
+            aria-label={et('view.reset')}
+            title={et('view.reset')}
+            onClick={() => {
+              resetUserView();
+              useRun.setState({ viewChanged: false });
+            }}
+          >
+            ⟲
+          </button>
+        )}
         {STAGE_IDS.indexOf(stage) < STAGE_IDS.indexOf('graph') && <StopwatchHud />}
       </header>
 
@@ -116,6 +138,12 @@ export default function Exp26() {
           )}
           <StagePanel />
         </>
+      )}
+
+      {viewHint && !viewChanged && !paused && (
+        <p className="view-hint" role="status">
+          {et('view.hint')}
+        </p>
       )}
 
       {suggestLite && !lite && !liteSuggested && (

@@ -98,3 +98,10 @@ entries are accepted and carried on. Should it be timed, and how long?
 
 Settings has an altitude field (steam ≈ 100 − altitude/300 °C, default 0 m). Is that useful for
 hill-country schools, or should it be hidden?
+
+## Q13 — Show an approximate thermometer value in practice mode?
+
+Practice mode now shows "≈ 87 °C" (whole degrees) next to the "Look at the thermometer" button,
+so students can follow the heating and mixing. The exact reading still has to come from the
+scale, but for the steam thermometer (0.5 °C divisions) a whole-degree hint is already within
+the one-division tolerance. Keep it, make it coarser, or remove it? (Exam mode never shows it.)

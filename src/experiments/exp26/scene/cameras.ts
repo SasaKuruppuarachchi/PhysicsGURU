@@ -9,11 +9,13 @@ export interface CameraPreset {
 }
 
 export const CAMERA_PRESETS = {
-  overview: { target: [0.03, 0.17, 0.02], dir: [0, 0.42, 1], fit: { w: 0.98, h: 0.62 } },
+  // tall enough for the whole steam thermometer (top ≈ 0.61 m) below the header
+  overview: { target: [0.03, 0.27, 0.02], dir: [0, 0.36, 1], fit: { w: 1.0, h: 0.84 } },
   setup: { target: [-0.03, 0.1, 0.1], dir: [0, 0.95, 1], fit: { w: 0.98, h: 0.66 } },
   balance: { target: [0.33, 0.1, 0.02], dir: [0, 0.3, 1], fit: { w: 0.4, h: 0.2 } },
   pour: { target: [0.02, 0.15, 0], dir: [0.05, 0.6, 1], fit: { w: 0.3, h: 0.28 } },
-  heater: { target: [-0.2, 0.29, 0], dir: [0.2, 0.25, 1], fit: { w: 0.5, h: 0.56 } },
+  // tall enough for the whole steam thermometer (top ≈ 0.61 m)
+  heater: { target: [-0.17, 0.35, 0], dir: [0.2, 0.22, 1], fit: { w: 0.58, h: 0.76 } },
   transfer: { target: [-0.1, 0.17, 0], dir: [0, 0.35, 1], fit: { w: 0.55, h: 0.36 } },
   calorimeter: { target: [0.02, 0.15, 0], dir: [0.1, 0.5, 1], fit: { w: 0.32, h: 0.3 } },
   stopwatch: { target: [0.16, 0.04, 0.2], dir: [0, 0.35, 1], fit: { w: 0.14, h: 0.12 } },

@@ -153,3 +153,29 @@ formula the precision badge is earned in 274/300 perfect runs; with the sheet fo
   safe" matters most (it hides itself once installed or dismissed).
 - Exam mode (stub): a header chip shows it; hints, restarts, practice confirmations, viva
   explanations and retry-on-wrong are off.
+
+## D18 — 2026-12-16 — Look-around camera, thermometer look button, floating calorimeter fix
+
+Feedback from the first PC test:
+
+- **Camera:** the stage's preset stays the home view; the student adds an offset
+  (`src/apparatus/viewControls.ts`): drag = orbit, right-/Shift-drag or two fingers = pan,
+  wheel/pinch = zoom towards the pointer, double-click/double-tap or ⟲ = back to the preset.
+  Speeds use the visible part of the canvas (the stage panel covers the rest); limits: yaw ±69°,
+  never below bench level, zoom 0.25–2.4×, look-at point kept over the bench. A new stage resets
+  the offset. Dragging an apparatus in set-up claims the pointer first; a drag that ends on the
+  burner is not a tap. No new dependency (own ~200 lines instead of OrbitControls, which would
+  fight the preset transitions and the apparatus drags).
+- **Reading the thermometer:** a "🔍 Look at the thermometer" button is always available in the
+  heating, transfer and mixing stages (before, the scale could only be seen when a reading was
+  due). In practice mode an approximate live value in whole degrees is shown next to it (hidden
+  while a reading is being entered, hidden in exam mode); the exact value must still be read
+  off the scale. Note: the steam thermometer's tolerance is one 0.5 °C division, so in practice
+  mode this hint makes its readings easy — a teacher question (OPEN_QUESTIONS Q13).
+- **Floating calorimeter:** the carry animation added a fixed lift every frame while the
+  calorimeter was > 2 cm from its target; at 60 fps that lift balanced the smoothing ~2.5 cm
+  above the tripod and never settled (at 30 fps it did, so the software-rendered screenshots
+  looked right). The lift is now a function of the remaining horizontal distance (arc), exactly
+  zero on arrival at any frame rate. Checked on a GPU at 60 fps.
+- Heater and overview presets were raised so the whole steam thermometer (top ≈ 0.61 m) fits
+  below the header in portrait, landscape and desktop windows.

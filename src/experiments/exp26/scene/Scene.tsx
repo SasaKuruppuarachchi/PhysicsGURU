@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { useFrame, useThree } from '@react-three/fiber';
 import { Room, ClampStand } from '../../../apparatus/Room';
@@ -35,6 +35,13 @@ import {
   type SetupItem,
 } from './layout';
 import { PerfProbe } from './PerfProbe';
+import {
+  applyUserView,
+  attachViewControls,
+  pointerClaim,
+  resetUserView,
+  userView,
+} from '../../../apparatus/viewControls';
 import { useGame } from '../game';
 import { placeItem } from '../stages/s1Setup';
 
@@ -91,12 +98,36 @@ function ViewBinder({ views }: { views: LabViews }) {
 
 /** Smoothly moves the camera to the current preset or the thermometer reading view. */
 function CameraRig({ views }: { views: LabViews }) {
-  const { camera, size } = useThree();
+  const { camera, size, gl, get } = useThree();
   const pose = useMemo(() => ({ position: new THREE.Vector3(), target: new THREE.Vector3() }), []);
   const look = useRef(new THREE.Vector3(0, 0.15, 0));
   const first = useRef(true);
+  const lastPreset = useRef<string | null>(null);
+
+  // Look-around gestures (drag / pinch / wheel) on top of the stage's preset view.
+  useEffect(
+    () =>
+      attachViewControls(gl.domElement, () => ({
+        camera: camera as THREE.PerspectiveCamera,
+        size: get().size,
+        inset: insetFor(get().size.width, get().size.height),
+        target: look.current,
+        enabled: () => useRun.getState().zoom === null,
+        onChange: (changed) => useRun.setState({ viewChanged: changed }),
+      })),
+    [gl, camera, get],
+  );
+
   useFrame((_, delta) => {
     const run = useRun.getState();
+    // A new stage view starts from its curated preset.
+    if (run.camera !== lastPreset.current) {
+      if (lastPreset.current !== null && run.viewChanged) {
+        resetUserView();
+        useRun.setState({ viewChanged: false });
+      }
+      lastPreset.current = run.camera;
+    }
     const aspect = size.width / Math.max(1, size.height);
     // Keep the subject in the part of the screen the stage panel does not cover.
     const inset = insetFor(size.width, size.height);
@@ -121,8 +152,10 @@ function CameraRig({ views }: { views: LabViews }) {
       pose.position.set(pose.target.x + 0.002, pose.target.y + run.eyeOffset, pose.target.z + dist);
     } else {
       presetPose(CAMERA_PRESETS[run.camera], aspect, pose, inset);
+      applyUserView(pose);
     }
-    const k = first.current ? 1 : 1 - Math.exp(-delta * (run.zoom ? 7 : 3.5));
+    const rate = run.zoom ? 7 : userView.active ? 22 : 3.5;
+    const k = first.current ? 1 : 1 - Math.exp(-delta * rate);
     first.current = false;
     camera.position.lerp(pose.position, k);
     look.current.lerp(pose.target, k);
@@ -175,6 +208,7 @@ function Placeable({
       onPointerDown={(e) => {
         if (!settable()) return;
         e.stopPropagation();
+        pointerClaim.active = true; // the camera must not orbit while an item is dragged
         (e.target as unknown as Element).setPointerCapture?.(e.pointerId);
         drag.current = { id: e.pointerId, moved: 0, pos: (ref.current?.position ?? at).clone() };
       }}
@@ -196,6 +230,7 @@ function Placeable({
         if (tapped || near) placeItem(item);
       }}
       onClick={(e) => {
+        if (e.delta > 6) return; // the end of a look-around drag, not a tap
         if (onTap && !settable()) {
           e.stopPropagation();
           onTap();
@@ -221,6 +256,7 @@ function CalorimeterGroup({
   groupRef: React.RefObject<THREE.Group | null>;
 }) {
   const first = useRef(true);
+  const base = useMemo(() => new THREE.Vector3(), []);
   useFrame((_, delta) => {
     const g = groupRef.current;
     if (!g) return;
@@ -232,14 +268,19 @@ function CalorimeterGroup({
         : LAYOUT.calorimeterStand;
     const k = first.current ? 1 : 1 - Math.exp(-delta * 5);
     first.current = false;
-    const lift = g.position.distanceTo(target) > 0.02 ? 0.002 : 0;
-    g.position.lerp(target, k);
-    g.position.y += lift;
+    base.lerp(target, k);
+    if (base.distanceToSquared(target) < 1e-8) base.copy(target);
+    // Carried in an arc over the bench: the lift depends only on the distance still to go,
+    // so it is exactly zero on arrival at any frame rate.
+    const away = Math.hypot(base.x - target.x, base.z - target.z);
+    g.position.copy(base);
+    g.position.y += Math.min(0.04, away * 0.5);
   });
   return (
     <group
       ref={groupRef}
       onClick={(e) => {
+        if (e.delta > 6) return;
         if (useGame.getState().stage !== 'setup' || useRun.getState().placed.calorimeter) return;
         e.stopPropagation();
         placeItem('calorimeter');
