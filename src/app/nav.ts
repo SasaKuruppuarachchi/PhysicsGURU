@@ -6,7 +6,7 @@ export type Screen =
   | { name: 'settings' }
   | { name: 'about' }
   | { name: 'history' }
-  | { name: 'experiment'; id: 'exp26' };
+  | { name: 'experiment'; id: string };
 
 interface NavState {
   screen: Screen;

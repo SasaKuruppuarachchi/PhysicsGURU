@@ -1,4 +1,5 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { lazy, Suspense, useEffect, type ComponentType, type LazyExoticComponent } from 'react';
+import { EXPERIMENTS } from '../engine/registry';
 import { useNav } from './nav';
 import { useSettings } from './settings';
 import { Home } from './Home';
@@ -9,8 +10,21 @@ import { UpdateToast } from './UpdateToast';
 import { useT } from '../i18n';
 import { htmlLang } from '../i18n/translator';
 
-// The experiment (three.js, R3F, scene, stages) is a separate chunk, loaded from the home screen.
-const Exp26 = lazy(() => import('../experiments/exp26/Exp26'));
+// Each experiment (three.js, R3F, scene, stages) is a separate chunk, loaded from the home screen.
+const LABS: Record<string, LazyExoticComponent<ComponentType>> = Object.fromEntries(
+  EXPERIMENTS.map((e) => [e.id, lazy(e.load)]),
+);
+
+function Lab({ id }: { id: string }) {
+  const t = useT();
+  const Exp = LABS[id];
+  if (!Exp) return null;
+  return (
+    <Suspense fallback={<div className="loading">{t('home.loading')}</div>}>
+      <Exp />
+    </Suspense>
+  );
+}
 
 export function App() {
   const screen = useNav((s) => s.screen);
@@ -28,11 +42,7 @@ export function App() {
       {screen.name === 'settings' && <Settings />}
       {screen.name === 'about' && <About />}
       {screen.name === 'history' && <History />}
-      {screen.name === 'experiment' && (
-        <Suspense fallback={<div className="loading">{t('home.loading')}</div>}>
-          <Exp26 />
-        </Suspense>
-      )}
+      {screen.name === 'experiment' && <Lab id={screen.id} />}
       <UpdateToast />
     </>
   );

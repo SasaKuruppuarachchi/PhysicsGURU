@@ -4,11 +4,7 @@ import { enLang } from '../i18n/translator';
 import { useEffect, useState } from 'react';
 import { InstallCard } from './InstallCard';
 import { listAttempts } from '../storage/db';
-
-/** Warm the experiment chunk so tapping "Start" is instant (it is precached anyway). */
-function prefetchExp26() {
-  void import('../experiments/exp26/Exp26');
-}
+import { EXPERIMENTS, PLANNED, SECTIONS, type ExperimentEntry } from '../engine/registry';
 
 export function Home() {
   const go = useNav((s) => s.go);
@@ -60,22 +56,43 @@ export function Home() {
       <InstallCard />
 
       <h2>{t('home.experiments')}</h2>
-      <article className="card exp-card" data-testid="exp26-card">
-        <p className="exp-number">{t('home.exp26.number')}</p>
-        <h3>{t('home.exp26.title')}</h3>
-        <button
-          className="btn primary big"
-          data-testid="start-exp26"
-          onPointerEnter={prefetchExp26}
-          onFocus={prefetchExp26}
-          onClick={() => go({ name: 'experiment', id: 'exp26' })}
-        >
-          ▶ <span {...enLang(t('home.start'))}>{t('home.start')}</span>
-        </button>
-      </article>
-      <p className="muted" {...enLang(t('home.comingSoon'))}>
-        {t('home.comingSoon')}
-      </p>
+      {SECTIONS.map((sec) => {
+        const built = EXPERIMENTS.filter((e) => e.section === sec);
+        if (!built.length) return null;
+        return (
+          <section key={sec} className="home-section" data-testid={`section-${sec}`}>
+            <h3 className="home-section-title">{t(`home.section.${sec}`)}</h3>
+            {built.map((e) => (
+              <ExperimentCard key={e.id} e={e} />
+            ))}
+          </section>
+        );
+      })}
+
+      {PLANNED.length > 0 && (
+        <details className="planned-box" data-testid="planned">
+          <summary {...enLang(t('home.planned'))}>
+            {t('home.planned')} ({PLANNED.length})
+          </summary>
+          {SECTIONS.map((sec) => {
+            const planned = PLANNED.filter((p) => p.section === sec);
+            if (!planned.length) return null;
+            return (
+              <section key={sec} aria-label={t(`home.section.${sec}`)}>
+                <h4 className="home-section-title">{t(`home.section.${sec}`)}</h4>
+                <ul className="planned-list">
+                  {planned.map((p) => (
+                    <li key={p.number} className="planned" data-testid={`planned-${p.number}`}>
+                      <span className="planned-n">{p.number}</span>
+                      <span className="planned-title">{t(p.titleKey)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            );
+          })}
+        </details>
+      )}
 
       <nav className="bottom-nav">
         <button className="btn" data-testid="nav-history" onClick={() => go({ name: 'history' })}>
@@ -86,5 +103,27 @@ export function Home() {
         </button>
       </nav>
     </main>
+  );
+}
+
+function ExperimentCard({ e }: { e: ExperimentEntry }) {
+  const go = useNav((s) => s.go);
+  const t = useT();
+  // Warm the chunk so tapping "Start" is instant (it is precached anyway).
+  const prefetch = () => void e.load();
+  return (
+    <article className="card exp-card" data-testid={`${e.id}-card`}>
+      <p className="exp-number">{t(e.numberKey)}</p>
+      <h3>{t(e.titleKey)}</h3>
+      <button
+        className="btn primary big"
+        data-testid={`start-${e.id}`}
+        onPointerEnter={prefetch}
+        onFocus={prefetch}
+        onClick={() => go({ name: 'experiment', id: e.id })}
+      >
+        ▶ <span {...enLang(t('home.start'))}>{t('home.start')}</span>
+      </button>
+    </article>
   );
 }

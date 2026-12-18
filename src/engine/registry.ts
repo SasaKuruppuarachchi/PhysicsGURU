@@ -1,27 +1,60 @@
 /**
- * Experiment registry: the home screen lists these, and each one is a lazily loaded chunk.
- * To add an experiment, add an entry here (see README "How to add a new experiment").
+ * Experiment registry: the home screen lists these by section, and each built one is a lazily
+ * loaded chunk (the home screen never loads three.js). To add an experiment, add an entry to
+ * EXPERIMENTS and remove its line from PLANNED (see docs/EXPERIMENT_PLAYBOOK.md).
  */
 import type { ComponentType } from 'react';
 import type { CommonKey } from '../i18n';
+
+/** Syllabus order on the home screen. */
+export const SECTIONS = ['light', 'heat', 'electricity'] as const;
+export type Section = (typeof SECTIONS)[number];
 
 export interface ExperimentEntry {
   id: string;
   /** content version, stored in every attempt record */
   version: string;
+  section: Section;
   numberKey: CommonKey;
   titleKey: CommonKey;
   load: () => Promise<{ default: ComponentType }>;
+}
+
+/** A lab sheet that is in the plan (docs/EXPERIMENTS_PLAN.md) but not built yet. */
+export interface PlannedExperiment {
+  /** as on the sheet: "21(i)", "28" */
+  number: string;
+  section: Section;
+  titleKey: CommonKey;
 }
 
 export const EXPERIMENTS: readonly ExperimentEntry[] = [
   {
     id: 'exp26',
     version: '0.1.0',
+    section: 'heat',
     numberKey: 'home.exp26.number',
     titleKey: 'home.exp26.title',
     load: () => import('../experiments/exp26/Exp26'),
   },
+];
+
+export const PLANNED: readonly PlannedExperiment[] = [
+  { number: '21(i)', section: 'light', titleKey: 'plan.21i' },
+  { number: '21(ii)', section: 'light', titleKey: 'plan.21ii' },
+  { number: '22(i)', section: 'light', titleKey: 'plan.22i' },
+  { number: '22(ii)', section: 'light', titleKey: 'plan.22ii' },
+  { number: '25', section: 'heat', titleKey: 'plan.25' },
+  { number: '27', section: 'heat', titleKey: 'plan.27' },
+  { number: '28', section: 'heat', titleKey: 'plan.28' },
+  { number: '29', section: 'heat', titleKey: 'plan.29' },
+  { number: '30', section: 'heat', titleKey: 'plan.30' },
+  { number: '31', section: 'heat', titleKey: 'plan.31' },
+  { number: '32', section: 'electricity', titleKey: 'plan.32' },
+  { number: '33', section: 'electricity', titleKey: 'plan.33' },
+  { number: '34', section: 'electricity', titleKey: 'plan.34' },
+  { number: '35', section: 'electricity', titleKey: 'plan.35' },
+  { number: '37', section: 'electricity', titleKey: 'plan.37' },
 ];
 
 export function experimentById(id: string): ExperimentEntry | undefined {

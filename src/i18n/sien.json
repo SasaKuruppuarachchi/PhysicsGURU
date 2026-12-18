@@ -2,7 +2,6 @@
   "app.labs": "Virtual Labs",
   "home.start": "Start",
   "home.loading": "Loading…",
-  "home.comingSoon": "More coming soon",
   "nav.about": "About",
   "about.createdBy": "Created by",
   "about.concept": "Concept & Educational Content",
@@ -57,5 +56,6 @@
   "panel.expand": "Expand",
   "panel.collapse": "Collapse",
   "view.reset": "Reset view",
-  "view.hint": "Drag to look around · pinch or scroll to zoom · double-tap to reset"
+  "view.hint": "Drag to look around · pinch or scroll to zoom · double-tap to reset",
+  "home.planned": "Coming soon"
 }

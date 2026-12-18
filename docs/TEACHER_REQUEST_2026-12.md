@@ -83,9 +83,8 @@ Which is right in each case? I will not change anything until you say.
     - The thermometer error is 0.5 °C, but the vapour-pressure step uses 0.1 °C. Which do
       students use?
     - Is T₂ (the film appears) taken while cooling, and T₁ (the film clears) while warming?
-23. **31:**
-    - Five thermometers are listed but only four are used. Is the fifth in the steam generator?
-    - The word "සිවිදඬු තුලාව": which balance is meant?
+23. **31:** five thermometers are listed but only four are used. Is the fifth in the steam
+    generator?
 24. **33:**
     - An ohmmeter is listed but never used.
     - Should the end corrections on page 5 be part of the experiment or optional?

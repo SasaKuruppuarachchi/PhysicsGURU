@@ -32,10 +32,6 @@
     "text": "පූරණය වෙමින්…",
     "_review": true
   },
-  "home.comingSoon": {
-    "text": "තවත් පරීක්ෂණ ඉක්මනින්",
-    "_review": true
-  },
   "nav.about": {
     "text": "යෙදුම ගැන",
     "_review": true
@@ -357,5 +353,97 @@
   "view.hint": {
     "text": "වටපිට බැලීමට අදින්න · විශාලනයට අනුචලනය හෝ ඇඟිලි දෙකෙන් කරන්න · යළි සැකසීමට දෙවරක් ඔබන්න",
     "_review": true
+  },
+  "home.section.light": {
+    "text": "ආලෝකය",
+    "_review": true
+  },
+  "home.section.heat": {
+    "text": "තාපය",
+    "_review": true
+  },
+  "home.section.electricity": {
+    "text": "විද්‍යුතය",
+    "_review": true
+  },
+  "home.planned": {
+    "text": "ළඟදීම එන පරීක්ෂණ",
+    "_review": true,
+    "note": "Folded list of lab sheets that are planned but not built yet."
+  },
+  "plan.21i": {
+    "text": "වර්ණාවලිමානය සීරුමාරු කිරීම සහ ප්‍රිස්මයක ප්‍රිස්ම කෝණය සෙවීම",
+    "_review": true,
+    "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied."
+  },
+  "plan.21ii": {
+    "text": "වර්ණාවලිමානය භාවිතයෙන් අවම අපගමන කෝණය සොයා ප්‍රිස්ම ද්‍රව්‍යයේ වර්තන අංකය සෙවීම",
+    "_review": true,
+    "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied. Shortened: the sheet adds 'for a monochromatic ray through a prism'."
+  },
+  "plan.22i": {
+    "text": "උත්තල කාචයක ප්‍රතිබිම්බවල පිහිටීම සමපාත ක්‍රමයෙන් සොයා ගැනීම සහ එමගින් කාචයේ නාභීය දුර සෙවීම",
+    "_review": true,
+    "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied."
+  },
+  "plan.22ii": {
+    "text": "අවතල කාචයක ප්‍රතිබිම්බවල පිහිටීම සමපාත ක්‍රමයෙන් සොයා ගැනීම සහ එමගින් කාචයේ නාභීය දුර සෙවීම",
+    "_review": true,
+    "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied."
+  },
+  "plan.25": {
+    "text": "නියත පරිමාවේ දී පීඩන ප්‍රසාරණතාවය (γv) සෙවීම",
+    "_review": true,
+    "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied. The sheet has three aims; this is the second."
+  },
+  "plan.27": {
+    "text": "සිසිලන ක්‍රමයෙන් ද්‍රවයක විශිෂ්ට තාප ධාරිතාව සෙවීම",
+    "_review": true,
+    "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied."
+  },
+  "plan.28": {
+    "text": "මිශ්‍රණ ක්‍රමයෙන් අයිස්වල විලයනයේ විශිෂ්ට ගුප්ත තාපය සෙවීම",
+    "_review": true,
+    "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied."
+  },
+  "plan.29": {
+    "text": "මිශ්‍රණ ක්‍රමයෙන් ජලයේ වාෂ්පීකරණයේ විශිෂ්ට ගුප්ත තාපය සෙවීම",
+    "_review": true,
+    "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied."
+  },
+  "plan.30": {
+    "text": "ඔප දැමූ කැලරිමීටරයක් භාවිතයෙන් වායුගෝලයේ තුෂාර අංකය සහ සාපේක්ෂ ආර්ද්‍රතාවය සෙවීම",
+    "_review": true,
+    "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied. Shortened: 'at that moment' left out."
+  },
+  "plan.31": {
+    "text": "සර්ල් ක්‍රමය මගින් ලෝහයක තාප සන්නායකතාව (k) සෙවීම",
+    "_review": true,
+    "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied. The scan prints the name as ස'ල්; check the spelling."
+  },
+  "plan.32": {
+    "text": "වියළි කෝෂයක අභ්‍යන්තර ප්‍රතිරෝධය සහ විද්‍යුත් ගාමක බලය සෙවීම",
+    "_review": true,
+    "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied."
+  },
+  "plan.33": {
+    "text": "මීටර්සේතුව භාවිතයෙන් නොදන්නා R ප්‍රතිරෝධයක් සෙවීම",
+    "_review": true,
+    "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied."
+  },
+  "plan.34": {
+    "text": "මීටර්සේතුව භාවිතයෙන් කම්බියක ප්‍රතිරෝධ උෂ්ණත්ව සංගුණකය (α) සෙවීම",
+    "_review": true,
+    "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied."
+  },
+  "plan.35": {
+    "text": "විභවමානය භාවිතයෙන් කෝෂ දෙකක විද්‍යුත් ගාමක බල සංසන්දනය",
+    "_review": true,
+    "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied."
+  },
+  "plan.37": {
+    "text": "විභවමානය භාවිතයෙන් කෝෂයක අභ්‍යන්තර ප්‍රතිරෝධය සෙවීම",
+    "_review": true,
+    "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied."
   }
 }

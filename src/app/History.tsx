@@ -7,6 +7,9 @@ import { listAttempts } from '../storage/db';
 import { downloadJson, exportFileName, exportPayload } from '../storage/export';
 import type { AttemptRecord } from '../storage/attempt';
 import { Stars, fmtSig } from '../ui/Stars';
+import { experimentById } from '../engine/registry';
+
+const numberOf = (id: string) => experimentById(id)?.numberKey;
 
 /** Attempt history (IndexedDB) and "Export my results (JSON)". Does not load three.js. */
 export function History() {
@@ -46,7 +49,11 @@ export function History() {
               return (
                 <li key={r.id} className="card history-item" data-testid="history-item">
                   <div className="history-head">
-                    <strong>{t(`material.${r.hidden.material}` as CommonKey)}</strong>
+                    <strong>
+                      {numberOf(r.experimentId) && <>{t(numberOf(r.experimentId)!)} · </>}
+                      {r.experimentId === 'exp26' &&
+                        t(`material.${r.hidden.material}` as CommonKey)}
+                    </strong>
                     <span className="muted">
                       {new Date(r.finishedAt ?? r.startedAt).toLocaleString(locale, {
                         dateStyle: 'medium',
@@ -54,7 +61,7 @@ export function History() {
                       })}
                     </span>
                   </div>
-                  {r.calc.S !== null && r.calc.dS !== null && (
+                  {r.experimentId === 'exp26' && r.calc.S !== null && r.calc.dS !== null && (
                     <p className="history-s">
                       S = {fmtSig(r.calc.S)} ± {fmtSig(r.calc.dS)} J kg⁻¹ K⁻¹{' '}
                       <span className="muted">({fmtSig(r.hidden.trueS)})</span>

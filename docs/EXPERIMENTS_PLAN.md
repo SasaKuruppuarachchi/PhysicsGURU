@@ -59,9 +59,9 @@ These come up in several experiments. Each goes in the shared folders (`src/sim`
 
 1. **The exp26 extraction** (playbook section 7): flow, session, StagePanel, ReadingPad,
    CutButtons, LabShell, driver, PerfProbe. Exp26's tests must stay green.
-2. **Attempt envelope**: `AttemptRecord` gets `experimentId` and a per-experiment `readings`
-   type. This is a change of meaning, so `ATTEMPT_SCHEMA` becomes 2 and `migrate()` maps v1 to
-   exp26.
+2. **Attempt envelope** (done 2026-12-18, D31): records already carry `experimentId`, so
+   `AttemptRecord` is a union of per-experiment branches over a shared `AttemptBase`. Old exp26
+   records keep their meaning, so `ATTEMPT_SCHEMA` stays 1.
 3. **Repeat trials** (27, 28, 29, 31): an engine helper to run a group of stages N times. It keeps
    each trial's readings and does the sheet's mean ± mean-deviation error, ΔLᵢ = |L − Lᵢ| and
    ΔL = mean ΔLᵢ. Practice mode may allow fewer trials (Q16).
@@ -107,19 +107,19 @@ These come up in several experiments. Each goes in the shared folders (`src/sim`
 The order is chosen so that each step reuses the last one, and so that the extraction is proven on
 the easiest experiment first.
 
-| step | build                                                                       | why here                                                           |
-| ---- | --------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| M0   | extraction (3.1), attempt envelope (3.2), trials (3.3), home grouping (3.9) | the playbook's rule: extract before the second experiment          |
-| M1   | **Exp 28** ice                                                              | almost all exp26: proves the extraction and trials with little new |
-| M2   | **Exp 30** dew point                                                        | reuses 28's ice; one new effect (dew film)                         |
-| M3   | circuit platform (3.6) + linear graph (3.4) + **Exp 33** metre bridge       | the simplest circuit opens five experiments                        |
-| M4   | **Exp 32** V–I, **Exp 34** α (bridge + water bath)                          | ammeter and voltmeter; joins the heat and circuit families         |
-| M5   | potentiometer + **Exp 35**, **Exp 37**                                      | one rig, two experiments                                           |
-| M6   | optical bench (3.8) + **Exp 22(i)**, **22(ii)**                             | new family, one rig                                                |
-| M7   | **Exp 27** cooling                                                          | needs the tangent tool and auto-timed readings                     |
-| M8   | **Exp 25** constant-volume gas                                              | reuses the water bath and linear graph; new manometer              |
-| M9   | **Exp 29** steam, **Exp 31** Searle                                         | share the steam generator; the heaviest scenes                     |
-| M10  | spectrometer (3.7) + **Exp 21(i)**, **21(ii)**                              | the most precise interaction; built last                           |
+| step | build                                                                          | why here                                                           |
+| ---- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| M0   | extraction (3.1), attempt envelope (3.2), home grouping (3.9): done 2026-12-18 | the playbook's rule: extract before the second experiment          |
+| M1   | trials (3.3) + **Exp 28** ice                                                  | almost all exp26: proves the extraction and trials with little new |
+| M2   | **Exp 30** dew point                                                           | reuses 28's ice; one new effect (dew film)                         |
+| M3   | circuit platform (3.6) + linear graph (3.4) + **Exp 33** metre bridge          | the simplest circuit opens five experiments                        |
+| M4   | **Exp 32** V–I, **Exp 34** α (bridge + water bath)                             | ammeter and voltmeter; joins the heat and circuit families         |
+| M5   | potentiometer + **Exp 35**, **Exp 37**                                         | one rig, two experiments                                           |
+| M6   | optical bench (3.8) + **Exp 22(i)**, **22(ii)**                                | new family, one rig                                                |
+| M7   | **Exp 27** cooling                                                             | needs the tangent tool and auto-timed readings                     |
+| M8   | **Exp 25** constant-volume gas                                                 | reuses the water bath and linear graph; new manometer              |
+| M9   | **Exp 29** steam, **Exp 31** Searle                                            | share the steam generator; the heaviest scenes                     |
+| M10  | spectrometer (3.7) + **Exp 21(i)**, **21(ii)**                                 | the most precise interaction; built last                           |
 
 Each step ends like exp26 did:
 

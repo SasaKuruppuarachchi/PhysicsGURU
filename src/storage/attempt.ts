@@ -2,6 +2,10 @@
  * The attempt record. This is exactly what the Phase 1 backend will store (sync payload), so it is
  * versioned, typed, self-contained and small (~2–3 KB as JSON). Never change a field's meaning:
  * add fields, bump ATTEMPT_SCHEMA, and keep `migrate` able to read old records.
+ *
+ * Every record has the `AttemptBase` envelope; what was measured (`hidden`, `readings` and the
+ * stage results) is per experiment, told apart by `experimentId`. A new experiment adds its own
+ * branch to `AttemptRecord`; that is not a change of meaning, so the schema stays.
  */
 import type { MaterialId } from '../sim/materials';
 import type { Category, MistakeTag } from '../sim/mistakes';
@@ -29,7 +33,8 @@ export interface MassReading {
   balanced: boolean;
 }
 
-export interface AttemptRecord {
+/** The fields every experiment's record has. */
+export interface AttemptBase {
   schema: typeof ATTEMPT_SCHEMA;
   id: string;
   experimentId: string;
@@ -39,6 +44,21 @@ export interface AttemptRecord {
   lang: Lang;
   seed: number;
   altitudeM: number;
+  scores: Record<Category, number>;
+  stars: Record<Category, 0 | 1 | 2 | 3>;
+  total: number;
+  xp: number;
+  precisionBadge: boolean;
+  mistakes: { tag: string; stage: string; detail?: number }[];
+  hintsUsed: number;
+  restarts: number;
+  startedAt: string;
+  finishedAt: string | null;
+}
+
+/** Experiment 26: specific heat capacity of a solid by the method of mixtures. */
+export interface Exp26Attempt extends AttemptBase {
+  experimentId: 'exp26';
   hidden: {
     material: MaterialId;
     trueS: number;
@@ -87,17 +107,11 @@ export interface AttemptRecord {
     dS: number | null;
   };
   viva: { ids: string[]; answers: number[]; correct: number };
-  scores: Record<Category, number>;
-  stars: Record<Category, 0 | 1 | 2 | 3>;
-  total: number;
-  xp: number;
-  precisionBadge: boolean;
   mistakes: { tag: MistakeTag; stage: string; detail?: number }[];
-  hintsUsed: number;
-  restarts: number;
-  startedAt: string;
-  finishedAt: string | null;
 }
+
+/** Any experiment's record (one branch per experiment, by `experimentId`). */
+export type AttemptRecord = Exp26Attempt;
 
 /** Light structural check for records read back from storage or imported. */
 export function isAttemptRecord(x: unknown): x is AttemptRecord {

@@ -369,3 +369,15 @@ React context, the generic `StagePanel`, the fixed-step `createDriver`, `PerfPro
 Why a slice in the experiment's own store, not a second store: every exp26 component that reads
 `useGame((s) => s.stage)` keeps working, and one snapshot covers both parts. Mistakes, readings
 and the attempt record stay per experiment for now (their shape differs by experiment).
+
+## D31 — 2026-12-18 — Attempt records per experiment; home screen by section
+
+`AttemptRecord` is now a union of per-experiment branches (`Exp26Attempt`, …) over a shared
+`AttemptBase` (ids, mode, language, seed, scores, stars, XP, mistakes, hints, times), told apart
+by `experimentId`, which every record already had. Existing records keep their meaning, so
+`ATTEMPT_SCHEMA` stays 1 (this amends the "becomes 2" in `docs/EXPERIMENTS_PLAN.md` 3.2). History
+shows the experiment number and the per-experiment result line by narrowing on `experimentId`.
+The home screen and the router are driven by `src/engine/registry.ts`: built experiments by
+section (light, heat, electricity, in syllabus order), then one folded "coming soon" list of the
+planned sheets with their titles as printed (Sinhala drafts marked `_review`). Section names stay
+Sinhala in the mixed mode: they are physics topics, not app words.
