@@ -42,10 +42,6 @@ export interface RunState {
   nextMark: (() => number | null) | null;
   /** paused at a reading mark */
   atMark: boolean;
-  /** frame time was poor for several seconds: offer lite mode */
-  suggestLite: boolean;
-  /** the student has moved the camera away from the stage's view (shows the reset button) */
-  viewChanged: boolean;
   /** bumps ~10×/s so the HUD can re-render with fresh sim values */
   hudTick: number;
   set: (p: Partial<RunState>) => void;
@@ -73,8 +69,6 @@ function fresh(seed: number, altitudeM: number) {
     splashCount: 0,
     stopwatchStart: null,
     hudTick: 0,
-    suggestLite: false,
-    viewChanged: false,
     boilT: null as number | null,
     cut: { heater: false, calorimeter: false },
     nextMark: null as (() => number | null) | null,

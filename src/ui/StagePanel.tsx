@@ -1,25 +1,33 @@
-import { useRef, useState } from 'react';
-import { STAGES } from '../stages';
-import { STAGE_IDS } from '../content';
-import { useGame } from '../game';
-import { nextStage, restartStage, useHint } from '../flow';
-import { useExpT, type Exp26Key } from '../i18n';
-import { enLang } from '../../../i18n/translator';
-import { ReadingPad } from './ReadingPad';
-import type { Waiting } from '../../../engine/stages';
+import { useRef, useState, type ReactNode } from 'react';
+import { useStore } from 'zustand';
+import { useLab } from '../engine/lab';
+import { useT } from '../i18n';
+import { enLang } from '../i18n/translator';
+import type { Waiting } from '../engine/stages';
 
-/** Bottom sheet (portrait) / side panel (landscape) for the current stage. */
+const noInterrupt = (): ReactNode => null;
+
+/**
+ * Bottom sheet (portrait) / side panel (landscape) for the current stage of any experiment:
+ * step number and title, instruction, hint, feedback, the stage's own controls, a yes/no
+ * question when one is pending, and the footer (hint, restart this step, Next with its reason).
+ */
 export function StagePanel() {
-  const et = useExpT();
-  const stage = useGame((s) => s.stage);
-  const mode = useGame((s) => s.mode);
-  const hintOpen = useGame((s) => s.hintOpen);
-  const reading = useGame((s) => s.reading);
-  const feedback = useGame((s) => s.feedback);
-  const confirm = useGame((s) => s.confirm);
-  const mod = STAGES[stage];
-  const total = STAGE_IDS.length - 1;
-  const n = STAGE_IDS.indexOf(stage) + 1;
+  const lab = useLab();
+  const et = lab.useExpT();
+  const t = useT();
+  const useInterrupt = lab.useInterrupt ?? noInterrupt;
+  const interrupt = useInterrupt();
+  const stage = useStore(lab.session, (s) => s.stage);
+  const mode = useStore(lab.session, (s) => s.mode);
+  const hintOpen = useStore(lab.session, (s) => s.hintOpen);
+  const feedback = useStore(lab.session, (s) => s.feedback);
+  const confirm = useStore(lab.session, (s) => s.confirm);
+  const mod = lab.stages[stage];
+  if (!mod) throw new Error(`unknown stage ${stage}`);
+  // the last stage (results) is not counted as a step
+  const total = lab.ids.length - 1;
+  const n = lab.ids.indexOf(stage) + 1;
   const practice = mode === 'practice';
   // The instruction can be folded away (short landscape screens); it opens again on each new stage.
   const [foldedFor, setFoldedFor] = useState<string | null>(null);
@@ -39,15 +47,15 @@ export function StagePanel() {
       <SheetHandle
         expanded={expanded}
         onChange={setExpanded}
-        label={expanded ? et('panel.collapse') : et('panel.expand')}
+        label={expanded ? t('panel.collapse') : t('panel.expand')}
       />
       <header className="stage-head stage-anim" key={stage}>
         <div className="stage-head-text">
-          <span className="stage-n" {...enLang(et('panel.stageOf'))}>
-            {et('panel.stageOf', { n: Math.min(n, total), total })}
+          <span className="stage-n" {...enLang(t('panel.stageOf'))}>
+            {t('panel.stageOf', { n: Math.min(n, total), total })}
           </span>
-          <h2 id="stage-title" {...enLang(et(mod.titleKey as Exp26Key))}>
-            {et(mod.titleKey as Exp26Key)}
+          <h2 id="stage-title" {...enLang(et(mod.titleKey))}>
+            {et(mod.titleKey)}
           </h2>
         </div>
         <button
@@ -55,8 +63,8 @@ export function StagePanel() {
           data-testid="instr-toggle"
           aria-expanded={instrOpen}
           aria-controls="stage-instr"
-          aria-label={instrOpen ? et('panel.hideInstr') : et('panel.showInstr')}
-          title={instrOpen ? et('panel.hideInstr') : et('panel.showInstr')}
+          aria-label={instrOpen ? t('panel.hideInstr') : t('panel.showInstr')}
+          title={instrOpen ? t('panel.hideInstr') : t('panel.showInstr')}
           onClick={() => setFoldedFor(instrOpen ? stage : null)}
         >
           {instrOpen ? '▾' : 'ⓘ'}
@@ -65,51 +73,51 @@ export function StagePanel() {
 
       {confirm ? (
         <div className="confirm" role="alertdialog" aria-live="assertive" data-testid="confirm">
-          <p>⚠ {et(confirm.key as Exp26Key)}</p>
+          <p>⚠ {confirm.scope === 'common' ? t(confirm.key as never) : et(confirm.key)}</p>
           <div className="row two">
             <button
               className="btn"
               data-testid="confirm-no"
-              {...enLang(et('confirm.no'))}
+              {...enLang(t('confirm.no'))}
               onClick={() => {
                 confirm.resolve(false);
-                useGame.setState({ confirm: null });
+                lab.session.setState({ confirm: null });
               }}
             >
-              {et('confirm.no')}
+              {t('confirm.no')}
             </button>
             <button
               className="btn primary"
               data-testid="confirm-yes"
-              {...enLang(et('confirm.yes'))}
+              {...enLang(t('confirm.yes'))}
               onClick={() => {
                 confirm.resolve(true);
-                useGame.setState({ confirm: null });
+                lab.session.setState({ confirm: null });
               }}
             >
-              {et('confirm.yes')}
+              {t('confirm.yes')}
             </button>
           </div>
         </div>
-      ) : reading ? (
-        <ReadingPad task={reading} key={JSON.stringify(reading)} />
+      ) : interrupt ? (
+        interrupt
       ) : (
         <>
           {instrOpen && (
             // collapsed sheet: clamped to 3 lines; a tap pulls the sheet up to show all of it
             <p className="instr" id="stage-instr" onClick={() => setExpanded(true)}>
-              {et(mod.instrKey as Exp26Key)}
+              {et(mod.instrKey)}
             </p>
           )}
           {hintOpen && (
             <p className="hint" role="note" data-testid="hint">
-              💡 {et(mod.hintKey as Exp26Key)}
+              💡 {et(mod.hintKey)}
             </p>
           )}
           {feedback && (
             <p className={'feedback ' + feedback.tone} role="status">
               {feedback.tone === 'ok' ? '✓ ' : '⚠ '}
-              {et(feedback.key as Exp26Key, feedback.vars)}
+              {et(feedback.key, feedback.vars)}
             </p>
           )}
           <div className="stage-body stage-anim" key={stage}>
@@ -121,34 +129,39 @@ export function StagePanel() {
                 <button
                   className="btn small"
                   data-testid="hint-btn"
-                  {...enLang(et('panel.hint'))}
-                  onClick={useHint}
+                  {...enLang(t('panel.hint'))}
+                  onClick={lab.flow.toggleHint}
                   aria-expanded={hintOpen}
-                  aria-label={hintOpen ? et('panel.hideHint') : et('panel.hint')}
+                  aria-label={hintOpen ? t('panel.hideHint') : t('panel.hint')}
                 >
                   <span aria-hidden="true">💡</span>
                   <span className="foot-label">
                     {' '}
-                    {hintOpen ? et('panel.hideHint') : et('panel.hint')}
+                    {hintOpen ? t('panel.hideHint') : t('panel.hint')}
                   </span>
                 </button>
                 <button
                   className="btn small"
                   data-testid="restart-stage"
-                  {...enLang(et('panel.undo'))}
-                  onClick={restartStage}
-                  aria-label={et('panel.undo')}
+                  {...enLang(t('panel.undo'))}
+                  onClick={lab.flow.restartStage}
+                  aria-label={t('panel.undo')}
                 >
                   <span aria-hidden="true">↺</span>
-                  <span className="foot-label"> {et('panel.undo')}</span>
+                  <span className="foot-label"> {t('panel.undo')}</span>
                 </button>
               </>
             ) : (
-              <span className="muted" {...enLang(et('panel.examNoHints'))}>
-                {et('panel.examNoHints')}
+              <span className="muted" {...enLang(t('panel.examNoHints'))}>
+                {t('panel.examNoHints')}
               </span>
             )}
-            <NextButton key={stage} useWaitingFor={mod.useWaitingFor} label={et('panel.next')} />
+            <NextButton
+              key={stage}
+              useWaitingFor={mod.useWaitingFor}
+              label={t('panel.next')}
+              onNext={lab.flow.nextStage}
+            />
           </footer>
         </>
       )}
@@ -208,15 +221,23 @@ function SheetHandle({
  * Next, and while it is disabled, what the stage still waits for (one line above the footer
  * buttons): a disabled Next never appears without a reason.
  */
-function NextButton({ useWaitingFor, label }: { useWaitingFor: () => Waiting; label: string }) {
-  const et = useExpT();
+function NextButton({
+  useWaitingFor,
+  label,
+  onNext,
+}: {
+  useWaitingFor: () => Waiting;
+  label: string;
+  onNext: () => Promise<void>;
+}) {
+  const et = useLab().useExpT();
   const waiting = useWaitingFor();
   const why =
     waiting === null
       ? null
       : typeof waiting === 'string'
-        ? et(waiting as Exp26Key)
-        : et(waiting.key as Exp26Key, waiting.vars);
+        ? et(waiting)
+        : et(waiting.key, waiting.vars);
   return (
     <>
       {why && (
@@ -231,7 +252,7 @@ function NextButton({ useWaitingFor, label }: { useWaitingFor: () => Waiting; la
         {...enLang(label)}
         disabled={why !== null}
         aria-describedby={why ? 'next-why' : undefined}
-        onClick={() => void nextStage()}
+        onClick={() => void onNext()}
       >
         {label}
       </button>

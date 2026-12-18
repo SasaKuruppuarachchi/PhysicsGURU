@@ -1,17 +1,5 @@
 {
-  "lite.enable": "Turn on",
-  "lite.dismiss": "Not now",
   "speed.label": "Speed",
-  "panel.stageOf": "Step {{n}}/{{total}}",
-  "panel.hint": "Hint",
-  "panel.hideHint": "Hide hint",
-  "panel.undo": "Restart step",
-  "panel.next": "Next →",
-  "panel.examNoHints": "Exam mode: no hints",
-  "panel.showInstr": "Show instructions",
-  "panel.hideInstr": "Hide instructions",
-  "confirm.yes": "Yes, continue",
-  "confirm.no": "No, go back",
   "reading.confirm": "Confirm",
   "reading.ok": "Correct!",
   "numpad.del": "Delete",
@@ -41,9 +29,5 @@
   "results.noMistakes": "Perfect! No mistakes",
   "results.saved": "Saved ✓",
   "results.again": "Try again",
-  "results.badgeName": "Precision badge",
-  "view.reset": "Reset view",
-  "view.hint": "Drag to look around · pinch or scroll to zoom · double-tap to reset",
-  "panel.expand": "Expand",
-  "panel.collapse": "Collapse"
+  "results.badgeName": "Precision badge"
 }

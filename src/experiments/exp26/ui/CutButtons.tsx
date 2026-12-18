@@ -1,4 +1,3 @@
-import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { useRun } from '../run';
 import { useGame } from '../game';
@@ -9,6 +8,7 @@ import { CUT_PARTS, type CutPart } from './cutParts';
 import { LAYOUT } from '../scene/layout';
 import { HEATER } from '../../../apparatus/Heater';
 import { CAL_HEIGHT } from '../../../apparatus/Calorimeter';
+import { useScreenAnchors, type AnchorElements } from '../../../apparatus/screenAnchors';
 
 /** Where each eye button floats (world): beside the part, clear of the chute and the clamp. */
 const ANCHORS: Record<CutPart, THREE.Vector3> = {
@@ -19,7 +19,7 @@ const ANCHORS: Record<CutPart, THREE.Vector3> = {
 };
 
 /** The buttons' DOM nodes; positioned every frame by <CutAnchors> (no React re-render). */
-const els: Partial<Record<CutPart, HTMLButtonElement | null>> = {};
+const els: AnchorElements<CutPart> = {};
 
 /** HTML eye buttons floating next to the heater / calorimeter (outside the WebGL canvas). */
 export function CutButtons() {
@@ -55,21 +55,8 @@ export function CutButtons() {
   );
 }
 
-/** Inside the Canvas: projects the anchors to screen pixels and moves the buttons there. */
+/** Inside the Canvas: moves the buttons to their anchors' screen positions. */
 export function CutAnchors() {
-  const { camera, size } = useThree();
-  const v = new THREE.Vector3();
-  useFrame(() => {
-    for (const p of Object.keys(ANCHORS) as CutPart[]) {
-      const el = els[p];
-      if (!el) continue;
-      v.copy(ANCHORS[p]).project(camera);
-      const x = ((v.x + 1) / 2) * size.width;
-      const y = ((1 - v.y) / 2) * size.height;
-      const off = v.z > 1 || x < 0 || x > size.width || y < 0 || y > size.height;
-      el.style.visibility = off ? 'hidden' : 'visible';
-      el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -50%)`;
-    }
-  });
+  useScreenAnchors(ANCHORS, els);
   return null;
 }

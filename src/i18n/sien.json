@@ -42,5 +42,20 @@
   "history.stars": "{{n}}/15 stars",
   "history.mode.practice": "Practice",
   "history.mode.exam": "Exam",
-  "history.loading": "Loading…"
+  "history.loading": "Loading…",
+  "lite.dismiss": "Not now",
+  "panel.stageOf": "Step {{n}}/{{total}}",
+  "panel.hint": "Hint",
+  "panel.hideHint": "Hide hint",
+  "panel.undo": "Restart step",
+  "panel.next": "Next →",
+  "panel.examNoHints": "Exam mode: no hints",
+  "confirm.yes": "Yes, continue",
+  "confirm.no": "No, go back",
+  "panel.showInstr": "Show instructions",
+  "panel.hideInstr": "Hide instructions",
+  "panel.expand": "Expand",
+  "panel.collapse": "Collapse",
+  "view.reset": "Reset view",
+  "view.hint": "Drag to look around · pinch or scroll to zoom · double-tap to reset"
 }

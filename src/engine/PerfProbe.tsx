@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
-import { useRun } from '../run';
+import { useLabView } from './labView';
 
 export interface PerfSample {
   fps: number;
@@ -55,8 +55,8 @@ export function PerfProbe() {
       };
       windows.current++;
       if (windows.current > 2 && avg > 40) slowWindows.current++;
-      if (slowWindows.current >= 3 && !useRun.getState().suggestLite)
-        useRun.setState({ suggestLite: true });
+      if (slowWindows.current >= 3 && !useLabView.getState().suggestLite)
+        useLabView.setState({ suggestLite: true });
       times.current = [];
       windowStart.current = now;
     }

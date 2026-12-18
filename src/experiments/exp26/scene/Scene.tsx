@@ -38,7 +38,8 @@ import {
   TRAY_POSE,
   type SetupItem,
 } from './layout';
-import { PerfProbe } from './PerfProbe';
+import { PerfProbe } from '../../../engine/PerfProbe';
+import { useLabView } from '../../../engine/labView';
 import { LayoutProbe } from '../../../apparatus/LayoutProbe';
 import { DEBUG } from '../../../app/debug';
 import {
@@ -128,7 +129,7 @@ function CameraRig({ views }: { views: LabViews }) {
         inset: insetFor(get().size.width, get().size.height),
         target: look.current,
         enabled: () => useRun.getState().zoom === null,
-        onChange: (changed) => useRun.setState({ viewChanged: changed }),
+        onChange: (changed) => useLabView.setState({ viewChanged: changed }),
       })),
     [gl, camera, get],
   );
@@ -137,9 +138,9 @@ function CameraRig({ views }: { views: LabViews }) {
     const run = useRun.getState();
     // A new stage view starts from its curated preset.
     if (run.camera !== lastPreset.current) {
-      if (lastPreset.current !== null && run.viewChanged) {
+      if (lastPreset.current !== null && useLabView.getState().viewChanged) {
         resetUserView();
-        useRun.setState({ viewChanged: false });
+        useLabView.setState({ viewChanged: false });
       }
       lastPreset.current = run.camera;
     }

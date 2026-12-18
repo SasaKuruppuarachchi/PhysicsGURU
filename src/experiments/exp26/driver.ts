@@ -5,8 +5,7 @@
 import { DT } from '../../sim/params';
 import { useRun } from './run';
 import { CONFIG } from './content';
-
-export const MAX_STEPS_PER_FRAME = 2000;
+import { createDriver } from '../../engine/driver';
 
 function stepOnce(): boolean {
   const run = useRun.getState();
@@ -28,34 +27,26 @@ function stepOnce(): boolean {
   return true;
 }
 
+const driver = createDriver({
+  step: stepOnce,
+  running: () => useRun.getState().running,
+  speed: () => useRun.getState().speed,
+  everyFrame: (d) => {
+    const run = useRun.getState();
+    if (run.pouring && run.calorimeterAt === 'stand' && run.lab.state.sampleLocation === 'heater')
+      run.lab.pourWater(CONFIG.pourRate * d);
+  },
+});
+
 /** Called every frame with the real time since the last frame. `acc` carries leftover sim time. */
-export function driveFrame(realDelta: number, acc: { v: number }): void {
-  const run = useRun.getState();
-  const d = Math.min(realDelta, 0.1);
-  if (run.pouring && run.calorimeterAt === 'stand' && run.lab.state.sampleLocation === 'heater') {
-    run.lab.pourWater(CONFIG.pourRate * d);
-  }
-  if (!run.running) {
-    acc.v = 0;
-    return;
-  }
-  acc.v += d * run.speed;
-  let n = Math.min(Math.floor(acc.v / DT), MAX_STEPS_PER_FRAME);
-  acc.v -= n * DT;
-  while (n-- > 0) {
-    if (!stepOnce()) {
-      acc.v = 0;
-      break;
-    }
-  }
-}
+export const driveFrame = driver.driveFrame;
 
 /** Run simulated time forward (auto-fill). Stops early at a reading mark unless `ignoreMarks`. */
 export function advanceSim(seconds: number, ignoreMarks = false): void {
   const n = Math.round(seconds / DT);
   const saved = useRun.getState().nextMark;
   if (ignoreMarks) useRun.setState({ nextMark: null });
-  for (let i = 0; i < n; i++) if (!stepOnce()) break;
+  driver.runSteps(n);
   if (ignoreMarks) useRun.setState({ nextMark: saved });
 }
 
@@ -63,6 +54,5 @@ export function advanceSim(seconds: number, ignoreMarks = false): void {
 export function advanceToMark(maxSeconds = 3600): boolean {
   useRun.setState({ running: true, atMark: false });
   const n = Math.round(maxSeconds / DT);
-  for (let i = 0; i < n; i++) if (!stepOnce()) return true;
-  return false;
+  return !driver.runSteps(n);
 }

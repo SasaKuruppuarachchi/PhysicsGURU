@@ -357,3 +357,15 @@ Feedback from the first PC test:
 - Not done yet, on purpose: moving exp26's panel, flow and shell into shared code. With one
   experiment the seams would be guesses; the playbook (section 7) lists what to extract first
   when the second experiment starts.
+
+## D30 — 2026-12-18 — Shared lab pieces moved out of exp26 (playbook section 7)
+
+Before the second experiment, the generic parts of exp26 moved to `src/engine` and `src/ui`:
+`createFlow` (enter, next, restart, redo, hint, start, skip), a session slice that each
+experiment's game store spreads (`sessionDefaults`), the `LabShell` with a `LabBinding` passed by
+React context, the generic `StagePanel`, the fixed-step `createDriver`, `PerfProbe` with a small
+`useLabView` store (view reset, lite suggestion), `ReadingEntry`, `EyeStrip`, `StopwatchHud`,
+`useScreenAnchors`, and `lab.css`. Panel and shell strings moved to the common bundle.
+Why a slice in the experiment's own store, not a second store: every exp26 component that reads
+`useGame((s) => s.stage)` keeps working, and one snapshot covers both parts. Mistakes, readings
+and the attempt record stay per experiment for now (their shape differs by experiment).

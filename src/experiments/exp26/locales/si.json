@@ -3,18 +3,6 @@
     "text": "පරීක්ෂණ අංකය 26",
     "_review": true
   },
-  "lite.suggest": {
-    "text": "මෙම දුරකථනයේ රූප සෙමින් දිස්වේ. සැහැල්ලු ප්‍රකාරය සක්‍රීය කරන්නද?",
-    "_review": true
-  },
-  "lite.enable": {
-    "text": "සක්‍රීය කරන්න",
-    "_review": true
-  },
-  "lite.dismiss": {
-    "text": "එපා",
-    "_review": true
-  },
   "time.sim": {
     "text": "කාලය",
     "_review": true
@@ -33,50 +21,6 @@
   },
   "zoom.eyeHelp": {
     "text": "දෝෂ වළක්වා ගැනීමට, ඔබේ ඇස රසදිය කඳේ මට්ටමට සමතලව තබා කියවන්න.",
-    "_review": true
-  },
-  "webgl.missing": {
-    "text": "මෙම බ්‍රව්සරය ත්‍රිමාණ රූප පෙන්වීමට සහාය නොදක්වයි. Chrome හි නවතම අනුවාදය භාවිතා කරන්න.",
-    "_review": true
-  },
-  "panel.stageOf": {
-    "text": "පියවර {{n}} / {{total}}",
-    "_review": true
-  },
-  "panel.hint": {
-    "text": "ඉඟිය",
-    "_review": true
-  },
-  "panel.hideHint": {
-    "text": "ඉඟිය වසන්න",
-    "_review": true
-  },
-  "panel.undo": {
-    "text": "නැවත අරඹන්න",
-    "_review": true
-  },
-  "panel.next": {
-    "text": "ඊළඟ පියවර →",
-    "_review": true
-  },
-  "panel.examNoHints": {
-    "text": "විභාග ප්‍රකාරය: ඉඟි නැත",
-    "_review": true
-  },
-  "confirm.yes": {
-    "text": "ඔව්, ඉදිරියට",
-    "_review": true
-  },
-  "confirm.no": {
-    "text": "නැහැ, ආපසු",
-    "_review": true
-  },
-  "leave.confirm": {
-    "text": "පරීක්ෂණයෙන් ඉවත් වුවහොත් මෙම උත්සාහයේ ප්‍රගතිය නැති වේ. ඉවත් වන්නද?",
-    "_review": true
-  },
-  "stopwatch": {
-    "text": "විරාම ඔරලෝසුව",
     "_review": true
   },
   "reading.read": {
@@ -613,22 +557,6 @@
     "text": "එක් එක් සාපේක්ෂ දෝෂය වෙන වෙනම ගණනය කර එකතු කරන්න.",
     "_review": true
   },
-  "panel.showInstr": {
-    "text": "උපදෙස් පෙන්වන්න",
-    "_review": true
-  },
-  "panel.hideInstr": {
-    "text": "උපදෙස් සඟවන්න",
-    "_review": true
-  },
-  "panel.expand": {
-    "text": "පුවරුව ඉහළට අදින්න",
-    "_review": true
-  },
-  "panel.collapse": {
-    "text": "පුවරුව පහළට දමන්න",
-    "_review": true
-  },
   "stage.graph.title": {
     "text": "සිසිලන ශෝධන ප්‍රස්තාරය",
     "_review": true
@@ -1140,14 +1068,6 @@
   },
   "look.approx": {
     "text": "≈ {{t}} °C (නිවැරදි අගය පරිමාණයෙන් කියවන්න)",
-    "_review": true
-  },
-  "view.reset": {
-    "text": "පියවරේ දර්ශනයට ආපසු",
-    "_review": true
-  },
-  "view.hint": {
-    "text": "වටපිට බැලීමට අදින්න · විශාලනයට අනුචලනය හෝ ඇඟිලි දෙකෙන් කරන්න · යළි සැකසීමට දෙවරක් ඔබන්න",
     "_review": true
   },
   "wait.setup": {

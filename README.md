@@ -58,7 +58,8 @@ stage, camera and speed controls. Add `&seed=123` for a repeatable attempt.
 
 - `src/sim/` — pure TypeScript physics (deterministic from a seed, fixed 0.05 s step), instruments,
   calculation and both error formulas, mistakes, scoring. No React, three or DOM.
-- `src/engine/` — the stage machine type and the experiment registry.
+- `src/engine/` — shared lab machinery: stage contract and flow, session slice, lab shell, driver,
+  experiment registry.
 - `src/apparatus/` — shared 3D apparatus with named moving parts (swappable for glTF models).
 - `src/experiments/exp26/` — stages, scene layout, config, Sinhala/English text.
 - `src/ui/`, `src/app/`, `src/storage/`, `src/i18n/` — HTML UI, screens, IndexedDB + export, text.

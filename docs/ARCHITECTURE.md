@@ -5,7 +5,8 @@ src/
   app/          shell: screens (home, settings, history), settings store, PWA hooks, install card
   i18n/         typed translator, si.json (master keys), en.json, ta.json (placeholder), glossary
   sim/          pure TS physics, instruments, calculation, error formulas, mistakes, scoring
-  engine/       generic StageModule type + experiment registry (shared by all experiments)
+  engine/       shared by all experiments: StageModule, flow (createFlow), session slice, LabShell,
+                fixed-step driver, PerfProbe, experiment registry
   apparatus/    shared 3D apparatus (thermometer, balance, heater, calorimeter, …) + effects
   experiments/
     exp26/      content (config, viva, formulas), stages/, scene/, ui/, locales/, game & run stores
@@ -114,7 +115,7 @@ Hand-worked example used in the tests: m₁ = 60, m₂ = 160, m₃ = 260 g, θR 
   mode after 3 slow seconds (> 40 ms per frame). Measured numbers: `docs/perf-milestone3.md`
   (`node scripts/perf.mjs`).
 
-## Stage machine (`src/engine/stages.ts`, `src/experiments/exp26/flow.ts`)
+## Stage machine (`src/engine/stages.ts`, `flow.ts`, `session.ts`; exp26 binding: `exp26/flow.ts`)
 
 An experiment is an ordered list of `StageModule`s:
 

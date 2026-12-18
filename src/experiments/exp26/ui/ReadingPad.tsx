@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { NumPad } from '../../../ui/NumPad';
+import { ReadingEntry } from '../../../ui/ReadingEntry';
 import { useRun } from '../run';
 import { useGame, type ReadingTask } from '../game';
 import { submitReading } from '../readings';
@@ -85,21 +84,13 @@ const NAMES = { m1: 'm₁', m2: 'm₂', m3: 'm₃' } as const;
 export function ReadingPad({ task }: { task: ReadingTask }) {
   const et = useExpT();
   const t = useT();
-  const [value, setValue] = useState('');
-  const [msg, setMsg] = useState<string | null>(null);
   const close = () => {
     useGame.setState({ reading: null });
     useRun.setState({ zoom: null });
   };
-  const submit = () => {
-    const v = Number(value);
-    if (!value || !Number.isFinite(v)) return setMsg(et('reading.invalid'));
+  const submit = (v: number): string | null => {
     const r = submitReading(task, v);
-    if (r.retry) {
-      setMsg(et('reading.checkAgain'));
-      setValue('');
-      return;
-    }
+    if (r.retry) return et('reading.checkAgain');
     useGame.setState({
       feedback:
         r.ok && task.kind === 'mass' && useGame.getState().mode === 'practice'
@@ -107,29 +98,18 @@ export function ReadingPad({ task }: { task: ReadingTask }) {
           : null,
     });
     close();
+    return null;
   };
-  const label = task.kind === 'mass' ? NAMES[task.which] : et('reading.prompt');
   return (
-    <div className="reading-pad">
-      {msg && (
-        <p className="feedback warn" role="alert">
-          ⚠ {msg}
-        </p>
-      )}
-      <NumPad
-        label={label}
-        unit={task.kind === 'mass' ? 'g' : '°C'}
-        value={value}
-        onChange={(v) => {
-          setValue(v);
-          setMsg(null);
-        }}
-        onSubmit={submit}
-        submitLabel={et('reading.confirm')}
-        deleteLabel={et('numpad.del')}
-        onCancel={task.kind === 'mass' ? close : undefined}
-        cancelLabel={t('common.cancel')}
-      />
-    </div>
+    <ReadingEntry
+      label={task.kind === 'mass' ? NAMES[task.which] : et('reading.prompt')}
+      unit={task.kind === 'mass' ? 'g' : '°C'}
+      submitLabel={et('reading.confirm')}
+      deleteLabel={et('numpad.del')}
+      invalidMsg={et('reading.invalid')}
+      onSubmit={submit}
+      onCancel={task.kind === 'mass' ? close : undefined}
+      cancelLabel={t('common.cancel')}
+    />
   );
 }

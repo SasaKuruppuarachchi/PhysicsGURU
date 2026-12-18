@@ -36,13 +36,28 @@
     "text": "තවත් පරීක්ෂණ ඉක්මනින්",
     "_review": true
   },
-  "nav.about": { "text": "යෙදුම ගැන", "_review": true },
-  "about.createdBy": { "text": "නිර්මාණය කළේ", "_review": true },
+  "nav.about": {
+    "text": "යෙදුම ගැන",
+    "_review": true
+  },
+  "about.createdBy": {
+    "text": "නිර්මාණය කළේ",
+    "_review": true
+  },
   "about.creatorName": "සසංක කුරුප්පු ආරච්චිගේ",
-  "about.portfolio": { "text": "නිර්මාණකරුගේ වෙබ් අඩවිය ↗", "_review": true },
-  "about.concept": { "text": "සංකල්පය සහ අධ්‍යාපනික අන්තර්ගතය", "_review": true },
+  "about.portfolio": {
+    "text": "නිර්මාණකරුගේ වෙබ් අඩවිය ↗",
+    "_review": true
+  },
+  "about.concept": {
+    "text": "සංකල්පය සහ අධ්‍යාපනික අන්තර්ගතය",
+    "_review": true
+  },
   "about.conceptName": "රන්ජන් ජයරත්න",
-  "about.facebook": { "text": "ෆේස්බුක් පිටුව ↗", "_review": true },
+  "about.facebook": {
+    "text": "ෆේස්බුක් පිටුව ↗",
+    "_review": true
+  },
   "about.free": {
     "text": "නොමිලේ · අන්තර්ජාලය නැතිවත් ක්‍රියා කරයි · කිසිදු දත්තයක් එකතු නොකරයි",
     "_review": true
@@ -269,6 +284,78 @@
   },
   "history.loading": {
     "text": "පූරණය වෙමින්…",
+    "_review": true
+  },
+  "lite.dismiss": {
+    "text": "එපා",
+    "_review": true
+  },
+  "webgl.missing": {
+    "text": "මෙම බ්‍රව්සරය ත්‍රිමාණ රූප පෙන්වීමට සහාය නොදක්වයි. Chrome හි නවතම අනුවාදය භාවිතා කරන්න.",
+    "_review": true
+  },
+  "panel.stageOf": {
+    "text": "පියවර {{n}} / {{total}}",
+    "_review": true
+  },
+  "panel.hint": {
+    "text": "ඉඟිය",
+    "_review": true
+  },
+  "panel.hideHint": {
+    "text": "ඉඟිය වසන්න",
+    "_review": true
+  },
+  "panel.undo": {
+    "text": "නැවත අරඹන්න",
+    "_review": true
+  },
+  "panel.next": {
+    "text": "ඊළඟ පියවර →",
+    "_review": true
+  },
+  "panel.examNoHints": {
+    "text": "විභාග ප්‍රකාරය: ඉඟි නැත",
+    "_review": true
+  },
+  "confirm.yes": {
+    "text": "ඔව්, ඉදිරියට",
+    "_review": true
+  },
+  "confirm.no": {
+    "text": "නැහැ, ආපසු",
+    "_review": true
+  },
+  "leave.confirm": {
+    "text": "පරීක්ෂණයෙන් ඉවත් වුවහොත් මෙම උත්සාහයේ ප්‍රගතිය නැති වේ. ඉවත් වන්නද?",
+    "_review": true
+  },
+  "stopwatch": {
+    "text": "විරාම ඔරලෝසුව",
+    "_review": true
+  },
+  "panel.showInstr": {
+    "text": "උපදෙස් පෙන්වන්න",
+    "_review": true
+  },
+  "panel.hideInstr": {
+    "text": "උපදෙස් සඟවන්න",
+    "_review": true
+  },
+  "panel.expand": {
+    "text": "පුවරුව ඉහළට අදින්න",
+    "_review": true
+  },
+  "panel.collapse": {
+    "text": "පුවරුව පහළට දමන්න",
+    "_review": true
+  },
+  "view.reset": {
+    "text": "පියවරේ දර්ශනයට ආපසු",
+    "_review": true
+  },
+  "view.hint": {
+    "text": "වටපිට බැලීමට අදින්න · විශාලනයට අනුචලනය හෝ ඇඟිලි දෙකෙන් කරන්න · යළි සැකසීමට දෙවරක් ඔබන්න",
     "_review": true
   }
 }

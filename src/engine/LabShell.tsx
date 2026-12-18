@@ -1,0 +1,194 @@
+/**
+ * The lab screen every experiment uses: 3D canvas, top bar (back, title, exam chip, view reset),
+ * stage overlay or full-screen stage, the stage panel, the "look around" hint, the lite-mode
+ * suggestion and the ?debug=1 panel. The experiment passes its scene and its own HTML overlays.
+ */
+import { lazy, Suspense, useEffect, useState, type ComponentType, type ReactNode } from 'react';
+import { Canvas, events } from '@react-three/fiber';
+import { useStore } from 'zustand';
+import { useNav } from '../app/nav';
+import { useSettings } from '../app/settings';
+import { DEBUG } from '../app/debug';
+import { useT } from '../i18n';
+import { play } from '../ui/sound';
+import { StagePanel } from '../ui/StagePanel';
+import { resetUserView } from '../apparatus/viewControls';
+import { onlyRendered } from '../apparatus/pickFilter';
+import { askConfirmIn } from './session';
+import { LabContext, type LabBinding } from './lab';
+import { resetLabView, useLabView } from './labView';
+import '../ui/lab.css';
+
+const DebugPanel = DEBUG ? lazy(() => import('../debug/ScenePanel')) : null;
+
+function webglAvailable(): boolean {
+  try {
+    const c = document.createElement('canvas');
+    return !!(c.getContext('webgl2') ?? c.getContext('webgl'));
+  } catch {
+    return false;
+  }
+}
+
+export interface LabShellProps {
+  binding: LabBinding;
+  /** the experiment's scene (inside the Canvas); receives lite mode */
+  Scene: ComponentType<{ lite: boolean }>;
+  fov: number;
+  /** HTML over the 3D view while a stage with a 3D view is current (reading view, eye buttons, HUD) */
+  overlays?: ReactNode;
+  /** experiment rows in the ?debug=1 panel (lazy, loaded only with the flag) */
+  DebugExtra?: ComponentType;
+}
+
+export function LabShell(props: LabShellProps) {
+  return (
+    <LabContext.Provider value={props.binding}>
+      <Shell {...props} />
+    </LabContext.Provider>
+  );
+}
+
+function Shell({ binding, Scene, fov, overlays, DebugExtra }: LabShellProps) {
+  const t = useT();
+  const et = binding.useExpT();
+  const go = useNav((s) => s.go);
+  const lite = useSettings((s) => s.liteMode);
+  const liteSuggested = useSettings((s) => s.liteSuggested);
+  const setSettings = useSettings((s) => s.set);
+  const suggestLite = useLabView((s) => s.suggestLite);
+  const viewChanged = useLabView((s) => s.viewChanged);
+  const stage = useStore(binding.session, (s) => s.stage);
+  const mode = useStore(binding.session, (s) => s.mode);
+  const first = binding.ids[0];
+  // One short hint about looking around, until the first gesture (or 8 s).
+  const [viewHint, setViewHint] = useState(true);
+  useEffect(() => {
+    const id = window.setTimeout(() => setViewHint(false), 8000);
+    return () => window.clearTimeout(id);
+  }, []);
+  const mod = binding.stages[stage];
+  if (!mod) throw new Error(`unknown stage ${stage}`);
+  // The graph, notebook and results cover the 3D view: stop rendering (and the sim) meanwhile.
+  const paused = !!mod.Overlay || !!mod.fullScreen;
+
+  // Optional sound cues (off by default): feedback, new stage (not the first or a full-screen one).
+  useEffect(
+    () =>
+      binding.session.subscribe((g, prev) => {
+        if (g.feedback && g.feedback !== prev.feedback)
+          play(g.feedback.tone === 'ok' ? 'ok' : 'warn');
+        if (g.stage !== prev.stage && g.stage !== first && !binding.stages[g.stage]?.fullScreen)
+          play('stage');
+      }),
+    [binding, first],
+  );
+
+  useEffect(() => {
+    resetLabView();
+    binding.flow.startAttempt(
+      DEBUG ? Number(new URLSearchParams(location.search).get('seed')) || undefined : undefined,
+    );
+  }, [binding]);
+
+  const leave = async () => {
+    const s = binding.session.getState().stage;
+    const free = s === first || !!binding.stages[s]?.fullScreen;
+    if (free || (await askConfirmIn(binding.session, 'leave.confirm', 'common')))
+      go({ name: 'home' });
+  };
+
+  const dpr = lite ? 1 : Math.min(1.5, window.devicePixelRatio || 1);
+
+  return (
+    <div className="exp" data-testid={`${binding.id}-screen`}>
+      {webglAvailable() ? (
+        <Canvas
+          className="exp-canvas"
+          dpr={dpr}
+          frameloop={paused ? 'never' : 'always'}
+          shadows={!lite}
+          gl={{ antialias: !lite, powerPreference: 'high-performance', alpha: false }}
+          events={(store) => ({ ...events(store), filter: onlyRendered })}
+          camera={{ fov, near: 0.005, far: 6, position: [0, 0.5, 1] }}
+          // key: remount the renderer when lite mode changes (antialias is fixed at creation)
+          key={lite ? 'lite' : 'full'}
+        >
+          <Scene lite={lite} />
+        </Canvas>
+      ) : (
+        <p className="card">{t('webgl.missing')}</p>
+      )}
+
+      <header className="exp-top">
+        <button
+          className="btn icon"
+          data-testid="leave"
+          onClick={() => void leave()}
+          aria-label={t('nav.back')}
+        >
+          ←
+        </button>
+        <h1>{et('title')}</h1>
+        {mode === 'exam' && <span className="mode-chip">{t('history.mode.exam')}</span>}
+        {viewChanged && !paused && (
+          <button
+            className="btn icon view-reset"
+            data-testid="view-reset"
+            aria-label={t('view.reset')}
+            title={t('view.reset')}
+            onClick={() => {
+              resetUserView();
+              useLabView.setState({ viewChanged: false });
+            }}
+          >
+            ⟲
+          </button>
+        )}
+      </header>
+
+      {mod.fullScreen ? (
+        <div className="results-screen">
+          <mod.Panel />
+        </div>
+      ) : (
+        <>
+          {overlays}
+          {mod.Overlay && (
+            <div className="stage-overlay">
+              <mod.Overlay />
+            </div>
+          )}
+          <StagePanel />
+        </>
+      )}
+
+      {viewHint && !viewChanged && !paused && (
+        <p className="view-hint" role="status">
+          {t('view.hint')}
+        </p>
+      )}
+
+      {suggestLite && !lite && !liteSuggested && (
+        <div className="toast" role="status">
+          <span>{t('lite.suggest')}</span>
+          <button
+            className="btn primary"
+            onClick={() => setSettings({ liteMode: true, liteSuggested: true })}
+          >
+            {t('lite.enable')}
+          </button>
+          <button className="btn" onClick={() => setSettings({ liteSuggested: true })}>
+            {t('lite.dismiss')}
+          </button>
+        </div>
+      )}
+
+      {DebugPanel && (
+        <Suspense fallback={null}>
+          <DebugPanel Extra={DebugExtra} />
+        </Suspense>
+      )}
+    </div>
+  );
+}

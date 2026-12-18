@@ -5,20 +5,16 @@
 import { create } from 'zustand';
 import type { MistakeTag } from '../../sim/mistakes';
 import type { AttemptRecord, MassReading, TimedReading } from '../../storage/attempt';
-import type { Mode } from '../../app/settings';
 import { CONFIG, type StageId } from './content';
 import type { ThermoId } from './truth';
 import type { LabSnapshot } from '../../sim/mixturesLab';
+import { askConfirmIn, sessionDefaults, type SessionState } from '../../engine/session';
+
+export type { Feedback } from '../../engine/session';
 
 export type ReadingTask =
   | { kind: 'thermo'; which: ThermoId; purpose: 'heating' | 'thetaR' | 'table' }
   | { kind: 'mass'; which: 'm1' | 'm2' | 'm3' };
-
-export interface Feedback {
-  key: string;
-  tone: 'ok' | 'warn';
-  vars?: Record<string, string | number>;
-}
 
 export interface StageSnapshot {
   lab: LabSnapshot;
@@ -29,10 +25,7 @@ export interface StageSnapshot {
   >;
 }
 
-export interface GameState {
-  stage: StageId;
-  mode: Mode;
-  startedAt: string;
+export interface GameState extends SessionState<StageId, StageSnapshot> {
   readings: AttemptRecord['readings'];
   procedure: AttemptRecord['procedure'];
   mistakes: AttemptRecord['mistakes'];
@@ -43,18 +36,10 @@ export interface GameState {
   record: AttemptRecord | null;
   /** saved to IndexedDB? null = not tried yet */
   saved: boolean | null;
-  hintsUsed: number;
-  restarts: number;
-  hintOpen: boolean;
   /** items the student tried to place out of order (tag once) */
   setupTried: string[];
   mixFinished: boolean;
   reading: ReadingTask | null;
-  feedback: Feedback | null;
-  confirm: { key: string; resolve: (yes: boolean) => void } | null;
-  snapshot: StageSnapshot | null;
-  /** the state on entering each stage this attempt (practice: redo from an earlier step) */
-  snapshots: Partial<Record<StageId, StageSnapshot>>;
   set: (p: Partial<GameState>) => void;
 }
 
@@ -90,9 +75,7 @@ export function emptyViva(): AttemptRecord['viva'] {
 }
 
 export const useGame = create<GameState>()((set) => ({
-  stage: 'setup',
-  mode: 'practice',
-  startedAt: new Date().toISOString(),
+  ...sessionDefaults<StageId, StageSnapshot>('setup'),
   readings: emptyReadings(),
   procedure: { transferDuration: null, stopwatchOffset: null, gapBelowRimCm: null },
   mistakes: [],
@@ -101,16 +84,9 @@ export const useGame = create<GameState>()((set) => ({
   viva: emptyViva(),
   record: null,
   saved: null,
-  hintsUsed: 0,
-  restarts: 0,
-  hintOpen: false,
   setupTried: [],
   mixFinished: false,
   reading: null,
-  feedback: null,
-  confirm: null,
-  snapshot: null,
-  snapshots: {},
   set: (p) => set(p),
 }));
 
@@ -128,8 +104,8 @@ export function hasMistake(tag: MistakeTag): boolean {
 }
 
 /** Ask a yes/no question in the panel (practice-mode safety nets). */
-export function askConfirm(key: string): Promise<boolean> {
-  return new Promise((resolve) => useGame.setState({ confirm: { key, resolve } }));
+export function askConfirm(key: string, scope?: 'common'): Promise<boolean> {
+  return askConfirmIn(useGame, key, scope);
 }
 
 export function setMass(which: 'm1' | 'm2' | 'm3', r: MassReading): void {

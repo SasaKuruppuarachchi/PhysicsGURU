@@ -45,7 +45,7 @@ describe('සිංහල + English (sien) mode', () => {
       'sien',
     );
     expect(tr('nav.home')).toBe('Home');
-    expect(xtr('panel.next')).toBe('Next →');
+    expect(tr('panel.next')).toBe('Next →');
     expect(xtr('stage.setup.instr')).toBe(entryText(xsi['stage.setup.instr']));
     expect(tr('home.exp26.title')).toBe(entryText(si['home.exp26.title']));
   });

@@ -33,15 +33,17 @@ Shared building blocks to reuse, not copy:
 | apparatus (thermometer, balance, …) | `src/apparatus/*` (props in, named parts, view objects)   |
 | drag / tap to place in set-up       | `usePlaceDrag` in `src/apparatus/placement.ts`            |
 | nothing intersects, nothing floats  | `part:<id>` names + `LAYOUT_RULES` + `<LayoutProbe>`      |
-| cross-sections with eye buttons     | `src/apparatus/cutaway.ts`, `exp26/ui/CutButtons.tsx`     |
+| cross-sections with eye buttons     | `src/apparatus/cutaway.ts`, `screenAnchors.ts`            |
 | look around / zoom                  | `src/apparatus/viewControls.ts`                           |
 | number pad, graph, buttons, stars   | `src/ui/NumPad.tsx`, `Graph.tsx`, `controls.tsx`, `Stars` |
 | attempt record, history, export     | `src/storage/*` (add fields only)                         |
 | demo video                          | `scripts/demo/lib.mjs`, `scripts/video.sh`                |
+| lab screen, panel, flow             | `LabShell`, `createFlow`, `sessionDefaults` (section 7)   |
+| reading pad, eye strip, stopwatch   | `src/ui/ReadingEntry.tsx`, `EyeStrip.tsx`, `StopwatchHud` |
 
-Still inside exp26 but meant for every experiment: the stage panel / bottom sheet, the reading
-pad, restart and redo-from-step, the stopwatch HUD, the low-fps toast. See section 7 before the
-second experiment copies any of them.
+An experiment's entry file is a `LabBinding` (id, stage ids, stages, its game store, its flow,
+its translator, and optionally a panel interrupt such as a pending reading) passed to
+`<LabShell>` with its `Scene`; `src/experiments/exp26/Exp26.tsx` is the example.
 
 ## 2. Workflow
 
@@ -166,22 +168,23 @@ stalled. Check the join frame by frame before sending.
    otherwise.
 4. Record the decision in `docs/DECISIONS.md`.
 
-## 7. Before the second experiment: extract, do not copy
+## 7. Shared lab pieces (extracted from exp26, 2026-12-18)
 
-With one experiment the right seams are guesses, so these still live in `src/experiments/exp26`.
-When the second experiment starts, move them first (keeping exp26's tests green), then build on
-them:
+These lived in exp26 and were moved before the second experiment (exp26's tests stayed green):
 
-| exp26 file                                | becomes                   | generic part                                                  |
-| ----------------------------------------- | ------------------------- | ------------------------------------------------------------- |
-| `flow.ts`                                 | `src/engine/flow.ts`      | enter / next / restart, per-stage snapshots, `redoFrom`       |
-| `game.ts` (session fields)                | `src/engine/session.ts`   | stage, mode, hints, restarts, feedback, confirm, snapshots    |
-| `ui/StagePanel.tsx`, sheet CSS            | `src/ui/StagePanel.tsx`   | bottom sheet / side panel, hint, restart, Next and its reason |
-| `ui/ReadingPad.tsx`, `ReadingOverlay.tsx` | `src/ui/`                 | reading pad and zoomed reading view                           |
-| `ui/CutButtons.tsx`                       | `src/ui/CutButtons.tsx`   | eye buttons that follow 3D anchors                            |
-| `Exp26.tsx` (shell)                       | `src/engine/LabShell.tsx` | canvas, header, stopwatch HUD, low-fps toast, debug panel     |
-| `driver.ts`, `scene/PerfProbe.tsx`        | `src/engine/`             | fixed-step driver and perf probe                              |
+| piece                                      | now                                               | the experiment supplies                                    |
+| ------------------------------------------ | ------------------------------------------------- | ---------------------------------------------------------- |
+| enter / next / restart / redo / skip       | `src/engine/flow.ts` (`createFlow`)               | stage list, `take` / `restore` snapshot, `onEnter`, checks |
+| stage, mode, hints, restarts, snapshots    | `src/engine/session.ts`                           | spreads `sessionDefaults()` into its game store            |
+| bottom sheet / side panel, Next and reason | `src/ui/StagePanel.tsx`                           | stages (keys in its own bundle), `useInterrupt`            |
+| canvas, top bar, toasts, debug panel       | `src/engine/LabShell.tsx`, `lab.ts`               | `Scene`, `fov`, `overlays`, lazy `DebugExtra`              |
+| fixed-step driver                          | `src/engine/driver.ts`                            | `step()` (false at a reading mark), running, speed         |
+| fps probe, view reset, lite suggestion     | `src/engine/PerfProbe.tsx`, `labView`             | renders `<PerfProbe />` in its scene                       |
+| number pad, eye strip, stopwatch dial      | `src/ui/ReadingEntry`, `EyeStrip`, `StopwatchHud` | what a reading means and how it is checked                 |
+| HTML buttons that follow 3D points         | `src/apparatus/screenAnchors.ts`                  | anchors and the buttons                                    |
+| lab screen styles                          | `src/ui/lab.css`                                  | its own extra styles (`<id>.css`)                          |
 
-The attempt record (`src/storage/attempt.ts`) is exp26-shaped: give the second experiment its
-own `readings` type under the same envelope, and bump `ATTEMPT_SCHEMA` only for a change of
-meaning.
+Panel, shell and confirmation words are in the common bundle (`src/i18n`); a confirmation from
+the shell uses `askConfirm(key, 'common')`. The attempt record (`src/storage/attempt.ts`) is
+exp26-shaped: give the second experiment its own `readings` type under the same envelope, and
+bump `ATTEMPT_SCHEMA` only for a change of meaning.
