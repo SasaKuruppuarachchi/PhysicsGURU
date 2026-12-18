@@ -119,3 +119,33 @@ section 4, has 10 questions). Most important for the teacher:
 3. Is a quoted English button name inside a Sinhala sentence acceptable (`"Check" ඔබන්න`)?
 4. Do the less-English students find Home and Results as quick in the mixed mode as in full
    Sinhala? Full Sinhala stays one tap away in Settings.
+
+## Q15 — Gradient and intercept errors (ΔG, ΔC): the lab book's pages 11–14
+
+Sheets 22, 25, 32, 33, 34, 35 and 37 say ΔG and ΔC are found "as on pages 11–14". Those pages
+are not in `refarances/`. Which method do students use: steepest and least-steep lines through
+the error boxes, the spread of the points, or another? Can we have a scan of those pages?
+
+## Q16 — The "four trials" on sheets 27, 28, 29 and 31
+
+The sheets repeat the measurement four times and use the mean deviation as ΔL (or ΔS, Δk).
+Should practice mode require all four, or allow one measured trial with the rest optional? Exam
+mode would require all four.
+
+## Q17 — Missing sheets
+
+Experiments 23, 24 and 36 are not in the folder, and 22(ii) stops mid-sentence (its last page
+is probably missing). Are they coming, or are they not part of the course?
+
+## Q18 — Values the sheets do not give
+
+- Exp 30: which saturated vapour pressure table do students use (so the app's table matches)?
+- Exp 37: the balance length changes only about 13 % across R = 10–35 Ω. What wire length and
+  cell internal resistance does a school set-up usually give?
+- Exp 27: which liquid is usually tested (oil, glycerol, kerosene)?
+
+## Q19 — Which experiments first?
+
+`docs/EXPERIMENTS_PLAN.md` proposes 28 → 30 → 33 → 32/34 → 35/37 → 22 → 27 → 25 → 29/31 → 21,
+by shared apparatus. If some experiments matter more for the exam, or are the ones schools most
+often cannot do, the order can change (after the shared extraction step M0).
