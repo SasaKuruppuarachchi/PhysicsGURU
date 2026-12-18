@@ -37,6 +37,13 @@ v = x − y), uses a Bourdon pressure gauge instead of the mercury constant-volu
 the gas experiment (its 24), and asks only for a percentage error against a standard value for
 graph results: it has **no** ΔG / ΔC method and no vapour-pressure table (Q15, Q18 stay open).
 
+**Sinhala edition** (`refarances/sALOM Physics - Practical HandBook.pdf`, same 113 pages, page
+for page with the English one: e.g. experiment 27 is PDF page 78 in both). It is the official
+Sinhala wording of every title, apparatus list, theory and method, so it is the first source for
+Sinhala strings and glossary terms. Its text layer is in a legacy (FM-style) Sinhala font, not
+Unicode, so read it as page images (find the page in the English edition first, e.g.
+`pdftotext -f N -l N`, then `pdftoppm -f N -l N` on the Sinhala file).
+
 ## 2. What each experiment needs
 
 Size: S ≈ mostly reuse; M ≈ one new apparatus family or tool; L ≈ new platform piece;
