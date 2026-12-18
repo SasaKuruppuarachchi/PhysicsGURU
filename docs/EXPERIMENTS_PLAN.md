@@ -7,27 +7,35 @@ for the teacher are in section 6 and `docs/OPEN_QUESTIONS.md` (Q15–Q19).
 
 ## 1. The sheets
 
-| file in `refarances/`    | exp    | pages | aim (English)                                                            |
-| ------------------------ | ------ | ----- | ------------------------------------------------------------------------ |
-| `Scan document (7).pdf`  | 21(i)  | 6     | adjust the spectrometer; prism angle A                                   |
-| `Scan document (8).pdf`  | 21(ii) | 7     | minimum deviation and refractive index of a prism (spectrometer)         |
-| `Scan document (9).pdf`  | 22(i)  | 6     | convex lens: image by no parallax; focal length                          |
-| `Scan document (10).pdf` | 22(ii) | 5     | concave lens: image by no parallax; focal length (**last page missing**) |
-| `Scan document (5).pdf`  | 25     | 5     | pressure law at constant volume; γv                                      |
-| `Scan document.pdf`      | 26     | 5     | specific heat capacity of a solid (built)                                |
-| `Scan document (1).pdf`  | 27     | 6     | specific heat capacity of a liquid by the method of cooling              |
-| `Scan document (2).pdf`  | 28     | 4     | specific latent heat of fusion of ice (mixtures)                         |
-| `Scan document (3).pdf`  | 29     | 5     | specific latent heat of vaporisation of water (mixtures)                 |
-| `Scan document (4).pdf`  | 30     | 4     | dew point and relative humidity (polished calorimeter)                   |
-| `Scan document (6).pdf`  | 31     | 6     | thermal conductivity of a metal, Searle's method                         |
-| `Scan document (11).pdf` | 32     | 4     | internal resistance and emf of a dry cell (V–I)                          |
-| `Scan document (12).pdf` | 33     | 5     | unknown resistance with a metre bridge                                   |
-| `Scan document (13).pdf` | 34     | 5     | temperature coefficient of resistance α, metre bridge                    |
-| `Scan document (14).pdf` | 35     | 8     | compare the emfs of two cells, potentiometer                             |
-| `Scan document (15).pdf` | 37     | 5     | internal resistance of a cell, potentiometer                             |
+| file in `refarances/`    | exp    | NIE 2017 | pages | aim (English)                                                            |
+| ------------------------ | ------ | -------- | ----- | ------------------------------------------------------------------------ |
+| `Scan document (7).pdf`  | 21(i)  | 19       | 6     | adjust the spectrometer; prism angle A                                   |
+| `Scan document (8).pdf`  | 21(ii) | 20       | 7     | minimum deviation and refractive index of a prism (spectrometer)         |
+| `Scan document (9).pdf`  | 22(i)  | 21.1     | 6     | convex lens: image by no parallax; focal length                          |
+| `Scan document (10).pdf` | 22(ii) | 21.2     | 5     | concave lens: image by no parallax; focal length (**last page missing**) |
+| `Scan document (5).pdf`  | 25     | 24       | 5     | pressure law at constant volume; γv                                      |
+| `Scan document.pdf`      | 26     | 25       | 5     | specific heat capacity of a solid (built)                                |
+| `Scan document (1).pdf`  | 27     | 26       | 6     | specific heat capacity of a liquid by the method of cooling              |
+| `Scan document (2).pdf`  | 28     | 27       | 4     | specific latent heat of fusion of ice (mixtures)                         |
+| `Scan document (3).pdf`  | 29     | 28       | 5     | specific latent heat of vaporisation of water (mixtures)                 |
+| `Scan document (4).pdf`  | 30     | 29       | 4     | dew point and relative humidity (polished calorimeter)                   |
+| `Scan document (6).pdf`  | 31     | 30       | 6     | thermal conductivity of a metal, Searle's method                         |
+| `Scan document (11).pdf` | 32     | 31       | 4     | internal resistance and emf of a dry cell (V–I)                          |
+| `Scan document (12).pdf` | 33     | —        | 5     | unknown resistance with a metre bridge                                   |
+| `Scan document (13).pdf` | 34     | 32       | 5     | temperature coefficient of resistance α, metre bridge                    |
+| `Scan document (14).pdf` | 35     | 33       | 8     | compare the emfs of two cells, potentiometer                             |
+| `Scan document (15).pdf` | 37     | 34       | 5     | internal resistance of a cell, potentiometer                             |
 
 No sheet has viva questions (we draft them, as for exp26). Numbers 23, 24 and 36 are not in
 the folder.
+
+**NIE handbook** (`refarances/eALOM PysicsPracBook.pdf`, "G.C.E. (A/L) Physics Practical
+Handbook", NIE, syllabus effective from 2017, 42 experiments): the official list. The teacher's
+sheets use a different numbering (mostly NIE + 1), and the teacher's 33 (unknown resistance with
+a metre bridge) is not in the 2017 list. The handbook completes 22(ii) (its 21.2, with
+v = x − y), uses a Bourdon pressure gauge instead of the mercury constant-volume apparatus for
+the gas experiment (its 24), and asks only for a percentage error against a standard value for
+graph results: it has **no** ΔG / ΔC method and no vapour-pressure table (Q15, Q18 stay open).
 
 ## 2. What each experiment needs
 
