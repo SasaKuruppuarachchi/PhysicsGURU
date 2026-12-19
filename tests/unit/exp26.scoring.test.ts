@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { procedureScore, readingTally, readingsScore } from '../../src/experiments/exp26/scoring';
 import { emptyReadings } from '../../src/experiments/exp26/game';
-import type { AttemptRecord } from '../../src/storage/attempt';
+import type { Exp26Attempt } from '../../src/storage/attempt';
 
 const tr = (value: number, truth: number) => ({ t: 0, value, truth, eye: 0 });
 
@@ -10,7 +10,7 @@ describe('exp26 procedure score', () => {
     expect(procedureScore([], 0)).toBe(1);
   });
   it('subtracts each tag once and caps the hint penalty', () => {
-    const m: AttemptRecord['mistakes'] = [
+    const m: Exp26Attempt['mistakes'] = [
       { tag: 'missing_screen', stage: 'setup' },
       { tag: 'missing_screen', stage: 'setup' },
       { tag: 'lid_off', stage: 'mix' },

@@ -27,6 +27,9 @@ export const COLORS = {
   flameOuter: '#4f8dff',
   flameInner: '#a9e2ff',
   white: '#ffffff',
+  wood: '#a8733f',
+  ice: '#e4f6ff',
+  paper: '#f4f1ea',
 } as const;
 
 const cache = new Map<string, THREE.Material>();

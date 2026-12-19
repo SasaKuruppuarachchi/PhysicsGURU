@@ -2,13 +2,13 @@
  * Exp26 category scores for the procedure (stages 1–7) and readings. Graph, calculation and viva
  * scores come from their own stages. All weights and penalties live in content.ts CONFIG.
  */
-import type { AttemptRecord } from '../../storage/attempt';
+import type { Exp26Attempt } from '../../storage/attempt';
 import { clamp01 } from '../../sim/scoring';
 import { CALC_STEPS, CONFIG } from './content';
 import { massReadingOk, thermoReadingOk } from './truth';
 
-type Mistakes = AttemptRecord['mistakes'];
-type Readings = AttemptRecord['readings'];
+type Mistakes = Exp26Attempt['mistakes'];
+type Readings = Exp26Attempt['readings'];
 
 /** 1 − sum of per-tag penalties (each tag counted once) − hint penalty (capped). */
 export function procedureScore(mistakes: Mistakes, hintsUsed: number, config = CONFIG): number {
@@ -60,7 +60,7 @@ export function readingsScore(r: Readings): number {
 /** 1 − graph penalties (tags) − a wrong first θm entry (unless that was θ₁, already tagged). */
 export function graphScore(
   mistakes: Mistakes,
-  graph: AttemptRecord['graph'],
+  graph: Exp26Attempt['graph'],
   config = CONFIG,
 ): number {
   const tags = new Set(mistakes.map((m) => m.tag));
@@ -72,10 +72,10 @@ export function graphScore(
 }
 
 /** Share of calculation steps right at the first check. */
-export function calcScore(calc: AttemptRecord['calc']): number {
+export function calcScore(calc: Exp26Attempt['calc']): number {
   return calc.checks > 0 ? clamp01(calc.firstCorrect / CALC_STEPS.length) : 0;
 }
 
-export function vivaScore(viva: AttemptRecord['viva'], config = CONFIG): number {
+export function vivaScore(viva: Exp26Attempt['viva'], config = CONFIG): number {
   return clamp01(viva.correct / config.vivaCount);
 }

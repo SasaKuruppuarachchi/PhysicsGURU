@@ -1,0 +1,25 @@
+/* Sheet 28 only. Shared styles: src/ui/lab.css (balance rows come from the shared controls). */
+
+/* step 3: the level line, with a ⚠ word, when the water is above the ideal share */
+.water-level.too-much {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+/* notebook: one row per trial */
+.nb-table {
+  width: 100%;
+  margin-top: 6px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.nb-table th,
+.nb-table td {
+  padding: 2px 6px;
+  border-bottom: 1px solid #d8dee4;
+  text-align: right;
+}
+.nb-table th:first-child,
+.nb-table td:first-child {
+  text-align: left;
+}

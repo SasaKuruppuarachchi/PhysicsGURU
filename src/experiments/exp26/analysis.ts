@@ -12,10 +12,10 @@ import {
   type ErrorFormula,
 } from '../../sim/calc';
 import { S_COPPER_CALORIMETER, S_WATER } from '../../sim/materials';
-import type { AttemptRecord, TimedReading } from '../../storage/attempt';
+import type { Exp26Attempt, TimedReading } from '../../storage/attempt';
 import { CALC_STEPS, CONFIG, type CalcStep } from './content';
 
-type Readings = AttemptRecord['readings'];
+type Readings = Exp26Attempt['readings'];
 
 export const CONSTANTS = { Sw: S_WATER, Sc: S_COPPER_CALORIMETER };
 

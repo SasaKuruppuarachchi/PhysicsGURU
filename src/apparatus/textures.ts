@@ -229,3 +229,26 @@ export function gauzeTexture(): THREE.CanvasTexture {
   gauze = toTexture(c);
   return gauze;
 }
+
+let mesh: THREE.CanvasTexture | null = null;
+
+/** Square wire mesh on a transparent background (the wire-gauze stirrer). */
+export function wireMeshTexture(): THREE.CanvasTexture {
+  if (mesh) return mesh;
+  const s = 128;
+  const [c, ctx] = canvas(s, s);
+  ctx.clearRect(0, 0, s, s);
+  ctx.strokeStyle = '#8a5a34';
+  ctx.lineWidth = 3;
+  for (let i = 4; i < s; i += 16) {
+    ctx.beginPath();
+    ctx.moveTo(i, 0);
+    ctx.lineTo(i, s);
+    ctx.moveTo(0, i);
+    ctx.lineTo(s, i);
+    ctx.stroke();
+  }
+  mesh = new THREE.CanvasTexture(c);
+  mesh.colorSpace = THREE.SRGBColorSpace;
+  return mesh;
+}

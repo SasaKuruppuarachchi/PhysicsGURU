@@ -416,3 +416,27 @@ optional `next(stage)` for repeated trials, and the panel header shows a note fr
 (`useStageNote`, e.g. the trial number). An attempt's scores and stars are per category the
 experiment has (`Partial` in `AttemptBase`; exp26 still has all five), so an experiment without
 a graph has no graph star instead of a zero.
+
+## D34 — 2026-12-19 — Sheet 28 built with the teacher's answers still open
+
+Sheet 28 (latent heat of fusion of ice) is a playable experiment, built on the D32 model and
+the D33 shared pieces, so that the teacher's answers become small edits. Every open choice is
+one value, listed in OPEN_QUESTIONS Q20: the number of trials and the error method, the
+temperature range around room temperature, and the number shown on the home screen. Choices
+made for the build:
+
+- Stages: set-up, room temperature θ, m₁, then per trial m₂ → θ₁ → ice (θ₂) → m₃, then the
+  calculation, viva and results. The trial loop is the flow's `next` hook (D33). θ and m₁ are
+  measured once.
+- The calorimeter needs its wooden supports first (as the burner tripod does in exp26). Without
+  them, the model's bench exchange makes L low (`missing_supports`).
+- Pieces are handled one at a time: take with the tongs, blot on the filter paper (optional, a
+  mistake to skip), and hold "lower" until the piece reaches the water. Letting go higher may
+  splash. Practice mode asks before a piece goes in while the last one is still melting, and
+  before θ₂ is read while ice remains.
+- The lid stays on and lifts only while a piece goes in. Evaporation therefore stays small, and
+  `lid_off` exists for a later option.
+- No graph, so the attempt has four categories: procedure, readings, calculation and viva.
+- A test now checks that every literal text key in an experiment's code exists in its English
+  bundle or in the lab bundle (`tests/unit/locale-keys.test.ts`). The header title was missing
+  in the first build: the screen showed the bare key "title".

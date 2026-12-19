@@ -4,7 +4,7 @@
  */
 import { create } from 'zustand';
 import type { MistakeTag } from '../../sim/mistakes';
-import type { AttemptRecord, MassReading, TimedReading } from '../../storage/attempt';
+import type { Exp26Attempt, MassReading, TimedReading } from '../../storage/attempt';
 import { CONFIG, type StageId } from './content';
 import type { ThermoId } from './truth';
 import type { LabSnapshot } from '../../sim/mixturesLab';
@@ -26,14 +26,14 @@ export interface StageSnapshot {
 }
 
 export interface GameState extends SessionState<StageId, StageSnapshot> {
-  readings: AttemptRecord['readings'];
-  procedure: AttemptRecord['procedure'];
-  mistakes: AttemptRecord['mistakes'];
-  graph: AttemptRecord['graph'];
-  calc: AttemptRecord['calc'];
-  viva: AttemptRecord['viva'];
+  readings: Exp26Attempt['readings'];
+  procedure: Exp26Attempt['procedure'];
+  mistakes: Exp26Attempt['mistakes'];
+  graph: Exp26Attempt['graph'];
+  calc: Exp26Attempt['calc'];
+  viva: Exp26Attempt['viva'];
   /** the finished attempt, once built (results stage) */
-  record: AttemptRecord | null;
+  record: Exp26Attempt | null;
   /** saved to IndexedDB? null = not tried yet */
   saved: boolean | null;
   /** items the student tried to place out of order (tag once) */
@@ -43,11 +43,11 @@ export interface GameState extends SessionState<StageId, StageSnapshot> {
   set: (p: Partial<GameState>) => void;
 }
 
-export function emptyReadings(): AttemptRecord['readings'] {
+export function emptyReadings(): Exp26Attempt['readings'] {
   return { m1: null, m2: null, m3: null, thetaS: null, thetaR: null, heating: [], table: [] };
 }
 
-export function emptyGraph(): AttemptRecord['graph'] {
+export function emptyGraph(): Exp26Attempt['graph'] {
   return {
     coolingPoints: [],
     theta1T: null,
@@ -58,7 +58,7 @@ export function emptyGraph(): AttemptRecord['graph'] {
   };
 }
 
-export function emptyCalc(): AttemptRecord['calc'] {
+export function emptyCalc(): Exp26Attempt['calc'] {
   return {
     errorFormula: CONFIG.errorFormula,
     entered: {},
@@ -70,7 +70,7 @@ export function emptyCalc(): AttemptRecord['calc'] {
   };
 }
 
-export function emptyViva(): AttemptRecord['viva'] {
+export function emptyViva(): Exp26Attempt['viva'] {
   return { ids: [], answers: [], correct: 0 };
 }
 
@@ -94,7 +94,7 @@ export const useGame = create<GameState>()((set) => ({
 export function addMistake(tag: MistakeTag, detail?: number): void {
   const g = useGame.getState();
   if (g.mistakes.some((m) => m.tag === tag)) return;
-  const m: AttemptRecord['mistakes'][number] = { tag, stage: g.stage };
+  const m: Exp26Attempt['mistakes'][number] = { tag, stage: g.stage };
   if (detail !== undefined) m.detail = Math.round(detail * 100) / 100;
   useGame.setState({ mistakes: [...g.mistakes, m] });
 }

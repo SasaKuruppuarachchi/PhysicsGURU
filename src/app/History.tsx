@@ -69,6 +69,13 @@ export function History() {
                       {r.precisionBadge && ' 🎯'}
                     </p>
                   )}
+                  {r.experimentId === 'exp28' && r.calc.L !== null && r.calc.dL !== null && (
+                    <p className="history-s">
+                      L = {fmtSig(r.calc.L)} ± {fmtSig(r.calc.dL)} J kg⁻¹{' '}
+                      <span className="muted">({fmtSig(r.hidden.trueL)})</span>
+                      {r.precisionBadge && ' 🎯'}
+                    </p>
+                  )}
                   <p className="history-meta">
                     <Stars
                       n={Math.round(starSum / Math.max(1, starList.length))}

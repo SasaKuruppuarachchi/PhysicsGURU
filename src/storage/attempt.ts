@@ -113,8 +113,59 @@ export interface Exp26Attempt extends AttemptBase {
   mistakes: { tag: MistakeTag; stage: string; detail?: number }[];
 }
 
+export interface Exp28Trial {
+  m2: MassReading | null;
+  theta1: TimedReading | null;
+  theta2: TimedReading | null;
+  m3: MassReading | null;
+  /** pieces added */
+  pieces: number;
+  /** true θ when the first piece went in, and the true lowest θ (for scoring), °C */
+  trueTheta1: number | null;
+  trueTheta2: number | null;
+}
+
+/** Sheet 28 (NIE 2017 no. 27): specific latent heat of fusion of ice by the method of mixtures. */
+export interface Exp28Attempt extends AttemptBase {
+  experimentId: 'exp28';
+  hidden: {
+    trueL: number;
+    calorimeterMassG: number;
+    roomTemp: number;
+    dewPoint: number;
+    humidity: number;
+  };
+  readings: {
+    m1: MassReading | null;
+    /** room temperature θ (thermometer in the air) */
+    room: TimedReading | null;
+    trials: Exp28Trial[];
+  };
+  procedure: {
+    /** trials asked for, and how θ₁ and θ₂ were set (°C from room temperature) */
+    trials: number;
+    startAbove: number;
+    endBelow: number;
+    /** water level as a share of the inner height, per trial */
+    fillShare: number[];
+  };
+  calc: {
+    errorMethod: 'meanDeviation' | 'sheet';
+    entered: Record<string, number>;
+    firstWrong: number;
+    firstCorrect: number;
+    checks: number;
+    /** L from each trial, their mean and ΔL, computed from the student's own readings */
+    Ls: number[];
+    L: number | null;
+    dL: number | null;
+  };
+  viva: { ids: string[]; answers: number[]; correct: number };
+  mistakes: { tag: MistakeTag; stage: string; detail?: number }[];
+}
+
 /** Any experiment's record (one branch per experiment, by `experimentId`). */
-export type AttemptRecord = Exp26Attempt;
+export type AttemptRecord = Exp26Attempt | Exp28Attempt;
 
 /** Light structural check for records read back from storage or imported. */
 export function isAttemptRecord(x: unknown): x is AttemptRecord {

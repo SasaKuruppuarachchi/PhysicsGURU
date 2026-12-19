@@ -44,6 +44,8 @@ export interface CalorimeterView {
   ghostLevel: number | null;
   /** 0 whole … 1 front half cut away */
   cutaway: number;
+  /** 0 dry … 1 the outer wall misted with dew */
+  dew: number;
   highlight: boolean;
 }
 
@@ -86,6 +88,22 @@ export interface SplashView {
   count: number;
 }
 
+export interface IceView {
+  /** the piece in the tongs: lifted from the bowl, on the filter paper, over the calorimeter,
+   * being lowered, or none */
+  held: 'none' | 'bowl' | 'paper' | 'above' | 'lowering';
+  /** 0..1 along the move to the current place */
+  progress: number;
+  /** height of the held piece above the water while lowering, m */
+  height: number;
+  /** cube edge of the held piece, m */
+  heldSize: number;
+  /** cube edges of the pieces in the water, m */
+  inWater: number[];
+  /** pushed under by the stirrer (stirred a moment ago) */
+  submerged: boolean;
+}
+
 export interface LabViews {
   steamThermo: ThermometerView;
   calThermo: ThermometerView;
@@ -97,6 +115,7 @@ export interface LabViews {
   stopwatch: StopwatchView;
   beaker: BeakerView;
   splash: SplashView;
+  ice: IceView;
 }
 
 export function createViews(): LabViews {
@@ -110,6 +129,7 @@ export function createViews(): LabViews {
       lidOpen: 0,
       lidAside: 0,
       cutaway: 0,
+      dew: 0,
       stirOffset: 0,
       piecesInside: false,
       ghostLevel: null,
@@ -120,6 +140,7 @@ export function createViews(): LabViews {
     stopwatch: { elapsed: 0, running: false, highlight: false },
     beaker: { tilt: 0, fill: 1, pouring: false },
     splash: { count: 0 },
+    ice: { held: 'none', progress: 0, height: 0, heldSize: 0, inWater: [], submerged: false },
   };
 }
 

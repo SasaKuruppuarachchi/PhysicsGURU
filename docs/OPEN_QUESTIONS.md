@@ -149,3 +149,21 @@ is probably missing). Are they coming, or are they not part of the course?
 `docs/EXPERIMENTS_PLAN.md` proposes 28 → 30 → 33 → 32/34 → 35/37 → 22 → 27 → 25 → 29/31 → 21,
 by shared apparatus. If some experiments matter more for the exam, or are the ones schools most
 often cannot do, the order can change (after the shared extraction step M0).
+
+## Q20 — Sheet 28 as built (2026-12-19): choices the sheet does not settle
+
+Built before the teacher's answers, each choice in one place (`src/experiments/exp28/content.ts`
+`CONFIG`, unless noted):
+
+1. Trials: `trials: 4`, error by `errorMethod: 'meanDeviation'` (or `'sheet'`, the sheet's ΔL/L
+   formula, one trial). See Q16.
+2. Range: `startAbove: 5`, `endBelow: 5` (°C from room temperature). NIE 2017 no. 27 starts at
+   room temperature: `startAbove: 0`.
+3. Room temperature θ and m₁ are measured once for all four trials.
+4. θ₂ is the lowest reading after the last piece has melted; reading it while ice remains, or
+   more than `lateTheta2` °C after the minimum, is tagged.
+5. The lid stays on and lifts only while a piece goes in.
+6. Dew on the outer wall: students wait for it to dry before weighing m₃ (the sheet is silent);
+   weighing while wet is tagged `dew_on_wall`.
+7. The sheet's number (28) follows the teacher's set; the NIE 2017 handbook numbers it 27
+   (`src/engine/registry.ts` and `home.exp28.number`).

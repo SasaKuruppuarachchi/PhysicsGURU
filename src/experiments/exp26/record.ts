@@ -1,5 +1,5 @@
 /** Build the attempt record (the future sync payload) from the finished run. */
-import { ATTEMPT_SCHEMA, newAttemptId, type AttemptRecord } from '../../storage/attempt';
+import { ATTEMPT_SCHEMA, newAttemptId, type Exp26Attempt } from '../../storage/attempt';
 import {
   CATEGORIES,
   precisionBadge,
@@ -26,7 +26,7 @@ export function scoresOf(g = useGame.getState()): CategoryScores {
   };
 }
 
-export function buildAttempt(now = new Date()): AttemptRecord {
+export function buildAttempt(now = new Date()): Exp26Attempt {
   const g = useGame.getState();
   const run = useRun.getState();
   const s = useSettings.getState();
@@ -36,7 +36,7 @@ export function buildAttempt(now = new Date()): AttemptRecord {
   const badge = g.calc.S !== null && g.calc.dS !== null && precisionBadge(g.calc.S, g.calc.dS, h.S);
   const starMap = Object.fromEntries(
     CATEGORIES.map((c) => [c, stars(scores[c])]),
-  ) as AttemptRecord['stars'];
+  ) as Exp26Attempt['stars'];
   return structuredClone({
     schema: ATTEMPT_SCHEMA,
     id: newAttemptId(),

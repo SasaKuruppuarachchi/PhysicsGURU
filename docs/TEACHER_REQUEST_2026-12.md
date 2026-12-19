@@ -75,6 +75,11 @@ Which is right in each case? I will not change anything until you say.
     - The text says three wooden supports, but the figure shows two.
     - The temperature of the ice is not given. Is it taken as 0 °C?
     - Where do the factors 2 and 4 in the ΔL formula come from?
+    - The app is built already, with these choices. Please say if any is not how students do it:
+      room temperature θ and m₁ are measured once and used for all four trials; θ₂ is the lowest
+      reading after the last piece has melted; the lid stays on and is lifted only to drop a
+      piece in; if dew forms on the outside, students wait for it to dry before weighing m₃ (the
+      sheet does not say).
 21. **29:**
     - θ₂ is called "the temperature of the surroundings at the end", but the equation uses it as
       the final temperature of the water.

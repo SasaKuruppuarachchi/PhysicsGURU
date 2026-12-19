@@ -24,6 +24,15 @@
     "text": "මිශ්‍රණ ක්‍රමයෙන් ඝන ද්‍රව්‍යයක විශිෂ්ට තාප ධාරිතාව සෙවීම",
     "_review": true
   },
+  "home.exp28.number": {
+    "text": "පරීක්ෂණ අංකය 28",
+    "_review": true
+  },
+  "home.exp28.title": {
+    "text": "මිශ්‍රණ ක්‍රමයෙන් අයිස්වල විලයනයේ විශිෂ්ට ගුප්ත තාපය සෙවීම",
+    "_review": true,
+    "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied."
+  },
   "home.start": {
     "text": "ආරම්භ කරන්න",
     "_review": true
@@ -398,11 +407,6 @@
   },
   "plan.27": {
     "text": "සිසිලන ක්‍රමයෙන් ද්‍රවයක විශිෂ්ට තාප ධාරිතාව සෙවීම",
-    "_review": true,
-    "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied."
-  },
-  "plan.28": {
-    "text": "මිශ්‍රණ ක්‍රමයෙන් අයිස්වල විලයනයේ විශිෂ්ට ගුප්ත තාපය සෙවීම",
     "_review": true,
     "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied."
   },

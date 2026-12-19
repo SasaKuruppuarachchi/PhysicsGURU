@@ -57,3 +57,18 @@ export function precisionBadge(S: number, dS: number, trueS: number): boolean {
 export function xpFor(total: number, badge: boolean): number {
   return Math.round(100 + 300 * clamp01(total) + (badge ? 50 : 0));
 }
+
+/** Weighted total over the categories an experiment has (no graph → no graph term). */
+export function weightedTotalOf(
+  scores: Partial<CategoryScores>,
+  weights: CategoryScores,
+  categories: readonly Category[],
+): number {
+  let sum = 0;
+  let w = 0;
+  for (const c of categories) {
+    sum += clamp01(scores[c] ?? 0) * weights[c];
+    w += weights[c];
+  }
+  return w > 0 ? sum / w : 0;
+}

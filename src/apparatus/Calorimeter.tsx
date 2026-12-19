@@ -4,6 +4,7 @@ import { useFrame } from '@react-three/fiber';
 import type { CalorimeterView } from './views';
 import { COLORS, ghostLine, lambert, water } from './palette';
 import { applyCut, createCut } from './cutaway';
+import { wireMeshTexture } from './textures';
 import { Highlight } from './Highlight';
 import { PARAMS } from '../sim/params';
 
@@ -35,8 +36,11 @@ export function Calorimeter({
   view,
   lidRest = [0.075, -0.1, 0.085],
   axisZ = 0,
+  gauzeStirrer = false,
 }: {
   view: CalorimeterView;
+  /** a wire-gauze disc instead of the ring (sheet 28: it holds the ice under the water) */
+  gauzeStirrer?: boolean;
   /** where the lid lies when set aside (local coordinates, on the bench) */
   lidRest?: [number, number, number];
   /** world z of the calorimeter axis (for the cross-section plane) */
@@ -64,12 +68,36 @@ export function Calorimeter({
     const rim = lambert(COLORS.copperDark).clone();
     const ghostMat = ghostLine().clone();
     const lidMat = lambert(COLORS.black).clone();
-    return { water: w, rim, lid: lidMat, ghost: ghostMat, ghostOpacity: ghostMat.opacity };
+    const dew = new THREE.MeshLambertMaterial({
+      color: '#f4fbff',
+      transparent: true,
+      opacity: 0,
+      depthWrite: false,
+    });
+    const gauze = new THREE.MeshLambertMaterial({
+      map: wireMeshTexture(),
+      transparent: true,
+      alphaTest: 0.3,
+      side: THREE.DoubleSide,
+    });
+    return {
+      water: w,
+      rim,
+      lid: lidMat,
+      ghost: ghostMat,
+      ghostOpacity: ghostMat.opacity,
+      dew,
+      gauze,
+    };
   }, []);
+  const dewRef = useRef<THREE.Mesh>(null);
   const ghostFade = useRef({ a: 0, level: 0 });
 
   useFrame((_, delta) => {
-    applyCut(cut, view.cutaway, [bodyMat, mats.water, mats.rim, mats.lid]);
+    applyCut(cut, view.cutaway, [bodyMat, mats.water, mats.rim, mats.lid, mats.dew]);
+    // dew: a misty film on the outer wall (the panel also says so in words)
+    mats.dew.opacity = 0.55 * Math.min(1, Math.max(0, view.dew));
+    if (dewRef.current) dewRef.current.visible = view.dew > 0.01;
     const w = waterRef.current;
     if (w) {
       const h = Math.max(0, Math.min(CAL.innerHeight + 0.004, view.waterLevel));
@@ -117,6 +145,17 @@ export function Calorimeter({
         <mesh position={[0, CAL_HEIGHT, 0]} rotation={[Math.PI / 2, 0, 0]} material={mats.rim}>
           <torusGeometry args={[r, 0.0018, 6, 28]} />
         </mesh>
+        <mesh
+          ref={dewRef}
+          name="calorimeter_dew"
+          position={[0, CAL_HEIGHT / 2, 0]}
+          material={mats.dew}
+          visible={false}
+          renderOrder={3}
+          userData={{ noCollide: true }}
+        >
+          <cylinderGeometry args={[r + 0.0006, r + 0.0006, CAL_HEIGHT * 0.98, 28, 1, true]} />
+        </mesh>
       </group>
       <mesh
         name="calorimeter_water"
@@ -146,6 +185,11 @@ export function Calorimeter({
         >
           <torusGeometry args={[CAL.innerRadius * 0.78, 0.0014, 4, 24]} />
         </mesh>
+        {gauzeStirrer && (
+          <mesh position={[0, 0.008, 0]} rotation={[-Math.PI / 2, 0, 0]} material={mats.gauze}>
+            <circleGeometry args={[CAL.innerRadius * 0.78, 24]} />
+          </mesh>
+        )}
         <mesh position={[CAL.stirrerX, 0.141, CAL.stirrerZ]} material={lambert(COLORS.black)}>
           <sphereGeometry args={[0.004, 8, 6]} />
         </mesh>

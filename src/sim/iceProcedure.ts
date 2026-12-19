@@ -58,7 +58,7 @@ const read = (t: number) => readThermometer(CALORIMETER_THERMOMETER, t);
 const grams = (kg: number) => roundTo(kg * 1000, 0.01);
 
 /** Run the lab forward `seconds`, stirring every `every` s (null: no stirring). */
-function run(lab: IceLab, seconds: number, every: number | null): void {
+export function runStirred(lab: IceLab, seconds: number, every: number | null): void {
   const n = Math.max(1, Math.round(seconds / 0.5));
   for (let i = 0; i < n; i++) {
     if (every !== null && lab.state.t - lab.state.lastStirT >= every) lab.stir();
@@ -72,6 +72,41 @@ export function dropFor(lab: IceLab, m: number): number {
   return (m * (ICE_PARAMS.latentHeat + S_WATER * theta)) / (lab.heatCapacity + m * S_WATER);
 }
 
+/** Stir (and wait) until the water has cooled to `temp`. */
+export function coolToward(lab: IceLab, temp: number, every: number | null = 2): void {
+  for (let i = 0; i < 20000 && lab.state.waterTemp > temp; i++) runStirred(lab, 1, every);
+}
+
+/**
+ * Add pieces one at a time (or without waiting) until the ones in the water will take θ to
+ * about `target`: the next piece would take it more than half its fall below.
+ */
+export function addIceToward(
+  lab: IceLab,
+  target: number,
+  o: { blot: boolean; releaseHeight: number; waitForMelt: boolean; every: number | null },
+): void {
+  for (let i = 0; i < 4000; i++) {
+    const pending = lab.state.pieces.reduce((a, p) => a + dropFor(lab, p.mass), 0);
+    const next = dropFor(lab, lab.nextPieceMass);
+    if (lab.state.waterTemp - pending - next / 2 <= target) break;
+    if (!o.waitForMelt || lab.state.pieces.length === 0) {
+      lab.addPiece({ blotted: o.blot, releaseHeight: o.releaseHeight });
+      runStirred(lab, o.waitForMelt ? 1 : 3, o.every);
+    } else runStirred(lab, 1, o.every);
+  }
+}
+
+/** Stir until the ice has melted and θ has passed its lowest point. */
+export function meltToLowest(lab: IceLab, every: number | null = 2): void {
+  for (let i = 0; i < 20000 && lab.state.pieces.length > 0; i++) runStirred(lab, 0.5, every);
+  for (let i = 0; i < 2000; i++) {
+    const min = lab.state.log.minTemp ?? lab.state.waterTemp;
+    if (lab.state.waterTemp > min + 0.005) break;
+    runStirred(lab, 0.5, every);
+  }
+}
+
 export function runIceTrial(lab: IceLab, o: IceProcedureOptions, m1: number): IceTrialResult {
   const every = o.stirEvery === undefined ? 2 : o.stirEvery;
   const room = lab.hidden.roomTemp;
@@ -83,44 +118,30 @@ export function runIceTrial(lab: IceLab, o: IceProcedureOptions, m1: number): Ic
   const m2 = grams(lab.massTotal);
   const roomReading = read(room);
 
-  // stir until the water is startAbove above room
-  for (let i = 0; i < 20000 && lab.state.waterTemp > room + startAbove; i++) run(lab, 1, every);
+  coolToward(lab, room + startAbove, every);
   const theta1 = read(lab.state.waterTemp);
-
-  // ice, one piece at a time
-  const target = room - (o.endBelow ?? 5);
-  const wait = o.waitForMelt ?? true;
-  for (let i = 0; i < 4000; i++) {
-    const pending = lab.state.pieces.reduce((a, p) => a + dropFor(lab, p.mass), 0);
-    const next = dropFor(lab, lab.nextPieceMass);
-    if (lab.state.waterTemp - pending - next / 2 <= target) break;
-    if (!wait || lab.state.pieces.length === 0) {
-      lab.addPiece({ blotted: o.blot ?? true, releaseHeight: o.releaseHeight ?? 0.005 });
-      run(lab, wait ? 1 : 3, every);
-    } else run(lab, 1, every);
-  }
+  addIceToward(lab, room - (o.endBelow ?? 5), {
+    blot: o.blot ?? true,
+    releaseHeight: o.releaseHeight ?? 0.005,
+    waitForMelt: o.waitForMelt ?? true,
+    every,
+  });
 
   // θ₂: the lowest temperature once the ice has melted
   const at = o.theta2At ?? 'min';
-  let theta2: number;
   if (at === 'early') {
     for (let i = 0; i < 4000; i++) {
       if (lab.state.pieces.length === 0 || !lab.lastPieceLeft(0.5)) break;
-      run(lab, 0.5, every);
+      runStirred(lab, 0.5, every);
     }
-    theta2 = read(lab.state.waterTemp);
   } else {
-    for (let i = 0; i < 20000 && lab.state.pieces.length > 0; i++) run(lab, 0.5, every);
-    for (let i = 0; i < 2000; i++) {
-      const min = lab.state.log.minTemp ?? lab.state.waterTemp;
-      if (lab.state.waterTemp > min + 0.005) break;
-      run(lab, 0.5, every);
-    }
-    if (at === 'late') run(lab, 180, every);
-    theta2 = read(lab.state.waterTemp);
+    meltToLowest(lab, every);
+    if (at === 'late') runStirred(lab, 180, every);
   }
+  const theta2 = read(lab.state.waterTemp);
 
-  if (o.dryBeforeM3 ?? true) for (let i = 0; i < 7200 && lab.wallWet; i++) run(lab, 1, every);
+  if (o.dryBeforeM3 ?? true)
+    for (let i = 0; i < 7200 && lab.wallWet; i++) runStirred(lab, 1, every);
   const wet = lab.wallWet;
   const m3 = grams(lab.massTotal);
 

@@ -131,11 +131,12 @@ Each rule names the review it came from. **Auto** = a test fails when it is brok
 
 ### Language
 
-| #   | rule                                                                                                                                              | from the owner                                                              | check                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | -------------------------------- |
-| L1  | `sien` (default): everyday English for app words, all teaching in Sinhala (`docs/LANGUAGE.md`). The app name is "Physicsගුරු" in the Sinhala modes. | "everyday english for things that are trivial to the app"; "GURU … sinhala" | Auto: `sien.test.ts`, i18n tests |
-| L2  | Never write a button's name into a sentence: pass it as a parameter (`{{next}}`, `{{check}}`), because each mode words the button differently.    | (found in the step 3 fix)                                                   | Manual                           |
-| L3  | Sinhala drafted by Claude carries `"_review": true`; glossary terms exactly; names as the owner writes them (සසංක කුරුප්පු ආරච්චිගේ, රන්ජන් ජයරත්න).       | credits                                                                     | Auto: i18n tests (glossary)      |
+| #   | rule                                                                                                                                                            | from the owner                                                              | check                                             |
+| --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------- |
+| L1  | `sien` (default): everyday English for app words, all teaching in Sinhala (`docs/LANGUAGE.md`). The app name is "Physicsගුරු" in the Sinhala modes.               | "everyday english for things that are trivial to the app"; "GURU … sinhala" | Auto: `sien.test.ts`, i18n tests                  |
+| L2  | Never write a button's name into a sentence: pass it as a parameter (`{{next}}`, `{{check}}`), because each mode words the button differently.                  | (found in the step 3 fix)                                                   | Manual                                            |
+| L3  | Sinhala drafted by Claude carries `"_review": true`; glossary terms exactly; names as the owner writes them (සසංක කුරුප්පු ආරච්චිගේ, රන්ජන් ජයරත්න).                     | credits                                                                     | Auto: i18n tests (glossary)                       |
+| L4  | Every text key the code asks for exists in the experiment's `en.json` or the lab bundle, and its `si.json` has every `en` key with the same `{{placeholders}}`. | (exp28: the header showed the bare key "title")                             | Auto: `locale-keys.test.ts`, `exp28.flow.test.ts` |
 
 ### Demo video
 
