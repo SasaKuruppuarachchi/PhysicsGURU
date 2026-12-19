@@ -6,6 +6,7 @@ import { enLang } from '../i18n/translator';
 import type { Waiting } from '../engine/stages';
 
 const noInterrupt = (): ReactNode => null;
+const noNote = (): string | null => null;
 
 /**
  * Bottom sheet (portrait) / side panel (landscape) for the current stage of any experiment:
@@ -18,6 +19,8 @@ export function StagePanel() {
   const t = useT();
   const useInterrupt = lab.useInterrupt ?? noInterrupt;
   const interrupt = useInterrupt();
+  const useStageNote = lab.useStageNote ?? noNote;
+  const note = useStageNote();
   const stage = useStore(lab.session, (s) => s.stage);
   const mode = useStore(lab.session, (s) => s.mode);
   const hintOpen = useStore(lab.session, (s) => s.hintOpen);
@@ -53,6 +56,7 @@ export function StagePanel() {
         <div className="stage-head-text">
           <span className="stage-n" {...enLang(t('panel.stageOf'))}>
             {t('panel.stageOf', { n: Math.min(n, total), total })}
+            {note && <span data-testid="stage-note"> · {note}</span>}
           </span>
           <h2 id="stage-title" {...enLang(et(mod.titleKey))}>
             {et(mod.titleKey)}

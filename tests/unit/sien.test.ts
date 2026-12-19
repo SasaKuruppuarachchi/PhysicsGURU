@@ -15,12 +15,16 @@ import xsi from '../../src/experiments/exp26/locales/si.json';
 import xsien from '../../src/experiments/exp26/locales/sien.json';
 import xen from '../../src/experiments/exp26/locales/en.json';
 import xta from '../../src/experiments/exp26/locales/ta.json';
+import lsi from '../../src/i18n/lab/si.json';
+import lsien from '../../src/i18n/lab/sien.json';
 import { migrateSettings, useSettings } from '../../src/app/settings';
+import { exp26Translator } from '../../src/experiments/exp26/i18n';
 
 const SINHALA = /[඀-෿]/;
 const BUNDLES = [
   { name: 'common', si, sien },
   { name: 'exp26', si: xsi, sien: xsien },
+  { name: 'lab', si: lsi, sien: lsien },
 ] as const;
 
 /** Keys that carry the lesson or the practical work: they must stay Sinhala in the mixed mode. */
@@ -46,6 +50,8 @@ describe('සිංහල + English (sien) mode', () => {
     );
     expect(tr('nav.home')).toBe('Home');
     expect(tr('panel.next')).toBe('Next →');
+    expect(exp26Translator('sien')('calc.check')).toBe('Check'); // shared lab word
+    expect(exp26Translator('sien')('balance.heavy')).toMatch(SINHALA); // shared, teaching
     expect(xtr('stage.setup.instr')).toBe(entryText(xsi['stage.setup.instr']));
     expect(tr('home.exp26.title')).toBe(entryText(si['home.exp26.title']));
   });

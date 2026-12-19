@@ -45,7 +45,8 @@ export function History() {
           </p>
           <ul className="history-list">
             {list.map((r) => {
-              const starSum = Object.values(r.stars).reduce<number>((a, b) => a + b, 0);
+              const starList = Object.values(r.stars);
+              const starSum = starList.reduce<number>((a, b) => a + b, 0);
               return (
                 <li key={r.id} className="card history-item" data-testid="history-item">
                   <div className="history-head">
@@ -69,7 +70,10 @@ export function History() {
                     </p>
                   )}
                   <p className="history-meta">
-                    <Stars n={Math.round(starSum / 5)} label={t('history.stars', { n: starSum })} />{' '}
+                    <Stars
+                      n={Math.round(starSum / Math.max(1, starList.length))}
+                      label={t('history.stars', { n: starSum })}
+                    />{' '}
                     {t('history.stars', { n: starSum })} · +{r.xp} XP ·{' '}
                     {t(`history.mode.${r.mode}` as CommonKey)}
                   </p>

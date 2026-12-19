@@ -27,6 +27,8 @@ export interface LabBinding {
    * number pad of a pending reading).
    */
   useInterrupt?: () => ReactNode;
+  /** Hook: a short note after "Step n of m", e.g. "Trial 2 of 4" (translated), or null. */
+  useStageNote?: () => string | null;
 }
 
 /** Flow, with method syntax so a Flow<'setup' | …> binds where Flow<string> is expected. */

@@ -391,6 +391,7 @@ about room + 5 °C, blotted pieces added one at a time and pushed under, stop ne
 the heat from the room cancels. NIE 2017 no. 27 starts at room temperature instead; that is the
 procedure option `startAbove: 0`, and the tests show it gives L about 10 % low, which is why the
 sheet balances the range. Choices made in the model:
+
 - Each piece stays at 0 °C and melts at h·A·θ. h·A = 1.5 W/K for a 2 g piece (forced convection
   h ≈ 1500 W m⁻² K⁻¹ over ≈ 10 cm², ≈ 50 s to melt at 30 °C). A first value of 0.75 W/K gave
   ≈ 100 s per piece; the water then sat longer below room than above it and L came out ≈ 5 %
@@ -402,3 +403,16 @@ sheet balances the range. Choices made in the model:
 - The ideal procedure gives L within −3.1 % … +2.7 % (100 seeds); the remaining bias is the room
   exchange that the ±5 °C range does not cancel exactly, and evaporation between m₂ and m₃.
 - Evaporation uses exp26's lid coefficients, so the same calorimeter behaves the same way.
+
+## D33 — 2026-12-19 — More shared lab pieces before the second experiment
+
+Before sheet 28 copies anything from exp26 (playbook section 7), these moved out too: the
+balance rider controls and mass button, the thermometer read and look buttons, the zoomed
+thermometer controls, the calculation-steps panel, the viva stage (`createVivaStage`), the
+results cards, the camera rig with its preset maths, and the set-up `Placeable`. Their words
+moved into a shared lab bundle, `src/i18n/lab/`, which each experiment's translator merges
+under its own keys (`createExpTranslator`); exp26's calls did not change. `createFlow` takes an
+optional `next(stage)` for repeated trials, and the panel header shows a note from the binding
+(`useStageNote`, e.g. the trial number). An attempt's scores and stars are per category the
+experiment has (`Partial` in `AttemptBase`; exp26 still has all five), so an experiment without
+a graph has no graph star instead of a zero.

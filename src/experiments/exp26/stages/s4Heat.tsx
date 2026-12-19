@@ -5,7 +5,7 @@ import { CONFIG } from '../content';
 import { useExpT } from '../i18n';
 import { SpeedSelect } from '../../../ui/controls';
 import { ThermoLook, ThermoReadingButton } from '../ui/ReadingPad';
-import { ReadingsList } from '../ui/ReadingsList';
+import { ReadingsList } from '../../../ui/ReadingsList';
 import { advanceToMark } from '../driver';
 import { submitReading } from '../readings';
 import { trueReading } from '../truth';

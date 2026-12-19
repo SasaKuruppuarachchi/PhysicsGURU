@@ -1,0 +1,39 @@
+/** Camera presets: a target, a direction and a box that must fit any aspect ratio. */
+import * as THREE from 'three';
+
+export interface CameraPreset {
+  target: [number, number, number];
+  /** direction from target to camera (normalised in use) */
+  dir: [number, number, number];
+  fit: { w: number; h: number };
+}
+
+/** Part of the viewport covered by the stage panel (bottom in portrait, right in landscape). */
+export interface Inset {
+  bottom: number;
+  right: number;
+}
+
+export function insetFor(width: number, height: number): Inset {
+  return width > height * 1.15 ? { bottom: 0, right: 0.38 } : { bottom: 0.4, right: 0 };
+}
+
+/** Camera pose for a preset: distance so that `fit` (w × h, metres) fits beside the panel. */
+export function presetPose(
+  p: CameraPreset,
+  aspect: number,
+  out: { position: THREE.Vector3; target: THREE.Vector3 },
+  inset: Inset = { bottom: 0, right: 0 },
+  fov = 40,
+) {
+  const t = Math.tan(((fov / 2) * Math.PI) / 180);
+  const dH = p.fit.h / 2 / (t * (1 - inset.bottom));
+  const dW = p.fit.w / 2 / (t * aspect * (1 - inset.right));
+  const d = Math.max(dH, dW);
+  out.target.set(...p.target);
+  out.position
+    .set(...p.dir)
+    .normalize()
+    .multiplyScalar(d)
+    .add(out.target);
+}

@@ -1,11 +1,9 @@
-import { useState } from 'react';
 import type { StageModule } from '../../../engine/stages';
 import { addMistake, useGame } from '../game';
 import { useExpT, type Exp26Key } from '../i18n';
-import { enLang } from '../../../i18n/translator';
 import { CALC_STEPS, CONFIG, FORMULA, type CalcStep } from '../content';
 import { calcInputs, checkCalc, expectedSteps } from '../analysis';
-import { NumPad } from '../../../ui/NumPad';
+import { CalcSteps } from '../../../ui/CalcSteps';
 
 const UNIT: Record<CalcStep, string> = {
   sampleMass: 'g',
@@ -54,84 +52,25 @@ export function checkNow(): void {
   });
 }
 
-function fmt(v: number | undefined): string {
-  return v === undefined ? '—' : String(v);
-}
-
 function Panel() {
   const et = useExpT();
   const calc = useGame((s) => s.calc);
   const mode = useGame((s) => s.mode);
-  const [active, setActive] = useState<CalcStep | null>(null);
-  const [value, setValue] = useState('');
   const locked = mode === 'exam' && calc.checks > 0;
   const exp = calc.checks > 0 ? expected() : null;
   const res = exp ? checkCalc(calc.entered, exp) : null;
-
-  if (active)
-    return (
-      <NumPad
-        label={et(`calc.${active}` as Exp26Key)}
-        unit={UNIT[active]}
-        value={value}
-        maxLength={9}
-        onChange={setValue}
-        submitLabel={et('reading.confirm')}
-        deleteLabel={et('numpad.del')}
-        onSubmit={() => {
-          const v = Number(value);
-          if (!value || !Number.isFinite(v)) return;
-          setEntry(active, v);
-          useGame.setState({ feedback: null });
-          setActive(null);
-          setValue('');
-        }}
-      />
-    );
-
-  const all = CALC_STEPS.every((s) => calc.entered[s] !== undefined);
   return (
-    <div className="stack">
-      <ol className="calc-steps">
-        {CALC_STEPS.map((s, i) => {
-          const mark = res && mode === 'practice' ? (res.ok[s] ? '✓' : '✗') : null;
-          return (
-            <li key={s} className={mark ? (mark === '✓' ? 'ok' : 'bad') : undefined}>
-              <span className="calc-label">{et(`calc.${s}` as Exp26Key)}</span>
-              <button
-                className="btn small calc-value"
-                data-testid={`calc-${s}`}
-                disabled={locked}
-                aria-label={`${i + 1}. ${et(`calc.${s}` as Exp26Key)}`}
-                onClick={() => {
-                  setValue(calc.entered[s] !== undefined ? String(calc.entered[s]) : '');
-                  setActive(s);
-                }}
-              >
-                {fmt(calc.entered[s])} <small>{UNIT[s]}</small>
-              </button>
-              {mark && (
-                <span
-                  className="calc-mark"
-                  aria-label={mark === '✓' ? et('calc.markRight') : et('calc.markWrong')}
-                >
-                  {mark}
-                </span>
-              )}
-            </li>
-          );
-        })}
-      </ol>
-      <button
-        className="btn primary"
-        data-testid="calc-check"
-        {...enLang(et('calc.check'))}
-        disabled={!all || locked}
-        onClick={checkNow}
-      >
-        {et('calc.check')}
-      </button>
-    </div>
+    <CalcSteps
+      steps={CALC_STEPS.map((id) => ({ id, label: et(`calc.${id}` as Exp26Key), unit: UNIT[id] }))}
+      entered={calc.entered}
+      marks={res && mode === 'practice' ? res.ok : null}
+      locked={locked}
+      onEnter={(id, v) => {
+        setEntry(id as CalcStep, v);
+        useGame.setState({ feedback: null });
+      }}
+      onCheck={checkNow}
+    />
   );
 }
 

@@ -1,4 +1,9 @@
 import { ReadingEntry } from '../../../ui/ReadingEntry';
+import { MassReadingButton as SharedMassButton } from '../../../ui/BalanceControls';
+import {
+  ThermoLook as SharedLook,
+  ThermoReadingButton as SharedReadButton,
+} from '../../../ui/ThermoButtons';
 import { useRun } from '../run';
 import { useGame, type ReadingTask } from '../game';
 import { submitReading } from '../readings';
@@ -12,28 +17,20 @@ export function ThermoReadingButton(props: {
   label: string;
 }) {
   return (
-    <button
-      className="btn primary big pulse"
-      data-testid="read-thermo"
-      onClick={() => {
+    <SharedReadButton
+      label={props.label}
+      onRead={() => {
         useGame.setState({
           reading: { kind: 'thermo', which: props.which, purpose: props.purpose },
         });
         useRun.setState({ zoom: props.which, eyeOffset: 0 });
       }}
-    >
-      🌡 {props.label}
-    </button>
+    />
   );
 }
 
-/**
- * "Look at the thermometer" at any time (not only when a reading is due), plus — in practice mode
- * only — an approximate live value in whole degrees so the student can follow the heating or the
- * mixing. The exact reading must still be read off the scale (it is scored to one division).
- */
+/** Look at the thermometer at any time; practice mode adds an approximate live value. */
 export function ThermoLook({ which }: { which: ThermoId }) {
-  const et = useExpT();
   const zoom = useRun((s) => s.zoom);
   const practice = useGame((s) => s.mode === 'practice');
   const reading = useGame((s) => s.reading !== null);
@@ -42,39 +39,25 @@ export function ThermoLook({ which }: { which: ThermoId }) {
   );
   const looking = zoom === which;
   return (
-    <div className="row thermo-look">
-      <button
-        className={'btn small' + (looking ? ' active' : '')}
-        data-testid={`look-${which}`}
-        aria-pressed={looking}
-        onClick={() => useRun.setState({ zoom: looking ? null : which, eyeOffset: 0 })}
-      >
-        🔍 {looking ? et('look.close') : et('look.open')}
-      </button>
-      {practice && !reading && (
-        <output className="thermo-approx" data-testid={`approx-${which}`}>
-          {et('look.approx', { t: Math.round(temp) })}
-        </output>
-      )}
-    </div>
+    <SharedLook
+      id={which}
+      looking={looking}
+      onToggle={() => useRun.setState({ zoom: looking ? null : which, eyeOffset: 0 })}
+      approx={practice && !reading ? temp : null}
+    />
   );
 }
 
 export function MassReadingButton({ which }: { which: 'm1' | 'm2' | 'm3' }) {
-  const et = useExpT();
   const done = useGame((s) => s.readings[which]);
   const atBalance = useRun((s) => s.calorimeterAt === 'balance');
   if (!atBalance) return null;
   return (
-    <button
-      className={'btn big' + (done ? '' : ' primary')}
-      data-testid="enter-mass"
-      onClick={() => useGame.setState({ reading: { kind: 'mass', which } })}
-    >
-      {done
-        ? `${which.replace('m', 'm')} = ${done.value.toFixed(2)} g ✎`
-        : et('reading.massPrompt', { name: which })}
-    </button>
+    <SharedMassButton
+      name={which}
+      value={done ? done.value : null}
+      onOpen={() => useGame.setState({ reading: { kind: 'mass', which } })}
+    />
   );
 }
 

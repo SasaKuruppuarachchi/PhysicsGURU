@@ -10,7 +10,7 @@ interface Lab {
 }
 
 /** A three-stage fake experiment: each stage's auto-fill adds to a counter. */
-function fake(opts: { blockB?: boolean } = {}) {
+function fake(opts: { blockB?: boolean; trials?: number } = {}) {
   const lab: Lab = { n: 0 };
   const session = createStore<SessionState<Id, Lab>>()(() => sessionDefaults<Id, Lab>('a'));
   const entered: Id[] = [];
@@ -39,6 +39,8 @@ function fake(opts: { blockB?: boolean } = {}) {
     restore: (snap) => (lab.n = snap.n),
     resetAttempt: () => (lab.n = 0),
     mode: () => 'practice',
+    // repeated trials of a → b: after b, back to a until `trials` are done
+    next: (s) => (s === 'b' && lab.n < 2 * (opts.trials ?? 1) ? 'a' : undefined),
   });
   return { lab, session, flow, entered };
 }
@@ -99,5 +101,14 @@ describe('engine flow', () => {
     session.setState({ mode: 'exam', hintOpen: false });
     flow.toggleHint();
     expect(session.getState().hintOpen).toBe(false);
+  });
+
+  it('a trial loop repeats a group of stages before moving on', async () => {
+    const { lab, session, flow, entered } = fake({ trials: 3 });
+    flow.startAttempt();
+    await flow.skipTo('c');
+    expect(session.getState().stage).toBe('c');
+    expect(lab.n).toBe(6);
+    expect(entered).toEqual(['a', 'b', 'a', 'b', 'a', 'b', 'c']);
   });
 });

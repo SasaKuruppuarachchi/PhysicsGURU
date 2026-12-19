@@ -1,0 +1,101 @@
+import { useState } from 'react';
+import { useLab } from '../engine/lab';
+import { enLang } from '../i18n/translator';
+import { NumPad } from './NumPad';
+
+export interface CalcStepSpec {
+  id: string;
+  /** translated label */
+  label: string;
+  unit: string;
+}
+
+/**
+ * The calculation panel: one button per step that opens the number pad, ✓/✗ marks after a check
+ * (practice mode), and the Check button. The experiment computes what is right.
+ */
+export function CalcSteps({
+  steps,
+  entered,
+  marks,
+  locked,
+  onEnter,
+  onCheck,
+}: {
+  steps: readonly CalcStepSpec[];
+  entered: Readonly<Record<string, number | undefined>>;
+  /** right/wrong per step to show, or null */
+  marks: Readonly<Record<string, boolean>> | null;
+  /** exam mode after the check */
+  locked: boolean;
+  onEnter: (id: string, v: number) => void;
+  onCheck: () => void;
+}) {
+  const et = useLab().useExpT();
+  const [active, setActive] = useState<CalcStepSpec | null>(null);
+  const [value, setValue] = useState('');
+  if (active)
+    return (
+      <NumPad
+        label={active.label}
+        unit={active.unit}
+        value={value}
+        maxLength={9}
+        onChange={setValue}
+        submitLabel={et('reading.confirm')}
+        deleteLabel={et('numpad.del')}
+        onSubmit={() => {
+          const v = Number(value);
+          if (!value || !Number.isFinite(v)) return;
+          onEnter(active.id, v);
+          setActive(null);
+          setValue('');
+        }}
+      />
+    );
+  const all = steps.every((s) => entered[s.id] !== undefined);
+  return (
+    <div className="stack">
+      <ol className="calc-steps">
+        {steps.map((s, i) => {
+          const mark = marks ? (marks[s.id] ? '✓' : '✗') : null;
+          const v = entered[s.id];
+          return (
+            <li key={s.id} className={mark ? (mark === '✓' ? 'ok' : 'bad') : undefined}>
+              <span className="calc-label">{s.label}</span>
+              <button
+                className="btn small calc-value"
+                data-testid={`calc-${s.id}`}
+                disabled={locked}
+                aria-label={`${i + 1}. ${s.label}`}
+                onClick={() => {
+                  setValue(v !== undefined ? String(v) : '');
+                  setActive(s);
+                }}
+              >
+                {v === undefined ? '—' : String(v)} <small>{s.unit}</small>
+              </button>
+              {mark && (
+                <span
+                  className="calc-mark"
+                  aria-label={mark === '✓' ? et('calc.markRight') : et('calc.markWrong')}
+                >
+                  {mark}
+                </span>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+      <button
+        className="btn primary"
+        data-testid="calc-check"
+        {...enLang(et('calc.check'))}
+        disabled={!all || locked}
+        onClick={onCheck}
+      >
+        {et('calc.check')}
+      </button>
+    </div>
+  );
+}

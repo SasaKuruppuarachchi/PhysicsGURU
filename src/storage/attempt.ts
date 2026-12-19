@@ -44,8 +44,9 @@ export interface AttemptBase {
   lang: Lang;
   seed: number;
   altitudeM: number;
-  scores: Record<Category, number>;
-  stars: Record<Category, 0 | 1 | 2 | 3>;
+  /** per category the experiment has (exp26 has all five; no graph → no `graph` entry) */
+  scores: Partial<Record<Category, number>>;
+  stars: Partial<Record<Category, 0 | 1 | 2 | 3>>;
   total: number;
   xp: number;
   precisionBadge: boolean;
@@ -59,6 +60,8 @@ export interface AttemptBase {
 /** Experiment 26: specific heat capacity of a solid by the method of mixtures. */
 export interface Exp26Attempt extends AttemptBase {
   experimentId: 'exp26';
+  scores: Record<Category, number>;
+  stars: Record<Category, 0 | 1 | 2 | 3>;
   hidden: {
     material: MaterialId;
     trueS: number;

@@ -1,0 +1,319 @@
+{
+  "speed.label": {
+    "text": "කාල වේගය",
+    "_review": true
+  },
+  "zoom.close": {
+    "text": "පාඨාංකය ගැනීම නවත්වන්න",
+    "_review": true
+  },
+  "zoom.eye": {
+    "text": "ඇස උස් / පහත් කරන්න",
+    "_review": true
+  },
+  "zoom.eyeHelp": {
+    "text": "දෝෂ වළක්වා ගැනීමට, ඔබේ ඇස රසදිය කඳේ මට්ටමට සමතලව තබා කියවන්න.",
+    "_review": true
+  },
+  "reading.read": {
+    "text": "කියවන්න",
+    "_review": true
+  },
+  "reading.prompt": {
+    "text": "උෂ්ණත්වමානයේ පාඨාංකය (°C)",
+    "_review": true
+  },
+  "reading.massPrompt": {
+    "text": "{{name}} (g)",
+    "_review": true
+  },
+  "reading.confirm": {
+    "text": "තහවුරු කරන්න",
+    "_review": true
+  },
+  "reading.invalid": {
+    "text": "අංකයක් ඇතුළත් කරන්න.",
+    "_review": true
+  },
+  "reading.checkAgain": {
+    "text": "මෙම පාඨාංකය නිවැරදි නැති බව පෙනේ. නැවත පරීක්ෂා කර ඇතුළත් කරන්න.",
+    "_review": true
+  },
+  "reading.ok": {
+    "text": "හොඳයි!",
+    "_review": true
+  },
+  "numpad.del": {
+    "text": "මකන්න",
+    "_review": true
+  },
+  "numpad.clear": {
+    "text": "හිස් කරන්න",
+    "_review": true
+  },
+  "readings.title": {
+    "text": "පාඨාංක",
+    "_review": true
+  },
+  "readings.time": "t (s)",
+  "readings.temp": "θ (°C)",
+  "setup.place": {
+    "text": "තබන්න",
+    "_review": true
+  },
+  "setup.placed": {
+    "text": "තැබුවා ✓",
+    "_review": true
+  },
+  "setup.confirmMissing": {
+    "text": "සියලුම උපකරණ තබා නැත. එසේම ඉදිරියට යන්නද?",
+    "_review": true
+  },
+  "balance.beam": {
+    "text": "{{step}} g දණ්ඩ",
+    "_review": true
+  },
+  "balance.heavy": {
+    "text": "පාත්‍රය බරයි ↑ — සර්පණ බර වැඩි කරන්න",
+    "_review": true
+  },
+  "balance.light": {
+    "text": "සර්පණ බර වැඩියි ↓ — අඩු කරන්න",
+    "_review": true
+  },
+  "balance.ok": {
+    "text": "සමතුලිතයි ✓",
+    "_review": true
+  },
+  "balance.notBalanced": {
+    "text": "තුලාව තවම සමතුලිත නැත.",
+    "_review": true
+  },
+  "balance.less": {
+    "text": "අඩු කරන්න",
+    "_review": true
+  },
+  "balance.more": {
+    "text": "වැඩි කරන්න",
+    "_review": true
+  },
+  "weigh.button": {
+    "text": "තුලාවේ තබා කිරන්න",
+    "_review": true
+  },
+  "weigh.back": {
+    "text": "නැවත ස්ථානයට",
+    "_review": true
+  },
+  "mix.stir": {
+    "text": "මන්ථනය කරන්න",
+    "_review": true
+  },
+  "mix.stirHelp": {
+    "text": "තට්ටු කරන්න හෝ ඔබාගෙන සිටින්න",
+    "_review": true
+  },
+  "mix.lidOn": {
+    "text": "පියන තබන්න",
+    "_review": true
+  },
+  "calc.check": {
+    "text": "පරීක්ෂා කරන්න",
+    "_review": true
+  },
+  "calc.allRight": {
+    "text": "සියලු පියවර නිවැරදියි!",
+    "_review": true
+  },
+  "calc.markRight": {
+    "text": "නිවැරදියි",
+    "_review": true
+  },
+  "calc.markWrong": {
+    "text": "වැරදියි",
+    "_review": true
+  },
+  "calc.readingsTitle": {
+    "text": "ඔබේ පාඨාංක",
+    "_review": true
+  },
+  "calc.formulaTitle": {
+    "text": "සමීකරණය",
+    "_review": true
+  },
+  "calc.errorTitle": {
+    "text": "දෝෂ ගණනය",
+    "_review": true
+  },
+  "stage.calc.title": {
+    "text": "ගණනය කිරීම",
+    "_review": true
+  },
+  "stage.calc.instr": {
+    "text": "සටහන් පොතේ ඇති ඔබේම පාඨාංක භාවිතා කරන්න. එක් එක් පියවර පුරවා \"පරීක්ෂා කරන්න\" ඔබන්න.",
+    "_review": true
+  },
+  "stage.viva.title": {
+    "text": "වාචික ප්‍රශ්න",
+    "_review": true
+  },
+  "viva.qOf": {
+    "text": "ප්‍රශ්නය {{n}} / {{total}}",
+    "_review": true
+  },
+  "viva.right": {
+    "text": "නිවැරදියි!",
+    "_review": true
+  },
+  "viva.wrong": {
+    "text": "නිවැරදි නැත. නිවැරදි පිළිතුර:",
+    "_review": true
+  },
+  "viva.next": {
+    "text": "ඊළඟ ප්‍රශ්නය",
+    "_review": true
+  },
+  "viva.done": {
+    "text": "ඔබ ප්‍රශ්න {{n}} න් {{c}} කට නිවැරදිව පිළිතුරු දුන්නා.",
+    "_review": true
+  },
+  "viva.doneExam": {
+    "text": "සියලු ප්‍රශ්නවලට පිළිතුරු දී ඇත.",
+    "_review": true
+  },
+  "results.title": {
+    "text": "ප්‍රතිඵල",
+    "_review": true
+  },
+  "results.badgeName": {
+    "text": "නිරවද්‍යතා පදක්කම",
+    "_review": true
+  },
+  "results.stars": {
+    "text": "තරු",
+    "_review": true
+  },
+  "results.cat.procedure": {
+    "text": "ක්‍රියා පිළිවෙළ",
+    "_review": true
+  },
+  "results.cat.readings": {
+    "text": "පාඨාංක",
+    "_review": true
+  },
+  "results.cat.graph": {
+    "text": "ප්‍රස්තාරය",
+    "_review": true
+  },
+  "results.cat.calculation": {
+    "text": "ගණනය හා දෝෂය",
+    "_review": true
+  },
+  "results.cat.viva": {
+    "text": "වාචික ප්‍රශ්න",
+    "_review": true
+  },
+  "results.starsAria": {
+    "text": "තරු 3 න් {{n}}",
+    "_review": true
+  },
+  "results.total": {
+    "text": "මුළු ලකුණු {{p}} %",
+    "_review": true
+  },
+  "results.xp": {
+    "text": "+{{xp}} XP"
+  },
+  "results.mistakes": {
+    "text": "වැඩිදියුණු කළ යුතු දේ",
+    "_review": true
+  },
+  "results.noMistakes": {
+    "text": "කිසිදු වැරැද්දක් නැත. විශිෂ්ටයි!",
+    "_review": true
+  },
+  "results.saved": {
+    "text": "මෙම දුරකථනයේ සුරකින ලදී.",
+    "_review": true
+  },
+  "results.notSaved": {
+    "text": "මෙම දුරකථනයේ සුරැකීමට නොහැකි විය.",
+    "_review": true
+  },
+  "results.again": {
+    "text": "නැවත උත්සාහ කරන්න",
+    "_review": true
+  },
+  "look.open": {
+    "text": "උෂ්ණත්වමානය බලන්න",
+    "_review": true
+  },
+  "look.close": {
+    "text": "මේසය වෙත ආපසු",
+    "_review": true
+  },
+  "look.approx": {
+    "text": "≈ {{t}} °C (නිවැරදි අගය පරිමාණයෙන් කියවන්න)",
+    "_review": true
+  },
+  "wait.weigh": {
+    "text": "දඬු සමතුලිත කර, ස්කන්ධය {{m}} ඇතුළත් කරන්න.",
+    "_review": true
+  },
+  "wait.calc": {
+    "text": "පියවර පුරවා “{{check}}” ඔබන්න.",
+    "_review": true
+  },
+  "wait.viva": {
+    "text": "ප්‍රශ්න {{total}}ටම පිළිතුරු දෙන්න.",
+    "_review": true
+  },
+  "mistake.balance_misread.title": {
+    "text": "ස්කන්ධ පාඨාංකයක් වැරදියි",
+    "_review": true
+  },
+  "mistake.balance_misread.why": {
+    "text": "දර්ශකය ශුන්‍යයේ තිබියදී දඬු හතරේම අගයන් එකතු කර කියවන්න.",
+    "_review": true
+  },
+  "mistake.parallax.title": {
+    "text": "ඇසේ පිහිටීමේ දෝෂය (parallax)",
+    "_review": true
+  },
+  "mistake.parallax.why": {
+    "text": "ඇස රසදිය කඳේ මට්ටමට සමතලව නොතබා කියවූ නිසා පාඨාංකය වෙනස් විය.",
+    "_review": true
+  },
+  "mistake.reading_error.title": {
+    "text": "උෂ්ණත්වමාන පාඨාංක කිහිපයක් වැරදියි",
+    "_review": true
+  },
+  "mistake.reading_error.why": {
+    "text": "සලකුණු ගණන් කර, ආසන්නතම කොටසට කියවන්න.",
+    "_review": true
+  },
+  "mistake.missed_reading.title": {
+    "text": "පාඨාංකයක් මඟ හැරුණා",
+    "_review": true
+  },
+  "mistake.missed_reading.why": {
+    "text": "සෑම නියමිත වේලාවකම පාඨාංකය ගන්න.",
+    "_review": true
+  },
+  "mistake.calc_error.title": {
+    "text": "ගණනයේ වැරැද්දක්",
+    "_review": true
+  },
+  "mistake.calc_error.why": {
+    "text": "එක් එක් පියවර ඔබේම පාඨාංක භාවිතා කර නැවත ගණනය කරන්න.",
+    "_review": true
+  },
+  "mistake.error_calc_error.title": {
+    "text": "දෝෂ ගණනයේ වැරැද්දක්",
+    "_review": true
+  },
+  "mistake.error_calc_error.why": {
+    "text": "එක් එක් සාපේක්ෂ දෝෂය වෙන වෙනම ගණනය කර එකතු කරන්න.",
+    "_review": true
+  }
+}

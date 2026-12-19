@@ -23,7 +23,9 @@ import { thermoTemp, READ_DISTANCE } from '../truth';
 import { useRun } from '../run';
 import { CutAnchors } from '../ui/CutButtons';
 import { CUT_PARTS } from '../ui/cutParts';
-import { CAMERA_PRESETS, insetFor, presetPose } from './cameras';
+import { CAMERA_PRESETS, FOV } from './cameras';
+import { CameraRig, type Pose } from '../../../apparatus/CameraRig';
+import { Placeable as SharedPlaceable } from '../../../apparatus/Placeable';
 import {
   CAL_ON_BALANCE,
   CAL_THERMO_POS,
@@ -39,15 +41,8 @@ import {
   type SetupItem,
 } from './layout';
 import { PerfProbe } from '../../../engine/PerfProbe';
-import { useLabView } from '../../../engine/labView';
 import { LayoutProbe } from '../../../apparatus/LayoutProbe';
 import { DEBUG } from '../../../app/debug';
-import {
-  applyUserView,
-  attachViewControls,
-  resetUserView,
-  userView,
-} from '../../../apparatus/viewControls';
 import { useGame } from '../game';
 import { placeItem } from '../stages/s1Setup';
 import { usePlaceDrag } from '../../../apparatus/placement';
@@ -112,72 +107,20 @@ function ViewBinder({ views }: { views: LabViews }) {
   return null;
 }
 
-/** Smoothly moves the camera to the current preset or the thermometer reading view. */
-function CameraRig({ views }: { views: LabViews }) {
-  const { camera, size, gl, get } = useThree();
-  const pose = useMemo(() => ({ position: new THREE.Vector3(), target: new THREE.Vector3() }), []);
-  const look = useRef(new THREE.Vector3(0, 0.15, 0));
-  const first = useRef(true);
-  const lastPreset = useRef<string | null>(null);
-
-  // Look-around gestures (drag / pinch / wheel) on top of the stage's preset view.
-  useEffect(
-    () =>
-      attachViewControls(gl.domElement, () => ({
-        camera: camera as THREE.PerspectiveCamera,
-        size: get().size,
-        inset: insetFor(get().size.width, get().size.height),
-        target: look.current,
-        enabled: () => useRun.getState().zoom === null,
-        onChange: (changed) => useLabView.setState({ viewChanged: changed }),
-      })),
-    [gl, camera, get],
+/** The reading view: eye level with the thread top, `eyeOffset` above it. */
+function zoomPose(views: LabViews, out: Pose): boolean {
+  const run = useRun.getState();
+  if (!run.zoom) return false;
+  const spec = run.zoom === 'steam' ? STEAM_THERMOMETER : CALORIMETER_THERMOMETER;
+  const base = run.zoom === 'steam' ? STEAM_THERMO_POS : CAL_THERMO_POS;
+  const temp = run.zoom === 'steam' ? views.steamThermo.temp : views.calThermo.temp;
+  out.target.set(base.x, base.y + threadTopY(spec, temp), base.z);
+  out.position.set(
+    out.target.x + 0.002,
+    out.target.y + run.eyeOffset,
+    out.target.z + READ_DISTANCE[run.zoom],
   );
-
-  useFrame((_, delta) => {
-    const run = useRun.getState();
-    // A new stage view starts from its curated preset.
-    if (run.camera !== lastPreset.current) {
-      if (lastPreset.current !== null && useLabView.getState().viewChanged) {
-        resetUserView();
-        useLabView.setState({ viewChanged: false });
-      }
-      lastPreset.current = run.camera;
-    }
-    const aspect = size.width / Math.max(1, size.height);
-    // Keep the subject in the part of the screen the stage panel does not cover.
-    const inset = insetFor(size.width, size.height);
-    const cam = camera as THREE.PerspectiveCamera;
-    const offX = (inset.right * size.width) / 2;
-    const offY = (inset.bottom * size.height) / 2;
-    if (
-      !cam.view ||
-      cam.view.offsetX !== offX ||
-      cam.view.offsetY !== offY ||
-      cam.view.fullWidth !== size.width ||
-      cam.view.fullHeight !== size.height
-    ) {
-      cam.setViewOffset(size.width, size.height, offX, offY, size.width, size.height);
-    }
-    if (run.zoom) {
-      const spec = run.zoom === 'steam' ? STEAM_THERMOMETER : CALORIMETER_THERMOMETER;
-      const base = run.zoom === 'steam' ? STEAM_THERMO_POS : CAL_THERMO_POS;
-      const temp = run.zoom === 'steam' ? views.steamThermo.temp : views.calThermo.temp;
-      pose.target.set(base.x, base.y + threadTopY(spec, temp), base.z);
-      const dist = READ_DISTANCE[run.zoom];
-      pose.position.set(pose.target.x + 0.002, pose.target.y + run.eyeOffset, pose.target.z + dist);
-    } else {
-      presetPose(CAMERA_PRESETS[run.camera], aspect, pose, inset);
-      applyUserView(pose);
-    }
-    const rate = run.zoom ? 7 : userView.active ? 22 : 3.5;
-    const k = first.current ? 1 : 1 - Math.exp(-delta * rate);
-    first.current = false;
-    camera.position.lerp(pose.position, k);
-    look.current.lerp(pose.target, k);
-    camera.lookAt(look.current);
-  });
-  return null;
+  return true;
 }
 
 const CHUTE_START_WORLD = LAYOUT.heater.clone().add(HEATER.chuteStart);
@@ -199,10 +142,7 @@ function useSetupDrag(
   return { handlers, held, settable: canPick };
 }
 
-/**
- * An apparatus group that sits at its snap zone when placed, or in the tray when not.
- * During set-up it can be tapped (tap-to-place) or dragged onto its zone.
- */
+/** A set-up item of this experiment (shared src/apparatus/Placeable.tsx). */
 function Placeable({
   item,
   at,
@@ -215,61 +155,19 @@ function Placeable({
   /** tap handler outside the set-up stage (e.g. light the burner) */
   onTap?: () => void;
 }) {
-  const ref = useRef<THREE.Group>(null);
-  const turn = useRef<THREE.Group>(null);
-  const tilt = useRef<THREE.Group>(null);
-  const first = useRef(true);
-  const pose = useRef(1); // 1 = lying in the tray pose, 0 = upright
-  const trayPose = TRAY_POSE[item];
-  const { handlers, held, settable } = useSetupDrag(item, at, ref);
-  useFrame((_, delta) => {
-    const g = ref.current;
-    if (!g) return;
-    const placed = useRun.getState().placed[item];
-    const h = held();
-    const k = first.current ? 1 : 1 - Math.exp(-delta * 6);
-    first.current = false;
-    // stands up as soon as it is picked up or placed
-    pose.current += ((placed || h ? 0 : 1) - pose.current) * k;
-    if (trayPose && turn.current && tilt.current) {
-      turn.current.rotation.y = trayPose.turn * pose.current;
-      tilt.current.rotation.z = trayPose.tilt * pose.current;
-    }
-    if (h) {
-      g.position.set(h.x, 0.03, h.z);
-      return;
-    }
-    g.position.lerp(placed ? at : TRAY[item], k);
-  });
-  // tilt about the base edge at x = -pivot (the item rests on that edge and its tip)
-  const pivot = trayPose?.pivot ?? 0;
   return (
-    <group
-      ref={ref}
+    <SharedPlaceable
       name={'part:' + item}
-      {...handlers}
-      onClick={(e) => {
-        if (e.delta > 6) return; // the end of a look-around drag, not a tap
-        if (onTap && !settable()) {
-          e.stopPropagation();
-          onTap();
-        }
-      }}
-      onPointerOver={() => {
-        if (settable() || onTap) document.body.style.cursor = 'pointer';
-      }}
-      onPointerOut={() => {
-        document.body.style.cursor = '';
-      }}
+      at={at}
+      tray={TRAY[item]}
+      trayPose={TRAY_POSE[item]}
+      isPlaced={() => useRun.getState().placed[item]}
+      canPick={() => useGame.getState().stage === 'setup' && !useRun.getState().placed[item]}
+      place={() => placeItem(item)}
+      onTap={onTap}
     >
-      <group ref={turn}>
-        <group position={[-pivot, 0, 0]}>
-          <group ref={tilt}>
-            <group position={[pivot, 0, 0]}>{children}</group>
-          </group>
-        </group>
-      </group>
-    </group>
+      {children}
+    </SharedPlaceable>
   );
 }
 
@@ -427,7 +325,12 @@ export function Scene({ lite }: { lite: boolean }) {
       <CutAnchors />
       <SimDriver />
       <ViewBinder views={views} />
-      <CameraRig views={views} />
+      <CameraRig
+        presets={CAMERA_PRESETS}
+        fov={FOV}
+        preset={() => useRun.getState().camera}
+        zoom={(out) => zoomPose(views, out)}
+      />
       <PerfProbe />
       {DEBUG && <LayoutProbe rules={LAYOUT_RULES} />}
     </>

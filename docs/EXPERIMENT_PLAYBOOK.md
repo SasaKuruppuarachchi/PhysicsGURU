@@ -40,6 +40,13 @@ Shared building blocks to reuse, not copy:
 | demo video                          | `scripts/demo/lib.mjs`, `scripts/video.sh`                |
 | lab screen, panel, flow             | `LabShell`, `createFlow`, `sessionDefaults` (section 7)   |
 | reading pad, eye strip, stopwatch   | `src/ui/ReadingEntry.tsx`, `EyeStrip.tsx`, `StopwatchHud` |
+| balance riders, thermometer buttons | `src/ui/BalanceControls.tsx`, `ThermoButtons.tsx`         |
+| zoomed thermometer controls         | `src/ui/EyeReadingOverlay.tsx`                            |
+| calculation steps, results cards    | `src/ui/CalcSteps.tsx`, `ResultsParts.tsx`                |
+| viva stage                          | `createVivaStage` in `src/engine/viva.tsx`                |
+| camera presets and rig, set-up item | `src/apparatus/CameraRig.tsx`, `Placeable.tsx`            |
+| repeated trials                     | `next` in `createFlow`, `src/sim/trials.ts`               |
+| shared lab words (all experiments)  | `src/i18n/lab/*.json` via `createExpTranslator`           |
 
 An experiment's entry file is a `LabBinding` (id, stage ids, stages, its game store, its flow,
 its translator, and optionally a panel interrupt such as a pending reading) passed to
@@ -185,6 +192,8 @@ These lived in exp26 and were moved before the second experiment (exp26's tests 
 | lab screen styles                          | `src/ui/lab.css`                                  | its own extra styles (`<id>.css`)                          |
 
 Panel, shell and confirmation words are in the common bundle (`src/i18n`); a confirmation from
-the shell uses `askConfirm(key, 'common')`. The attempt record (`src/storage/attempt.ts`) is
+the shell uses `askConfirm(key, 'common')`. Lab words that every experiment uses (balance,
+readings, calculation, viva, results, the generic mistakes) are in `src/i18n/lab/`; each
+experiment's translator is `createExpTranslator(ownBundles)`, its own keys over those. The attempt record (`src/storage/attempt.ts`) is
 exp26-shaped: give the second experiment its own `readings` type under the same envelope, and
 bump `ATTEMPT_SCHEMA` only for a change of meaning.
