@@ -381,3 +381,24 @@ The home screen and the router are driven by `src/engine/registry.ts`: built exp
 section (light, heat, electricity, in syllabus order), then one folded "coming soon" list of the
 planned sheets with their titles as printed (Sinhala drafts marked `_review`). Section names stay
 Sinhala in the mixed mode: they are physics topics, not app words.
+
+## D32 — 2026-12-19 — Ice model for sheet 28 (latent heat of fusion), built with questions open
+
+The owner asked to start building while the teacher's answers (Q15–Q19) and the numbering choice
+are open, with each choice easy to change. `src/sim/iceLab.ts` (parameters labelled in
+`src/sim/iceParams.ts`) follows the teacher's sheet: warm water (≈ 40 °C) cooled by stirring to
+about room + 5 °C, blotted pieces added one at a time and pushed under, stop near room − 5 °C so
+the heat from the room cancels. NIE 2017 no. 27 starts at room temperature instead; that is the
+procedure option `startAbove: 0`, and the tests show it gives L about 10 % low, which is why the
+sheet balances the range. Choices made in the model:
+- Each piece stays at 0 °C and melts at h·A·θ. h·A = 1.5 W/K for a 2 g piece (forced convection
+  h ≈ 1500 W m⁻² K⁻¹ over ≈ 10 cm², ≈ 50 s to melt at 30 °C). A first value of 0.75 W/K gave
+  ≈ 100 s per piece; the water then sat longer below room than above it and L came out ≈ 5 %
+  low. The value was changed because 100 s is too slow for a stirred piece, not to pass a test.
+- Water on an unblotted piece (4–8 % of its mass) enters at 0 °C with no latent heat (L low);
+  a piece let go above 1 cm may splash out a few drops (L high); a floating piece takes heat
+  from the air; dew forms on the outer wall below the dew point (Magnus formula, room humidity
+  55–70 %) and dries above it.
+- The ideal procedure gives L within −3.1 % … +2.7 % (100 seeds); the remaining bias is the room
+  exchange that the ±5 °C range does not cancel exactly, and evaporation between m₂ and m₃.
+- Evaporation uses exp26's lid coefficients, so the same calorimeter behaves the same way.

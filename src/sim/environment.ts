@@ -12,5 +12,16 @@ export function steamTemperature(altitudeM: number): number {
   return 100 - a / BOILING_LAPSE_M_PER_C;
 }
 
+/**
+ * Dew point (°C) of air at `tempC` with relative humidity `rh` (0..1), Magnus formula
+ * (a = 17.62, b = 243.12 °C; within 0.1 °C between −40 and 50 °C).
+ */
+export function dewPoint(tempC: number, rh: number): number {
+  const a = 17.62;
+  const b = 243.12;
+  const g = Math.log(Math.max(1e-6, Math.min(1, rh))) + (a * tempC) / (b + tempC);
+  return (b * g) / (a - g);
+}
+
 /** Default classroom temperature in Sri Lanka (°C). */
 export const DEFAULT_ROOM_TEMPERATURE = 29;

@@ -8,3 +8,8 @@ export * from './mistakes';
 export * from './scoring';
 export * from './mixturesLab';
 export * from './procedure';
+export * from './iceParams';
+export * from './iceLab';
+export * from './iceCalc';
+export * from './iceProcedure';
+export * from './trials';

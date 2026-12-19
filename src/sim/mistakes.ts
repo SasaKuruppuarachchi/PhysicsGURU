@@ -27,6 +27,15 @@ export const MISTAKES = {
   no_cooling_correction: { category: 'graph', effect: 'low' },
   calc_error: { category: 'calculation', effect: 'varies' },
   error_calc_error: { category: 'calculation', effect: 'none' },
+  // latent heat of fusion of ice (sheet 28)
+  missing_supports: { category: 'procedure', effect: 'low' },
+  wet_ice: { category: 'procedure', effect: 'high' },
+  floating_ice: { category: 'procedure', effect: 'low' },
+  ice_too_fast: { category: 'procedure', effect: 'low' },
+  unbalanced_range: { category: 'procedure', effect: 'varies' },
+  dew_on_wall: { category: 'procedure', effect: 'varies' },
+  theta2_early: { category: 'readings', effect: 'varies' },
+  theta2_late: { category: 'readings', effect: 'low' },
 } as const satisfies Record<
   string,
   { category: Category; effect: 'high' | 'low' | 'varies' | 'none' }
