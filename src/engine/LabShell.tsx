@@ -213,7 +213,14 @@ function NoticeToast({ binding }: { binding: LabBinding }) {
   }, [notice, binding.session]);
   if (!notice) return null;
   return (
-    <div className="toast passive notice" role="status" data-testid="notice" key={notice.id}>
+    // a tap puts it away at once (it may cover the notebook or the bench)
+    <div
+      className="toast passive notice"
+      role="status"
+      data-testid="notice"
+      key={notice.id}
+      onClick={() => binding.session.setState({ notice: null })}
+    >
       {notice.lines.map((l, i) => (
         <span key={i} className={i === 0 ? 'notice-head' : undefined}>
           {i === 0 && notice.icon ? `${notice.icon} ` : ''}

@@ -87,6 +87,29 @@
 .stage-panel > * {
   flex-shrink: 0;
 }
+/* the stage's own part: it scrolls between the header and the footer, so no control ever sits
+   under the footer; a soft shadow at an edge says there is more to scroll to */
+.stage-panel > .stage-scroll {
+  flex: 1 1 auto;
+  min-height: 48px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0 -12px;
+  padding: 2px 12px 6px;
+  background:
+    linear-gradient(var(--surface) 30%, rgb(255 255 255 / 0%)) top / 100% 24px no-repeat local,
+    linear-gradient(rgb(255 255 255 / 0%), var(--surface) 70%) bottom / 100% 24px no-repeat local,
+    radial-gradient(farthest-side at 50% 0, rgb(30 42 58 / 22%), transparent) top / 100% 10px
+      no-repeat scroll,
+    radial-gradient(farthest-side at 50% 100%, rgb(30 42 58 / 22%), transparent) bottom / 100% 10px
+      no-repeat scroll;
+}
+.stage-scroll > * {
+  flex-shrink: 0;
+}
 @media (orientation: portrait), (max-aspect-ratio: 115/100) {
   .stage-panel {
     left: 0;
@@ -97,11 +120,15 @@
     padding-top: 0;
     transition: height 0.22s ease;
   }
+  /* pulled up half way: more controls in view, the bench still visible above */
+  .stage-panel.mid {
+    height: 62%;
+  }
   /* pulled up: everything in view, the header (back button) stays visible */
   .stage-panel.expanded {
     height: calc(100% - 60px - env(safe-area-inset-top));
   }
-  .stage-panel:not(.expanded) .instr {
+  .stage-panel:not(.expanded):not(.mid) .instr {
     display: -webkit-box;
     -webkit-line-clamp: 3;
     line-clamp: 3;
@@ -312,7 +339,12 @@
   flex-direction: column;
   gap: 6px;
 }
+/* the value row stays in view while the keys are scrolled: the student sees which value it is */
 .numpad-display {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -885,6 +917,9 @@ body:has(.toast) .view-hint {
 /* the experiment's short notices (trial done, time back to 1×): top of the scene, never in the
    way of the panel; information only, so taps go through */
 .toast.notice {
+  pointer-events: auto;
+  cursor: pointer;
+  min-height: 44px;
   top: calc(64px + env(safe-area-inset-top));
   bottom: auto;
   flex-direction: column;
@@ -911,4 +946,67 @@ body:has(.toast) .view-hint {
 .toast.notice .notice-dots {
   letter-spacing: 2px;
   font-size: 1.1rem;
+}
+
+/* ---------- four-beam balance (shared) ---------- */
+.balance-controls {
+  display: grid;
+  /* label | « | − | value | + | » : every row lines up */
+  grid-template-columns: minmax(4.6em, auto) 44px 44px 1fr 44px 44px;
+  align-items: center;
+  gap: 4px;
+}
+/* the pointer state and the riders' total stay in view while the rows are scrolled */
+.pointer-state {
+  grid-column: 1 / -1;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: 0;
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-weight: 700;
+  text-align: center;
+  background: #eef2f5;
+}
+.pointer-state.ok {
+  background: #e3f4e8;
+  color: var(--ok);
+}
+.pointer-state .rider-total {
+  display: block;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.beam-row {
+  display: contents;
+}
+.beam-label {
+  grid-column: 1;
+  font-size: 0.9rem;
+  line-height: 1.2;
+}
+.stage-panel .balance-controls .btn {
+  min-width: 44px;
+  padding: 0 4px;
+  touch-action: none;
+}
+.balance-controls .coarse-less {
+  grid-column: 2;
+}
+.balance-controls .less {
+  grid-column: 3;
+}
+.beam-value {
+  grid-column: 4;
+  min-width: 4.2em;
+  text-align: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.balance-controls .more {
+  grid-column: 5;
+}
+.balance-controls .coarse-more {
+  grid-column: 6;
 }

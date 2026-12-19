@@ -9,6 +9,7 @@ import { enLang } from '../i18n/translator';
 import { useNav } from '../app/nav';
 import { downloadJson, exportFileName, exportPayload } from '../storage/export';
 import type { AttemptRecord } from '../storage/attempt';
+import { EXPERIMENTS } from '../engine/registry';
 import type { Category } from '../sim/mistakes';
 import { Stars, useCountUp } from './Stars';
 import { InstallCard } from '../app/InstallCard';
@@ -95,6 +96,8 @@ export function ResultsActions({
   const lab = useLab();
   const et = lab.useExpT();
   const go = useNav((s) => s.go);
+  const i = EXPERIMENTS.findIndex((e) => e.id === rec.experimentId);
+  const next = i >= 0 ? EXPERIMENTS[i + 1] : undefined;
   return (
     <>
       <p className="muted" role="status" data-testid="results-saved">
@@ -106,6 +109,18 @@ export function ResultsActions({
           ↻ <span {...enLang(et('results.again'))}>{et('results.again')}</span>{' '}
           <small>({againNote})</small>
         </button>
+        {next && (
+          <button
+            className="btn primary"
+            data-testid="next-experiment"
+            onClick={() => go({ name: 'experiment', id: next.id })}
+          >
+            <span {...enLang(t('results.nextExp'))}>
+              {t('results.nextExp', { name: t(next.numberKey) })}
+            </span>{' '}
+            →
+          </button>
+        )}
         <button
           className="btn"
           data-testid="export"

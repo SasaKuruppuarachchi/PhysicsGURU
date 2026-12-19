@@ -169,3 +169,29 @@ Built before the teacher's answers, each choice in one place (`src/experiments/e
    weighing while wet is tagged `dew_on_wall`.
 7. The sheet's number (28) follows the teacher's set; the NIE 2017 handbook numbers it 27
    (`src/engine/registry.ts` and `home.exp28.number`).
+
+## Q21 — Sheet 30 as built (2026-12-20): choices the sheet does not settle
+
+Each choice is in `src/experiments/exp30/content.ts` `CONFIG` unless noted:
+
+1. **Water:** two thirds of the height (the teacher's sheet). The NIE handbook says about half.
+   `fillShare`.
+2. **Naming:** T₂ = the film appears (cooling), T₁ = it clears (warming), dew point
+   T = (T₁ + T₂)/2. The NIE handbook names them the other way round in places.
+3. **Room temperature:** read before (θ₁) and after (θ₂), and their mean is used. The NIE
+   handbook reads it once.
+4. **Glass sheet and reference:** both are optional in set-up. Without the reference, practice
+   mode asks; without the glass sheet, leaning in close fogs the wall with breath.
+5. **Error method:** the sheet's pairing for R_H1 and R_H2 (both bounds up, both down) nearly
+   cancels, so ΔR_H comes out about 0.1–0.3 %. The other pairing (`pairing: 'extreme'`) gives a
+   larger, more honest error. Which do students use? The precision badge is rarely earned with
+   the sheet's pairing.
+6. **Thermometer error:** 0.5 °C (one division) for ΔT₁, ΔT₂, Δθ₁ and Δθ₂. The table step is
+   0.1 °C (Teacher request item 22).
+7. **Trials:** four, with the offer to go on after one (`offerSkipAfter: 1`).
+8. **Table:** the saturated vapour pressure table is computed (Buck 1996, 3 decimals, 0.1 °C
+   steps from 10 to 40 °C). If students use a printed table, its values can replace
+   `svpTable` in `src/sim/vapour.ts`.
+9. **Thermometer liquid:** the column is drawn red (alcohol). If school thermometers are mercury,
+   should the thread be silver and the Sinhala say "රසදිය කඳ" again?
+10. **Number:** the sheet's 30 follows the teacher's set; the NIE 2017 handbook numbers it 29.

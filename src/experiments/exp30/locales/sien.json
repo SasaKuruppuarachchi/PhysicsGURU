@@ -1,0 +1,15 @@
+{
+  "trial.note": "Trial {{n}}/{{total}}",
+  "trial.done": "Trial {{n}} done",
+  "trial.starting": "Starting trial {{n}}",
+  "trial.doRest": "Do trials {{from}}–{{to}}",
+  "trial.stop": "Go on",
+  "fan.on": "Fan: on",
+  "fan.off": "Fan: off",
+  "walls.look": "Look at the walls",
+  "walls.back": "Back",
+  "walls.closer": "Closer",
+  "walls.away": "Lean back",
+  "setup.optional": "recommended",
+  "pour.hold": "Hold to pour"
+}

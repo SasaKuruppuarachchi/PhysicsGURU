@@ -138,6 +138,19 @@ Each rule names the review it came from. **Auto** = a test fails when it is brok
 | L3  | Sinhala drafted by Claude carries `"_review": true`; glossary terms exactly; names as the owner writes them (සසංක කුරුප්පු ආරච්චිගේ, රන්ජන් ජයරත්න).                     | credits                                                                     | Auto: i18n tests (glossary)                       |
 | L4  | Every text key the code asks for exists in the experiment's `en.json` or the lab bundle, and its `si.json` has every `en` key with the same `{{placeholders}}`. | (exp28: the header showed the bare key "title")                             | Auto: `locale-keys.test.ts`, `exp28.flow.test.ts` |
 
+### Teen tester (a subagent plays each new experiment as a 16–17-year-old student)
+
+| #   | rule                                                                                                                                                     | from the tester (exp28, round 1)                                 | check                                    |
+| --- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------- |
+| T1  | No control ever sits under the panel footer: the stage's part scrolls between header and footer; the sheet has a half-way height.                        | "taps do nothing: the pour button was under the hint line"       | Auto: `stages.spec.ts` sheet test        |
+| T2  | Shared UI keeps its styles in `src/ui/lab.css`, never in one experiment's css.                                                                           | "the balance rows are not lined up" (sheet 28 had no styles)     | Manual: grep the class in `src/ui`       |
+| T3  | While fast-forwarding a step that needs stirring, the stirrer stirs by itself and the panel says so; a mistake must be avoidable at every speed offered. | "fast-forward and stirring fight; told only at the end"          | Auto: `exp28.flow.test.ts`               |
+| T4  | Waiting for a target at fast-forward drops back to 1× just before it; warnings say which way the student is off; a small overshoot has a way on.         | "×60 has no brake near the target; the warning says 'not yet'"   | Auto: unit test of the near-target check |
+| T5  | Viva: the right option is not the tell-tale longest (≤ 1.2 × the longest wrong one, the longest in at most half), and options are shown shuffled.        | "the longest option was correct 5 out of 5"                      | Auto: `viva-balance.test.ts`             |
+| T6  | A number pad always shows which value it is for (sticky row with the step number and name) and can be closed.                                            | "the field name is hidden while the pad is open"                 | Manual: screenshot                       |
+| T7  | Overlays never cover what the student must read: the thermometer scale sits left of the eye control; notices go away on a tap.                           | "the tip and Back cover the 30"; "the toast covers the readings" | Manual: screenshot                       |
+| T8  | Something to come back for: best stars on the home card, and "Next experiment →" on the results.                                                         | "the card shows no stars"; "no next experiment button"           | Manual                                   |
+
 ### Demo video
 
 | #   | rule                                                                                                                                                 | from the owner                                                        |

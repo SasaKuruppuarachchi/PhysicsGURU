@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useT } from '../i18n';
 import { useLab } from '../engine/lab';
 import { enLang } from '../i18n/translator';
 import { NumPad } from './NumPad';
@@ -34,24 +35,37 @@ export function CalcSteps({
   const et = useLab().useExpT();
   const [active, setActive] = useState<CalcStepSpec | null>(null);
   const [value, setValue] = useState('');
+  const t = useT();
+  const padRef = useRef<HTMLDivElement>(null);
+  // the pad opens where the step list was: bring its top (the step's name) into view
+  useEffect(() => {
+    if (active) padRef.current?.scrollIntoView?.({ block: 'start' });
+  }, [active]);
   if (active)
     return (
-      <NumPad
-        label={active.label}
-        unit={active.unit}
-        value={value}
-        maxLength={9}
-        onChange={setValue}
-        submitLabel={et('reading.confirm')}
-        deleteLabel={et('numpad.del')}
-        onSubmit={() => {
-          const v = Number(value);
-          if (!value || !Number.isFinite(v)) return;
-          onEnter(active.id, v);
-          setActive(null);
-          setValue('');
-        }}
-      />
+      <div ref={padRef} data-testid="calc-pad">
+        <NumPad
+          label={`${steps.indexOf(active) + 1}. ${active.label}`}
+          unit={active.unit}
+          value={value}
+          maxLength={9}
+          onChange={setValue}
+          submitLabel={et('reading.confirm')}
+          deleteLabel={et('numpad.del')}
+          onSubmit={() => {
+            const v = Number(value);
+            if (!value || !Number.isFinite(v)) return;
+            onEnter(active.id, v);
+            setActive(null);
+            setValue('');
+          }}
+          onCancel={() => {
+            setActive(null);
+            setValue('');
+          }}
+          cancelLabel={t('common.cancel')}
+        />
+      </div>
     );
   const all = steps.every((s) => entered[s.id] !== undefined);
   return (

@@ -88,6 +88,10 @@ Which is right in each case? I will not change anything until you say.
     - The thermometer error is 0.5 °C, but the vapour-pressure step uses 0.1 °C. Which do
       students use?
     - Is T₂ (the film appears) taken while cooling, and T₁ (the film clears) while warming?
+    - The app is built already. Please check: water two thirds of the height; θ read before and
+      after; the sheet's pairing for R_H1 and R_H2 (it gives ΔR_H of only about 0.2 %); a table
+      computed to 3 decimals at 0.1 °C steps (or do students use a printed table?); are the
+      school thermometers mercury or alcohol?
 23. **31:** five thermometers are listed but only four are used. Is the fifth in the steam
     generator?
 24. **33:**

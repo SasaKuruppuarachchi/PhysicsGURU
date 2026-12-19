@@ -6,16 +6,17 @@ import { askConfirm, currentTrial, patchTrial, useGame } from '../game';
 import { CONFIG } from '../content';
 import { useExpT } from '../i18n';
 import { submitReading } from '../readings';
-import { trueReading } from '../truth';
+import { thermoTemp, trueReading } from '../truth';
+import { offTarget, theta2Target } from '../targets';
 import { blotPiece, startLowering, stopLowering, takePiece } from '../pieces';
 import { ThermoLook, ThermoReadingButton, openThermoReading } from '../ui/ReadingPad';
 import { StirAndSpeed } from './stir';
 import { resetMeltWatch } from '../driver';
 
-/** θ₂ to aim for, from the student's own room reading (practice mode shows it). */
-export function theta2Target(): number | null {
+/** how far below the room the θ₂ target is, °C */
+function belowBy(target: number): string {
   const room = useGame.getState().readings.room;
-  return room ? Math.round((room.value - CONFIG.endBelow) * 10) / 10 : null;
+  return room ? (room.value - target).toFixed(1) : String(CONFIG.endBelow);
 }
 
 async function take(): Promise<void> {
@@ -28,6 +29,10 @@ async function take(): Promise<void> {
 async function readTheta2(): Promise<void> {
   const lab = useRun.getState().lab;
   if (lab.iceMass > CONFIG.earlyIce && !(await askConfirmIfPractice('ice.confirmEarly'))) return;
+  // the same tolerance as for θ₁, said the way the student is off
+  const off = offTarget(thermoTemp(lab, useRun.getState().thermoIn), theta2Target());
+  if (off && !(await askConfirmIfPractice(off === 'high' ? 'ice.confirmHigh' : 'ice.confirmLow')))
+    return;
   openThermoReading('theta2');
 }
 
@@ -91,7 +96,7 @@ function Panel() {
     <div className="stack">
       {practice && target !== null && (
         <p className="muted" data-testid="theta2-target">
-          {et('ice.target', { t: target.toFixed(1), d: CONFIG.endBelow })}
+          {et('ice.target', { t: target.toFixed(1), d: belowBy(target) })}
         </p>
       )}
       <p data-testid="ice-status" aria-live="polite">

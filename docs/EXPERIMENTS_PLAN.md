@@ -126,7 +126,7 @@ the easiest experiment first.
 | ---- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
 | M0   | extraction (3.1), attempt envelope (3.2), home grouping (3.9): done 2026-12-18 | the playbook's rule: extract before the second experiment          |
 | M1   | trials (3.3) + **Exp 28** ice: built 2026-12-19, open choices in Q20           | almost all exp26: proves the extraction and trials with little new |
-| M2   | **Exp 30** dew point                                                           | reuses 28's ice; one new effect (dew film)                         |
+| M2   | **Exp 30** dew point: built 2026-12-20, open choices in Q21                    | reuses 28's ice; one new effect (dew film)                         |
 | M3   | circuit platform (3.6) + linear graph (3.4) + **Exp 33** metre bridge          | the simplest circuit opens five experiments                        |
 | M4   | **Exp 32** V–I, **Exp 34** α (bridge + water bath)                             | ammeter and voltmeter; joins the heat and circuit families         |
 | M5   | potentiometer + **Exp 35**, **Exp 37**                                         | one rig, two experiments                                           |

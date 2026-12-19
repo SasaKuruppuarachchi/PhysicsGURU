@@ -7,7 +7,9 @@ import { createDriver } from '../../engine/driver';
 import { useRun } from './run';
 import { CONFIG } from './content';
 import { releasePiece } from './pieces';
-import { notify, useGame } from './game';
+import { currentTrial, notify, useGame } from './game';
+import { theta1Target } from './targets';
+import { thermoTemp } from './truth';
 
 /** pieces in the water at the last frame (to see the last one melt) */
 let piecesBefore = 0;
@@ -35,11 +37,36 @@ export function checkMelted(): void {
   });
 }
 
+/** told once per trial that the water is nearly at θ₁ */
+let nearDone = false;
+
+export function resetNearWatch(): void {
+  nearDone = false;
+}
+
+/**
+ * Waiting for θ₁ at fast-forward: about 1 °C before the target, back to 1× (and say so), so
+ * the student does not overshoot it.
+ */
+export function checkNearTheta1(): void {
+  const run = useRun.getState();
+  const g = useGame.getState();
+  if (nearDone || run.speed === 1 || g.stage !== 'theta1' || currentTrial(g).theta1) return;
+  const target = theta1Target();
+  if (target === null) return;
+  const now = thermoTemp(run.lab, run.thermoIn);
+  if (now - target > CONFIG.nearTarget) return;
+  nearDone = true;
+  useRun.setState({ speed: 1 });
+  notify({ icon: '🎯', cue: 'ok', lines: [{ key: 'theta1.nearNotice' }] });
+}
+
 function stepOnce(): boolean {
   const run = useRun.getState();
   const lab = run.lab;
-  if (lab.state.t < run.stirUntil && lab.state.t - lab.state.lastStirT >= CONFIG.strokeEvery)
-    lab.stir();
+  // while time runs fast the stirrer keeps going by itself: a student cannot tap fast enough
+  const stirring = (run.speed > 1 && run.thermoIn) || lab.state.t < run.stirUntil;
+  if (stirring && lab.state.t - lab.state.lastStirT >= CONFIG.strokeEvery) lab.stir();
   lab.step();
   return true;
 }
@@ -50,6 +77,7 @@ const driver = createDriver({
   speed: () => useRun.getState().speed,
   everyFrame: (d) => {
     checkMelted();
+    checkNearTheta1();
     const run = useRun.getState();
     if (run.pouring && run.calorimeterAt === 'supports') run.lab.pourWater(CONFIG.pourRate * d);
     const h = run.held;

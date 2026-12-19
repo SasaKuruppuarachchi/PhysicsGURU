@@ -29,6 +29,7 @@
   "weigh.back": "Back to its place",
   "mix.stir": "Stir",
   "mix.stirHelp": "Tap or hold",
+  "mix.autoStir": "At ×{{x}} the stirrer keeps stirring for you",
   "mix.lidOn": "Put the lid on",
   "calc.check": "Check",
   "calc.allRight": "All steps are right!",

@@ -168,7 +168,55 @@ export interface Exp28Attempt extends AttemptBase {
 }
 
 /** Any experiment's record (one branch per experiment, by `experimentId`). */
-export type AttemptRecord = Exp26Attempt | Exp28Attempt;
+/** One cooling–warming trial of sheet 30. */
+export interface Exp30Trial {
+  /** the dew film appears (cooling), clears (warming), °C */
+  T2: TimedReading | null;
+  T1: TimedReading | null;
+  pieces: number;
+  /** true water temperature when the film became visible / cleared (for scoring), °C */
+  trueAppear: number | null;
+  trueClear: number | null;
+}
+
+export interface Exp30Attempt extends AttemptBase {
+  experimentId: 'exp30';
+  hidden: {
+    dewPoint: number;
+    /** true relative humidity at the room temperature θ the student used, % */
+    trueRH: number | null;
+    roomStart: number;
+  };
+  readings: {
+    /** room before and after */
+    theta1: TimedReading | null;
+    theta2: TimedReading | null;
+    trials: Exp30Trial[];
+  };
+  procedure: {
+    trials: number;
+    trialsChoice: 'all' | 'stop' | null;
+    fillShare: number | null;
+    /** the fan was switched off / the glass sheet and the reference were placed */
+    fanOff: boolean;
+    screen: boolean;
+    reference: boolean;
+  };
+  calc: {
+    pairing: 'sheet' | 'extreme';
+    entered: Record<string, number>;
+    firstWrong: number;
+    firstCorrect: number;
+    checks: number;
+    /** from the student's own readings */
+    T: number | null;
+    RH: number | null;
+    dRH: number | null;
+  };
+  viva: { ids: string[]; answers: number[]; correct: number };
+}
+
+export type AttemptRecord = Exp26Attempt | Exp28Attempt | Exp30Attempt;
 
 /** Light structural check for records read back from storage or imported. */
 export function isAttemptRecord(x: unknown): x is AttemptRecord {

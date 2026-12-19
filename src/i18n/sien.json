@@ -1,6 +1,7 @@
 {
   "app.labs": "Virtual Labs",
   "home.start": "Start",
+  "home.best": "Best: {{p}} %",
   "home.loading": "Loading…",
   "nav.about": "About",
   "about.createdBy": "Created by",
@@ -33,7 +34,9 @@
   "install.ios.title": "Install on iPhone / iPad",
   "history.title": "My results",
   "history.empty": "No results yet",
-  "history.export": "Download my results (JSON)",
+  "history.export": "Save my results as a file",
+  "history.true": "true value {{v}}",
+  "results.nextExp": "Next: {{name}}",
   "lite.enable": "Turn on",
   "common.ok": "OK",
   "common.cancel": "Cancel",

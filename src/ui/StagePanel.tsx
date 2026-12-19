@@ -35,22 +35,24 @@ export function StagePanel() {
   // The instruction can be folded away (short landscape screens); it opens again on each new stage.
   const [foldedFor, setFoldedFor] = useState<string | null>(null);
   const instrOpen = foldedFor !== stage;
-  // Portrait: the sheet can be pulled up to see all its content; it drops back on each new stage.
-  const [expandedFor, setExpandedFor] = useState<string | null>(null);
-  const expanded = expandedFor === stage;
-  const setExpanded = (v: boolean) => setExpandedFor(v ? stage : null);
+  // Portrait: the sheet can be pulled up to half or all of the screen; it drops back on each
+  // new stage.
+  const [sizeFor, setSizeFor] = useState<{ stage: string; size: SheetSize } | null>(null);
+  const size: SheetSize = sizeFor?.stage === stage ? sizeFor.size : 'low';
+  const setSize = (v: SheetSize) => setSizeFor({ stage, size: v });
+  const expanded = size !== 'low';
 
   return (
     <section
-      className={'stage-panel' + (expanded ? ' expanded' : '')}
+      className={'stage-panel' + (size === 'full' ? ' expanded' : size === 'mid' ? ' mid' : '')}
       aria-labelledby="stage-title"
       data-testid="stage-panel"
       data-stage={stage}
     >
       <SheetHandle
-        expanded={expanded}
-        onChange={setExpanded}
-        label={expanded ? t('panel.collapse') : t('panel.expand')}
+        size={size}
+        onChange={setSize}
+        label={size === 'full' ? t('panel.collapse') : t('panel.expand')}
       />
       <header className="stage-head stage-anim" key={stage}>
         <div className="stage-head-text">
@@ -112,25 +114,34 @@ export function StagePanel() {
         interrupt
       ) : (
         <>
-          {instrOpen && (
-            // collapsed sheet: clamped to 3 lines; a tap pulls the sheet up to show all of it
-            <p className="instr" id="stage-instr" onClick={() => setExpanded(true)}>
-              {et(mod.instrKey)}
-            </p>
-          )}
-          {hintOpen && (
-            <p className="hint" role="note" data-testid="hint">
-              💡 {et(mod.hintKey)}
-            </p>
-          )}
-          {feedback && (
-            <p className={'feedback ' + feedback.tone} role="status">
-              {feedback.tone === 'ok' ? '✓ ' : '⚠ '}
-              {et(feedback.key, feedback.vars)}
-            </p>
-          )}
-          <div className="stage-body stage-anim" key={stage}>
-            <mod.Panel />
+          {/* the stage's own part scrolls above the footer, never under it */}
+          <div className="stage-scroll" data-testid="stage-scroll">
+            {instrOpen && (
+              // low sheet: clamped to 3 lines; a tap pulls the sheet up to show all of it
+              <p
+                className="instr"
+                id="stage-instr"
+                onClick={() => {
+                  if (!expanded) setSize('mid');
+                }}
+              >
+                {et(mod.instrKey)}
+              </p>
+            )}
+            {hintOpen && (
+              <p className="hint" role="note" data-testid="hint">
+                💡 {et(mod.hintKey)}
+              </p>
+            )}
+            {feedback && (
+              <p className={'feedback ' + feedback.tone} role="status">
+                {feedback.tone === 'ok' ? '✓ ' : '⚠ '}
+                {et(feedback.key, feedback.vars)}
+              </p>
+            )}
+            <div className="stage-body stage-anim" key={stage}>
+              <mod.Panel />
+            </div>
           </div>
           <footer className="stage-foot">
             {practice ? (
@@ -183,15 +194,22 @@ export function StagePanel() {
  * Grab bar on the top edge of the bottom sheet: swipe up to expand, down to collapse, tap to
  * toggle. Hidden in landscape, where the panel already has the full height.
  */
+type SheetSize = 'low' | 'mid' | 'full';
+const SIZES: readonly SheetSize[] = ['low', 'mid', 'full'];
+
 function SheetHandle({
-  expanded,
+  size,
   onChange,
   label,
 }: {
-  expanded: boolean;
-  onChange: (v: boolean) => void;
+  size: SheetSize;
+  onChange: (v: SheetSize) => void;
   label: string;
 }) {
+  const expanded = size !== 'low';
+  const i = SIZES.indexOf(size);
+  const up = SIZES[Math.min(SIZES.length - 1, i + 1)]!;
+  const down = SIZES[Math.max(0, i - 1)]!;
   const start = useRef<{ id: number; y: number } | null>(null);
   return (
     <button
@@ -209,15 +227,18 @@ function SheetHandle({
         start.current = null;
         if (!s || s.id !== e.pointerId) return;
         const dy = e.clientY - s.y;
-        if (dy < -24) onChange(true);
-        else if (dy > 24) onChange(false);
-        else onChange(!expanded);
+        // a long swipe goes all the way; a short one, or a tap, one size at a time
+        if (dy < -160) onChange('full');
+        else if (dy < -24) onChange(up);
+        else if (dy > 160) onChange('low');
+        else if (dy > 24) onChange(down);
+        else onChange(size === 'full' ? 'low' : up);
       }}
       onPointerCancel={() => (start.current = null)}
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          onChange(!expanded);
+          onChange(size === 'full' ? 'low' : up);
         }
       }}
     >

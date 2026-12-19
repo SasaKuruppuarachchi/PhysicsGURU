@@ -1,5 +1,55 @@
+import { useEffect, useRef, type ReactNode } from 'react';
 import { FOUR_BEAM, balancePointer, riderSum, roundTo } from '../sim/instruments';
 import { useLab } from '../engine/lab';
+
+/** hold a rider button: one step at once, then a step every REPEAT_MS after HOLD_MS */
+const HOLD_MS = 400;
+const REPEAT_MS = 110;
+
+/** A button that steps once on a tap and keeps stepping while it is held. */
+function RepeatButton(props: {
+  className: string;
+  label: string;
+  testId?: string;
+  onStep: () => void;
+  children: ReactNode;
+}) {
+  const timer = useRef<{ hold?: number; rep?: number }>({});
+  const step = useRef(props.onStep);
+  useEffect(() => {
+    step.current = props.onStep;
+  });
+  const stop = () => {
+    clearTimeout(timer.current.hold);
+    clearInterval(timer.current.rep);
+    timer.current = {};
+  };
+  useEffect(() => stop, []);
+  return (
+    <button
+      className={'btn small ' + props.className}
+      aria-label={props.label}
+      data-testid={props.testId}
+      onPointerDown={(e) => {
+        e.currentTarget.setPointerCapture?.(e.pointerId);
+        stop();
+        step.current();
+        timer.current.hold = window.setTimeout(() => {
+          timer.current.rep = window.setInterval(() => step.current(), REPEAT_MS);
+        }, HOLD_MS);
+      }}
+      onPointerUp={stop}
+      onPointerCancel={stop}
+      onLostPointerCapture={stop}
+      // keyboard (Enter / Space): a click without a pointer press
+      onClick={(e) => {
+        if (e.detail === 0) step.current();
+      }}
+    >
+      {props.children}
+    </button>
+  );
+}
 
 /**
  * Rider controls for the four beams, plus a text pointer state (never colour alone). The
@@ -32,6 +82,9 @@ export function BalanceControls({
         data-state={state}
       >
         {et(`balance.${state}`)}
+        <span className="rider-total" data-testid="rider-total">
+          Σ = {riderSum(riders).toFixed(2)} g
+        </span>
       </p>
       {FOUR_BEAM.map((beam, b) => {
         const v = roundTo((riders[b] ?? 0) * beam.step, 0.01);
@@ -42,39 +95,39 @@ export function BalanceControls({
               {et('balance.beam', { step: beam.step < 1 ? '0.01' : beam.step })}
             </span>
             {fine && (
-              <button
-                className="btn small"
-                aria-label={`${et('balance.less')} 0.1 g`}
-                onClick={() => move(b, -10)}
+              <RepeatButton
+                className="coarse-less"
+                label={`${et('balance.less')} 0.1 g`}
+                onStep={() => move(b, -10)}
               >
                 «
-              </button>
+              </RepeatButton>
             )}
-            <button
-              className="btn small"
-              aria-label={et('balance.less')}
-              data-testid={`rider-${b}-minus`}
-              onClick={() => move(b, -1)}
+            <RepeatButton
+              className="less"
+              label={et('balance.less')}
+              testId={`rider-${b}-minus`}
+              onStep={() => move(b, -1)}
             >
               −
-            </button>
+            </RepeatButton>
             <output className="beam-value">{fine ? v.toFixed(2) : v} g</output>
-            <button
-              className="btn small"
-              aria-label={et('balance.more')}
-              data-testid={`rider-${b}-plus`}
-              onClick={() => move(b, 1)}
+            <RepeatButton
+              className="more"
+              label={et('balance.more')}
+              testId={`rider-${b}-plus`}
+              onStep={() => move(b, 1)}
             >
               +
-            </button>
+            </RepeatButton>
             {fine && (
-              <button
-                className="btn small"
-                aria-label={`${et('balance.more')} 0.1 g`}
-                onClick={() => move(b, 10)}
+              <RepeatButton
+                className="coarse-more"
+                label={`${et('balance.more')} 0.1 g`}
+                onStep={() => move(b, 10)}
               >
                 »
-              </button>
+              </RepeatButton>
             )}
           </div>
         );

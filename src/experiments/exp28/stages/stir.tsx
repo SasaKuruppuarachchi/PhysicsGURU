@@ -6,8 +6,9 @@ import { useExpT } from '../i18n';
 /** Stir (tap for a few seconds, or hold) and, when nothing is in hand, the time speed. */
 export function StirAndSpeed({ speedOk = true }: { speedOk?: boolean }) {
   const et = useExpT();
-  const stirring = useRun((s) => s.lab.state.t < s.stirUntil);
   const speed = useRun((s) => s.speed);
+  const thermoIn = useRun((s) => s.thermoIn);
+  const stirring = useRun((s) => (s.speed > 1 && s.thermoIn) || s.lab.state.t < s.stirUntil);
   return (
     <>
       <HoldButton
@@ -22,6 +23,11 @@ export function StirAndSpeed({ speedOk = true }: { speedOk?: boolean }) {
         🥄 {et('mix.stir')}
         <small> {et('mix.stirHelp')}</small>
       </HoldButton>
+      {speed > 1 && thermoIn && (
+        <p className="muted auto-stir" data-testid="auto-stir">
+          🥄 {et('mix.autoStir', { x: speed })}
+        </p>
+      )}
       {speedOk && (
         <SpeedSelect<Speed>
           label={et('speed.label')}

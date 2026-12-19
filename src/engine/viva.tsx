@@ -39,6 +39,20 @@ export function vivaIds(questions: readonly VivaQuestion[], seed: number, n: num
   return ids.slice(0, n);
 }
 
+/**
+ * The order the options of one question are shown in, for a seed: shuffled so the right answer
+ * is not always in the same place (the option index, not the place, is what is recorded).
+ */
+export function optionOrder(seed: number, id: string, n: number): number[] {
+  const rng = createRng(seed).fork('viva-options-' + id);
+  const order = Array.from({ length: n }, (_, i) => i);
+  for (let i = n - 1; i > 0; i--) {
+    const j = Math.floor(rng.next() * (i + 1));
+    [order[i], order[j]] = [order[j]!, order[i]!];
+  }
+  return order;
+}
+
 interface VivaHost {
   viva: VivaState;
   mode: Mode;
@@ -125,7 +139,7 @@ export function createVivaStage<T extends VivaHost>(cfg: {
           <strong>{et(`viva.${q.id}.q`)}</strong>
         </p>
         <div className="viva-options" role="group">
-          {Array.from({ length: q.options }, (_, i) => (
+          {optionOrder(cfg.seed(), q.id, q.options).map((i, place) => (
             <button
               key={i}
               className="btn viva-option"
@@ -135,7 +149,7 @@ export function createVivaStage<T extends VivaHost>(cfg: {
                 if (practice) setReview(n);
               }}
             >
-              <span className="opt-letter">{'ABCD'[i]}</span>
+              <span className="opt-letter">{'ABCD'[place]}</span>
               {et(`viva.${q.id}.o${i}`)}
             </button>
           ))}

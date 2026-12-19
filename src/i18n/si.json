@@ -33,8 +33,21 @@
     "_review": true,
     "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied."
   },
+  "home.exp30.number": {
+    "text": "පරීක්ෂණ අංකය 30",
+    "_review": true
+  },
+  "home.exp30.title": {
+    "text": "ඔප දැමූ කැලරිමීටරයක් භාවිතයෙන් වායුගෝලයේ තුෂාර අංකය සහ සාපේක්ෂ ආර්ද්‍රතාවය සෙවීම",
+    "_review": true,
+    "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied. Shortened: 'at that moment' left out."
+  },
   "home.start": {
     "text": "ආරම්භ කරන්න",
+    "_review": true
+  },
+  "home.best": {
+    "text": "හොඳම: {{p}} %",
     "_review": true
   },
   "home.loading": {
@@ -228,7 +241,15 @@
     "_review": true
   },
   "history.export": {
-    "text": "මගේ ප්‍රතිඵල අපනයනය කරන්න (JSON)",
+    "text": "මගේ ප්‍රතිඵල ගොනුවක් ලෙස සුරකින්න",
+    "_review": true
+  },
+  "history.true": {
+    "text": "සැබෑ අගය {{v}}",
+    "_review": true
+  },
+  "results.nextExp": {
+    "text": "ඊළඟට: {{name}}",
     "_review": true
   },
   "lite.suggest": {
@@ -414,11 +435,6 @@
     "text": "මිශ්‍රණ ක්‍රමයෙන් ජලයේ වාෂ්පීකරණයේ විශිෂ්ට ගුප්ත තාපය සෙවීම",
     "_review": true,
     "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied."
-  },
-  "plan.30": {
-    "text": "ඔප දැමූ කැලරිමීටරයක් භාවිතයෙන් වායුගෝලයේ තුෂාර අංකය සහ සාපේක්ෂ ආර්ද්‍රතාවය සෙවීම",
-    "_review": true,
-    "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied. Shortened: 'at that moment' left out."
   },
   "plan.31": {
     "text": "සර්ල් ක්‍රමය මගින් ලෝහයක තාප සන්නායකතාව (k) සෙවීම",

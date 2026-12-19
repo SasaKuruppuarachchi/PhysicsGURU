@@ -3,6 +3,8 @@
  * Pure TypeScript — no React, no three.js.
  */
 
+import { svp, svpInverse } from './vapour';
+
 /** Boiling point lapse rate: about 1 °C per 300 m (good enough below ~2500 m). */
 export const BOILING_LAPSE_M_PER_C = 300;
 
@@ -13,14 +15,12 @@ export function steamTemperature(altitudeM: number): number {
 }
 
 /**
- * Dew point (°C) of air at `tempC` with relative humidity `rh` (0..1), Magnus formula
- * (a = 17.62, b = 243.12 °C; within 0.1 °C between −40 and 50 °C).
+ * Dew point (°C) of air at `tempC` with relative humidity `rh` (0..1): the temperature whose
+ * saturated vapour pressure equals the air's vapour pressure (src/sim/vapour.ts, one formula
+ * for the whole app).
  */
 export function dewPoint(tempC: number, rh: number): number {
-  const a = 17.62;
-  const b = 243.12;
-  const g = Math.log(Math.max(1e-6, Math.min(1, rh))) + (a * tempC) / (b + tempC);
-  return (b * g) / (a - g);
+  return svpInverse(Math.max(1e-6, Math.min(1, rh)) * svp(tempC));
 }
 
 /** Default classroom temperature in Sri Lanka (°C). */

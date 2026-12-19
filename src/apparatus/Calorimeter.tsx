@@ -4,7 +4,7 @@ import { useFrame } from '@react-three/fiber';
 import type { CalorimeterView } from './views';
 import { COLORS, ghostLine, lambert, water } from './palette';
 import { applyCut, createCut } from './cutaway';
-import { wireMeshTexture } from './textures';
+import { frostTexture, polishedEnvTexture, wireMeshTexture } from './textures';
 import { Highlight } from './Highlight';
 import { PARAMS } from '../sim/params';
 
@@ -24,6 +24,12 @@ export const CAL = {
   stirrerZ: -0.017 * Math.sin(STIRRER_TURN),
   thermoX: 0.013,
 };
+/** how far the lid rides up the stems when it is lifted, m */
+const LID_LIFT = 0.09;
+
+/** how much of the room a polished wall reflects (0 none … 1 a mirror) */
+const POLISH_REFLECTIVITY = 0.45;
+
 export const CAL_HEIGHT = CAL.innerHeight + CAL.bottom;
 
 const waterGeom = new THREE.CylinderGeometry(1, 1, 1, 28).translate(0, 0.5, 0);
@@ -37,8 +43,16 @@ export function Calorimeter({
   lidRest = [0.075, -0.1, 0.085],
   axisZ = 0,
   gauzeStirrer = false,
+  polished = false,
+  lid: withLid = true,
+  stirrer: withStirrer = true,
 }: {
   view: CalorimeterView;
+  /** a shiny polished wall (sheet 30: the dew film shows as a dull patch on it) */
+  polished?: boolean;
+  /** draw the lid / the stirrer (sheet 30's reference calorimeter has neither, and no lid is used) */
+  lid?: boolean;
+  stirrer?: boolean;
   /** a wire-gauze disc instead of the ring (sheet 28: it holds the ice under the water) */
   gauzeStirrer?: boolean;
   /** where the lid lies when set aside (local coordinates, on the bench) */
@@ -53,12 +67,23 @@ export function Calorimeter({
   const r = CAL.innerRadius + CAL.wall;
   const bodyMat = useMemo(
     () =>
-      new THREE.MeshLambertMaterial({
-        color: COLORS.copper,
-        side: THREE.DoubleSide,
-        emissive: '#3a1a08',
-      }),
-    [],
+      polished
+        ? new THREE.MeshPhongMaterial({
+            color: COLORS.copper,
+            side: THREE.DoubleSide,
+            emissive: '#3a1a08',
+            specular: '#ffe2c4',
+            shininess: 90,
+            envMap: polishedEnvTexture(),
+            combine: THREE.MixOperation,
+            reflectivity: POLISH_REFLECTIVITY,
+          })
+        : new THREE.MeshLambertMaterial({
+            color: COLORS.copper,
+            side: THREE.DoubleSide,
+            emissive: '#3a1a08',
+          }),
+    [polished],
   );
   // own materials: the cross-section clips only the calorimeter; the marker fades in and out
   const cut = useMemo(() => createCut(axisZ), [axisZ]);
@@ -70,6 +95,7 @@ export function Calorimeter({
     const lidMat = lambert(COLORS.black).clone();
     const dew = new THREE.MeshLambertMaterial({
       color: '#f4fbff',
+      map: frostTexture(),
       transparent: true,
       opacity: 0,
       depthWrite: false,
@@ -96,8 +122,11 @@ export function Calorimeter({
   useFrame((_, delta) => {
     applyCut(cut, view.cutaway, [bodyMat, mats.water, mats.rim, mats.lid, mats.dew]);
     // dew: a misty film on the outer wall (the panel also says so in words)
-    mats.dew.opacity = 0.55 * Math.min(1, Math.max(0, view.dew));
+    mats.dew.opacity = (polished ? 0.7 : 0.55) * Math.min(1, Math.max(0, view.dew));
     if (dewRef.current) dewRef.current.visible = view.dew > 0.01;
+    // the film dulls the shine: the reflection fades as the dew grows
+    if (bodyMat instanceof THREE.MeshPhongMaterial)
+      bodyMat.reflectivity = POLISH_REFLECTIVITY * (1 - 0.75 * Math.min(1, Math.max(0, view.dew)));
     const w = waterRef.current;
     if (w) {
       const h = Math.max(0, Math.min(CAL.innerHeight + 0.004, view.waterLevel));
@@ -108,15 +137,15 @@ export function Calorimeter({
     if (l) {
       const o = view.lidOpen;
       const a = Math.min(1, Math.max(0, view.lidAside));
-      // lifted / tilted open (transfer), blended towards lying flat on the bench (pouring water)
-      const ox = 0.06 * o;
-      const oy = CAL_HEIGHT + 0.0015 + 0.05 * Math.sin(Math.min(1, o) * Math.PI * 0.5);
+      // lifted straight up along the thermometer and stirrer stems that pass through it (a piece
+      // or the sample goes in under it), blended towards lying flat on the bench (pouring water)
+      const oy = CAL_HEIGHT + 0.0015 + LID_LIFT * Math.sin(Math.min(1, o) * Math.PI * 0.5);
       l.position.set(
-        ox + (lidRest[0] - ox) * a,
+        lidRest[0] * a,
         oy + (lidRest[1] - oy) * a + 0.06 * Math.sin(Math.PI * a),
         lidRest[2] * a,
       );
-      l.rotation.z = -0.5 * o * (1 - a);
+      l.rotation.z = 0;
     }
     const s = stirrer.current;
     if (s) s.position.y = view.stirOffset;
@@ -174,7 +203,7 @@ export function Calorimeter({
       >
         <torusGeometry args={[r + 0.001, 0.0009, 4, 32]} />
       </mesh>
-      <group name="calorimeter_stirrer" ref={stirrer}>
+      <group name="calorimeter_stirrer" ref={stirrer} visible={withStirrer}>
         <mesh position={[CAL.stirrerX, 0.075, CAL.stirrerZ]} material={lambert(COLORS.copperDark)}>
           <cylinderGeometry args={[0.0014, 0.0014, 0.13, 6]} />
         </mesh>
@@ -194,7 +223,12 @@ export function Calorimeter({
           <sphereGeometry args={[0.004, 8, 6]} />
         </mesh>
       </group>
-      <group name="calorimeter_lid" ref={lid} position={[0, CAL_HEIGHT + 0.0015, 0]}>
+      <group
+        name="calorimeter_lid"
+        ref={lid}
+        position={[0, CAL_HEIGHT + 0.0015, 0]}
+        visible={withLid}
+      >
         <mesh material={mats.lid} castShadow>
           <cylinderGeometry args={[r + 0.003, r + 0.003, 0.003, 28]} />
         </mesh>

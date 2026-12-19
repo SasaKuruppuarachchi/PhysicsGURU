@@ -10,6 +10,8 @@ import { Stars, fmtSig } from '../ui/Stars';
 import { experimentById } from '../engine/registry';
 
 const numberOf = (id: string) => experimentById(id)?.numberKey;
+/** a latent heat in units of 10⁵ J kg⁻¹, as students write it: 3.39 */
+const fmt5 = (x: number) => (x / 1e5).toFixed(2);
 
 /** Attempt history (IndexedDB) and "Export my results (JSON)". Does not load three.js. */
 export function History() {
@@ -51,9 +53,10 @@ export function History() {
                 <li key={r.id} className="card history-item" data-testid="history-item">
                   <div className="history-head">
                     <strong>
-                      {numberOf(r.experimentId) && <>{t(numberOf(r.experimentId)!)} · </>}
-                      {r.experimentId === 'exp26' &&
-                        t(`material.${r.hidden.material}` as CommonKey)}
+                      {numberOf(r.experimentId) && t(numberOf(r.experimentId)!)}
+                      {r.experimentId === 'exp26' && (
+                        <> · {t(`material.${r.hidden.material}` as CommonKey)}</>
+                      )}
                     </strong>
                     <span className="muted">
                       {new Date(r.finishedAt ?? r.startedAt).toLocaleString(locale, {
@@ -65,14 +68,29 @@ export function History() {
                   {r.experimentId === 'exp26' && r.calc.S !== null && r.calc.dS !== null && (
                     <p className="history-s">
                       S = {fmtSig(r.calc.S)} ± {fmtSig(r.calc.dS)} J kg⁻¹ K⁻¹{' '}
-                      <span className="muted">({fmtSig(r.hidden.trueS)})</span>
+                      <span className="muted">
+                        ({t('history.true', { v: fmtSig(r.hidden.trueS) })})
+                      </span>
                       {r.precisionBadge && ' 🎯'}
                     </p>
                   )}
                   {r.experimentId === 'exp28' && r.calc.L !== null && r.calc.dL !== null && (
                     <p className="history-s">
-                      L = {fmtSig(r.calc.L)} ± {fmtSig(r.calc.dL)} J kg⁻¹{' '}
-                      <span className="muted">({fmtSig(r.hidden.trueL)})</span>
+                      L = ({fmt5(r.calc.L)} ± {fmt5(r.calc.dL)}) × 10⁵ J kg⁻¹{' '}
+                      <span className="muted">
+                        ({t('history.true', { v: `${fmt5(r.hidden.trueL)} × 10⁵` })})
+                      </span>
+                      {r.precisionBadge && ' 🎯'}
+                    </p>
+                  )}
+                  {r.experimentId === 'exp30' && r.calc.RH !== null && r.calc.dRH !== null && (
+                    <p className="history-s">
+                      R<sub>H</sub> = {r.calc.RH.toFixed(1)} ± {r.calc.dRH.toFixed(1)} %{' '}
+                      {r.hidden.trueRH !== null && (
+                        <span className="muted">
+                          ({t('history.true', { v: r.hidden.trueRH.toFixed(1) })})
+                        </span>
+                      )}
                       {r.precisionBadge && ' 🎯'}
                     </p>
                   )}

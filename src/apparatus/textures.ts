@@ -252,3 +252,57 @@ export function wireMeshTexture(): THREE.CanvasTexture {
   mesh.colorSpace = THREE.SRGBColorSpace;
   return mesh;
 }
+
+let frost: THREE.CanvasTexture | null = null;
+/** A frosted, speckled film of tiny droplets (dew on a polished wall). No digits or words. */
+export function frostTexture(): THREE.CanvasTexture {
+  if (frost) return frost;
+  const s = 128;
+  const [c, ctx] = canvas(s, s);
+  ctx.fillStyle = '#dfe8ee';
+  ctx.fillRect(0, 0, s, s);
+  // deterministic speckle (no Math.random: the same texture every time)
+  let x = 12345;
+  const rnd = () => (x = (x * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
+  for (let i = 0; i < 900; i++) {
+    const r = 0.6 + rnd() * 1.6;
+    ctx.fillStyle = rnd() > 0.5 ? '#ffffff' : '#b9c6cf';
+    ctx.beginPath();
+    ctx.arc(rnd() * s, rnd() * s, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  frost = new THREE.CanvasTexture(c);
+  frost.wrapS = frost.wrapT = THREE.RepeatWrapping;
+  frost.repeat.set(4, 2);
+  frost.colorSpace = THREE.SRGBColorSpace;
+  return frost;
+}
+
+let shine: THREE.CanvasTexture | null = null;
+/**
+ * A soft room seen in a polished wall: a warm grey wall, a light ceiling and two bright windows.
+ * Used as a reflection map so polished copper shows bright streaks (no digits or words).
+ */
+export function polishedEnvTexture(): THREE.CanvasTexture {
+  if (shine) return shine;
+  const w = 256;
+  const h = 128;
+  const [c, ctx] = canvas(w, h);
+  // dark around the horizon so the copper keeps its colour; light ceiling, dark floor
+  const g = ctx.createLinearGradient(0, 0, 0, h);
+  g.addColorStop(0, '#e8e2da');
+  g.addColorStop(0.35, '#7d6a58');
+  g.addColorStop(0.5, '#4a3a2d');
+  g.addColorStop(1, '#241a13');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, w, h);
+  // narrow bright windows all round: a cylinder shows them as vertical streaks of light
+  ctx.fillStyle = '#ffffff';
+  ctx.filter = 'blur(2px)';
+  for (let x = 14; x < w; x += 42) ctx.fillRect(x, 36, 9, 56);
+  ctx.filter = 'none';
+  shine = new THREE.CanvasTexture(c);
+  shine.mapping = THREE.EquirectangularReflectionMapping;
+  shine.colorSpace = THREE.SRGBColorSpace;
+  return shine;
+}

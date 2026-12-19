@@ -3,7 +3,9 @@ import { nextStage, skipTo, startAttempt } from '../../src/experiments/exp28/flo
 import { STAGES } from '../../src/experiments/exp28/stages';
 import { autoWeigh } from '../../src/experiments/exp28/stages/weigh';
 import { useRun } from '../../src/experiments/exp28/run';
-import { checkMelted } from '../../src/experiments/exp28/driver';
+import { advanceSim, checkMelted, checkNearTheta1 } from '../../src/experiments/exp28/driver';
+import { theta1Target } from '../../src/experiments/exp28/targets';
+import { thermoTemp } from '../../src/experiments/exp28/truth';
 import { useGame } from '../../src/experiments/exp28/game';
 import { CONFIG } from '../../src/experiments/exp28/content';
 import { isAttemptRecord } from '../../src/storage/attempt';
@@ -144,5 +146,36 @@ describe('exp28 ice: time back to 1× once the ice has melted', () => {
         speed === 1 ? ['ice.meltedNotice'] : ['ice.meltedNotice', 'ice.speedBack'],
       );
     }
+  });
+});
+
+describe('exp28 fast-forward (teen tester round 1, playbook T3/T4)', () => {
+  it('stirs by itself while time runs fast with the thermometer in the water', async () => {
+    startAttempt(4);
+    await skipTo('ice');
+    const lab = useRun.getState().lab;
+    useRun.setState({ speed: 30, stirUntil: -1, thermoIn: true });
+    lab.addPiece({ blotted: true, releaseHeight: 0 });
+    advanceSim(120);
+    expect(lab.state.log.floatingSeconds).toBe(0);
+    expect(lab.state.t - lab.state.lastStirT).toBeLessThanOrEqual(CONFIG.strokeEvery + 0.01);
+  });
+
+  it('drops back to 1× just before the θ₁ target, and says so', async () => {
+    startAttempt(4);
+    await skipTo('theta1');
+    useRun.setState({ speed: 60 });
+    useGame.setState({ notice: null });
+    const target = theta1Target()!;
+    const run = () => useRun.getState();
+    for (let i = 0; i < 7200 && run().speed !== 1; i++) {
+      advanceSim(1);
+      checkNearTheta1();
+    }
+    expect(run().speed).toBe(1);
+    const now = thermoTemp(run().lab, run().thermoIn);
+    expect(now - target).toBeLessThanOrEqual(CONFIG.nearTarget);
+    expect(now - target).toBeGreaterThan(CONFIG.nearTarget - 0.3);
+    expect(useGame.getState().notice?.lines[0]?.key).toBe('theta1.nearNotice');
   });
 });

@@ -459,3 +459,101 @@ teaching lands:
   so ("💧 All the ice has melted · Time is back to 1×: watch for the lowest temperature θ₂").
   From here the temperature turns, and θ₂ is its minimum, easy to miss at 30×. At 1× only the
   melt is told.
+
+## D36 — 2026-12-20 — Sheet 30: the dew-point model and its checks
+
+- **Vapour pressure:** one formula for the whole app, Buck (1996) over water [textbook]. It is
+  within 0.05 % of the steam tables from 0 to 50 °C. `src/sim/vapour.ts` holds `svp`, its
+  inverse and the table students read (0.1 °C rows, 3 decimals, 10–40 °C).
+  `environment.dewPoint` now uses it too, so sheets 28 and 30 agree. The teacher's own table
+  (Q21) can replace `svpTable` without touching the model.
+- **Hidden air:** room temperature 29 ± 1 °C, drifting up 0–0.8 °C an hour. The vapour pressure
+  is fixed by a humidity of 60–80 %, so the dew point is fixed and the room's RH falls a little
+  as it warms. The "true RH" on the results is taken at the mean of the true room temperatures
+  at the two θ readings.
+- **Wall and film:**
+  - The wall follows a lagged steady temperature between the water and the room, with an air
+    film (stirred and still water, fan on and off).
+  - The film grows or evaporates at a rate proportional to (vapour pressure − svp(wall)), and
+    it shows once it is above a visible mass.
+  - The appear and clear crossings are logged with the water temperature (the truths for T₂
+    and T₁).
+  - Breath adds a short-lived film when the student leans in without the glass sheet. Every
+    parameter in `src/sim/dewParams.ts` is labelled [sheet] / [textbook] / [estimated].
+- **Checks** (`tests/unit/dew.accuracy.test.ts`; pass rules written first, then two changed
+  openly):
+  - Energy balance within 0.5 %, and dt/4 within 0.05 °C. Determinism, and a hand check of the
+    RH calculation.
+  - Ideal procedure: the first rule was "T within ±0.3 °C of the dew point for all seeds", and
+    97 of 100 seeds passed (worst −0.32, mean −0.17). It is now "≥ 95 within ±0.3, all within
+    ±0.4, mean bias between −0.25 and 0". The bias is physical: cooling is faster than warming,
+    so the wall lags more on the way down.
+  - The ideal script had added pieces at 70 % melt. It now waits for the full melt plus 10 s of
+    stirring, as the sheet says. The fan tag fired on the ideal run because the fan is on at the
+    start, so the test switches it off first.
+  - The fan and no-stirring rules now say "estimate lower" (and "or never reached in 2 h"), not
+    "appears lower".
+  - The app's own auto-filled run (`exp30.flow.test.ts`, 20 seeds): T within ±0.5 °C, R_H
+    within ±3 points of the true value, full marks, no mistakes. Seen: T within 0.25 °C and R_H
+    within 1 point on the first six seeds.
+- **Procedure:**
+  - The fan is on when the student comes in. They switch it off themselves; more than 10 s of
+    fan with water in the calorimeter is `fan_on`.
+  - The dry reference calorimeter and the glass sheet are optional. Leaving out the reference
+    is asked about in practice and tagged `no_reference`. Without the sheet, leaning in close
+    breathes on the wall.
+  - T₂ read before the film is there is `film_not_yet`, or `breath_fog` if it was breath.
+    Practice says so and does not keep the reading. More than 25 s after the true moment is
+    `film_late` / `clear_late`.
+  - Four trials. After the first, the student may go on to θ₂ (as sheet 28's offer, D35).
+
+## D37 — 2026-12-20 — Teen tester, round 1 (sheet 28): what changed for every experiment
+
+A subagent played sheet 28 as a 16–17-year-old student (memory: one tester per experiment).
+What it found and what was done:
+
+- **Controls under the footer:** the stage panel now scrolls its own part between the header
+  and the footer, so no button sits under the footer line, with a soft shadow where there is
+  more to scroll. The sheet has three heights (low, half, full); a tap on the instruction opens
+  it half way.
+- **Balance:**
+  - The rows are a grid. The styles had been in `exp26.css`, so sheet 28's balance had none:
+    they are now in `src/ui/lab.css`.
+  - The pointer state and the riders' total Σ stay in view.
+  - Holding + or − keeps stepping.
+- **Fast-forward vs stirring:** while time runs faster than 1× with the thermometer in the
+  water, the stirrer keeps stirring by itself, and the panel says so. A tap could not keep up
+  at ×60, and the student was then marked for floating ice and poor stirring without warning.
+  Sheets 28 and 30 only; sheet 26's stirring is unchanged.
+- **θ₁ overshoot (sheet 28):**
+  - At fast-forward, time goes back to 1× about 1 °C above the θ₁ target, with a notice.
+  - The warnings say which way the student is off.
+  - The θ₂ target now mirrors the student's own θ₁: θ − (θ₁ − θ). Starting a little low is no
+    longer a dead end, and that symmetry is what the method needs.
+  - θ₂ is checked against its target with the same tolerance as θ₁.
+- **Viva:**
+  - The right answer was the longest option in 23 of 24 questions. The wrong options in sheets
+    26, 28 and 30 were rewritten as plausible misconceptions of similar length.
+  - The options are shown in a seeded shuffled order (`optionOrder`).
+  - `tests/unit/viva-balance.test.ts` keeps both rules: right ≤ 1.2 × the longest wrong, and the
+    longest in at most half of the questions.
+- **Calculation:** the number pad's row with the step's number and name stays in view, the pad
+  has ✕, and it scrolls into view when opened.
+- **Notices:** a tap dismisses them (one covered the notebook).
+- **Thermometer view:** it looks a little to the right of the thread, so the scale and its
+  numbers sit left of centre, clear of the eye control and the tip.
+- **Words:**
+  - "රසදිය කඳ" (mercury) became "ද්‍රව කඳ", because the column is drawn red (Q21 asks which).
+  - The camera hint says "double-tap" in English too.
+  - "Export … (JSON)" became "Save my results as a file".
+  - The history shows L as (3.39 ± 0.08) × 10⁵ with "true value …", and no stray "·".
+- **Motivation:** each home card shows the best score with stars, and the results have a "Next:
+  Experiment N →" button.
+- **Scene:** the lid now rides straight up the thermometer and stirrer stems instead of tilting
+  in mid-air. The sheet 28 set-up and ice cameras are closer.
+- **Not done yet:**
+  - An L value after each trial: it would give away the calculation.
+  - A built-in calculator.
+  - "Auto-do" for repeated steps.
+  - Phrasing mistake advice from the student's own result.
+  - The pouring beaker "through the rod": it is behind the rod, seen through the glass.

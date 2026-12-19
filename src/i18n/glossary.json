@@ -33,5 +33,10 @@
   "dew point": "තුෂාර අංකය",
   "room temperature": "පරිසර උෂ්ණත්වය",
   "trial": "අවස්ථාව",
-  "mean": "මධ්‍යන්‍යය"
+  "mean": "මධ්‍යන්‍යය",
+  "relative humidity": "සාපේක්ෂ ආර්ද්‍රතාවය",
+  "saturated vapour pressure": "සංතෘප්ත වාෂ්ප පීඩනය",
+  "polished calorimeter": "ඔප දැමූ කැලරිමීටරය",
+  "glass sheet": "වීදුරු තහඩුව",
+  "dew": "පිනි"
 }

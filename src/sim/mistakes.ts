@@ -36,6 +36,14 @@ export const MISTAKES = {
   dew_on_wall: { category: 'procedure', effect: 'varies' },
   theta2_early: { category: 'readings', effect: 'varies' },
   theta2_late: { category: 'readings', effect: 'low' },
+  // dew point (sheet 30)
+  fan_on: { category: 'procedure', effect: 'low' },
+  no_reference: { category: 'procedure', effect: 'varies' },
+  breath_fog: { category: 'readings', effect: 'high' },
+  film_not_yet: { category: 'readings', effect: 'high' },
+  film_late: { category: 'readings', effect: 'low' },
+  clear_early: { category: 'readings', effect: 'low' },
+  clear_late: { category: 'readings', effect: 'high' },
 } as const satisfies Record<
   string,
   { category: Category; effect: 'high' | 'low' | 'varies' | 'none' }

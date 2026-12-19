@@ -6,7 +6,7 @@ import { Tripod, AsbestosScreen } from '../../../apparatus/Tripod';
 import { Burner } from '../../../apparatus/Burner';
 import { Heater, HEATER } from '../../../apparatus/Heater';
 import { Calorimeter, CAL } from '../../../apparatus/Calorimeter';
-import { Thermometer, threadTopY } from '../../../apparatus/Thermometer';
+import { Thermometer, threadTopY, READ_VIEW_SHIFT } from '../../../apparatus/Thermometer';
 import { Balance } from '../../../apparatus/Balance';
 import { Stopwatch } from '../../../apparatus/Stopwatch';
 import { Beaker } from '../../../apparatus/Beaker';
@@ -114,7 +114,7 @@ function zoomPose(views: LabViews, out: Pose): boolean {
   const spec = run.zoom === 'steam' ? STEAM_THERMOMETER : CALORIMETER_THERMOMETER;
   const base = run.zoom === 'steam' ? STEAM_THERMO_POS : CAL_THERMO_POS;
   const temp = run.zoom === 'steam' ? views.steamThermo.temp : views.calThermo.temp;
-  out.target.set(base.x, base.y + threadTopY(spec, temp), base.z);
+  out.target.set(base.x + READ_VIEW_SHIFT, base.y + threadTopY(spec, temp), base.z);
   out.position.set(
     out.target.x + 0.002,
     out.target.y + run.eyeOffset,

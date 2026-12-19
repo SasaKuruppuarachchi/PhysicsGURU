@@ -84,3 +84,9 @@ export function Thermometer({ spec, view }: { spec: ThermometerSpec; view: Therm
     </group>
   );
 }
+
+/**
+ * The reading view looks this far to the right of the thread, m, so the thermometer and its
+ * numbers sit left of centre, clear of the eye control and tip on the right of the screen.
+ */
+export const READ_VIEW_SHIFT = 0.006;

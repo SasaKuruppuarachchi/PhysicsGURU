@@ -1,0 +1,71 @@
+/* Sheet 30 only. Shared styles: src/ui/lab.css (balance rows come from the shared controls). */
+
+/* step 3: the level line, with a ⚠ word, when the water is above the ideal share */
+.water-level.too-much {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+/* notebook: one row per trial */
+.nb-table {
+  width: 100%;
+  margin-top: 6px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.nb-table th,
+.nb-table td {
+  padding: 2px 6px;
+  border-bottom: 1px solid #d8dee4;
+  text-align: right;
+}
+.nb-table th:first-child,
+.nb-table td:first-child {
+  text-align: left;
+}
+
+/* notebook: the vapour-pressure table scrolls inside the notebook (cells are not buttons) */
+.svp-wrap {
+  max-height: 260px;
+  overflow: auto;
+  margin-top: 6px;
+  border: 1px solid #d8dee4;
+  border-radius: 6px;
+}
+.svp-table {
+  margin-top: 0;
+  font-size: 16px;
+}
+.svp-table caption {
+  caption-side: top;
+  text-align: left;
+  padding: 4px 6px;
+  color: var(--muted, #555);
+}
+.svp-table thead th {
+  position: sticky;
+  top: 0;
+  background: #f4f7f9;
+}
+.svp-table tbody th {
+  position: sticky;
+  left: 0;
+  background: #f4f7f9;
+}
+.svp-table tbody tr:nth-child(5n) td {
+  border-bottom-color: #9aa6b2;
+}
+
+/* the desk fan's switch, floating over the scene */
+.fan-switch {
+  position: absolute;
+  right: 12px;
+  /* below the camera hint at the top, which would cover it in the set-up step */
+  top: calc(132px + env(safe-area-inset-top));
+  z-index: 5;
+  min-height: 44px;
+  min-width: 44px;
+}
+.fan-switch.on {
+  border-color: var(--danger);
+}

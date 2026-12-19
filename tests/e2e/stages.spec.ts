@@ -200,11 +200,18 @@ test('bottom sheet expands from its handle; the number pad fits without scrollin
   await openExp(page, '?debug=1&seed=7');
   const panel = page.getByTestId('stage-panel');
   const handle = page.getByTestId('sheet-handle');
+  // the controls scroll above the footer, never under it (teen tester, exp28)
+  const scroll = (await page.getByTestId('stage-scroll').boundingBox())!;
+  const foot = (await page.locator('.stage-foot').boundingBox())!;
+  expect(scroll.y + scroll.height).toBeLessThanOrEqual(foot.y + 1);
+  // a tap goes one size up: half way, then all the way, then back down
+  await handle.click();
+  await expect(panel).toHaveClass(/\bmid\b/);
   await handle.click();
   await expect(panel).toHaveClass(/expanded/);
   await expect(page.getByTestId('place-calorimeter')).toBeInViewport({ ratio: 1 });
   await handle.click();
-  await expect(panel).not.toHaveClass(/expanded/);
+  await expect(panel).not.toHaveClass(/expanded|\bmid\b/);
 
   // m1: open the mass pad; the value, every key and Confirm are on screen at once
   await page.getByRole('button', { name: 'debug ▸' }).click();

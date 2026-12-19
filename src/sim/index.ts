@@ -13,3 +13,8 @@ export * from './iceLab';
 export * from './iceCalc';
 export * from './iceProcedure';
 export * from './trials';
+export * from './vapour';
+export * from './dewParams';
+export * from './dewLab';
+export * from './dewCalc';
+export * from './dewProcedure';

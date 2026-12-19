@@ -44,6 +44,8 @@ export const CONFIG = {
   endBelow: 5,
   /** practice mode: θ₁ / θ₂ within this of the target count as "about right", °C */
   targetTol: 1,
+  /** fast-forward stops this far above the θ₁ target, °C */
+  nearTarget: 1,
   /** water level as a share of the inner height (sheet: about two thirds) */
   fillShare: { ideal: 2 / 3, min: 0.55, max: 0.75 },
   /** stars per category; there is no graph in this experiment */

@@ -45,6 +45,14 @@ export const EXPERIMENTS: readonly ExperimentEntry[] = [
     titleKey: 'home.exp28.title',
     load: () => import('../experiments/exp28/Exp28'),
   },
+  {
+    id: 'exp30',
+    version: '0.1.0',
+    section: 'heat',
+    numberKey: 'home.exp30.number',
+    titleKey: 'home.exp30.title',
+    load: () => import('../experiments/exp30/Exp30'),
+  },
 ];
 
 export const PLANNED: readonly PlannedExperiment[] = [
@@ -55,7 +63,6 @@ export const PLANNED: readonly PlannedExperiment[] = [
   { number: '25', section: 'heat', titleKey: 'plan.25' },
   { number: '27', section: 'heat', titleKey: 'plan.27' },
   { number: '29', section: 'heat', titleKey: 'plan.29' },
-  { number: '30', section: 'heat', titleKey: 'plan.30' },
   { number: '31', section: 'heat', titleKey: 'plan.31' },
   { number: '32', section: 'electricity', titleKey: 'plan.32' },
   { number: '33', section: 'electricity', titleKey: 'plan.33' },

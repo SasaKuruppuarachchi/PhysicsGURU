@@ -8,7 +8,7 @@ import * as THREE from 'three';
 import { useFrame, useThree } from '@react-three/fiber';
 import { Room, ClampStand } from '../../../apparatus/Room';
 import { Calorimeter, CAL } from '../../../apparatus/Calorimeter';
-import { Thermometer, threadTopY } from '../../../apparatus/Thermometer';
+import { Thermometer, threadTopY, READ_VIEW_SHIFT } from '../../../apparatus/Thermometer';
 import { Balance } from '../../../apparatus/Balance';
 import { Beaker } from '../../../apparatus/Beaker';
 import { Splash } from '../../../apparatus/Effects';
@@ -91,7 +91,7 @@ function ViewBinder({ views }: { views: LabViews }) {
     const cut = CUT_STAGES.includes(stage) && run.cut.calorimeter ? 1 : 0;
     cal.cutaway += (cut - cal.cutaway) * 0.06;
     cal.dew = Math.min(1, s.dewMass / DEW_FULL);
-    const stirring = s.t < run.stirUntil;
+    const stirring = (run.speed > 1 && run.thermoIn) || s.t < run.stirUntil;
     cal.stirOffset = stirring ? 0.012 * (0.5 + 0.5 * Math.sin(clock.elapsedTime * 9)) : 0;
 
     const ice = views.ice;
@@ -118,7 +118,11 @@ function ViewBinder({ views }: { views: LabViews }) {
 function zoomPose(views: LabViews, out: Pose): boolean {
   const run = useRun.getState();
   if (!run.zoom) return false;
-  out.target.set(THERMO_IN.x, thermoY() + threadTopY(SPEC, views.calThermo.temp), THERMO_IN.z);
+  out.target.set(
+    THERMO_IN.x + READ_VIEW_SHIFT,
+    thermoY() + threadTopY(SPEC, views.calThermo.temp),
+    THERMO_IN.z,
+  );
   out.position.set(
     out.target.x + 0.002,
     out.target.y + run.eyeOffset,

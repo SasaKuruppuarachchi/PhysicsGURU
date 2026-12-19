@@ -1,44 +1,4 @@
-/* Experiment 26 only: set-up list, balance controls, water level. Shared styles: src/ui/lab.css */
-/* balance */
-.balance-controls {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.pointer-state {
-  margin: 0;
-  padding: 4px 10px;
-  border-radius: 10px;
-  font-weight: 700;
-  text-align: center;
-  background: #eef2f5;
-}
-.pointer-state.ok {
-  background: #e3f4e8;
-  color: var(--ok);
-}
-.beam-row {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-.beam-label {
-  flex: 0 0 5.4em;
-  font-size: 0.9rem;
-  line-height: 1.2;
-}
-.stage-panel .beam-row .btn {
-  min-width: 44px;
-  padding: 0 6px;
-}
-.beam-value {
-  flex: 1;
-  min-width: 4.4em;
-  text-align: center;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
+/* Experiment 26 only: set-up list, water level (the balance is in src/ui/lab.css). Shared styles: src/ui/lab.css */
 /* step 3: the level line turns red, with a ⚠ word, when the sample would overfill it */
 .water-level.too-much {
   color: var(--danger);

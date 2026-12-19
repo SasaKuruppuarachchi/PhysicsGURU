@@ -3,6 +3,8 @@ import { useT } from '../i18n';
 import { enLang } from '../i18n/translator';
 import { useEffect, useState } from 'react';
 import { InstallCard } from './InstallCard';
+import { Stars } from '../ui/Stars';
+import { stars } from '../sim/scoring';
 import { listAttempts } from '../storage/db';
 import { EXPERIMENTS, PLANNED, SECTIONS, type ExperimentEntry } from '../engine/registry';
 
@@ -10,10 +12,16 @@ export function Home() {
   const go = useNav((s) => s.go);
   const t = useT();
   const [xp, setXp] = useState<number | null>(null);
+  const [best, setBest] = useState<Record<string, number>>({});
   useEffect(() => {
     let live = true;
     void listAttempts().then((l) => {
-      if (live && l.length) setXp(l.reduce((a, r) => a + r.xp, 0));
+      if (!live || !l.length) return;
+      setXp(l.reduce((a, r) => a + r.xp, 0));
+      // the best total (0..1) of each experiment, for its card
+      const b: Record<string, number> = {};
+      for (const r of l) b[r.experimentId] = Math.max(b[r.experimentId] ?? 0, r.total);
+      setBest(b);
     });
     return () => {
       live = false;
@@ -63,7 +71,7 @@ export function Home() {
           <section key={sec} className="home-section" data-testid={`section-${sec}`}>
             <h3 className="home-section-title">{t(`home.section.${sec}`)}</h3>
             {built.map((e) => (
-              <ExperimentCard key={e.id} e={e} />
+              <ExperimentCard best={best[e.id]} key={e.id} e={e} />
             ))}
           </section>
         );
@@ -106,7 +114,7 @@ export function Home() {
   );
 }
 
-function ExperimentCard({ e }: { e: ExperimentEntry }) {
+function ExperimentCard({ e, best }: { e: ExperimentEntry; best?: number }) {
   const go = useNav((s) => s.go);
   const t = useT();
   // Warm the chunk so tapping "Start" is instant (it is precached anyway).
@@ -115,6 +123,12 @@ function ExperimentCard({ e }: { e: ExperimentEntry }) {
     <article className="card exp-card" data-testid={`${e.id}-card`}>
       <p className="exp-number">{t(e.numberKey)}</p>
       <h3>{t(e.titleKey)}</h3>
+      {best !== undefined && (
+        <p className="exp-best" data-testid={`${e.id}-best`}>
+          <Stars n={stars(best)} label={t('home.best', { p: Math.round(best * 100) })} />{' '}
+          <span {...enLang(t('home.best'))}>{t('home.best', { p: Math.round(best * 100) })}</span>
+        </p>
+      )}
       <button
         className="btn primary big"
         data-testid={`start-${e.id}`}
