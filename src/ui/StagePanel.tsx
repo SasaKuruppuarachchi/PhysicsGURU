@@ -77,29 +77,34 @@ export function StagePanel() {
 
       {confirm ? (
         <div className="confirm" role="alertdialog" aria-live="assertive" data-testid="confirm">
-          <p>⚠ {confirm.scope === 'common' ? t(confirm.key as never) : et(confirm.key)}</p>
+          <p>
+            {confirm.choice ? '' : '⚠ '}
+            {confirm.scope === 'common' ? t(confirm.key as never) : et(confirm.key, confirm.vars)}
+          </p>
           <div className="row two">
             <button
               className="btn"
               data-testid="confirm-no"
-              {...enLang(t('confirm.no'))}
+              {...enLang(confirm.choice ? et(confirm.choice.noKey, confirm.vars) : t('confirm.no'))}
               onClick={() => {
                 confirm.resolve(false);
                 lab.session.setState({ confirm: null });
               }}
             >
-              {t('confirm.no')}
+              {confirm.choice ? et(confirm.choice.noKey, confirm.vars) : t('confirm.no')}
             </button>
             <button
               className="btn primary"
               data-testid="confirm-yes"
-              {...enLang(t('confirm.yes'))}
+              {...enLang(
+                confirm.choice ? et(confirm.choice.yesKey, confirm.vars) : t('confirm.yes'),
+              )}
               onClick={() => {
                 confirm.resolve(true);
                 lab.session.setState({ confirm: null });
               }}
             >
-              {t('confirm.yes')}
+              {confirm.choice ? et(confirm.choice.yesKey, confirm.vars) : t('confirm.yes')}
             </button>
           </div>
         </div>

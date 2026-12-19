@@ -11,15 +11,17 @@ import {
   emptyTrial,
   useGame,
   addMistake,
+  plannedTrials,
   type StageSnapshot,
 } from './game';
 import { createFlow } from '../../engine/flow';
 import { emptyViva } from '../../engine/viva';
-import { CONFIG, STAGE_IDS, TRIAL_FIRST, TRIAL_LAST, type StageId } from './content';
+import { STAGE_IDS, TRIAL_FIRST, TRIAL_LAST, type StageId } from './content';
 import { STAGES } from './stages';
 import { useSettings } from '../../app/settings';
 import { isParallaxAngle } from '../../sim/instruments';
 import { thermoReadingOk } from './truth';
+import { notifyNextTrial, setAutoRun } from './trials';
 
 const RUN_KEYS = [
   'placed',
@@ -59,7 +61,7 @@ function checkReadings(): void {
   if (temps.some((x) => isParallaxAngle(x.eye))) addMistake('parallax');
 }
 
-export const flow = createFlow<StageId, StageSnapshot>({
+const created = createFlow<StageId, StageSnapshot>({
   ids: STAGE_IDS,
   stages: STAGES,
   session: useGame,
@@ -90,11 +92,13 @@ export const flow = createFlow<StageId, StageSnapshot>({
   next: (stage) => {
     if (stage !== TRIAL_LAST) return undefined;
     const g = useGame.getState();
-    if (g.readings.trials.length >= CONFIG.trials) return undefined;
+    const done = g.readings.trials.length;
+    if (done >= plannedTrials(g)) return undefined;
     // the next trial: emptied, dried calorimeter, fresh warm water and ice
     useRun.getState().lab.newTrial();
     useRun.setState({ splashCount: 0 });
     useGame.setState({ readings: { ...g.readings, trials: [...g.readings.trials, emptyTrial()] } });
+    notifyNextTrial(done);
     return TRIAL_FIRST;
   },
   resetAttempt: (seed) => {
@@ -108,10 +112,25 @@ export const flow = createFlow<StageId, StageSnapshot>({
       viva: emptyViva(),
       record: null,
       saved: null,
+      notice: null,
+      confirm: null,
     });
   },
   mode: () => useSettings.getState().mode,
 });
+
+const skipToRaw = created.skipTo;
+export const flow = { ...created };
+
+/** "Skip to" by auto-fill does every trial (no stop offer); see trials.ts. */
+flow.skipTo = async (target) => {
+  setAutoRun(true);
+  try {
+    await skipToRaw(target);
+  } finally {
+    setAutoRun(false);
+  }
+};
 
 export const { enterStage, nextStage, restartStage, redoFrom, toggleHint, startAttempt, skipTo } =
   flow;

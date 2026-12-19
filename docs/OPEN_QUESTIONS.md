@@ -156,7 +156,9 @@ Built before the teacher's answers, each choice in one place (`src/experiments/e
 `CONFIG`, unless noted):
 
 1. Trials: `trials: 4`, error by `errorMethod: 'meanDeviation'` (or `'sheet'`, the sheet's ΔL/L
-   formula, one trial). See Q16.
+   formula, one trial). See Q16. After two trials the student may stop and go to the calculation
+   (`offerSkipAfter: 2`; `null` = always all four), in both modes for now. If exam mode should
+   require all four, that becomes one condition in `src/experiments/exp28/trials.ts`.
 2. Range: `startAbove: 5`, `endBelow: 5` (°C from room temperature). NIE 2017 no. 27 starts at
    room temperature: `startAbove: 0`.
 3. Room temperature θ and m₁ are measured once for all four trials.

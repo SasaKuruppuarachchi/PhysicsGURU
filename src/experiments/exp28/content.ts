@@ -33,6 +33,9 @@ export type ErrorMethod = 'meanDeviation' | 'sheet';
 export const CONFIG = {
   /** Q16: the sheet asks for four trials and their mean */
   trials: 4,
+  /** after this many trials the student may stop and go on to the calculation (the later trials
+   * repeat the same steps); null = always do all of them */
+  offerSkipAfter: 2 as number | null,
   /** ΔL: the sheet's mean deviation over the trials, or its propagation formula (one trial) */
   errorMethod: 'meanDeviation' as ErrorMethod,
   /** θ₁ this far above room temperature (sheet 5 °C; NIE starts at room temperature: 0) */

@@ -5,6 +5,7 @@ import { useRun, type Speed } from '../run';
 import { useGame } from '../game';
 import { useExpT } from '../i18n';
 import { closeTrial } from '../readings';
+import { offerStop } from '../trials';
 import { WeighControls } from '../ui/ReadingPad';
 import { autoWeigh, useWeighed, waitWeigh } from './weigh';
 
@@ -68,6 +69,7 @@ export const m3Stage: StageModule = {
   beforeNext: async () => {
     closeTrial();
     useRun.setState({ calorimeterAt: 'supports', speed: 1 });
+    await offerStop();
     return true;
   },
   autoFill: () => {

@@ -11,7 +11,7 @@ import { useExpT } from './i18n';
 import { CutButton } from './ui/CutButton';
 import { ReadingPad } from './ui/ReadingPad';
 import { flow } from './flow';
-import { useGame } from './game';
+import { plannedTrials, useGame } from './game';
 import { STAGES } from './stages';
 import { CONFIG, STAGE_IDS, TRIAL_FIRST, TRIAL_LAST } from './content';
 import './exp28.css';
@@ -35,9 +35,10 @@ function useTrialNote(): string | null {
   const et = useExpT();
   const stage = useGame((s) => s.stage);
   const n = useGame((s) => s.readings.trials.length);
+  const total = useGame((s) => plannedTrials(s));
   const i = STAGE_IDS.indexOf(stage);
   if (CONFIG.trials < 2 || i < FIRST || i > LAST) return null;
-  return et('trial.note', { n, total: CONFIG.trials });
+  return et('trial.note', { n, total });
 }
 
 const binding: LabBinding = {

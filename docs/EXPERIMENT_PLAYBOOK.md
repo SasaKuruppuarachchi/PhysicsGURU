@@ -180,17 +180,18 @@ stalled. Check the join frame by frame before sending.
 
 These lived in exp26 and were moved before the second experiment (exp26's tests stayed green):
 
-| piece                                      | now                                               | the experiment supplies                                    |
-| ------------------------------------------ | ------------------------------------------------- | ---------------------------------------------------------- |
-| enter / next / restart / redo / skip       | `src/engine/flow.ts` (`createFlow`)               | stage list, `take` / `restore` snapshot, `onEnter`, checks |
-| stage, mode, hints, restarts, snapshots    | `src/engine/session.ts`                           | spreads `sessionDefaults()` into its game store            |
-| bottom sheet / side panel, Next and reason | `src/ui/StagePanel.tsx`                           | stages (keys in its own bundle), `useInterrupt`            |
-| canvas, top bar, toasts, debug panel       | `src/engine/LabShell.tsx`, `lab.ts`               | `Scene`, `fov`, `overlays`, lazy `DebugExtra`              |
-| fixed-step driver                          | `src/engine/driver.ts`                            | `step()` (false at a reading mark), running, speed         |
-| fps probe, view reset, lite suggestion     | `src/engine/PerfProbe.tsx`, `labView`             | renders `<PerfProbe />` in its scene                       |
-| number pad, eye strip, stopwatch dial      | `src/ui/ReadingEntry`, `EyeStrip`, `StopwatchHud` | what a reading means and how it is checked                 |
-| HTML buttons that follow 3D points         | `src/apparatus/screenAnchors.ts`                  | anchors and the buttons                                    |
-| lab screen styles                          | `src/ui/lab.css`                                  | its own extra styles (`<id>.css`)                          |
+| piece                                      | now                                                  | the experiment supplies                                    |
+| ------------------------------------------ | ---------------------------------------------------- | ---------------------------------------------------------- |
+| enter / next / restart / redo / skip       | `src/engine/flow.ts` (`createFlow`)                  | stage list, `take` / `restore` snapshot, `onEnter`, checks |
+| stage, mode, hints, restarts, snapshots    | `src/engine/session.ts`                              | spreads `sessionDefaults()` into its game store            |
+| notices over the scene, two-way choices    | `notifyIn`, `askChoiceIn` in `src/engine/session.ts` | `notify({ icon, cue, lines, progress })`: fades by itself  |
+| bottom sheet / side panel, Next and reason | `src/ui/StagePanel.tsx`                              | stages (keys in its own bundle), `useInterrupt`            |
+| canvas, top bar, toasts, debug panel       | `src/engine/LabShell.tsx`, `lab.ts`                  | `Scene`, `fov`, `overlays`, lazy `DebugExtra`              |
+| fixed-step driver                          | `src/engine/driver.ts`                               | `step()` (false at a reading mark), running, speed         |
+| fps probe, view reset, lite suggestion     | `src/engine/PerfProbe.tsx`, `labView`                | renders `<PerfProbe />` in its scene                       |
+| number pad, eye strip, stopwatch dial      | `src/ui/ReadingEntry`, `EyeStrip`, `StopwatchHud`    | what a reading means and how it is checked                 |
+| HTML buttons that follow 3D points         | `src/apparatus/screenAnchors.ts`                     | anchors and the buttons                                    |
+| lab screen styles                          | `src/ui/lab.css`                                     | its own extra styles (`<id>.css`)                          |
 
 Panel, shell and confirmation words are in the common bundle (`src/i18n`); a confirmation from
 the shell uses `askConfirm(key, 'common')`. Lab words that every experiment uses (balance,

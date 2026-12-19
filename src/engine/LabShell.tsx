@@ -169,6 +169,8 @@ function Shell({ binding, Scene, fov, overlays, DebugExtra }: LabShellProps) {
         </p>
       )}
 
+      <NoticeToast binding={binding} />
+
       {suggestLite && !lite && !liteSuggested && (
         <div className="toast" role="status">
           <span>{t('lite.suggest')}</span>
@@ -188,6 +190,42 @@ function Shell({ binding, Scene, fov, overlays, DebugExtra }: LabShellProps) {
         <Suspense fallback={null}>
           <DebugPanel Extra={DebugExtra} />
         </Suspense>
+      )}
+    </div>
+  );
+}
+
+/** How long a notice stays, ms. */
+export const NOTICE_MS = 4500;
+
+/** The experiment's short passive notices (session `notice`), over the scene; fade by themselves. */
+function NoticeToast({ binding }: { binding: LabBinding }) {
+  const et = binding.useExpT();
+  const notice = useStore(binding.session, (s) => s.notice);
+  useEffect(() => {
+    if (!notice) return;
+    if (notice.cue) play(notice.cue);
+    const id = notice.id;
+    const timer = setTimeout(() => {
+      if (binding.session.getState().notice?.id === id) binding.session.setState({ notice: null });
+    }, NOTICE_MS);
+    return () => clearTimeout(timer);
+  }, [notice, binding.session]);
+  if (!notice) return null;
+  return (
+    <div className="toast passive notice" role="status" data-testid="notice" key={notice.id}>
+      {notice.lines.map((l, i) => (
+        <span key={i} className={i === 0 ? 'notice-head' : undefined}>
+          {i === 0 && notice.icon ? `${notice.icon} ` : ''}
+          {et(l.key, l.vars)}
+        </span>
+      ))}
+      {notice.progress && (
+        <span className="notice-dots" aria-hidden="true">
+          {Array.from({ length: notice.progress.total }, (_, i) =>
+            i < notice.progress!.done ? '●' : '○',
+          ).join(' ')}
+        </span>
       )}
     </div>
   );

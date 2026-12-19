@@ -1,5 +1,5 @@
 import type { StageModule } from '../../../engine/stages';
-import { addMistake, useGame } from '../game';
+import { addMistake, plannedTrials, useGame } from '../game';
 import { useExpT, type Exp28Key } from '../i18n';
 import { CONFIG, FORMULA, calcSteps } from '../content';
 import { checkCalc, expectedSteps } from '../analysis';
@@ -8,7 +8,7 @@ import { CalcSteps } from '../../../ui/CalcSteps';
 const unit = (id: string) => (id === 'waterMass' || id === 'iceMass' ? 'g' : 'J kg⁻¹');
 
 function expected() {
-  return expectedSteps(useGame.getState().readings, CONFIG.trials, CONFIG.errorMethod);
+  return expectedSteps(useGame.getState().readings, plannedTrials(), CONFIG.errorMethod);
 }
 
 export function setEntry(step: string, v: number): void {
@@ -21,7 +21,7 @@ export function checkNow(): void {
   const g = useGame.getState();
   const exp = expected();
   if (!exp) return;
-  const steps = calcSteps();
+  const steps = calcSteps(plannedTrials());
   const res = checkCalc(g.calc.entered, exp, steps);
   const first = g.calc.checks === 0;
   if (first) {
@@ -58,7 +58,7 @@ function Panel() {
   const et = useExpT();
   const calc = useGame((s) => s.calc);
   const mode = useGame((s) => s.mode);
-  const steps = calcSteps();
+  const steps = calcSteps(plannedTrials());
   const exp = calc.checks > 0 ? expected() : null;
   const res = exp ? checkCalc(calc.entered, exp, steps) : null;
   return (
@@ -120,11 +120,13 @@ function Notebook() {
       <p className="formula small">{FORMULA.solved}</p>
       <p className="formula small">{FORMULA.constants}</p>
       <h3>{et('calc.errorTitle')}</h3>
-      {(calcSteps().includes('meanL') ? FORMULA.meanDeviation : FORMULA.sheet).map((l) => (
-        <p className="formula small" key={l}>
-          {l}
-        </p>
-      ))}
+      {(calcSteps(plannedTrials()).includes('meanL') ? FORMULA.meanDeviation : FORMULA.sheet).map(
+        (l) => (
+          <p className="formula small" key={l}>
+            {l}
+          </p>
+        ),
+      )}
     </div>
   );
 }
@@ -145,7 +147,8 @@ export const calcStage: StageModule = {
   autoFill: () => {
     const exp = expected();
     if (!exp) return;
-    for (const s of calcSteps()) setEntry(s, Math.round(exp.steps[s]! * ROUND(s)) / ROUND(s));
+    for (const s of calcSteps(plannedTrials()))
+      setEntry(s, Math.round(exp.steps[s]! * ROUND(s)) / ROUND(s));
     checkNow();
   },
   Panel,

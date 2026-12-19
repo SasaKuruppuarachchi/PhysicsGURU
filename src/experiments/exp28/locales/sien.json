@@ -1,3 +1,8 @@
 {
-  "trial.note": "Trial {{n}}/{{total}}"
+  "trial.note": "Trial {{n}}/{{total}}",
+  "trial.done": "Trial {{n}} done",
+  "trial.starting": "Starting trial {{n}}",
+  "trial.toCalc": "On to the calculation with {{n}} trials",
+  "trial.doRest": "Do trials {{from}}–{{to}}",
+  "trial.stop": "Go to the calculation"
 }

@@ -17,7 +17,24 @@ export interface Feedback {
 export interface Confirm {
   key: string;
   scope?: 'common';
+  /** a choice rather than a warning: the experiment's own words for the two buttons */
+  choice?: { yesKey: string; noKey: string };
+  /** values for the question's and the buttons' {{placeholders}} */
+  vars?: Record<string, string | number>;
   resolve: (yes: boolean) => void;
+}
+
+/** A short passive message over the scene (lines are the experiment's keys); fades by itself. */
+export interface Notice {
+  lines: { key: string; vars?: Record<string, string | number> }[];
+  /** a picture word before the first line, e.g. ✅ */
+  icon?: string;
+  /** sound cue as it appears (src/ui/sound.ts) */
+  cue?: 'ok' | 'star' | 'done' | 'stage';
+  /** progress dots, e.g. trials done of planned (filled ● and empty ○, never colour alone) */
+  progress?: { done: number; total: number };
+  /** new id for every notice, so the same words shown twice restart the timer */
+  id: number;
 }
 
 export interface SessionState<S extends string, Snap> {
@@ -29,6 +46,7 @@ export interface SessionState<S extends string, Snap> {
   hintOpen: boolean;
   feedback: Feedback | null;
   confirm: Confirm | null;
+  notice: Notice | null;
   /** the snapshot of the current stage (restart this step) */
   snapshot: Snap | null;
   /** the state on entering each stage this attempt (practice: redo from an earlier step) */
@@ -47,6 +65,7 @@ export function sessionDefaults<S extends string, Snap>(first: S): SessionState<
     hintOpen: false,
     feedback: null,
     confirm: null,
+    notice: null,
     snapshot: null,
     snapshots: {},
   };
@@ -59,4 +78,24 @@ export function askConfirmIn<S extends string, Snap>(
   scope?: 'common',
 ): Promise<boolean> {
   return new Promise((resolve) => store.setState({ confirm: { key, scope, resolve } }));
+}
+
+/** Ask the student to choose between two ways on (the experiment's words on the buttons). */
+export function askChoiceIn<S extends string, Snap>(
+  store: SessionStore<S, Snap>,
+  key: string,
+  choice: { yesKey: string; noKey: string },
+  vars?: Record<string, string | number>,
+): Promise<boolean> {
+  return new Promise((resolve) => store.setState({ confirm: { key, choice, vars, resolve } }));
+}
+
+let noticeId = 0;
+
+/** Show a short notice over the scene. */
+export function notifyIn<S extends string, Snap>(
+  store: SessionStore<S, Snap>,
+  notice: Omit<Notice, 'id'>,
+): void {
+  store.setState({ notice: { ...notice, id: ++noticeId } });
 }

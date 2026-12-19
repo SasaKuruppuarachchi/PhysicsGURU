@@ -10,6 +10,7 @@ import { trueReading } from '../truth';
 import { blotPiece, startLowering, stopLowering, takePiece } from '../pieces';
 import { ThermoLook, ThermoReadingButton, openThermoReading } from '../ui/ReadingPad';
 import { StirAndSpeed } from './stir';
+import { resetMeltWatch } from '../driver';
 
 /** θ₂ to aim for, from the student's own room reading (practice mode shows it). */
 export function theta2Target(): number | null {
@@ -120,7 +121,10 @@ export const iceStage: StageModule = {
   titleKey: 'stage.ice.title',
   instrKey: 'stage.ice.instr',
   hintKey: 'stage.ice.hint',
-  enter: () => useRun.setState({ calorimeterAt: 'supports', thermoIn: true }),
+  enter: () => {
+    useRun.setState({ calorimeterAt: 'supports', thermoIn: true });
+    resetMeltWatch();
+  },
   useWaitingFor: () => {
     const t = useGame((s) => currentTrial(s));
     if (t.theta2) return null;

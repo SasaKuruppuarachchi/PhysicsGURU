@@ -142,12 +142,15 @@ export interface Exp28Attempt extends AttemptBase {
     trials: Exp28Trial[];
   };
   procedure: {
-    /** trials asked for, and how θ₁ and θ₂ were set (°C from room temperature) */
+    /** trials planned (fewer than configured if the student stopped early), and how θ₁ and θ₂
+     * were set (°C from room temperature) */
     trials: number;
     startAbove: number;
     endBelow: number;
     /** water level as a share of the inner height, per trial */
     fillShare: number[];
+    /** offered to stop after CONFIG.offerSkipAfter trials: did all, stopped there, or not asked */
+    trialsChoice: 'all' | 'stop' | null;
   };
   calc: {
     errorMethod: 'meanDeviation' | 'sheet';

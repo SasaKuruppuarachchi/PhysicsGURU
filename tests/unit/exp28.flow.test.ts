@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { skipTo, startAttempt } from '../../src/experiments/exp28/flow';
+import { nextStage, skipTo, startAttempt } from '../../src/experiments/exp28/flow';
+import { STAGES } from '../../src/experiments/exp28/stages';
+import { autoWeigh } from '../../src/experiments/exp28/stages/weigh';
+import { useRun } from '../../src/experiments/exp28/run';
+import { checkMelted } from '../../src/experiments/exp28/driver';
 import { useGame } from '../../src/experiments/exp28/game';
 import { CONFIG } from '../../src/experiments/exp28/content';
 import { isAttemptRecord } from '../../src/storage/attempt';
@@ -53,5 +57,92 @@ describe('exp28 locales', () => {
     const t = exp28Translator('sien');
     expect(t('trial.note', { n: 2, total: 4 })).toBe('Trial 2/4');
     expect(t('stage.ice.title')).toBe(exp28Translator('si')('stage.ice.title'));
+  });
+});
+
+describe('exp28 trials: notice between trials, the offer to stop after two', () => {
+  it('trial 1 → 2 shows "Trial 1 done · Starting trial 2"', async () => {
+    startAttempt(5);
+    await skipTo('m3');
+    STAGES.m3.autoFill?.();
+    await nextStage();
+    const g = useGame.getState();
+    expect(g.stage).toBe('m2');
+    expect(g.notice?.lines.map((l) => [l.key, l.vars?.n])).toEqual([
+      ['trial.done', 1],
+      ['trial.starting', 2],
+    ]);
+    expect(g.notice?.progress).toEqual({ done: 1, total: 4 });
+  });
+
+  it('stopping after trial 2 goes to the calculation with two trials and full marks', async () => {
+    startAttempt(5);
+    await skipTo('m3');
+    await skipTo('m2'); // trial 2 (skipTo goes past m3 of trial 1)
+    await skipTo('m3');
+    expect(useGame.getState().readings.trials).toHaveLength(2);
+    autoWeigh('m3');
+    const leaving = nextStage();
+    await Promise.resolve();
+    const c = useGame.getState().confirm!;
+    expect(c.key).toBe('trial.stopAsk');
+    expect(c.choice).toEqual({ yesKey: 'trial.doRest', noKey: 'trial.stop' });
+    expect(c.vars).toEqual({ n: 2, from: 3, to: 4 });
+    c.resolve(false);
+    useGame.setState({ confirm: null });
+    await leaving;
+    const g = useGame.getState();
+    expect(g.stage).toBe('calc');
+    expect(g.procedure).toMatchObject({ trials: 2, trialsChoice: 'stop' });
+    expect(g.notice?.lines[1]?.key).toBe('trial.toCalc');
+    await skipTo('results');
+    const rec = useGame.getState().record!;
+    expect(rec.readings.trials).toHaveLength(2);
+    expect(rec.calc.Ls).toHaveLength(2);
+    expect(rec.mistakes).toEqual([]);
+    for (const c of CONFIG.categories) expect(rec.scores[c], c).toBe(1);
+  });
+
+  it('choosing to go on does all four trials and is not asked again', async () => {
+    startAttempt(6);
+    await skipTo('m3');
+    await skipTo('m2');
+    await skipTo('m3');
+    autoWeigh('m3');
+    const leaving = nextStage();
+    await Promise.resolve();
+    useGame.getState().confirm!.resolve(true);
+    useGame.setState({ confirm: null });
+    await leaving;
+    expect(useGame.getState().stage).toBe('m2');
+    expect(useGame.getState().readings.trials).toHaveLength(3);
+    await skipTo('results');
+    expect(useGame.getState().record!.readings.trials).toHaveLength(4);
+    expect(useGame.getState().record!.procedure.trialsChoice).toBe('all');
+  });
+});
+
+describe('exp28 ice: time back to 1× once the ice has melted', () => {
+  it('fast-forward stops and the student is told; at 1× only the melt is told', async () => {
+    for (const speed of [30, 1] as const) {
+      startAttempt(4);
+      await skipTo('ice');
+      const lab = useRun.getState().lab;
+      lab.addPiece({ blotted: true, releaseHeight: 0 });
+      checkMelted(); // sees the piece
+      useRun.setState({ speed });
+      useGame.setState({ notice: null });
+      for (let i = 0; i < 600 && lab.state.pieces.length > 0; i++) {
+        lab.stir();
+        lab.advance(1);
+      }
+      expect(lab.state.pieces).toHaveLength(0);
+      checkMelted();
+      expect(useRun.getState().speed).toBe(1);
+      const keys = useGame.getState().notice?.lines.map((l) => l.key);
+      expect(keys).toEqual(
+        speed === 1 ? ['ice.meltedNotice'] : ['ice.meltedNotice', 'ice.speedBack'],
+      );
+    }
   });
 });

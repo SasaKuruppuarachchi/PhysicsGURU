@@ -7,6 +7,33 @@ import { createDriver } from '../../engine/driver';
 import { useRun } from './run';
 import { CONFIG } from './content';
 import { releasePiece } from './pieces';
+import { notify, useGame } from './game';
+
+/** pieces in the water at the last frame (to see the last one melt) */
+let piecesBefore = 0;
+
+/**
+ * The ice in the water has all melted: from here the temperature turns, and θ₂ is its lowest
+ * value, so fast-forward goes back to 1× and the student is told.
+ */
+export function resetMeltWatch(): void {
+  piecesBefore = useRun.getState().lab.state.pieces.length;
+}
+
+export function checkMelted(): void {
+  const run = useRun.getState();
+  const n = run.lab.state.pieces.length;
+  const melted = piecesBefore > 0 && n === 0;
+  piecesBefore = n;
+  if (!melted || useGame.getState().stage !== 'ice') return;
+  const fast = run.speed !== 1;
+  if (fast) useRun.setState({ speed: 1 });
+  notify({
+    icon: '💧',
+    cue: 'ok',
+    lines: [{ key: 'ice.meltedNotice' }, ...(fast ? [{ key: 'ice.speedBack' }] : [])],
+  });
+}
 
 function stepOnce(): boolean {
   const run = useRun.getState();
@@ -22,6 +49,7 @@ const driver = createDriver({
   running: () => useRun.getState().running,
   speed: () => useRun.getState().speed,
   everyFrame: (d) => {
+    checkMelted();
     const run = useRun.getState();
     if (run.pouring && run.calorimeterAt === 'supports') run.lab.pourWater(CONFIG.pourRate * d);
     const h = run.held;

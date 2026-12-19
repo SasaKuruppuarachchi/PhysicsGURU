@@ -7,7 +7,14 @@ import { create } from 'zustand';
 import type { MistakeTag } from '../../sim/mistakes';
 import type { Exp28Attempt, Exp28Trial, MassReading } from '../../storage/attempt';
 import type { IceSnapshot } from '../../sim/iceLab';
-import { askConfirmIn, sessionDefaults, type SessionState } from '../../engine/session';
+import {
+  askChoiceIn,
+  askConfirmIn,
+  notifyIn,
+  sessionDefaults,
+  type Notice,
+  type SessionState,
+} from '../../engine/session';
 import { emptyViva } from '../../engine/viva';
 import { CONFIG, type StageId } from './content';
 
@@ -56,6 +63,7 @@ export function emptyProcedure(): Exp28Attempt['procedure'] {
     startAbove: CONFIG.startAbove,
     endBelow: CONFIG.endBelow,
     fillShare: [],
+    trialsChoice: null,
   };
 }
 
@@ -97,6 +105,28 @@ export function addMistake(tag: MistakeTag, detail?: number): void {
 
 export function askConfirm(key: string, scope?: 'common'): Promise<boolean> {
   return askConfirmIn(useGame, key, scope);
+}
+
+export function askChoice(
+  key: string,
+  yesKey: string,
+  noKey: string,
+  vars?: Record<string, string | number>,
+): Promise<boolean> {
+  return askChoiceIn(useGame, key, { yesKey, noKey }, vars);
+}
+
+export function patchProcedure(p: Partial<Exp28Attempt['procedure']>): void {
+  useGame.setState({ procedure: { ...useGame.getState().procedure, ...p } });
+}
+
+export function notify(notice: Omit<Notice, 'id'>): void {
+  notifyIn(useGame, notice);
+}
+
+/** Trials this attempt will do: the configured number, fewer if the student chose to stop. */
+export function plannedTrials(g = useGame.getState()): number {
+  return g.procedure.trials;
 }
 
 /** The trial in progress (the last one). */

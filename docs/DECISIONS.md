@@ -440,3 +440,22 @@ made for the build:
 - A test now checks that every literal text key in an experiment's code exists in its English
   bundle or in the lab bundle (`tests/unit/locale-keys.test.ts`). The header title was missing
   in the first build: the screen showed the bare key "title".
+
+## D35 — 2026-12-20 — Sheet 28: notices between trials, stopping after two, 1× after the melt
+
+The owner asked for three changes, and that the app keep young students' attention so the
+teaching lands:
+
+- Between trials, a short notice over the scene: "✅ Trial 1 done · Starting trial 2", with
+  progress dots (● done, ○ to do) and the star sound. It is passive (taps go through) and fades
+  after 4.5 s. The shell shows it for any experiment (`notifyIn` in `src/engine/session.ts`).
+- After trial 2 the student chooses: "Do trials 3–4" or "Go to the calculation". Stopping plans
+  two trials (`procedure.trials`), and the calculation, the steps' score and ΔL (mean deviation
+  over two) follow. There is no penalty, and the record keeps the choice
+  (`procedure.trialsChoice`). The question says why more trials help (a more reliable mean and
+  ΔL). The panel's yes/no question takes the experiment's own button words for a choice
+  (`askChoiceIn`), without the ⚠. "Skip to" in the debug panel and the tests does all four.
+- When the last piece in the water has melted, fast-forward goes back to 1× and a notice says
+  so ("💧 All the ice has melted · Time is back to 1×: watch for the lowest temperature θ₂").
+  From here the temperature turns, and θ₂ is its minimum, easy to miss at 30×. At 1× only the
+  melt is told.

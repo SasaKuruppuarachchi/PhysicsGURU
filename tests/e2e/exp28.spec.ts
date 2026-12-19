@@ -54,3 +54,32 @@ test('exp28: auto-filled run through four trials, results and history', async ({
   await expect(page.getByTestId('history-item')).toHaveCount(1);
   await expect(page.getByTestId('history-item')).toContainText('J kg⁻¹');
 });
+
+test('exp28: notice after trial 1; after trial 2 the student may go to the calculation', async ({
+  page,
+}) => {
+  await openExp(page, '?debug=1&seed=7');
+  const panel = page.getByTestId('stage-panel');
+  const fillAndNext = async () => {
+    await page.getByRole('button', { name: 'debug ▸' }).click();
+    await page.getByTestId('debug-autofill').click();
+    await page.getByRole('button', { name: 'debug ▾' }).click();
+    await page.getByTestId('next-stage').click();
+  };
+  await skipTo(page, 'm3');
+  await fillAndNext();
+  await expect(panel).toHaveAttribute('data-stage', 'm2');
+  const notice = page.getByTestId('notice');
+  await expect(notice).toContainText('Trial 1 done');
+  await expect(notice).toContainText('Starting trial 2');
+  await expect(notice).toBeHidden({ timeout: 8_000 }); // fades by itself
+
+  await skipTo(page, 'm3'); // trial 2
+  await expect(page.getByTestId('stage-note')).toContainText('2/4');
+  await fillAndNext();
+  await expect(page.getByTestId('confirm')).toBeVisible();
+  await expect(page.getByTestId('confirm-yes')).toContainText('Do trials 3–4');
+  await page.getByTestId('confirm-no').click();
+  await expect(panel).toHaveAttribute('data-stage', 'calc');
+  await expect(notice).toContainText('On to the calculation with 2 trials');
+});

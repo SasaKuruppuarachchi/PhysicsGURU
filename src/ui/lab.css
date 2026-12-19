@@ -881,3 +881,34 @@ body:has(.toast) .view-hint {
   background: var(--primary);
   color: #fff;
 }
+
+/* the experiment's short notices (trial done, time back to 1×): top of the scene, never in the
+   way of the panel; information only, so taps go through */
+.toast.notice {
+  top: calc(64px + env(safe-area-inset-top));
+  bottom: auto;
+  flex-direction: column;
+  gap: 2px;
+  text-align: center;
+  font-size: 1rem;
+  animation: notice-in 0.25s ease-out;
+}
+.toast.notice .notice-head {
+  font-weight: 700;
+}
+@keyframes notice-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -8px);
+  }
+}
+@media (orientation: landscape) and (min-aspect-ratio: 115/100) {
+  .toast.notice {
+    left: 31%;
+    max-width: 58%;
+  }
+}
+.toast.notice .notice-dots {
+  letter-spacing: 2px;
+  font-size: 1.1rem;
+}

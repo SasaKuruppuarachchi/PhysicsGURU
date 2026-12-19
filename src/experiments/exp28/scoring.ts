@@ -56,8 +56,9 @@ export function readingsScore(r: Readings): number {
   return total > 0 ? ok / total : 0;
 }
 
-export function calcScore(calc: Exp28Attempt['calc']): number {
-  return calc.checks > 0 ? clamp01(calc.firstCorrect / calcSteps().length) : 0;
+/** `trials`: the trials the calculation covers (fewer than configured if the student stopped). */
+export function calcScore(calc: Exp28Attempt['calc'], trials = CONFIG.trials): number {
+  return calc.checks > 0 ? clamp01(calc.firstCorrect / calcSteps(trials).length) : 0;
 }
 
 export function vivaScore(viva: Exp28Attempt['viva'], config = CONFIG): number {
@@ -74,7 +75,7 @@ export function scoresOf(g: {
   return {
     procedure: procedureScore(g.mistakes, g.hintsUsed),
     readings: readingsScore(g.readings),
-    calculation: calcScore(g.calc),
+    calculation: calcScore(g.calc, g.readings.trials.length),
     viva: vivaScore(g.viva),
   };
 }
