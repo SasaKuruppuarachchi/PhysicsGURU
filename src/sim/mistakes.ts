@@ -44,6 +44,17 @@ export const MISTAKES = {
   film_late: { category: 'readings', effect: 'low' },
   clear_early: { category: 'readings', effect: 'low' },
   clear_late: { category: 'readings', effect: 'high' },
+  // metre bridge (sheet 33; the circuit sheets reuse these)
+  wiring_error: { category: 'procedure', effect: 'none' },
+  swapped_gaps: { category: 'procedure', effect: 'high' },
+  no_protection: { category: 'procedure', effect: 'none' },
+  galvo_slam: { category: 'procedure', effect: 'none' },
+  jockey_dragged: { category: 'procedure', effect: 'varies' },
+  cell_left_on: { category: 'procedure', effect: 'low' },
+  balance_near_end: { category: 'readings', effect: 'varies' },
+  off_balance: { category: 'readings', effect: 'varies' },
+  graph_line_off: { category: 'graph', effect: 'varies' },
+  graph_misread: { category: 'graph', effect: 'varies' },
 } as const satisfies Record<
   string,
   { category: Category; effect: 'high' | 'low' | 'varies' | 'none' }
