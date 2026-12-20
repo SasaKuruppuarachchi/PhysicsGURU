@@ -118,11 +118,11 @@ export class GasLab {
   }
 
   /** p of the gas for mercury in C at y_C, from the gas side, mmHg */
-  private gasPressure(yC: number): number {
+  private gasPressure(yC: number, theta = this.gasTemp): number {
     const h = this.hidden;
-    const tg = this.gasTemp + K0;
+    const tg = theta + K0;
     const tr = h.room + K0;
-    const bulb = h.bulbCm3 * (1 + P.glassBeta * (this.gasTemp - h.room));
+    const bulb = h.bulbCm3 * (1 + P.glassBeta * (theta - h.room));
     const dead = h.deadCm3 + (P.closedCm2 * (P.pointerMm - yC)) / 10;
     return this.amount / (bulb / tg + Math.max(1e-6, dead) / tr);
   }
@@ -159,6 +159,19 @@ export class GasLab {
     const p = this.gasPressure(P.pointerMm);
     const yM = P.pointerMm + (p - atmosphere);
     return yM - (this.mercury - P.closedCm2 * P.pointerMm) / P.openCm2;
+  }
+
+  /** What this apparatus gives when read perfectly: the line through hθ at the first and last
+   * temperatures (gas caught up, mercury at P), γV = G/(h + C). Below the ideal gas's 1/273.15
+   * by the bulb's expansion and the dead space at room temperature. */
+  apparatusGamma(): number {
+    const a = P.targets[0]!;
+    const b = P.targets[P.targets.length - 1]!;
+    const pa = this.gasPressure(P.pointerMm, a);
+    const pb = this.gasPressure(P.pointerMm, b);
+    const G = (pb - pa) / (b - a);
+    const C = pa - this.hidden.atmosphere - G * a;
+    return G / (this.hidden.atmosphere + C);
   }
 
   /** How far the mercury in C is from P, mm (+ above). */
