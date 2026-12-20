@@ -268,6 +268,65 @@ export interface Exp33Attempt extends AttemptBase {
   viva: { ids: string[]; answers: number[]; correct: number };
 }
 
+/** One balance of sheet 34, at a temperature on the way up or down. */
+export interface Exp34Trial {
+  /** the temperature aimed at, °C (null: θR, the room) and the way the bath was going */
+  target: number | null;
+  dir: 'up' | 'down';
+  /** the box in the right gap, Ω */
+  R: number;
+  /** l as entered, cm; the scale under the jockey (to 0.1 cm); the true balance point, cm */
+  l: { value: number; truth: number; balance: number } | null;
+  /** θ as entered, the thermometer to its division and the coil's true temperature, °C */
+  theta: { value: number; truth: number; coil: number } | null;
+}
+
+export interface Exp34Attempt extends AttemptBase {
+  experimentId: 'exp34';
+  hidden: {
+    /** the coil at 0 °C, Ω, its α, per °C, and the room, °C */
+    R0: number;
+    alpha: number;
+    room: number;
+    endACm: number;
+    endBCm: number;
+    /** α from a least-squares line through the student's own points (null if too few) */
+    alphaFromPoints: number | null;
+  };
+  readings: { trials: Exp34Trial[] };
+  procedure: {
+    trials: number;
+    trialsChoice: 'all' | 'stop' | null;
+    wiringChecks: number;
+    wires: number;
+    /** taps of the stirrer */
+    stirs: number;
+  };
+  /** the first column worked by hand: the mean l and Rθ */
+  table: { entered: Record<string, number>; checks: number; firstOk: boolean | null };
+  graph: {
+    /** the two handles of the student's line (x = θ in °C, y = Rθ in Ω) */
+    p1: { x: number; y: number } | null;
+    p2: { x: number; y: number } | null;
+    G: number | null;
+    C: number | null;
+    bestG: number | null;
+    bestC: number | null;
+    dG: number | null;
+    dC: number | null;
+    gradientError: number | null;
+  };
+  calc: {
+    entered: Record<string, number>;
+    firstWrong: number;
+    firstCorrect: number;
+    checks: number;
+    alpha: number | null;
+    dAlpha: number | null;
+  };
+  viva: { ids: string[]; answers: number[]; correct: number };
+}
+
 /** A meter reading of sheet 32: as entered, what the needle showed, and the range, mA or mV. */
 export interface Exp32Meter {
   value: number;
@@ -331,7 +390,7 @@ export interface Exp32Attempt extends AttemptBase {
 }
 
 export type AttemptRecord =
-  Exp26Attempt | Exp28Attempt | Exp30Attempt | Exp32Attempt | Exp33Attempt;
+  Exp26Attempt | Exp28Attempt | Exp30Attempt | Exp32Attempt | Exp33Attempt | Exp34Attempt;
 
 /** Light structural check for records read back from storage or imported. */
 export function isAttemptRecord(x: unknown): x is AttemptRecord {

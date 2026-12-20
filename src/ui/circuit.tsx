@@ -501,7 +501,10 @@ export function MeterZoom({
   label,
   half = 8,
   width = 300,
+  major = 5,
 }: {
+  /** divisions between labelled (long) ticks */
+  major?: number;
   /** the strip's width in px (a narrow one shows fewer divisions at the same size) */
   width?: number;
   /** what the needle shows, in the meter's unit */
@@ -521,7 +524,7 @@ export function MeterZoom({
   const marks = [];
   for (let d = Math.ceil(at - half); d <= Math.floor(at + half); d++) {
     if (d < 0 || d > divisions) continue;
-    const five = d % 5 === 0;
+    const five = d % major === 0;
     marks.push(
       <line
         key={d}

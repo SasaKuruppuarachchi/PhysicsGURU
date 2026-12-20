@@ -58,6 +58,15 @@
     "text": "මීටර් සේතුව භාවිතයෙන් නොදන්නා ප්‍රතිරෝධයක් සෙවීම",
     "_review": true
   },
+  "home.exp34.number": {
+    "text": "පරීක්ෂණ අංකය 34",
+    "_review": true
+  },
+  "home.exp34.title": {
+    "text": "මීටර් සේතුව භාවිතයෙන් කම්බියක ප්‍රතිරෝධ උෂ්ණත්ව සංගුණකය (α) සෙවීම",
+    "_review": true,
+    "note": "From the plan.34 title as printed on the lab sheet."
+  },
   "home.start": {
     "text": "ආරම්භ කරන්න",
     "_review": true
@@ -456,11 +465,6 @@
     "text": "සර්ල් ක්‍රමය මගින් ලෝහයක තාප සන්නායකතාව (k) සෙවීම",
     "_review": true,
     "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied. The scan prints the name as ස'ල්; check the spelling."
-  },
-  "plan.34": {
-    "text": "මීටර්සේතුව භාවිතයෙන් කම්බියක ප්‍රතිරෝධ උෂ්ණත්ව සංගුණකය (α) සෙවීම",
-    "_review": true,
-    "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied."
   },
   "plan.35": {
     "text": "විභවමානය භාවිතයෙන් කෝෂ දෙකක විද්‍යුත් ගාමක බල සංසන්දනය",

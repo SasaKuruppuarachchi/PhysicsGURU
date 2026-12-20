@@ -65,7 +65,11 @@ async function uiRules(page: Page) {
         const r = e.getBoundingClientRect();
         return r.width < 44 || r.height < 44;
       })
-      .map(name);
+      // with the measured size, so that a failure says what shrank
+      .map((e) => {
+        const r = e.getBoundingClientRect();
+        return `${name(e)} ${r.width.toFixed(1)}×${r.height.toFixed(1)}`;
+      });
     // body text (paragraphs, list items) and short labels, with their own text
     const own = (e: Element) =>
       [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent!.trim());

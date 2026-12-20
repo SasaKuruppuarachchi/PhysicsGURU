@@ -67,5 +67,11 @@
   "voltmeter": "වෝල්ට්මීටරය",
   "millivoltmeter": "මිලිවෝල්ට්මීටරය",
   "potential difference": "විභව අන්තරය",
-  "current": "ධාරාව"
+  "current": "ධාරාව",
+  "temperature coefficient of resistance": "ප්‍රතිරෝධ උෂ්ණත්ව සංගුණකය",
+  "coil": "දඟරය",
+  "insulated wire": "පරිවරණය කළ කම්බිය",
+  "water bath": "ජල බඳුන",
+  "flame": "දැල්ල",
+  "beaker": "බීකරය"
 }

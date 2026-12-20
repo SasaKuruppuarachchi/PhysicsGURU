@@ -107,6 +107,19 @@ export function History() {
                       {r.precisionBadge && ' 🎯'}
                     </p>
                   )}
+                  {r.experimentId === 'exp34' &&
+                    r.calc.alpha !== null &&
+                    r.calc.dAlpha !== null && (
+                      <p className="history-s">
+                        α = ({(r.calc.alpha * 1e3).toPrecision(3)} ±{' '}
+                        {(r.calc.dAlpha * 1e3).toPrecision(1)}) × 10⁻³ °C⁻¹{' '}
+                        <span className="muted">
+                          ({t('history.true', { v: `${(r.hidden.alpha * 1e3).toFixed(2)} × 10⁻³` })}
+                          )
+                        </span>
+                        {r.precisionBadge && ' 🎯'}
+                      </p>
+                    )}
                   {r.experimentId === 'exp33' && r.calc.R !== null && r.calc.dR !== null && (
                     <p className="history-s">
                       R = {r.calc.R.toPrecision(4)} ± {r.calc.dR.toPrecision(1)} Ω{' '}

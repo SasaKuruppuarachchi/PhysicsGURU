@@ -21,6 +21,8 @@ export interface LineGraphProps {
   handleNames?: readonly [string, string];
   /** the axes reach at least this far (e.g. so a falling line meets both axes) */
   extent?: XY;
+  /** the y axis starts here instead of 0 (a false origin, for points far from y = 0) */
+  yFrom?: number;
 }
 
 const C = {
@@ -41,17 +43,22 @@ export function niceStep(range: number, target: number): number {
   return 10 * p;
 }
 
-/** Axis ends and steps for these points (from the origin), reaching at least `extent`. */
-export function axesFor(points: readonly XY[], extent?: XY) {
+/**
+ * Axis ends and steps for these points (x from the origin, y from `yFrom`), reaching at least
+ * `extent`.
+ */
+export function axesFor(points: readonly XY[], extent?: XY, yFrom = 0) {
   const xMax = Math.max(1e-9, extent?.x ?? 0, ...points.map((p) => p.x)) * 1.12;
-  const yMax = Math.max(1e-9, extent?.y ?? 0, ...points.map((p) => p.y)) * 1.12;
+  const ySpan = Math.max(1e-9, (extent?.y ?? 0) - yFrom, ...points.map((p) => p.y - yFrom)) * 1.12;
   const xStep = niceStep(xMax, 5);
-  const yStep = niceStep(yMax, 6);
+  const yStep = niceStep(ySpan, 6);
+  const yStart = Math.floor(yFrom / yStep + 1e-9) * yStep;
   return {
     xStep,
     yStep,
     xEnd: Math.ceil(xMax / xStep) * xStep,
-    yEnd: Math.ceil(yMax / yStep) * yStep,
+    yStart,
+    yEnd: yStart + Math.ceil((ySpan + yFrom - yStart) / yStep) * yStep,
   };
 }
 
@@ -80,14 +87,18 @@ export function LineGraph(props: LineGraphProps) {
   }, []);
 
   const { points, handles, best } = props;
-  const ax = axesFor(points, props.extent);
+  const ax = axesFor(points, props.extent, props.yFrom);
+  const yLen = ax.yEnd - ax.yStart;
   const W = size.w - M.l - M.r;
   const H = size.h - M.t - M.b;
   const sx = (x: number) => M.l + (x / ax.xEnd) * W;
-  const sy = (y: number) => M.t + (1 - y / ax.yEnd) * H;
+  const sy = (y: number) => M.t + (1 - (y - ax.yStart) / yLen) * H;
   const fromPx = (px: number, py: number): XY => ({
     x: snapTo(Math.min(ax.xEnd, Math.max(0, ((px - M.l) / W) * ax.xEnd)), ax.xStep),
-    y: snapTo(Math.min(ax.yEnd, Math.max(0, (1 - (py - M.t) / H) * ax.yEnd)), ax.yStep),
+    y: snapTo(
+      Math.min(ax.yEnd, Math.max(ax.yStart, ax.yStart + (1 - (py - M.t) / H) * yLen)),
+      ax.yStep,
+    ),
   });
   const local = (e: PointerEvent<SVGSVGElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
@@ -123,23 +134,25 @@ export function LineGraph(props: LineGraphProps) {
   const xTicks: number[] = [];
   for (let i = 0; i * ax.xStep <= ax.xEnd + 1e-12; i++) xTicks.push(i * ax.xStep);
   const yTicks: number[] = [];
-  for (let i = 0; i * ax.yStep <= ax.yEnd + 1e-12; i++) yTicks.push(i * ax.yStep);
+  for (let i = 0; ax.yStart + i * ax.yStep <= ax.yEnd + 1e-9; i++)
+    yTicks.push(ax.yStart + i * ax.yStep);
   const minorX: number[] = [];
   for (let i = 0; (i * ax.xStep) / 5 <= ax.xEnd + 1e-12; i++) minorX.push((i * ax.xStep) / 5);
   const minorY: number[] = [];
-  for (let i = 0; (i * ax.yStep) / 5 <= ax.yEnd + 1e-12; i++) minorY.push((i * ax.yStep) / 5);
+  for (let i = 0; ax.yStart + (i * ax.yStep) / 5 <= ax.yEnd + 1e-9; i++)
+    minorY.push(ax.yStart + (i * ax.yStep) / 5);
 
   /** a line y = G x + C clipped to the plot box */
   const segment = (G: number, Cc: number) => {
     const ends: XY[] = [];
     const add = (x: number, y: number) => {
-      if (x >= -1e-12 && x <= ax.xEnd + 1e-12 && y >= -1e-12 && y <= ax.yEnd + 1e-12)
+      if (x >= -1e-12 && x <= ax.xEnd + 1e-12 && y >= ax.yStart - 1e-9 && y <= ax.yEnd + 1e-9)
         ends.push({ x, y });
     };
     add(0, Cc);
     add(ax.xEnd, G * ax.xEnd + Cc);
     if (G !== 0) {
-      add(-Cc / G, 0);
+      add((ax.yStart - Cc) / G, ax.yStart);
       add((ax.yEnd - Cc) / G, ax.yEnd);
     }
     if (ends.length < 2) return null;

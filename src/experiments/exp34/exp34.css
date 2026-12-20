@@ -1,0 +1,49 @@
+/* Sheet 34 only. Shared circuit controls are in src/ui/lab.css. */
+.gap-choice {
+  margin-top: 8px;
+}
+.gap-buttons {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.big-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0 0 4px;
+  font-variant-numeric: tabular-nums;
+}
+.balance-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.temp-panel,
+.box-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.temp-target {
+  font-weight: 600;
+  margin: 0;
+}
+.bath-readout {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.flame-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.flame-row .btn[aria-pressed='true'] {
+  outline: 3px solid currentColor;
+  outline-offset: -3px;
+  font-weight: 700;
+}
+.bath-mini {
+  padding: 6px 10px;
+}

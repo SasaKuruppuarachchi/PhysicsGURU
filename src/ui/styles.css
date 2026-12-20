@@ -37,6 +37,11 @@ body,
 body {
   min-height: 100dvh;
 }
+/* a control scrolled into view (keyboard focus, screen reader, find) stops above the fixed
+   bottom nav instead of under it */
+html {
+  scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom));
+}
 
 h1,
 h2,

@@ -228,6 +228,21 @@ export function UnknownCoil() {
 }
 
 /** A Leclanché cell: glass jar, porous pot with the carbon rod (+), the zinc rod (−). */
+/** A terminal block in a gap for a part that stands elsewhere (sheet 34's coil in the bath):
+ * a wooden base and the two posts at COIL's terminals. */
+export function LeadBlock() {
+  const geom = useMemo(
+    () =>
+      mergeColored([
+        box(0.09, 0.012, 0.04, COLORS.wood, [0, 0.006, 0.006]),
+        ...post(COIL.left),
+        ...post(COIL.right),
+      ]),
+    [],
+  );
+  return <mesh geometry={geom} material={vertexColored()} castShadow name="lead_block" />;
+}
+
 export function LeclancheCell() {
   const geom = useMemo(
     () =>

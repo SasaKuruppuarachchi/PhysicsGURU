@@ -248,3 +248,23 @@ Each choice is in `src/experiments/exp32/content.ts` `CONFIG` or `src/sim/viPara
 8. **Units:** E is entered in V; G in Ω⁻¹ from the graph in mA and mV.
 9. **The model's cell:** E 1.5–1.6 V [textbook], r 0.5–1.5 Ω [estimated], with polarisation and
    heating while the key is down [estimated].
+
+## Q24 — Sheet 34 as built (2026-12-20): choices the sheet does not settle
+
+Each choice is in `src/experiments/exp34/content.ts` `CONFIG` or `src/sim/alphaParams.ts`:
+
+1. **How many temperatures:** the readings table has 9 columns (θR, then 30 to 100 °C) but the
+   calculation table has 6. The app takes θR and 30–70 °C rising and falling (6 columns), so
+   the bath never boils. Is that enough, or should it go to 100 °C?
+2. **No falling reading at θR:** the bath cannot cool back to room temperature in a lesson, so
+   θR has only a rising l. Correct?
+3. **R between rising and falling:** the app lets R change between l and l′ at one temperature,
+   and then averages Rθ instead of l. Should the student keep R the same, as the table's single
+   R column suggests?
+4. **Holding a temperature:** a real burner cannot hold a steady flame for long. The app has a
+   "hold" setting that balances the heat loss. Is it better to take the flame away and balance
+   while the bath cools slowly?
+5. **Stirring:** a toggle stirs every 5 s. At ×10 and faster the app stirs for the student. Fair?
+6. **The coil:** R₀ 80–95 Ω and α 3.9–4.3 × 10⁻³ °C⁻¹ (copper) [estimated]. The real coil's
+   R₀ would let the box values match the lab.
+7. **Room temperature:** 26–28.5 °C [estimated].

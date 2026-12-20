@@ -1,0 +1,906 @@
+{
+  "title": {
+    "text": "පරීක්ෂණ අංකය 34",
+    "_review": true
+  },
+  "stage.setup.title": {
+    "text": "උපකරණ ඇටවීම",
+    "_review": true
+  },
+  "stage.setup.instr": {
+    "text": "කෝෂය, k₂ ජේනු යතුර, ගැල්වනෝමීටරය, ආරක්ෂක ප්‍රතිරෝධය, සර්පණ ස්පර්ශකය සහ උෂ්ණත්වමානය ස්ථානගත කරන්න. දඟරය ජල බඳුනේ ඇත; එහි සම්බන්ධක කම්බි මීටර් සේතුවේ කුමන හිඩැසට යනවාදැයි තෝරන්න.",
+    "_review": true
+  },
+  "stage.setup.hint": {
+    "text": "පත්‍රිකාව දඟරය (Rθ) වම් හිඩැසට ද ප්‍රතිරෝධ පෙට්ටිය R දකුණු හිඩැසට ද යොදයි. එවිට Rθ/l = R/(100 − l), එනම් Rθ = R·l/(100 − l).",
+    "_review": true
+  },
+  "stage.wire.title": {
+    "text": "පරිපථය සම්බන්ධ කිරීම",
+    "_review": true
+  },
+  "stage.wire.instr": {
+    "text": "ඉහත පරිපථ සටහනේ පරිදි අග්‍ර සම්බන්ධ කරන්න: එක් අග්‍රයක් තට්ටු කර, ඉන්පසු තවත් එකක් තට්ටු කළ විට ඒවා කම්බියකින් සම්බන්ධ වේ. ඉන්පසු පරිපථය පරීක්ෂා කරන්න.",
+    "_review": true
+  },
+  "stage.wire.hint": {
+    "text": "කෝෂයේ ධන අග්‍රය A කෙළවරට, සෘණ අග්‍රය k₂ හරහා B කෙළවරට. O සිට: ගැල්වනෝමීටරය, ඉන්පසු ආරක්ෂක ප්‍රතිරෝධය (k₁ ඊට හරහා), ඉන්පසු සර්පණ ස්පර්ශකය.",
+    "_review": true
+  },
+  "stage.balance.title": {
+    "text": "සංතුලන ලක්ෂ්‍යය සෙවීම",
+    "_review": true
+  },
+  "stage.balance.instr": {
+    "text": "k₂ වසන්න. k₁ විවෘතව තිබියදී සර්පණ ස්පර්ශකය සේතු කම්බිය මත තට්ටු කර දර්ශකය උත්ක්‍රමණය වන දිශාව බලන්න; එය දිශාව මාරු වන තැන සොයන්න. ඉන්පසු k₁ වසා ඒ අසල තට්ටු කර සංතුලන ලක්ෂ්‍යය සොයන්න. l සහ උෂ්ණත්වමාන පාඨාංකය කියවන්න.",
+    "_review": true
+  },
+  "stage.balance.hint": {
+    "text": "තට්ටු කරන්න, අදින්න එපා: සර්පණ ස්පර්ශකය ඇද්දොත් කම්බිය සීරේ. k₁ වසන්නේ සංතුලනයට සෙන්ටිමීටර 1ක් පමණ ළඟ දී පමණයි (k₁ විවෘතව දර්ශකය යන්තම් සෙලවෙන තැන), නැතිනම් දර්ශකය කෙළවරේ වදියි.",
+    "_review": true
+  },
+  "stage.table.title": {
+    "text": "වගුව",
+    "_review": true
+  },
+  "stage.table.instr": {
+    "text": "l සහ l′ දෙකම ඇති පළමු උෂ්ණත්වය සඳහා l සහ l′ හි මධ්‍යන්‍යය ද, ඉන්පසු Rθ = R·l/(100 − l) ද ගණනය කරන්න. සටහන් පොත අනෙක් තීරු එලෙසම පුරවයි.",
+    "_review": true
+  },
+  "stage.table.hint": {
+    "text": "මධ්‍යන්‍ය l = (l + l′)/2. R = 104 Ω සහ l = 50.6 cm නම්: Rθ = 104 × 50.6 ÷ 49.4 = 106.5 Ω.",
+    "_review": true
+  },
+  "stage.graph.title": {
+    "text": "ප්‍රස්තාරය",
+    "_review": true
+  },
+  "stage.graph.instr": {
+    "text": "θ ට එරෙහිව Rθ හි ඔබේ ලක්ෂ්‍ය ප්‍රස්තාරගත කර ඇත. P₁ සහ P₂ හසුරු දෙක ඇදගෙන ගොස් ඒවා හරහා හොඳම සරල රේඛාව අඳින්න. අන්තඃඛණ්ඩය කියවිය හැකි වන සේ θ අක්ෂය 0 °C න් ආරම්භ වේ.",
+    "_review": true
+  },
+  "stage.graph.hint": {
+    "text": "හොඳම රේඛාවකට ඉහළින් සහ පහළින් ලක්ෂ්‍ය ආසන්න වශයෙන් සමාන ගණනක් ඇත. C කෙලින්ම කියවීමට P₁, θ = 0 හි තබා P₂ එයින් ඈතින් තබන්න.",
+    "_review": true
+  },
+  "stage.calc.instr": {
+    "text": "ඔබේ රේඛාවෙන්: අනුක්‍රමණය G සහ අන්තඃඛණ්ඩය C, ඉන්පසු α = G/C සහ Δα = α(ΔG/G + ΔC/C).",
+    "_review": true
+  },
+  "stage.calc.hint": {
+    "text": "P₁ සහ P₂ යොදා G = (y₂ − y₁)/(x₂ − x₁). C = y₁ − G x₁ (0 °C දී Rθ, එනම් R₀). ඉන්පසු α = G ÷ C.",
+    "_review": true
+  },
+  "stage.viva.instr": {
+    "text": "පරීක්ෂණය පිළිබඳ ප්‍රශ්නවලට පිළිතුරු දෙන්න.",
+    "_review": true
+  },
+  "stage.viva.hint": {
+    "text": "දඟරය සහ උෂ්ණත්වමානය එකම උෂ්ණත්වයේ නොතිබිය හැක්කේ ඇයිදැයි සිතන්න.",
+    "_review": true
+  },
+  "item.cell": {
+    "text": "ලෙක්ලාන්ච් කෝෂය",
+    "_review": true
+  },
+  "item.k2": {
+    "text": "k₂ ජේනු යතුර",
+    "_review": true
+  },
+  "item.box": {
+    "text": "ප්‍රතිරෝධ පෙට්ටිය R",
+    "_review": true
+  },
+  "item.coil": {
+    "text": "ජල බඳුනේ දඟරය (Rθ)",
+    "_review": true
+  },
+  "item.galvo": {
+    "text": "මධ්‍ය ශූන්‍ය ගැල්වනෝමීටරය",
+    "_review": true
+  },
+  "item.protect": {
+    "text": "k₁ සහිත ආරක්ෂක ප්‍රතිරෝධය",
+    "_review": true
+  },
+  "item.jockey": {
+    "text": "සර්පණ ස්පර්ශකය",
+    "_review": true
+  },
+  "term.cell.+": {
+    "text": "කෝෂය +",
+    "_review": true
+  },
+  "term.cell.-": {
+    "text": "කෝෂය −",
+    "_review": true
+  },
+  "term.k2.a": {
+    "text": "k₂ වම",
+    "_review": true
+  },
+  "term.k2.b": {
+    "text": "k₂ දකුණ",
+    "_review": true
+  },
+  "term.bridge.A": {
+    "text": "A කෙළවර",
+    "_review": true
+  },
+  "term.bridge.B": {
+    "text": "B කෙළවර",
+    "_review": true
+  },
+  "term.bridge.O": {
+    "text": "O අග්‍රය",
+    "_review": true
+  },
+  "term.galvo.a": {
+    "text": "ගැල්වනෝමීටරය වම",
+    "_review": true
+  },
+  "term.galvo.b": {
+    "text": "ගැල්වනෝමීටරය දකුණ",
+    "_review": true
+  },
+  "term.prot.a": {
+    "text": "ආරක්ෂක ප්‍රතිරෝධය වම",
+    "_review": true
+  },
+  "term.prot.b": {
+    "text": "ආරක්ෂක ප්‍රතිරෝධය දකුණ",
+    "_review": true
+  },
+  "term.jockey": {
+    "text": "සර්පණ ස්පර්ශකය",
+    "_review": true
+  },
+  "wire.boardLabel": {
+    "text": "පරිපථ පුවරුව: යා කිරීමට අග්‍ර දෙකක් තට්ටු කරන්න",
+    "_review": true
+  },
+  "wire.from": {
+    "text": "{{a}} සිට: දැන් අනෙක් කෙළවර තට්ටු කරන්න",
+    "_review": true
+  },
+  "wire.count": {
+    "text": "කම්බි: {{n}}",
+    "_review": true
+  },
+  "wire.remove": {
+    "text": "මෙම කම්බිය ඉවත් කරන්න",
+    "_review": true
+  },
+  "wire.check": {
+    "text": "පරිපථය පරීක්ෂා කරන්න",
+    "_review": true
+  },
+  "wire.ok": {
+    "text": "පරිපථය නිවැරදියි. ✓",
+    "_review": true
+  },
+  "wire.short": {
+    "text": "මෙය කෝෂයේ අග්‍ර දෙක යා කරයි: ලුහුවත් පරිපථයකි! කම්බියක් ඉවත් කරන්න.",
+    "_review": true
+  },
+  "wire.missing": {
+    "text": "{{a}}, {{b}} ට යා කළ යුතුයි.",
+    "_review": true
+  },
+  "wire.extra": {
+    "text": "{{a}} සහ {{b}} යා වී ඇත, නමුත් පත්‍රිකාවේ පරිපථයේ ඒවා යා නොවේ. කම්බියක් ඉවත් කරන්න.",
+    "_review": true
+  },
+  "wait.setup": {
+    "text": "සියල්ල තබා දඟරය සඳහා හිඩැස තෝරන්න",
+    "_review": true
+  },
+  "wait.wire": {
+    "text": "පරිපථය සම්බන්ධ කර {{check}} ඔබන්න",
+    "_review": true
+  },
+  "wait.setR": {
+    "text": "පෙට්ටියේ අවම වශයෙන් එක් ජේනුවක් ඉවත් කරන්න",
+    "_review": true
+  },
+  "wait.balance": {
+    "text": "සංතුලන ලක්ෂ්‍යය සොයා l සහ θ කියවන්න",
+    "_review": true
+  },
+  "wait.table": {
+    "text": "පළමු පේළිය පුරවා {{check}} ඔබන්න",
+    "_review": true
+  },
+  "wait.graph": {
+    "text": "ඔබේ රේඛාව ඇඳීමට P₁ සහ P₂ අදින්න",
+    "_review": true
+  },
+  "setR.out": {
+    "text": "ගලවා",
+    "_review": true
+  },
+  "setR.in": {
+    "text": "සවිකර",
+    "_review": true
+  },
+  "key.open": {
+    "text": "විවෘත",
+    "_review": true
+  },
+  "key.closed": {
+    "text": "වසා ඇත",
+    "_review": true
+  },
+  "key.k2On": {
+    "text": "කෝෂය ක්‍රියාත්මකයි",
+    "_review": true
+  },
+  "key.k2Off": {
+    "text": "කෝෂය විවේකයේ",
+    "_review": true
+  },
+  "key.k1On": {
+    "text": "ආරක්ෂාව නැත: පූර්ණ සංවේදිතාව",
+    "_review": true
+  },
+  "key.k1Off": {
+    "text": "ආරක්ෂක ප්‍රතිරෝධය ඇත",
+    "_review": true
+  },
+  "jockey.strip": {
+    "text": "සේතු කම්බිය: සර්පණ ස්පර්ශකය කම්බියේ ස්පර්ශ කිරීමට තට්ටු කරන්න",
+    "_review": true
+  },
+  "jockey.tap": {
+    "text": "තට්ටු කරන්න",
+    "_review": true
+  },
+  "jockey.left": {
+    "text": "වමට 1 cm",
+    "_review": true
+  },
+  "jockey.right": {
+    "text": "දකුණට 1 cm",
+    "_review": true
+  },
+  "jockey.fineLeft": {
+    "text": "වමට 1 mm",
+    "_review": true
+  },
+  "jockey.fineRight": {
+    "text": "දකුණට 1 mm",
+    "_review": true
+  },
+  "jockey.down": {
+    "text": "▼ කම්බිය ස්පර්ශ කරයි",
+    "_review": true
+  },
+  "jockey.up": {
+    "text": "▽ ඔසවා ඇත",
+    "_review": true
+  },
+  "balance.openK2": {
+    "text": "පළමුව k₂ විවෘත කරන්න: එය වසා ඇති තාක් කෝෂය බැසයයි.",
+    "_review": true
+  },
+  "balance.slamNotice": {
+    "text": "දර්ශකය කෙළවරේ වැදුණා! k₁ විවෘත කරන්න (ආරක්ෂක ප්‍රතිරෝධය සහිතව); සංතුලනයට සෙන්ටිමීටර 1ක් පමණ ළඟ දී පමණක් එය නැවත වසන්න.",
+    "_review": true
+  },
+  "balance.dragNotice": {
+    "text": "සර්පණ ස්පර්ශකය කම්බිය දිගේ අදින්න එපා: එය කම්බිය සූරයි. ඔසවා තට්ටු කරන්න.",
+    "_review": true
+  },
+  "balance.cellNotice": {
+    "text": "k₂ බොහෝ වේලාවක් වසා ඇත: කෝෂය බැසයයි. පාඨාංක අතර එය විවෘත කරන්න.",
+    "_review": true
+  },
+  "balance.nullNotice": {
+    "text": "උත්ක්‍රමණයක් නැත: මෙය සංතුලන ලක්ෂ්‍යයයි!",
+    "_review": true
+  },
+  "balance.nearEnd": {
+    "text": "මෙම සංතුලනය කම්බියේ කෙළවරට ආසන්නයි; එහි අන්ත ප්‍රතිරෝධ සහ කියවීමේ දෝෂය වැඩිපුර බලපායි. ඊළඟ වර l, 30 cm ත් 70 cm ත් අතර වන ලෙස R′ තෝරන්න.",
+    "_review": true
+  },
+  "balance.offBalance": {
+    "text": "මෙම ස්ථානයේ දර්ශකය තවමත් චලනය වේ: සර්පණ ස්පර්ශකය සංතුලන ලක්ෂ්‍යයේ නොතිබුණි.",
+    "_review": true
+  },
+  "balance.misread": {
+    "text": "සර්පණ ස්පර්ශකය යට පරිමාණය නැවත බලා මිලිමීටරයට කියවන්න.",
+    "_review": true
+  },
+  "trial.note": {
+    "text": "ලක්ෂ්‍යය {{n}}/{{total}}",
+    "_review": true
+  },
+  "trial.done": {
+    "text": "{{n}} වන ලක්ෂ්‍යය ඔබේ ප්‍රස්තාරයේ ඇත",
+    "_review": true
+  },
+  "trial.estimate": {
+    "text": "පරිසර උෂ්ණත්වයේදී Rθ ≈ {{r}} Ω",
+    "_review": true
+  },
+  "trial.stopAsk": {
+    "text": "ඔබට පාඨාංක {{n}}ක් ඇත: ඉහළ යන සියල්ල සහ පහළ යන දෙකක්. {{rest}} °C හි පහළ යන පාඨාංක මධ්‍යන්‍යය වඩා නිවැරදි කරයි, නමුත් කාලය ගතවේ. ඒවා ද ගන්නද?",
+    "_review": true
+  },
+  "trial.doRest": {
+    "text": "ඒවා ද ගන්න",
+    "_review": true
+  },
+  "trial.stop": {
+    "text": "වගුවට යන්න",
+    "_review": true
+  },
+  "table.title": {
+    "text": "පාඨාංක",
+    "_review": true
+  },
+  "table.right": {
+    "text": "නිවැරදියි! සටහන් පොත අනෙක් තීරු පුරවයි.",
+    "_review": true
+  },
+  "table.rightLate": {
+    "text": "නිවැරදියි! සටහන් පොත අනෙක් තීරු පුරවයි. (ලකුණු ගණන් කරන්නේ ඔබේ පළමු පරීක්ෂාවයි.)",
+    "_review": true
+  },
+  "table.moreFigures": {
+    "text": "ආසන්නයි: ඔබ වැඩිපුර වටයා ඇත. වෙසෙසි අංක 4කට දෙන්න ({{v}}).",
+    "_review": true
+  },
+  "table.filled": {
+    "text": "අනෙක් තීරු එම ආකාරයටම ගණනය කර ඇත.",
+    "_review": true
+  },
+  "table.firstRow": {
+    "text": "{{t}} °C හි තීරුව ගණනය කරන්න; ඉතිරිය සටහන් පොත කරයි.",
+    "_review": true
+  },
+  "graph.dragHelp": {
+    "text": "ඔබේ රේඛාව චලනය කිරීමට ◇ හසුරුවක් අදින්න.",
+    "_review": true
+  },
+  "graph.confirmSteep": {
+    "text": "ඔබේ රේඛාව ලක්ෂ්‍යවලට වඩා බෑවුම් වැඩියි. කෙසේ වුවත් තබා ගන්නද?",
+    "_review": true
+  },
+  "graph.confirmFlat": {
+    "text": "ඔබේ රේඛාව ලක්ෂ්‍යවලට වඩා බෑවුම් අඩුයි. කෙසේ වුවත් තබා ගන්නද?",
+    "_review": true
+  },
+  "calc.G": {
+    "text": "ඔබේ රේඛාවේ අනුක්‍රමණය G",
+    "_review": true
+  },
+  "calc.C": {
+    "text": "අන්තඃඛණ්ඩය C (θ = 0 දී Rθ)",
+    "_review": true
+  },
+  "calc.lineTitle": {
+    "text": "ඔබේ රේඛාව",
+    "_review": true
+  },
+  "calc.dGNote": {
+    "text": "ΔG සහ ΔC ගණනය කර ඇත්තේ ඔබේ ලක්ෂ්‍ය හොඳම රේඛාවෙන් කොපමණ දුරින් පිහිටියේද යන්නෙනි (අවම වශයෙන් Δl = 1 mm සහ Δθ = 0.5 °C කියවීමේ දෝෂ ඉඩ දෙන තරම).",
+    "_review": true
+  },
+  "galvo.aria": {
+    "text": "ගැල්වනෝමීටර දර්ශකය",
+    "_review": true
+  },
+  "scale.aria": {
+    "text": "සර්පණ ස්පර්ශකය යට පරිමාණය, විශාලනය කර",
+    "_review": true
+  },
+  "mistake.swapped_gaps.title": {
+    "text": "දඟරය සහ ප්‍රතිරෝධ පෙට්ටිය වැරදි හිඩැස්වල",
+    "_review": true
+  },
+  "mistake.swapped_gaps.why": {
+    "text": "Rθ = R·l/(100 − l) සඳහා දඟරය වම් හිඩැසේ තිබිය යුතු අතර l, A සිට මැනිය යුතුය.",
+    "_review": true
+  },
+  "mistake.wiring_error.title": {
+    "text": "පළමුව පරිපථය වැරදියට සම්බන්ධ කෙරිණි",
+    "_review": true
+  },
+  "mistake.wiring_error.why": {
+    "text": "පරීක්ෂා කිරීමට පෙර පරිපථ සටහන අග්‍රයෙන් අග්‍රය අනුගමනය කරන්න.",
+    "_review": true
+  },
+  "mistake.no_protection.title": {
+    "text": "නව R සමඟ k₁ වසා ඇත",
+    "_review": true
+  },
+  "mistake.no_protection.why": {
+    "text": "R වෙනස් කළ පසු, පළමුව ආරක්ෂක ප්‍රතිරෝධය පරිපථයේ තිබියදී (k₁ විවෘතව) සංතුලනය කරන්න.",
+    "_review": true
+  },
+  "mistake.galvo_slam.title": {
+    "text": "ගැල්වනෝමීටර දර්ශකය කෙළවරේ වැදුණි",
+    "_review": true
+  },
+  "mistake.galvo_slam.why": {
+    "text": "සංතුලනයෙන් ඈතදී විශාල ධාරාවක් ගලයි: ළඟා වන තෙක් k₁ විවෘතව තබන්න.",
+    "_review": true
+  },
+  "mistake.jockey_dragged.title": {
+    "text": "සර්පණ ස්පර්ශකය කම්බිය දිගේ ඇදගෙන ගියා",
+    "_review": true
+  },
+  "mistake.jockey_dragged.why": {
+    "text": "ඇදීමෙන් කම්බිය සීරී එහි සෙන්ටිමීටරයකට ප්‍රතිරෝධය සෑම තැනම සමාන නොවේ. තට්ටු කරන්න.",
+    "_review": true
+  },
+  "mistake.cell_left_on.title": {
+    "text": "k₂ වසා තබා තිබිණි",
+    "_review": true
+  },
+  "mistake.cell_left_on.why": {
+    "text": "කෝෂය ධ්‍රැවීකරණය වී කම්බිය රත් වේ. පාඨාංක අතර k₂ විවෘත කරන්න.",
+    "_review": true
+  },
+  "mistake.balance_near_end.title": {
+    "text": "කම්බියේ කෙළවරට ආසන්න සංතුලන ලක්ෂ්‍යයක්",
+    "_review": true
+  },
+  "mistake.balance_near_end.why": {
+    "text": "l, 30 cm ත් 70 cm ත් අතර පවතින සේ R, Rθ ට ආසන්නව තෝරන්න.",
+    "_review": true
+  },
+  "mistake.off_balance.title": {
+    "text": "සංතුලන ලක්ෂ්‍යයෙන් ඈත දිගක් කියවා ඇත",
+    "_review": true
+  },
+  "mistake.off_balance.why": {
+    "text": "k₁ වසා එහි තට්ටු කිරීමේදී උත්ක්‍රමණයක් නැති විට පමණක් l කියවන්න.",
+    "_review": true
+  },
+  "mistake.graph_line_off.title": {
+    "text": "රේඛාව ලක්ෂ්‍ය අනුගමනය නොකරයි",
+    "_review": true
+  },
+  "mistake.graph_line_off.why": {
+    "text": "ලක්ෂ්‍ය ඉහළින් සහ පහළින් ආසන්න වශයෙන් සමාන වන තෙක් රේඛාව කරකවන්න.",
+    "_review": true
+  },
+  "stage.temp.title": {
+    "text": "ජල බඳුන උෂ්ණත්වයට ගෙන එන්න",
+    "_review": true
+  },
+  "stage.temp.instr": {
+    "text": "බන්සන් දාහකයේ දැල්ලෙන් ජලය රත් කරමින් නොකඩවා මන්ථනය කරන්න. උෂ්ණත්වය ළං වූ විට දැල්ල 'Hold' කර දඟරය එම උෂ්ණත්වයට පැමිණෙන තෙක් රැඳී සිටින්න. ඒ අතරතුර ප්‍රතිරෝධ පෙට්ටියේ R, දඟරයේ ප්‍රතිරෝධයට ආසන්න අගයකට සකසන්න.",
+    "_review": true
+  },
+  "stage.temp.hint": {
+    "text": "පරිවරණය කළ දඟරයට වඩා ඉක්මනින් උෂ්ණත්වමානය රත් වේ. සංතුලනයට පෙර මිනිත්තුවක් දෙකක් උෂ්ණත්වය නියතව තබා මන්ථනය කරන්න; නැතහොත් l, θ ට වඩා පසුපසින් සිටී.",
+    "_review": true
+  },
+  "item.thermo": {
+    "text": "උෂ්ණත්වමානය (0–100 °C)",
+    "_review": true
+  },
+  "setup.gapAsk": {
+    "text": "දඟරයේ සම්බන්ධක කම්බි සේතුවේ කුමන හිඩැසට යා යුතුද?",
+    "_review": true
+  },
+  "setup.gapsDone": {
+    "text": "දඟරය වම් හිඩැසේ, ප්‍රතිරෝධ පෙට්ටිය R දකුණු හිඩැසේ",
+    "_review": true
+  },
+  "setup.swapped": {
+    "text": "l, A සිට මැන Rθ = R·l/(100 − l) ලැබෙන සේ පත්‍රිකාව දඟරය වම් හිඩැසට යොදයි. දඟරයේ සම්බන්ධක කම්බි වම් හිඩැසට යොදන්න.",
+    "_review": true
+  },
+  "gap.coilLeft": {
+    "text": "දඟරය → වම් හිඩැස",
+    "_review": true
+  },
+  "gap.boxLeft": {
+    "text": "ප්‍රතිරෝධ පෙට්ටිය R → වම් හිඩැස",
+    "_review": true
+  },
+  "wait.temp": {
+    "text": "ජල බඳුන ආසන්න වශයෙන් {{t}} °C ට ගෙන එන්න",
+    "_review": true
+  },
+  "temp.room": {
+    "text": "ජලය පරිසර උෂ්ණත්වය θR හි ඇත: රත් කිරීමට අවශ්‍ය නැත. R, දඟරයේ ප්‍රතිරෝධයට ආසන්නව සකසා ඉදිරියට යන්න.",
+    "_review": true
+  },
+  "temp.heatTo": {
+    "text": "ආසන්න වශයෙන් {{t}} °C දක්වා රත් කර, දැල්ල 'Hold' කර මන්ථනය කරගෙන යන්න.",
+    "_review": true
+  },
+  "temp.overTop": {
+    "text": "{{t}} °C ට මඳක් ඉහළට රත් කර, ඉන්පසු සිසිල් වීමට ඉඩ දෙන්න: මෙම පාඨාංකය ගන්නේ පහළට යන අතරතුරයි.",
+    "_review": true
+  },
+  "temp.coolTo": {
+    "text": "ජලය (දැල්ල නිවා) ආසන්න වශයෙන් {{t}} °C දක්වා සිසිල් වීමට ඉඩ දී, එහි නියතව තබා මන්ථනය කරගෙන යන්න.",
+    "_review": true
+  },
+  "temp.there": {
+    "text": "උෂ්ණත්වයට පැමිණියා. උෂ්ණත්වමානය නොසෙල්වෙන තෙක් මන්ථනය කරමින් රැඳී සිට ඉදිරියට යන්න.",
+    "_review": true
+  },
+  "temp.boxFirst": {
+    "text": "R ආසන්න වශයෙන් 100 Ω වන සේ ජේනු ඉවත් කරන්න: පළමු සංතුලනයෙන් දඟරය කොතරම් වෙනස්දැයි පෙනේ.",
+    "_review": true
+  },
+  "temp.boxNext": {
+    "text": "පසුගිය වර Rθ ≈ {{r}} Ω: සංතුලනය මැදට ආසන්නව පවතින සේ R එයට ආසන්නව තබන්න.",
+    "_review": true
+  },
+  "temp.nearNotice": {
+    "text": "{{t}} °C ට ආසන්නයි! දැල්ල 'Hold' කර මන්ථනය කරගෙන යන්න.",
+    "_review": true
+  },
+  "temp.speedBack": {
+    "text": "කාලය නැවත සාමාන්‍ය වේගයට.",
+    "_review": true
+  },
+  "flame.label": {
+    "text": "බන්සන් දාහකයේ දැල්ල",
+    "_review": true
+  },
+  "flame.off": {
+    "text": "නිවා",
+    "_review": true
+  },
+  "flame.hold": {
+    "text": "Hold",
+    "_review": true
+  },
+  "flame.high": {
+    "text": "උපරිම",
+    "_review": true
+  },
+  "bath.rate": {
+    "text": "{{r}} °C/min",
+    "_review": true
+  },
+  "bath.stirOn": {
+    "text": "මන්ථනය වෙමින්… (නැවැත්වීමට තට්ටු කරන්න)",
+    "_review": true
+  },
+  "bath.stirOff": {
+    "text": "ජලය මන්ථනය කරන්න",
+    "_review": true
+  },
+  "bath.autoStir": {
+    "text": "×{{x}} හිදී ඔබ වෙනුවෙන් මන්ථනය කෙරේ",
+    "_review": true
+  },
+  "bath.stirNotice": {
+    "text": "රත් කරන අතරතුර මන්ථනය කරන්න! මන්ථනය නොකළහොත් උෂ්ණත්වමානය ඇති ජලයේ ඉහළ කොටස, දඟරය වටා ඇති ජලයට වඩා උණුසුම් වේ.",
+    "_review": true
+  },
+  "thermo.aria": {
+    "text": "රසදිය කඳේ මුදුන අසල උෂ්ණත්වමාන පරිමාණය, විශාලනය කර",
+    "_review": true
+  },
+  "balance.readLTheta": {
+    "text": "l සහ θ කියවන්න",
+    "_review": true
+  },
+  "balance.lagging": {
+    "text": "සටහන් කළා, නමුත් දඟරය තවම උෂ්ණත්වමානයේ උෂ්ණත්වයට පැමිණ නොතිබුණි (නැතහොත් ජලයේ උෂ්ණත්වය තවම වෙනස් වෙමින් තිබුණි). සංතුලනයට පෙර උෂ්ණත්වය නියතව තබා ටික වේලාවක් මන්ථනය කරන්න.",
+    "_review": true
+  },
+  "balance.misreadTheta": {
+    "text": "උෂ්ණත්වමානය නැවත බලන්න: අංශක භාගයකට කියවන්න.",
+    "_review": true
+  },
+  "reading.lPrompt": {
+    "text": "සංතුලන දිග l (A කෙළවරේ සිට)",
+    "_review": true
+  },
+  "reading.thetaPrompt": {
+    "text": "l = {{l}} cm. දැන් උෂ්ණත්වමානය θ",
+    "_review": true
+  },
+  "trial.heatTo": {
+    "text": "ඊළඟට: ජලය {{t}} °C දක්වා රත් කරන්න",
+    "_review": true
+  },
+  "trial.overTop": {
+    "text": "ඉහළ යන පාඨාංක සියල්ල අවසන්! දැන් {{t}} °C ට මඳක් ඉහළට ගොස් පහළට යන අතරතුර පහළ යන පාඨාංක ගන්න",
+    "_review": true
+  },
+  "trial.coolTo": {
+    "text": "ඊළඟට: {{t}} °C දක්වා සිසිල් වීමට ඉඩ දෙන්න",
+    "_review": true
+  },
+  "table.meanL": {
+    "text": "l සහ l′ ඇති පළමු තීරුවේ මධ්‍යන්‍ය l",
+    "_review": true
+  },
+  "table.Rtheta": {
+    "text": "එම තීරුව සඳහා Rθ = R·l/(100 − l)",
+    "_review": true
+  },
+  "table.meanHead": {
+    "text": "මධ්‍යන්‍ය l",
+    "_review": true
+  },
+  "table.wrongMean": {
+    "text": "මධ්‍යන්‍යය නිවැරදි නැත: l සහ l′ එකතු කර 2න් බෙදන්න.",
+    "_review": true
+  },
+  "table.wrongR": {
+    "text": "Rθ නිවැරදි නැත: R, මධ්‍යන්‍ය l න් ගුණ කර (100 − l) න් බෙදන්න.",
+    "_review": true
+  },
+  "graph.aria": {
+    "text": "ඔබේ රේඛාව සමඟ θ ට එරෙහිව Rθ ප්‍රස්තාරය",
+    "_review": true
+  },
+  "calc.alpha": {
+    "text": "α = G/C",
+    "_review": true
+  },
+  "calc.dAlpha": {
+    "text": "Δα = α(ΔG/G + ΔC/C)",
+    "_review": true
+  },
+  "calc.wrong.G": {
+    "text": "පියවර {{n}}: P₁ සහ P₂ හි ඛණ්ඩාංක යොදා G = (y₂ − y₁)/(x₂ − x₁).",
+    "_review": true
+  },
+  "calc.wrong.C": {
+    "text": "පියවර {{n}}: C = y₁ − G x₁ (ඔබේ රේඛාව θ = 0 හමු වන තැන Rθ).",
+    "_review": true
+  },
+  "calc.wrong.alpha": {
+    "text": "පියවර {{n}}: α = G ÷ C (°C එකකට, 0.004 වැනි කුඩා සංඛ්‍යාවක්).",
+    "_review": true
+  },
+  "calc.wrong.dAlpha": {
+    "text": "පියවර {{n}}: Δα = α × (ΔG ÷ G + ΔC ÷ C).",
+    "_review": true
+  },
+  "results.trueAlpha": {
+    "text": "දඟරයේ සත්‍ය α: {{a}} × 10⁻³ °C⁻¹ (R₀ = {{r}} Ω)",
+    "_review": true
+  },
+  "results.diff": {
+    "text": "ඔබේ α {{p}} % කින් වෙනස් වේ",
+    "_review": true
+  },
+  "results.points": {
+    "text": "ඔබේම ලක්ෂ්‍ය හරහා හොඳම රේඛාවක් α = {{a}} × 10⁻³ °C⁻¹ ලබා දෙයි.",
+    "_review": true
+  },
+  "results.badgeWhy": {
+    "text": "සත්‍ය α ඔබේ α ± Δα තුළ ඇත",
+    "_review": true
+  },
+  "results.noBadge": {
+    "text": "සත්‍ය α ඔබේ α ± Δα න් පිටත ඇත. දඟරය උෂ්ණත්වමානයට වඩා පසුපසින් සිටියාද? උෂ්ණත්වය නියතව තබා මන්ථනය කිරීම සහ ඉහළ යන සහ පහළ යන පාඨාංකවල මධ්‍යන්‍යය උපකාර වේ.",
+    "_review": true
+  },
+  "results.againNote": {
+    "text": "සෑම උත්සාහයකටම නව දඟරයක් ඇත.",
+    "_review": true
+  },
+  "mistake.coil_lagging.title": {
+    "text": "දඟරය උෂ්ණත්වයට පැමිණීමට පෙර ගත් සංතුලනයක්",
+    "_review": true
+  },
+  "mistake.coil_lagging.why": {
+    "text": "පරිවරණය කළ දඟරය ජලයේ උෂ්ණත්වය සෙමින් අනුගමනය කරයි. උෂ්ණත්වමානය නොසෙල්වෙන තෙක් උෂ්ණත්වය නියතව තබා මන්ථනය කර, ඉන්පසු සංතුලනය කරන්න.",
+    "_review": true
+  },
+  "mistake.temp_changing.title": {
+    "text": "ජලයේ උෂ්ණත්වය වෙනස් වෙමින් තිබියදී ගත් සංතුලනයක්",
+    "_review": true
+  },
+  "mistake.temp_changing.why": {
+    "text": "පළමුව දැල්ල 'Hold' කරන්න: θ සහ l එකම උෂ්ණත්වයකට අයත් විය යුතුය.",
+    "_review": true
+  },
+  "mistake.poor_stirring.title": {
+    "text": "මන්ථනය නොකර ජලය රත් කළා",
+    "_review": true
+  },
+  "mistake.poor_stirring.why": {
+    "text": "මන්ථනය නොකළ ජලය ස්තර වේ: එවිට උෂ්ණත්වමානය සහ දඟරය එකම උෂ්ණත්වයේ නොවේ.",
+    "_review": true
+  },
+  "viva.stir.q": {
+    "text": "ජලය නොකඩවා මන්ථනය කරන්නේ ඇයි?",
+    "_review": true
+  },
+  "viva.stir.o0": {
+    "text": "දැල්ල ස්පර්ශ වන තැනින් බීකරය පිපිරීම වැළැක්වීමට",
+    "_review": true
+  },
+  "viva.stir.o1": {
+    "text": "දඟරය සහ උෂ්ණත්වමානය එකම උෂ්ණත්වයේ තිබීමට",
+    "_review": true
+  },
+  "viva.stir.o2": {
+    "text": "ජලය ඉක්මනින් අංශක සියයට ළඟා කර ගැනීමට",
+    "_review": true
+  },
+  "viva.stir.o3": {
+    "text": "දඟරයේ පරිවරණය මෘදු වීම වැළැක්වීමට",
+    "_review": true
+  },
+  "viva.stir.why": {
+    "text": "මන්ථනය නොකළ ජලය ස්තර වේ, ඉහළ උණුසුම්ය. උෂ්ණත්වමානය දඟරය වටා ඇති ජලයේ උෂ්ණත්වය කියවිය යුතුය.",
+    "_review": true
+  },
+  "viva.hold.q": {
+    "text": "සංතුලනයට පෙර එක් එක් උෂ්ණත්වය ටික වේලාවක් නියතව තබන්නේ ඇයි?",
+    "_review": true
+  },
+  "viva.hold.o0": {
+    "text": "පාඨාංක අතර කෝෂයට යථා තත්ත්වයට පැමිණීමට කාලය දීමට",
+    "_review": true
+  },
+  "viva.hold.o1": {
+    "text": "උෂ්ණත්වමානයට කියවීමටම මිනිත්තුවක් අවශ්‍ය නිසා",
+    "_review": true
+  },
+  "viva.hold.o2": {
+    "text": "ගැල්වනෝමීටර දර්ශකය පළමුව ශුන්‍යයට පැමිණීමට",
+    "_review": true
+  },
+  "viva.hold.o3": {
+    "text": "පරිවරණය තුළ ඇති දඟරය වඩා සෙමින් රත් වන නිසා",
+    "_review": true
+  },
+  "viva.hold.why": {
+    "text": "උෂ්ණත්වමානය ජලය ඉක්මනින් අනුගමනය කරයි; පරිවරණය කළ දඟරය පසුපසින් සිටී. එය පැමිණෙන තෙක් රැඳී සිටින්න, නැතහොත් l අයත් වන්නේ θ ට වඩා අඩු උෂ්ණත්වයකටයි.",
+    "_review": true
+  },
+  "viva.mean.q": {
+    "text": "ඉහළ යන විට සහ පහළ යන විට l හි මධ්‍යන්‍යය ගන්නේ ඇයි?",
+    "_review": true
+  },
+  "viva.mean.o0": {
+    "text": "දඟරය ඉහළ යන විට එක් පැත්තකට ද පහළ යන විට අනෙක් පැත්තට ද පසුපසින් සිටී",
+    "_review": true
+  },
+  "viva.mean.o1": {
+    "text": "පාඨාංක දෙකක් සෑම විටම එකක දෝෂය අඩකින් අඩු කරයි",
+    "_review": true
+  },
+  "viva.mean.o2": {
+    "text": "සේතු කම්බිය උණුසුම් වූ විට දිගු වන නිසා",
+    "_review": true
+  },
+  "viva.mean.o3": {
+    "text": "ඊළඟ වර පහළ යන පාඨාංක මඟ හැරිය හැකි වීමට",
+    "_review": true
+  },
+  "viva.mean.why": {
+    "text": "ඉහළ යන විට දඟරය θ ට වඩා සිසිල්ය (l කුඩා වැඩිය); පහළ යන විට උණුසුම්ය (l විශාල වැඩිය). මධ්‍යන්‍යයෙන් එයින් වැඩි කොටසක් ඉවත් වේ.",
+    "_review": true
+  },
+  "viva.insulated.q": {
+    "text": "දඟරය පරිවරණය කළ කම්බියෙන් සෑදිය යුත්තේ ඇයි?",
+    "_review": true
+  },
+  "viva.insulated.o0": {
+    "text": "හිස් තඹ කම්බිය නටන ජලයේ දිය වී යන නිසා",
+    "_review": true
+  },
+  "viva.insulated.o1": {
+    "text": "පරිවරණය දඟරය වඩා ඉක්මනින් රත් කරන නිසා",
+    "_review": true
+  },
+  "viva.insulated.o2": {
+    "text": "නැතහොත් ධාරාව ජලය හරහා කාන්දු වන නිසා",
+    "_review": true
+  },
+  "viva.insulated.o3": {
+    "text": "මන්ථයෙන් හිස් තඹ සීරීම වැළැක්වීමට",
+    "_review": true
+  },
+  "viva.insulated.why": {
+    "text": "ජලය සුළු වශයෙන් සන්නයනය කරයි: හිස් කම්බියක් නම් ධාරාවෙන් කොටසක් ජලය හරහා ගලා Rθ අඩුවෙන් කියවේ.",
+    "_review": true
+  },
+  "viva.middle.q": {
+    "text": "සංතුලනය මැදට ආසන්නව පවතින සේ R වෙනස් කරන්නේ ඇයි?",
+    "_review": true
+  },
+  "viva.middle.o0": {
+    "text": "කම්බියේ කෙළවරවල් අසල ගැල්වනෝමීටරය වඩාත් සංවේදී නිසා",
+    "_review": true
+  },
+  "viva.middle.o1": {
+    "text": "එවිට අන්ත ප්‍රතිරෝධ සහ කියවීමේ දෝෂ අවම ලෙස බලපායි",
+    "_review": true
+  },
+  "viva.middle.o2": {
+    "text": "කම්බිය මැදින් ඝනකම් නිසා එහි අඩුවෙන් රත් වේ",
+    "_review": true
+  },
+  "viva.middle.o3": {
+    "text": "සර්පණ ස්පර්ශකය මැද ඇති විට කෝෂය ස්ථායී ධාරාවක් දෙයි",
+    "_review": true
+  },
+  "viva.middle.why": {
+    "text": "කෙළවරක් අසල l හෝ 100 − l කුඩායි: ±0.1 cm කියවීමේ දෝෂය සහ අන්ත ප්‍රතිරෝධ එහි විශාල කොටසක් වේ.",
+    "_review": true
+  },
+  "viva.leads.q": {
+    "text": "සේතුවේ සිට ජල බඳුනට ඇති සම්බන්ධක කම්බි කෙටිව තබන්නේ ඇයි?",
+    "_review": true
+  },
+  "viva.leads.o0": {
+    "text": "දඟරය ජලයේ කෙලින්ම පහළට එල්ලී තිබීමට",
+    "_review": true
+  },
+  "viva.leads.o1": {
+    "text": "කෙටි කම්බි ගැල්වනෝමීටරය වැඩිපුර උත්ක්‍රමණය කරන නිසා",
+    "_review": true
+  },
+  "viva.leads.o2": {
+    "text": "දැල්ල කිසිදු කම්බියකට ළඟා නොවීමට",
+    "_review": true
+  },
+  "viva.leads.o3": {
+    "text": "ඒවායේ ප්‍රතිරෝධය ද Rθ හි කොටසක් ලෙස ගණන් වන නිසා",
+    "_review": true
+  },
+  "viva.leads.why": {
+    "text": "සම්බන්ධක කම්බි දඟරය සමඟ වම් හිඩැසේ ඇත, නමුත් පරිසර උෂ්ණත්වයේ පවතී. ඝන, කෙටි කම්බි Rθ හි ඒවායේ කොටස කුඩාව තබයි.",
+    "_review": true
+  },
+  "viva.intercept.q": {
+    "text": "θ ට එරෙහිව Rθ ප්‍රස්තාරයේ අන්තඃඛණ්ඩය C මඟින් ලැබෙන්නේ කුමක්ද?",
+    "_review": true
+  },
+  "viva.intercept.o0": {
+    "text": "R₀, 0 °C දී දඟරයේ ප්‍රතිරෝධය",
+    "_review": true
+  },
+  "viva.intercept.o1": {
+    "text": "පරිසර උෂ්ණත්වයේදී දඟරයේ ප්‍රතිරෝධය",
+    "_review": true
+  },
+  "viva.intercept.o2": {
+    "text": "දඟරයට ප්‍රතිරෝධයක් නැති උෂ්ණත්වය",
+    "_review": true
+  },
+  "viva.intercept.o3": {
+    "text": "රේඛාව එයින් ආරම්භ වන නිසා α ම",
+    "_review": true
+  },
+  "viva.intercept.why": {
+    "text": "Rθ = R₀ + (αR₀)θ, එබැවින් θ = 0 දී රේඛාව R₀ දෙයි.",
+    "_review": true
+  },
+  "viva.gradient.q": {
+    "text": "රේඛාවෙන් α සොයන්නේ කෙසේද?",
+    "_review": true
+  },
+  "viva.gradient.o0": {
+    "text": "α = G, රේඛාවේ අනුක්‍රමණයම",
+    "_review": true
+  },
+  "viva.gradient.o1": {
+    "text": "α = C/G, අන්තඃඛණ්ඩය අනුක්‍රමණයෙන් බෙදූ විට",
+    "_review": true
+  },
+  "viva.gradient.o2": {
+    "text": "α = G/C, මන්ද G = αR₀ සහ C = R₀",
+    "_review": true
+  },
+  "viva.gradient.o3": {
+    "text": "α = 1/G, අනුක්‍රමණයේ ප්‍රතිලෝමය",
+    "_review": true
+  },
+  "viva.gradient.why": {
+    "text": "අනුක්‍රමණය αR₀ ද අන්තඃඛණ්ඩය R₀ ද වේ, එබැවින් α = G/C.",
+    "_review": true
+  }
+}

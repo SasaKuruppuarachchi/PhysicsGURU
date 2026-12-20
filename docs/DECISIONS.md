@@ -756,3 +756,32 @@ of the true cell. What it found and what was done:
   - The read camera does not show the key and the cell.
   - The zoom strip's ticks are finer than the dial's.
   - A streak for clean first-try readings; drag-to-place in setup.
+
+## D43 — 2026-12-20 — Sheet 34 (α with a metre bridge and a water bath) as built
+
+- **Rig:** sheet 33's bridge with the coil's lead block in the **left** gap and the box R on
+  the right (`BridgeConfig.boxGap: 'right'`). The coil hangs in a beaker of water on a tripod
+  over a Bunsen burner, with a ring stirrer and a 0–100 °C thermometer (`AlphaLab` in
+  `src/sim/alphaLab.ts`; `WaterBath` and `LeadBlock` in `src/apparatus/`).
+- **Readings:** θR, then 30, 40, 50, 60 and 70 °C rising and 70 down to 30 °C falling
+  (11 balances, 6 columns). This follows the sheet's calculation table (6 columns), not its
+  readings table (9, up to 100 °C), so that the bath never boils. Even so, the ideal run is about 87 minutes of lab
+  time (5233 s, seed 5); the ×10–×60 speeds on the bath step shrink that to minutes. After 8 balances the student may stop the falling readings (Q24).
+- **Bath model:** lumped water with a flame of off, hold or full power. Hold matches the heat
+  loss, so the temperature stays put. Unstirred water layers, warm on top where the
+  thermometer is. The insulated coil follows the water with a time constant of 20 s when
+  stirred and 120 s when still. All values are [estimated] in `src/sim/alphaParams.ts`.
+- **Tagged readings:** `coil_lagging` (coil more than 0.5 °C from θ at the balance),
+  `temp_changing` (more than 1 °C/min), and `poor_stirring` (60 s of heating without stirring).
+- **Table:** each column gives mean l when R was the same for l and l′, otherwise the mean of
+  the two Rθ values. The student works out one column and the notebook does the rest.
+- **Graph:** Rθ against θ with the θ axis from 0 °C (`LineGraph` gained `yFrom`), so C = R₀
+  is read off directly; α = G/C and Δα = α(ΔG/G + ΔC/C). ΔG and ΔC have a floor set by the
+  reading resolution (Δl = 1 mm, Δθ = 0.5 °C).
+- **Engineering check** (`tests/unit/exp34.flow.test.ts`, pass rules written first): over
+  20 seeds the auto run has no mistakes, all 11 readings in 30–70 cm, worst α error 2.96 %
+  (rule 5 %), true α inside α ± Δα in 15/20 (rule ≥ 14). The ideal procedure on its own
+  (`alpha.accuracy.test.ts`) reaches 2.74 % at worst.
+- **Home screen:** a control scrolled into view now stops above the fixed bottom nav
+  (`scroll-padding-bottom`). With seven cards, a start button scrolled into view ended up
+  under the nav, which also stalled the review-rules e2e test.
