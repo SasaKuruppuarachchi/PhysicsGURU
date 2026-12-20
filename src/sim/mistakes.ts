@@ -64,6 +64,9 @@ export const MISTAKES = {
   // temperature coefficient α (sheet 34)
   coil_lagging: { category: 'readings', effect: 'high' },
   temp_changing: { category: 'readings', effect: 'varies' },
+  // optical bench (sheet 22)
+  parallax_left: { category: 'readings', effect: 'varies' },
+  eye_too_close: { category: 'procedure', effect: 'low' },
 } as const satisfies Record<
   string,
   { category: Category; effect: 'high' | 'low' | 'varies' | 'none' }
