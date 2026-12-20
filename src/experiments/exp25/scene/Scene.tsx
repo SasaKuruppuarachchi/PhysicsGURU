@@ -33,6 +33,7 @@ import {
   BATH_TRIPOD_H,
   BEAKER_BASE,
   BULB_AT,
+  BULB_HALF_LIFT,
   BULB_LIFT,
   BULB_R,
   C_TOP_WORLD,
@@ -116,9 +117,14 @@ function Bath({ v, lite }: { v: Views; lite: boolean }) {
 /** The bulb: held above the water until the set-up choice lowers it in. */
 function Bulb() {
   const deep = useRun((s) => s.placed.bulb);
+  // the refused "half in" choice shows the bulb half in the water until it goes in deep
+  const half = useGame((g) => g.setupTried.includes('shallow'));
   const at = useMemo(
-    () => (deep ? BULB_AT.clone() : BULB_AT.clone().add(new THREE.Vector3(0, BULB_LIFT, 0))),
-    [deep],
+    () =>
+      deep
+        ? BULB_AT.clone()
+        : BULB_AT.clone().add(new THREE.Vector3(0, half ? BULB_HALF_LIFT : BULB_LIFT, 0)),
+    [deep, half],
   );
   const to = useMemo(() => C_TOP_WORLD.clone().sub(at), [at]);
   return (

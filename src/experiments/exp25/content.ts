@@ -64,6 +64,8 @@ export const CONFIG = {
   thetaTol: 0.5,
   /** practice: the mercury in C within this of P before M is read, mm */
   markTol: 1,
+  /** while the bath cools, warn once the mercury in C is this far above P, mm (round 10) */
+  coolingMarkWarnMm: 3,
   /** the first column worked by hand: relative tolerance (3 significant figures) */
   tableTol: 0.005,
   graph: { fullWithin: 0.03, noneFrom: 0.12, warnFrom: 0.06 },
@@ -102,7 +104,7 @@ export const VIVA: readonly VivaQuestion[] = [
 
 /** Maths shown in the notebook (symbols only, not translated). */
 export const FORMULA = {
-  law: 'P = KT  ·  Pθ = P₀(1 + γV θ)',
+  law: 'P = KT ;  Pθ = P₀(1 + γV θ)',
   pressure: 'Pθ = h + hθ  ·  P₀ = h + h₀',
   line: 'hθ = (h + h₀)γV·θ + h₀   →   y = G x + C',
   calc: [

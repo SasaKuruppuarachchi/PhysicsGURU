@@ -3,7 +3,7 @@ import { touch, useRun } from '../run';
 import { currentTrial, hOf, patchTrial, useGame } from '../game';
 import { useExpT } from '../i18n';
 import { GAS_PARAMS } from '../../../sim/gasParams';
-import { mReading, readingGood, submitLevel, thermoReading } from '../readings';
+import { mReading, notReady, readingGood, submitLevel, thermoReading } from '../readings';
 import { BathControls, BathReadout } from './bathControls';
 import { LimbControls } from './LimbControls';
 import { offerStop } from '../trials';
@@ -16,6 +16,11 @@ function readAgain(): void {
 }
 
 export function openLevelReading(): void {
+  // practice says so before any typing (teen tester round 10)
+  if (useGame.getState().mode === 'practice' && notReady() === 'offMark') {
+    useGame.setState({ feedback: { key: 'level.refused.offMark', tone: 'warn' } });
+    return;
+  }
   useGame.setState({ reading: { kind: 'm' }, feedback: null });
 }
 

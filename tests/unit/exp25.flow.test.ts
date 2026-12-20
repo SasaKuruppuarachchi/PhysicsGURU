@@ -92,6 +92,21 @@ describe('exp25 set-up and the level', () => {
     expect(useGame.getState().stage).toBe('temp');
   });
 
+  it('the near-target brake gives the speed back when the flame goes to Hold (T21)', async () => {
+    startAttempt(6);
+    useGame.setState({ mode: 'practice' });
+    await skipTo('temp');
+    await skipTo('level');
+    await nextStage(); // the 30 °C point, heating
+    useRun.setState({ speed: 30 });
+    setStir(true);
+    setFlame('high');
+    for (let i = 0; i < 900 && useRun.getState().speed === 30; i++) advanceSim(1, { stir: true });
+    expect(useRun.getState().speed).toBe(1);
+    setFlame('hold');
+    expect(useRun.getState().speed).toBe(30);
+  });
+
   it('heating pushes the mercury in C down below P (raise M)', async () => {
     startAttempt(5);
     await skipTo('temp');

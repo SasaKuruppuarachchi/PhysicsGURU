@@ -142,6 +142,9 @@ export function Notebook() {
           </tbody>
         </table>
       </div>
+      <p className="muted small" data-testid="table-theta-note">
+        {et('table.thetaNote')}
+      </p>
       <p className="muted small">
         {filled
           ? et('table.filled')

@@ -67,6 +67,13 @@ test('exp25: the graph, the calculation and the results', async ({ page }) => {
   await expect(page.locator('.graph-wrap svg').first()).toBeVisible();
   await skipTo(page, 'calc');
   await expect(page.getByTestId('nb-atm')).toBeVisible();
+  // the intercept C is below zero: its pad has the ± key (teen tester round 10)
+  await page.getByTestId('calc-C').click();
+  await page.getByRole('button', { name: '7', exact: true }).click();
+  await page.getByTestId('numpad-sign').click();
+  await expect(page.getByTestId('numpad-value')).toContainText('−7');
+  await page.getByTestId('numpad-ok').dispatchEvent('click');
+  await expect(page.getByTestId('calc-C')).toContainText('−7');
   await skipTo(page, 'results');
   await expect(page.getByTestId('results-gamma')).toContainText('10⁻³');
   await expect(page.getByTestId('results-apparatus')).toBeVisible();

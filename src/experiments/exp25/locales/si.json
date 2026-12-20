@@ -211,6 +211,14 @@
     "text": "උෂ්ණත්වය ආසන්නයේදී කාලය ×{{x}} ට අඩු කළා.",
     "_review": true
   },
+  "temp.speedRestored": {
+    "text": "දැල්ල නියතව තබයි: කාලය නැවත ×{{x}} යි.",
+    "_review": true
+  },
+  "temp.lowerM": {
+    "text": "වාතය සිසිල් වී හැකිලේ: C හි රසදිය P ට වඩා mm {{d}} ක් ඉහළින් ඇති අතර කේශික නළය දෙසට නගී. M පහළ කරන්න.",
+    "_review": true
+  },
   "temp.holdNow": {
     "text": "{{t}} °C ට ආසන්නයි: දැන් දැල්ල 'Hold' කරන්න, නැතහොත් ජලය එය පසු කර යයි.",
     "_review": true
@@ -431,6 +439,10 @@
     "text": "hθ = (h + h′)/2",
     "_review": true
   },
+  "table.thetaNote": {
+    "text": "θ යනු එම ලක්ෂ්‍යයේදී ඉහළ යන විට සහ පහළ යන විට ඔබ කියවූ උෂ්ණත්වමාන පාඨාංක දෙකේ මධ්‍යන්‍යයයි.",
+    "_review": true
+  },
   "table.wrong.h": {
     "text": "h පරීක්ෂා කරන්න: ඉහළ යන විට M හි මට්ටමෙන් P සලකුණ අඩු කරන්න.",
     "_review": true
@@ -588,7 +600,7 @@
     "_review": true
   },
   "mistake.wrong_placement.title": {
-    "text": "බල්බය ජලයේ ගැඹුරට ගිල්වා නොතිබුණි",
+    "text": "ඔබ මුලින් බල්බය ජලයේ අඩක් පමණක් ගිල්වීමට තෝරා ගත්තා",
     "_review": true
   },
   "mistake.wrong_placement.why": {

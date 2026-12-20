@@ -53,7 +53,13 @@ function Panel() {
   const res = exp ? checkCalc(calc.entered, exp, lineCalc()) : null;
   return (
     <CalcSteps
-      steps={CALC_STEPS.map((id) => ({ id, label: et(`calc.${id}` as Exp25Key), unit: UNIT[id] }))}
+      steps={CALC_STEPS.map((id) => ({
+        id,
+        label: et(`calc.${id}` as Exp25Key),
+        unit: UNIT[id],
+        // the line's intercept C is below zero here (teen tester round 10)
+        signed: id === 'C',
+      }))}
       entered={calc.entered}
       marks={res && mode === 'practice' ? res.ok : null}
       locked={mode === 'exam' && calc.checks > 0}

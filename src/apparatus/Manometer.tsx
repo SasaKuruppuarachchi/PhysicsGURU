@@ -29,6 +29,8 @@ const M_BELOW_MM = 160;
 /** the rubber tube's lowest point above the bench, m */
 const RUBBER_LOW = 0.075;
 const MERCURY_COLOR = '#8e98a3';
+/** red pressure tubing: the dark rubber read as mercury (teen tester round 10) */
+const TUBING_COLOR = '#a2452f';
 
 export interface ManometerView {
   /** mercury in C and M, the open limb's position and the pointer's tip, mm on the rule */
@@ -75,7 +77,7 @@ export function Manometer({ view }: { view: () => ManometerView }) {
   const ruleMat = useMemo(() => new THREE.MeshLambertMaterial({ map: metreScaleTexture() }), []);
   const glassMat = useMemo(() => glass(), []);
   const hg = useMemo(() => lambert(MERCURY_COLOR), []);
-  const rubber = useMemo(() => lambert(COLORS.rubber), []);
+  const rubber = useMemo(() => lambert(TUBING_COLOR), []);
   const cLen = (C_TOP_MM - C_BOTTOM_MM) / 1000;
   const mercC = useRef<THREE.Mesh>(null);
   const mercM = useRef<THREE.Mesh>(null);

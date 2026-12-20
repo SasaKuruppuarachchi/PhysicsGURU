@@ -15,12 +15,14 @@ export interface ReadingEntryProps {
   onSubmit: (value: number) => string | null;
   onCancel?: () => void;
   cancelLabel?: string;
+  /** a message to show when the pad opens (a pad that asks again under a new key) */
+  initialMsg?: string | null;
 }
 
 /** Number pad for one instrument reading, with a one-line message above it. */
 export function ReadingEntry(props: ReadingEntryProps) {
   const [value, setValue] = useState('');
-  const [msg, setMsg] = useState<string | null>(null);
+  const [msg, setMsg] = useState<string | null>(props.initialMsg ?? null);
   const submit = () => {
     const v = Number(value);
     if (!value || !Number.isFinite(v)) return setMsg(props.invalidMsg);

@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import type { LayoutRules } from '../../../apparatus/layoutCheck';
 import { C_TOP } from '../../../apparatus/Manometer';
+import { BATH_WATER_H } from '../../../apparatus/WaterBath';
 
 /** the tripod's height (the burner fits under it), m */
 export const BATH_TRIPOD_H = 0.18;
@@ -25,6 +26,8 @@ export const BEAKER_BASE = up(LAYOUT.bath, 0, BATH_TRIPOD_H + 0.004, 0);
 /** the bulb's centre, deep in the water, and lifted out of it before the set-up choice */
 export const BULB_AT = up(BEAKER_BASE, -0.012, 0.032, 0.004);
 export const BULB_LIFT = 0.16;
+/** the refused "half in" choice: the bulb's centre at the water surface */
+export const BULB_HALF_LIFT = BATH_WATER_H - (BULB_AT.y - BEAKER_BASE.y);
 /** the top of the closed limb C, where the capillary ends (world) */
 export const C_TOP_WORLD = LAYOUT.manometer.clone().add(C_TOP);
 /** the thermometer's bulb in the water, beside the gas bulb */

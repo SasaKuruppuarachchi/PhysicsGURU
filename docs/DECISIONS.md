@@ -1105,3 +1105,25 @@ figure). The rest:
   sheet's asbestos screen is a plain "heat screen" (තාප වැට) in the app.
 - **Symbols:** the sheet's h is both the barometer and a level difference; the app keeps the
   sheet's letters and labels the barometer's h wherever it is used (Q29 item 2).
+
+## D54 — 2026-12-20 — Sheet 25, teen tester round 10
+
+Fixes from the play-test of sheet 25 (amends D53 where it names a value):
+
+- **The intercept C is signed:** its calculation pad has the ± key (C is below zero for every
+  seed, so γV was marked wrong after a right answer).
+- **Reading at P:** "touching P" is now within 0.5 mm, not 1 mm (a 0.7 mm gap showed in the
+  zoom); practice says "not yet" when Read is pressed, before any typing, and the warning goes
+  once the mercury touches P. A wrong M brings the pad back to M with its message (it was lost
+  when the pad reopened). The M buttons show only arrows: the stand moves 1 mm or 10 mm, the
+  mercury in C less.
+- **Time:** the near-target brake (×1 on Full, ×10 otherwise) gives the student's speed back when
+  the flame goes to Hold, and says so.
+- **Cooling:** while the bath cools, the panel warns as soon as the mercury in C is 3 mm above P
+  ("lower M"), long before the 12 mm capillary notice.
+- **Words and views:** the refused half-in choice shows the bulb half in the water, and its
+  mistake says "at first you chose…"; the table says that θ is the mean of the rising and
+  falling readings; the thermometer zoom fits beside the two tubes in the level step; the
+  manometer's tubing is red (the dark rubber read as mercury); the law reads "P = KT ; Pθ = …".
+- **Kept:** the step number stays at the furthest step reached when the temperature step comes
+  round again (T23); "Point n/13" beside it counts the readings.

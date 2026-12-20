@@ -53,8 +53,8 @@ export const GAS_PARAMS = {
   targets: [30, 40, 50, 60, 70, 80] as const,
   /** mistakes */
   tags: {
-    /** a reading with the mercury in C this far from P, mm */
-    offMarkMm: 1,
+    /** a reading with the mercury in C this far from P, mm (0.5: a 1 mm gap shows in the zoom) */
+    offMarkMm: 0.5,
     /** the gas this far behind the thermometer at a reading, °C */
     gasLagC: 0.5,
     /** the thermometer moving faster than this at a reading, °C per minute */

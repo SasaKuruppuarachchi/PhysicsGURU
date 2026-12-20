@@ -19,7 +19,8 @@ export function LimbControls({ compact = false }: { compact?: boolean }) {
           title={et(d > 0 ? 'limb.up' : 'limb.down', { d: Math.abs(d) })}
           onClick={() => moveLimb(d)}
         >
-          {d > 0 ? (d > 1 ? '⏫' : '🔼') : d < -1 ? '⏬' : '🔽'} {Math.abs(d)}
+          {/* no number: the stand moves d mm, the mercury in C less (teen tester round 10) */}
+          {d > 0 ? (d > 1 ? '⏫' : '🔼') : d < -1 ? '⏬' : '🔽'}
         </button>
       ))}
     </div>

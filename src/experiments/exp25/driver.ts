@@ -15,7 +15,16 @@ let stirShown = false;
 let nearShown = false;
 let heldShown = false;
 let capShown = false;
+/** the speed the student had chosen before the near-target brake (given back on Hold) */
+let slowedFrom: Speed | null = null;
+export function speedBeforeNear(): Speed | null {
+  return slowedFrom;
+}
+export function clearSpeedBeforeNear(): void {
+  slowedFrom = null;
+}
 export function resetBathNotices(): void {
+  slowedFrom = null;
   stirShown = false;
   nearShown = false;
   heldShown = false;
@@ -63,7 +72,10 @@ function watchBath(elapsed: number): void {
   // heating on Full overshoots fast: back to ×1; cooling or holding is slow: ×10 is enough
   const slow: Speed = run.lab.bath.flame === 'high' ? 1 : 10;
   const slowed = run.speed > slow;
-  if (slowed) useRun.setState({ speed: slow });
+  if (slowed) {
+    slowedFrom = run.speed;
+    useRun.setState({ speed: slow });
+  }
   notify({
     icon: '🌡️',
     cue: 'ok',

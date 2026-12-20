@@ -35,6 +35,8 @@ function ReadingPad({ task }: { task: ReadingTask }) {
   const et = useExpT();
   const t = useT();
   const [m, setM] = useState<number | null>(null);
+  // a message for the M pad after it asks again (it remounts under its own key)
+  const [again, setAgain] = useState<string | null>(null);
   const close = () => useGame.setState({ reading: null });
   const step = task.kind === 'm' && m !== null ? 'theta' : task.kind;
   const prompt: Record<string, string> = {
@@ -45,7 +47,8 @@ function ReadingPad({ task }: { task: ReadingTask }) {
   };
   return (
     <ReadingEntry
-      key={step}
+      key={step + (again ?? '')}
+      initialMsg={step === 'm' ? again : null}
       label={prompt[step]!}
       unit={step === 'theta' ? '°C' : 'mm'}
       submitLabel={et('reading.confirm')}
@@ -67,11 +70,17 @@ function ReadingPad({ task }: { task: ReadingTask }) {
         const r = submitLevel(m!, v);
         if (r.retry) {
           setM(null);
-          return et('reading.checkAgain');
+          setAgain(et('reading.checkAgain'));
+          return null;
         }
         if (!r.refused && r.misread.length > 0 && useGame.getState().mode === 'practice') {
-          setM(null);
-          return et(`reading.misread.${r.misread[0]!}` as Exp25Key);
+          // M wrong: back to the M pad with the message (θ wrong: ask θ again here)
+          if (r.misread[0] === 'm') {
+            setM(null);
+            setAgain(et('reading.misread.m'));
+            return null;
+          }
+          return et('reading.misread.theta');
         }
         useGame.setState({ feedback: feedbackFor(r) });
         return null;
@@ -125,7 +134,7 @@ export default function Exp25() {
 }
 
 /** The thermometer's scale near the thread, half-degree divisions. */
-function ThermoZoom() {
+function ThermoZoom({ width = 170 }: { width?: number }) {
   const et = useExpT();
   const lab = useRun.getState().lab;
   return (
@@ -135,8 +144,8 @@ function ThermoZoom() {
         fullScale={110}
         divisions={220}
         unit="°C"
-        width={170}
-        half={6}
+        width={width}
+        half={width < 170 ? 4 : 6}
         major={4}
         label={et('thermo.aria')}
       />
@@ -156,9 +165,9 @@ function Instruments() {
     <div className="instruments" data-testid="instruments">
       {stage === 'baro' && <BaroZooms />}
       {stage === 'level' && <LevelZooms />}
-      {(stage === 'temp' || (stage === 'level' && reading?.kind !== 'atmosphere')) && (
-        <ThermoZoom />
-      )}
+      {/* in the level step it fits beside the two tubes, above the half-way sheet (round 10) */}
+      {stage === 'temp' && <ThermoZoom />}
+      {stage === 'level' && reading?.kind !== 'atmosphere' && <ThermoZoom width={118} />}
     </div>
   );
 }

@@ -82,6 +82,20 @@ function TargetLine() {
   );
 }
 
+/** While the bath cools the gas shrinks and the mercury climbs C: say so, with the way to go. */
+function CoolingMark() {
+  const et = useExpT();
+  useRun((s) => s.hudTick);
+  useRun((s) => s.ver);
+  const off = useRun.getState().lab.offMark();
+  if (off <= CONFIG.coolingMarkWarnMm) return null;
+  return (
+    <p className="bath-warn" data-testid="cooling-mark" role="status">
+      ⬆️ {et('temp.lowerM', { d: off.toFixed(0) })}
+    </p>
+  );
+}
+
 function Panel() {
   const t = useGame((g) => currentTrial(g));
   return (
@@ -89,6 +103,7 @@ function Panel() {
       <TargetLine />
       <BathReadout />
       <BathControls speedOk={t.target !== null} />
+      {t.dir === 'down' && <CoolingMark />}
       {t.dir === 'down' && <LimbControls compact />}
     </div>
   );
