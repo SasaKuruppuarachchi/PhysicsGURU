@@ -195,6 +195,13 @@ Each choice is in `src/experiments/exp30/content.ts` `CONFIG` unless noted:
 9. **Thermometer liquid:** the column is drawn red (alcohol). If school thermometers are mercury,
    should the thread be silver and the Sinhala say "රසදිය කඳ" again?
 10. **Number:** the sheet's 30 follows the teacher's set; the NIE 2017 handbook numbers it 29.
+11. **Fan effect:** with the fan left on, T₂ comes out only about 0.3 °C lower in the model
+    (`hAirFan` 30, `fanFilmFactor` 2 in `src/sim/dewParams.ts`, both estimated), less than one
+    0.5 °C division, so a student sees no difference (teen tester, round 2). How large is it
+    in a real classroom? A larger `hAirFan` would make the mistake visible.
+12. **Room drift:** the room warms by 0–0.8 °C an hour and by at most 1 °C in all
+    (`roomDriftMax`, estimated), so a long fast-forwarded wait cannot leave the room far above
+    θ₁. Is 1 °C over a practical about right for a school afternoon?
 
 ## Q22 — Sheet 33 as built (2026-12-20): choices the sheet does not settle
 

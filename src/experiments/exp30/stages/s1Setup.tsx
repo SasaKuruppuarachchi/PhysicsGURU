@@ -86,6 +86,11 @@ export const setupStage: StageModule = {
         return false;
       addMistake('no_reference');
     }
+    // practice only: the glass sheet and the fan are checked later (breath mist, fan_on)
+    if (useGame.getState().mode === 'practice') {
+      if (!run.placed.screen && !(await askConfirm('setup.confirmNoScreen'))) return false;
+      if (run.lab.state.fanOn && !(await askConfirm('setup.confirmFanOn'))) return false;
+    }
     applySetup();
     return true;
   },

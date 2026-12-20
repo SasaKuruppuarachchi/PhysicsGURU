@@ -42,6 +42,10 @@
   gap: 8px;
   pointer-events: none;
 }
+.reading-help-again {
+  min-width: 44px;
+  pointer-events: auto;
+}
 .reading-help {
   max-width: 220px;
   background: rgb(255 255 255 / 90%);
@@ -643,6 +647,7 @@ body:has(.exp) .toast {
   }
 }
 .notebook {
+  min-width: 0;
   flex: 1;
   background: #fffef8;
   border: 1px solid #e3dcc8;
@@ -1178,4 +1183,22 @@ body:has(.toast) .view-hint {
 }
 .line-graph {
   touch-action: none;
+}
+
+/* notebook tables (sheets 28, 30, 33): one row per reading */
+.nb-table {
+  width: 100%;
+  margin-top: 6px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.nb-table th,
+.nb-table td {
+  padding: 2px 6px;
+  border-bottom: 1px solid #d8dee4;
+  text-align: right;
+}
+.nb-table th:first-child,
+.nb-table td:first-child {
+  text-align: left;
 }

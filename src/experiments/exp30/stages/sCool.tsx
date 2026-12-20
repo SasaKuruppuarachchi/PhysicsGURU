@@ -27,6 +27,21 @@ async function readT2(): Promise<void> {
   openThermoReading('T2');
 }
 
+function AutoIce() {
+  const et = useExpT();
+  const on = useRun((s) => s.autoIce);
+  return (
+    <button
+      className={`btn${on ? ' primary' : ''}`}
+      aria-pressed={on}
+      data-testid="auto-ice"
+      onClick={() => useRun.setState({ autoIce: !on })}
+    >
+      {on ? '✓ ' : ''}🔁 {et('cool.autoIce')}
+    </button>
+  );
+}
+
 function Panel() {
   const et = useExpT();
   const trial = useGame((s) => currentTrial(s));
@@ -57,6 +72,7 @@ function Panel() {
           🧊 {et('cool.add')}
         </button>
       )}
+      {!trial.T2 && pieces > 0 && <AutoIce />}
       <WallsLook />
       <ThermoLook />
       <div className="row">

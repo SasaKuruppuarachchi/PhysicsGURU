@@ -25,6 +25,7 @@ export function Placeable({
   canPick,
   place,
   onTap,
+  hideInTray,
   children,
 }: {
   name: string;
@@ -36,6 +37,8 @@ export function Placeable({
   place: () => void;
   /** tap handler outside the set-up stage (e.g. light the burner) */
   onTap?: () => void;
+  /** an item left in the tray is hidden while this is true (e.g. after the set-up stage) */
+  hideInTray?: () => boolean;
   children: ReactNode;
 }) {
   const ref = useRef<THREE.Group>(null);
@@ -48,6 +51,7 @@ export function Placeable({
     const g = ref.current;
     if (!g) return;
     const placed = isPlaced();
+    g.visible = placed || !hideInTray?.();
     const h = held();
     const k = first.current ? 1 : 1 - Math.exp(-delta * 6);
     first.current = false;

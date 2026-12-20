@@ -1,35 +1,72 @@
 /**
  * Advances the simulation for the running attempt in fixed steps, with stirrer strokes, pouring,
  * the piece in the tongs (its trip takes real time), breath while leaning in without the glass
- * sheet, and back to 1× once the ice in the water has melted.
+ * sheet, back to 1× when the wall is about to change, and the auto-ice option.
  */
 import { DT } from '../../sim/params';
 import { createDriver } from '../../engine/driver';
 import { useRun } from './run';
 import { CONFIG } from './content';
-import { notify, useGame } from './game';
+import { currentTrial, notify, useGame } from './game';
+import { DEW_PARAMS } from '../../sim/dewParams';
 
-/** pieces in the water at the last frame (to see the last one melt) */
-let piecesBefore = 0;
+/** the film from the air at the last frame, and whether this stage has already slowed time */
+let filmBefore = 0;
+let slowed = false;
 
+/** Called when the cool or warm stage starts. */
 export function resetMeltWatch(): void {
-  piecesBefore = useRun.getState().lab.state.pieces.length;
+  filmBefore = useRun.getState().lab.state.film;
+  slowed = false;
 }
 
-/** The ice has all melted while cooling: fast-forward back to 1×, and say so. */
-export function checkMelted(): void {
+/** Film share of the visible amount at which fast-forward stops while cooling. */
+const SLOW_COOL = 0.3;
+/** While warming, fast-forward stops once the shrinking film is below this share of visible. */
+const SLOW_WARM = 2;
+
+/**
+ * Fast-forward is ours, not the sheet's: stop it when the wall is about to change (dew starts
+ * to form while cooling, or the film is nearly gone while warming), so a student at ×60 does
+ * not run past T₂ or T₁. Once per stage, and only when time runs fast (at 1× nothing is said,
+ * so the notice never tells a careful student when to read).
+ */
+export function watchWall(): void {
   const run = useRun.getState();
-  const n = run.lab.state.pieces.length + (run.piece !== null ? 1 : 0);
-  const melted = piecesBefore > 0 && n === 0;
-  piecesBefore = n;
-  if (!melted || useGame.getState().stage !== 'cool') return;
-  const fast = run.speed !== 1;
-  if (fast) useRun.setState({ speed: 1 });
+  const stage = useGame.getState().stage;
+  const lab = run.lab;
+  const film = lab.state.film;
+  const visible = DEW_PARAMS.filmVisible;
+  const before = filmBefore;
+  filmBefore = film;
+  if (slowed || run.speed === 1) return;
+  const near =
+    stage === 'cool'
+      ? film >= SLOW_COOL * visible && film > before
+      : stage === 'warm'
+        ? film < SLOW_WARM * visible && film < before
+        : false;
+  if (!near) return;
+  slowed = true;
+  useRun.setState({ speed: 1 });
   notify({
-    icon: '💧',
+    icon: '👀',
     cue: 'ok',
-    lines: [{ key: 'cool.meltedNotice' }, ...(fast ? [{ key: 'cool.speedBack' }] : [])],
+    lines: [
+      { key: stage === 'cool' ? 'cool.slowNotice' : 'warm.slowNotice' },
+      { key: 'cool.speedBack' },
+    ],
   });
+}
+
+/** Auto ice: the next piece goes in by itself once the last has melted (after the first by hand). */
+function autoIce(): void {
+  const run = useRun.getState();
+  if (!run.autoIce || run.piece !== null || useGame.getState().stage !== 'cool') return;
+  const lab = run.lab;
+  if (lab.state.log.piecesAdded === 0 || lab.state.pieces.length > 0) return;
+  if (currentTrial(useGame.getState()).T2 || lab.filmVisible) return;
+  useRun.setState({ piece: 0 });
 }
 
 function stepOnce(): boolean {
@@ -47,7 +84,8 @@ const driver = createDriver({
   running: () => useRun.getState().running,
   speed: () => useRun.getState().speed,
   everyFrame: (d) => {
-    checkMelted();
+    watchWall();
+    autoIce();
     const run = useRun.getState();
     if (run.pouring) run.lab.pourWater(CONFIG.pourRate * d);
     if (run.piece !== null) {

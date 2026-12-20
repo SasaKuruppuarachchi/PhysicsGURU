@@ -6,7 +6,7 @@ import { useGame } from '../../src/experiments/exp30/game';
 import { CONFIG } from '../../src/experiments/exp30/content';
 import { submitReading } from '../../src/experiments/exp30/readings';
 import { trueReading } from '../../src/experiments/exp30/truth';
-import { checkMelted } from '../../src/experiments/exp30/driver';
+import { driveFrame, watchWall } from '../../src/experiments/exp30/driver';
 import { isAttemptRecord } from '../../src/storage/attempt';
 import { exp30Translator } from '../../src/experiments/exp30/i18n';
 import en from '../../src/experiments/exp30/locales/en.json';
@@ -142,24 +142,49 @@ describe('exp30 trials and procedure checks', () => {
     expect(rec.procedure.fanOff).toBe(true); // switched off in set-up, on again later
   });
 
-  it('time goes back to 1× once the ice has melted while cooling', async () => {
+  it('fast-forward stops once when dew starts to form, and once when it is nearly gone', async () => {
     startAttempt(4);
     await skipTo('cool');
     const lab = useRun.getState().lab;
-    lab.addPiece();
-    checkMelted();
     useRun.setState({ speed: 30 });
     useGame.setState({ notice: null });
+    for (let i = 0; i < 7200 && useRun.getState().speed !== 1; i++) {
+      if (lab.state.pieces.length === 0) lab.addPiece();
+      lab.stir();
+      lab.advance(1);
+      watchWall();
+    }
+    expect(useRun.getState().speed).toBe(1);
+    // before the film is visible: the student still has to see it and read T₂
+    expect(lab.filmVisible).toBe(false);
+    expect(useGame.getState().notice?.lines.map((l) => l.key)).toEqual([
+      'cool.slowNotice',
+      'cool.speedBack',
+    ]);
+    // once per stage: fast again, no second stop
+    useRun.setState({ speed: 30 });
+    for (let i = 0; i < 60; i++) {
+      lab.stir();
+      lab.advance(1);
+      watchWall();
+    }
+    expect(useRun.getState().speed).toBe(30);
+    // the melt of a piece no longer stops time
+    expect(useGame.getState().notice?.lines[0]?.key).toBe('cool.slowNotice');
+  });
+
+  it('auto ice adds the next piece by itself once the last has melted', async () => {
+    startAttempt(5);
+    await skipTo('cool');
+    const lab = useRun.getState().lab;
+    lab.addPiece();
+    useRun.setState({ autoIce: true });
     for (let i = 0; i < 900 && lab.state.pieces.length > 0; i++) {
       lab.stir();
       lab.advance(1);
     }
     expect(lab.state.pieces).toHaveLength(0);
-    checkMelted();
-    expect(useRun.getState().speed).toBe(1);
-    expect(useGame.getState().notice?.lines.map((l) => l.key)).toEqual([
-      'cool.meltedNotice',
-      'cool.speedBack',
-    ]);
+    driveFrame(0.016, { v: 0 });
+    expect(useRun.getState().piece).not.toBeNull();
   });
 });

@@ -1,4 +1,4 @@
-import { Fragment } from 'react';
+import { Fragment, useState, type MouseEvent } from 'react';
 import type { StageModule } from '../../../engine/stages';
 import { addMistake, useGame } from '../game';
 import { useExpT, type Exp30Key } from '../i18n';
@@ -101,34 +101,61 @@ const ROWS = Array.from(
 /** Saturated vapour pressure, kPa: one row per degree, one column per tenth (read only). */
 export function VapourTable() {
   const et = useExpT();
+  // the picked value: whole degrees and tenths (a reading aid only, nothing is recorded)
+  const [pick, setPick] = useState<{ t: number; d: number } | null>(null);
+  const onTap = (e: MouseEvent<HTMLTableElement>) => {
+    const cell = (e.target as HTMLElement).closest('td');
+    const t = Number(cell?.dataset.t);
+    const d = Number(cell?.dataset.d);
+    if (!cell || !Number.isFinite(t) || !Number.isFinite(d)) return;
+    setPick(pick && pick.t === t && pick.d === d ? null : { t, d });
+  };
+  const line = (on: boolean) => (on ? 'svp-line' : undefined);
   return (
-    <div className="svp-wrap" tabIndex={0} aria-label={et('calc.tableTitle')}>
-      <table className="nb-table svp-table" data-testid="svp-table">
-        <caption>{et('calc.tableCaption')}</caption>
-        <thead>
-          <tr>
-            <th scope="col">°C</th>
-            {TENTHS.map((d) => (
-              <th scope="col" key={d}>
-                .{d}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {ROWS.map((t) => (
-            <tr key={t}>
-              <th scope="row">{t}</th>
-              {t === TABLE_RANGE.to ? (
-                <td>{svpTable(t).toFixed(TABLE_DECIMALS)}</td>
-              ) : (
-                TENTHS.map((d) => <td key={d}>{svpTable(t + d / 10).toFixed(TABLE_DECIMALS)}</td>)
-              )}
+    <>
+      <p className="svp-pick" aria-live="polite" data-testid="svp-pick">
+        {pick
+          ? `${(pick.t + pick.d / 10).toFixed(1)} °C → ${svpTable(pick.t + pick.d / 10).toFixed(TABLE_DECIMALS)} kPa`
+          : et('calc.tableTap')}
+      </p>
+      <div className="svp-wrap" tabIndex={0} aria-label={et('calc.tableTitle')}>
+        <table className="nb-table svp-table" data-testid="svp-table" onClick={onTap}>
+          <caption>{et('calc.tableCaption')}</caption>
+          <thead>
+            <tr>
+              <th scope="col">°C</th>
+              {TENTHS.map((d) => (
+                <th scope="col" key={d} className={line(pick?.d === d)}>
+                  .{d}
+                </th>
+              ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+          </thead>
+          <tbody>
+            {ROWS.map((t) => (
+              <tr key={t}>
+                <th scope="row" className={line(pick?.t === t)}>
+                  {t}
+                </th>
+                {(t === TABLE_RANGE.to ? [0] : TENTHS).map((d) => {
+                  const here = pick?.t === t && pick.d === d;
+                  return (
+                    <td
+                      key={d}
+                      data-t={t}
+                      data-d={d}
+                      className={here ? 'svp-cell' : line(pick?.t === t || pick?.d === d)}
+                    >
+                      {svpTable(t + d / 10).toFixed(TABLE_DECIMALS)}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
   );
 }
 

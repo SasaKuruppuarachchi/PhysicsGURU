@@ -33,6 +33,8 @@ export interface RunState {
   piece: number | null;
   /** real seconds since the last breath while looking closely */
   breathClock: number;
+  /** add the next ice piece by itself once the last has melted */
+  autoIce: boolean;
   hudTick: number;
   set: (p: Partial<RunState>) => void;
   reset: (seed?: number) => void;
@@ -57,6 +59,7 @@ function fresh(seed: number) {
     stirUntil: -1,
     piece: null,
     breathClock: 0,
+    autoIce: false,
     hudTick: 0,
   };
 }

@@ -1,5 +1,8 @@
+import { useEffect, useState } from 'react';
 import { EyeStrip } from './EyeStrip';
 import { useLab } from '../engine/lab';
+
+const HELP_MS = 6000;
 
 /**
  * Controls over the zoomed thermometer view: help line, close (unless a reading is pending), and
@@ -19,9 +22,26 @@ export function EyeReadingOverlay({
   onClose: (() => void) | null;
 }) {
   const et = useLab().useExpT();
+  // the tip covers part of the scale: it goes by itself after a few seconds (ℹ️ brings it back)
+  const [help, setHelp] = useState(true);
+  useEffect(() => {
+    if (!help) return;
+    const id = window.setTimeout(() => setHelp(false), HELP_MS);
+    return () => window.clearTimeout(id);
+  }, [help]);
   return (
     <div className="reading-overlay">
-      <p className="reading-help">{et('zoom.eyeHelp')}</p>
+      {help ? (
+        <p className="reading-help">{et('zoom.eyeHelp')}</p>
+      ) : (
+        <button
+          className="btn reading-help-again"
+          aria-label={et('zoom.eyeHelp')}
+          onClick={() => setHelp(true)}
+        >
+          ℹ️
+        </button>
+      )}
       {onClose && (
         <button className="btn reading-close" data-testid="look-close" onClick={onClose}>
           ✕ {et('look.close')}

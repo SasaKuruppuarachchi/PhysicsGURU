@@ -1,5 +1,5 @@
 import { useRun } from '../run';
-import { useGame, patchProcedure } from '../game';
+import { notify, useGame, patchProcedure } from '../game';
 import { useExpT } from '../i18n';
 import { STAGE_IDS } from '../content';
 
@@ -21,6 +21,7 @@ export function FanButton() {
         lab.setFan(!on);
         patchProcedure({ fanOff: on });
         useRun.setState({ hudTick: lab.state.t + 1e-6 });
+        if (on) notify({ icon: '✋', cue: 'ok', lines: [{ key: 'fan.goodHabit' }] });
       }}
     >
       <span aria-hidden="true">{on ? '💨' : '✋'}</span> {label}

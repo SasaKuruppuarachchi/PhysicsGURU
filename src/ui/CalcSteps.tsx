@@ -37,9 +37,10 @@ export function CalcSteps({
   const [value, setValue] = useState('');
   const t = useT();
   const padRef = useRef<HTMLDivElement>(null);
-  // the pad opens where the step list was: bring its top (the step's name) into view
+  // the pad opens where the step list was: bring its end (Confirm) into view; the value row
+  // with the step's name is sticky, so it stays in view too
   useEffect(() => {
-    if (active) padRef.current?.scrollIntoView?.({ block: 'start' });
+    if (active) padRef.current?.scrollIntoView?.({ block: 'end' });
   }, [active]);
   if (active)
     return (

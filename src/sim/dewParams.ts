@@ -12,6 +12,9 @@ export const DEW_PARAMS = {
   /** room warming during the practical, °C per hour [estimated: a Sri Lankan school afternoon;
    * why the sheet reads the room before and after] */
   roomDrift: [0, 0.8] as const,
+  /** the room warms by no more than this in all, °C [estimated: a long fast-forwarded wait must
+   * not leave the water above an afternoon room] */
+  roomDriftMax: 1.0,
   /** relative humidity at the start [estimated: Sri Lankan classroom, dew point 4–9 °C below
    * the room so a few pieces of ice reach it] */
   humidity: [0.6, 0.8] as const,

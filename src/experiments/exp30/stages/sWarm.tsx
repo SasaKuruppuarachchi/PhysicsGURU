@@ -9,6 +9,7 @@ import { offerStop } from '../trials';
 import { ThermoLook, ThermoReadingButton, openThermoReading } from '../ui/ReadingPad';
 import { WallsLook } from '../ui/WallsLook';
 import { StirAndSpeed } from './stir';
+import { resetMeltWatch } from '../driver';
 
 function Panel() {
   const et = useExpT();
@@ -44,7 +45,10 @@ export const warmStage: StageModule = {
   titleKey: 'stage.warm.title',
   instrKey: 'stage.warm.instr',
   hintKey: 'stage.warm.hint',
-  enter: () => useRun.setState({ thermoIn: true, piece: null }),
+  enter: () => {
+    useRun.setState({ thermoIn: true, piece: null });
+    resetMeltWatch();
+  },
   useWaitingFor: () => useGame((s) => (currentTrial(s).T1 ? null : 'wait.T1')),
   beforeNext: async () => {
     closeTrial();

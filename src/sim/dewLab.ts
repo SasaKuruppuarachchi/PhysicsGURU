@@ -155,7 +155,7 @@ export class DewLab {
 
   /** Room temperature now, °C. */
   roomTemp(t = this.state.t): number {
-    return this.hidden.roomStart + this.hidden.roomDrift * t;
+    return this.hidden.roomStart + Math.min(this.hidden.roomDrift * t, P.roomDriftMax);
   }
 
   /** True relative humidity at room temperature `theta`, 0..1. */

@@ -6,35 +6,31 @@
   font-weight: 700;
 }
 
-/* notebook: one row per trial */
-.nb-table {
-  width: 100%;
-  margin-top: 6px;
-  border-collapse: collapse;
-  font-variant-numeric: tabular-nums;
-}
-.nb-table th,
-.nb-table td {
-  padding: 2px 6px;
-  border-bottom: 1px solid #d8dee4;
-  text-align: right;
-}
-.nb-table th:first-child,
-.nb-table td:first-child {
-  text-align: left;
-}
-
-/* notebook: the vapour-pressure table scrolls inside the notebook (cells are not buttons) */
+/* notebook: the vapour-pressure table scrolls in its own box, both ways, with the °C column and
+   the tenths row kept in view; tap a value to mark its row and column (the table is read only) */
 .svp-wrap {
-  max-height: 260px;
+  max-width: 100%;
+  max-height: 50vh;
   overflow: auto;
+  overscroll-behavior: contain;
   margin-top: 6px;
   border: 1px solid #d8dee4;
   border-radius: 6px;
+  background: #fffef8;
+}
+.svp-pick {
+  margin: 6px 0 0;
+  min-height: 1.5em;
+  font-variant-numeric: tabular-nums;
 }
 .svp-table {
+  width: auto;
   margin-top: 0;
   font-size: 16px;
+}
+.svp-table th,
+.svp-table td {
+  padding: 4px 5px;
 }
 .svp-table caption {
   caption-side: top;
@@ -45,7 +41,12 @@
 .svp-table thead th {
   position: sticky;
   top: 0;
+  z-index: 1;
   background: #f4f7f9;
+}
+.svp-table thead th:first-child {
+  left: 0;
+  z-index: 2;
 }
 .svp-table tbody th {
   position: sticky;
@@ -54,6 +55,20 @@
 }
 .svp-table tbody tr:nth-child(5n) td {
   border-bottom-color: #9aa6b2;
+}
+/* the picked value: its row and column shaded, the value itself boxed (not by colour alone) */
+.svp-table .svp-line {
+  background: #fff3c4;
+}
+.svp-table tbody th.svp-line,
+.svp-table thead th.svp-line {
+  background: #ffe28a;
+}
+.svp-table td.svp-cell {
+  background: #ffd24d;
+  outline: 2px solid #1f2933;
+  outline-offset: -2px;
+  font-weight: 700;
 }
 
 /* the desk fan's switch, floating over the scene */

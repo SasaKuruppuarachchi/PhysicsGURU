@@ -122,8 +122,11 @@ export function Calorimeter({
   useFrame((_, delta) => {
     applyCut(cut, view.cutaway, [bodyMat, mats.water, mats.rim, mats.lid, mats.dew]);
     // dew: a misty film on the outer wall (the panel also says so in words)
-    mats.dew.opacity = (polished ? 0.7 : 0.55) * Math.min(1, Math.max(0, view.dew));
-    if (dewRef.current) dewRef.current.visible = view.dew > 0.01;
+    // a thin film first only dulls the shine; the misty frost shows once the film is heavy
+    const d = Math.min(1, Math.max(0, view.dew));
+    const frost = polished ? Math.min(1, Math.max(0, (d - 0.45) / 0.55)) ** 1.5 : d;
+    mats.dew.opacity = (polished ? 0.7 : 0.55) * frost;
+    if (dewRef.current) dewRef.current.visible = frost > 0.01;
     // the film dulls the shine: the reflection fades as the dew grows
     if (bodyMat instanceof THREE.MeshPhongMaterial)
       bodyMat.reflectivity = POLISH_REFLECTIVITY * (1 - 0.75 * Math.min(1, Math.max(0, view.dew)));

@@ -615,3 +615,43 @@ What it found and what was done:
 - Shared pieces for sheets 32–37: `src/ui/circuit.tsx` (dial, plug box, key, jockey strip,
   magnified scale, wiring board), `src/apparatus/MetreBridge.tsx`, `src/ui/RepeatButton.tsx`
   (moved out of the balance controls).
+
+## D39 — 2026-12-20 — Teen tester, round 2 (sheet 30): what changed
+
+A subagent played sheet 30 as a 16–17-year-old student (memory: one tester per experiment).
+What it found and what was done:
+
+- **Fast-forward and the dew:**
+  - Time no longer drops to 1× when each piece of ice melts, and there is no toast. The tester
+    needed 18 pieces in one trial, so the toast came 18 times and kept undoing ×60.
+  - Instead, time goes back to 1× once per stage, with a notice, when the wall is about to
+    change: while cooling when the film from the air reaches 30 % of the visible amount and is
+    growing; while warming when it falls below twice the visible amount and is shrinking.
+    This only happens at fast-forward, so the notice never tells a careful student at 1× when
+    to read; the student still has to see the film and read T₂ or T₁.
+  - New option "Auto: next piece when the last has melted" (after the first piece by hand). It
+    follows the sheet's one-piece-at-a-time rule and stops once the film is visible.
+  - This replaces the exp30 part of D37's "back to 1× once the ice has melted". Sheet 28 keeps
+    it: there the melt is the event the student waits for.
+- **Room drift capped at 1 °C** (`roomDriftMax` [estimated]). Uncapped, a long ×60 wait let
+  the room drift several degrees. Open question Q21.12.
+- **Dew look:** a thin film first dulls the shine of the polished wall; the white frost look
+  appears only once the film is heavy (`Calorimeter.tsx`). The tester saw "instant heavy dew".
+- **Vapour table on a phone:**
+  - The table scrolls in its own box, both ways, at up to half the screen height, with the
+    °C column and the tenths row kept in view.
+  - The notebook can no longer grow wider than the panel (`min-width: 0`). It had been 578 px
+    wide on a 390 px phone and hid the T₁ column.
+  - A tap on a value marks its row and column and shows "26.4 °C → 3.44 kPa" above the table
+    (a reading aid only, nothing is recorded).
+  - The notebook table styles moved to `src/ui/lab.css` (sheets 28 and 33 use them too;
+    rule T2).
+- **Number pad in the calculation:** it now scrolls so that its end (Confirm) is in view. The
+  value row with the step's name is sticky, so it stays in view too.
+- **Overlays:** the reading tip over the zoomed thermometer goes away after 6 s; ℹ️ brings it
+  back (every experiment). Set-up items left in the tray are hidden after the set-up stage
+  (the dry reference had stood in front of the walls close-up).
+- **Habits:** in practice mode, Next in set-up asks when the glass sheet is missing or the fan
+  is still on. Switching the fan off shows a short "Good: still air" notice.
+- **Not done:** the mistakes list does not say which trial a mistake came from; the fan's
+  effect on T₂ stays small (open question Q21.11).

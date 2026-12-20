@@ -151,6 +151,8 @@ Each rule names the review it came from. **Auto** = a test fails when it is brok
 | T6  | A number pad always shows which value it is for (sticky row with the step number and name) and can be closed.                                            | "the field name is hidden while the pad is open"                 | Manual: screenshot                       |
 | T7  | Overlays never cover what the student must read: the thermometer scale sits left of the eye control; notices go away on a tap.                           | "the tip and Back cover the 30"; "the toast covers the readings" | Manual: screenshot                       |
 | T8  | Something to come back for: best stars on the home card, and "Next experiment →" on the results.                                                         | "the card shows no stars"; "no next experiment button"           | Manual                                   |
+| T9  | A wide table scrolls in its own box (both ways, header row and first column kept in view); a notebook never grows wider than the panel.                  | "the vapour table is 578 px wide; the T₁ column is hidden"       | Manual: screenshot at 390 px             |
+| T10 | Routine events (a piece of ice melting) never stop fast-forward or raise a toast; only the event the student waits for does, once per stage.             | "every melted piece reset ×60 and covered the fan button"        | Auto: `exp30.flow.test.ts`               |
 
 ### Demo video
 
