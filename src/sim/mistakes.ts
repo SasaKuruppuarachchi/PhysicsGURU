@@ -68,6 +68,12 @@ export const MISTAKES = {
   // optical bench (sheet 22)
   parallax_left: { category: 'readings', effect: 'varies' },
   eye_too_close: { category: 'procedure', effect: 'low' },
+  // method of cooling (sheet 27)
+  not_hanging: { category: 'procedure', effect: 'low' },
+  unequal_volume: { category: 'procedure', effect: 'varies' },
+  fan_changed: { category: 'procedure', effect: 'high' },
+  fan_off: { category: 'procedure', effect: 'low' },
+  tangent_off: { category: 'graph', effect: 'varies' },
 } as const satisfies Record<
   string,
   { category: Category; effect: 'high' | 'low' | 'varies' | 'none' }
