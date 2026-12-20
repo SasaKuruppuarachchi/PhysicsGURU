@@ -40,7 +40,7 @@ export function BalanceControls({
       {FOUR_BEAM.map((beam, b) => {
         const v = roundTo((riders[b] ?? 0) * beam.step, 0.01);
         const fine = beam.step < 1;
-        return (
+        const row = (
           <div className="beam-row" key={b}>
             <span className="beam-label">
               {et('balance.beam', { step: beam.step < 1 ? '0.01' : beam.step })}
@@ -81,6 +81,17 @@ export function BalanceControls({
               </RepeatButton>
             )}
           </div>
+        );
+        // the coarse steps say what they do (symbols and units only: teen tester round 9)
+        return fine ? (
+          <div key={b}>
+            {row}
+            <p className="muted small coarse-note" data-testid="coarse-note">
+              « » = 0.1 g · − + = 0.01 g
+            </p>
+          </div>
+        ) : (
+          row
         );
       })}
     </div>

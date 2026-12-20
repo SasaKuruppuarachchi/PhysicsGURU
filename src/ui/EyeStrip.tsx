@@ -44,13 +44,21 @@ export function EyeStrip({ value, range, step, onChange, label }: EyeStripProps)
       }}
       onPointerUp={() => (drag.current = null)}
     >
-      <button className="btn icon" aria-label={label} onClick={() => onChange(clamp(value + step))}>
+      <button
+        className="btn icon"
+        aria-label={`${label} ▲`}
+        onClick={() => onChange(clamp(value + step))}
+      >
         ▲
       </button>
       <span className="eye-icon" aria-hidden="true">
         👁
       </span>
-      <button className="btn icon" aria-label={label} onClick={() => onChange(clamp(value - step))}>
+      <button
+        className="btn icon"
+        aria-label={`${label} ▼`}
+        onClick={() => onChange(clamp(value - step))}
+      >
         ▼
       </button>
     </div>
