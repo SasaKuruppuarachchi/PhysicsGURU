@@ -128,6 +128,7 @@ Each rule names the review it came from. **Auto** = a test fails when it is brok
 | F5  | Touch targets ≥ 44 px; text ≥ 15 px in paragraphs, ≥ 12 px in labels; nothing wider than the panel at 390 × 844.                                                                                                                                | "the font and ui elements can be smaller to fit everything nicely"     | Auto: `review-rules.spec.ts`               |
 | F6  | Icons for trivial app actions instead of words (✥ move, green ✓ when done).                                                                                                                                                                     | "replace … 'place it' with move symbol and after moved green tick"     | Manual                                     |
 | F7  | A screen that people read on a phone (About, results) fits it without needless scrolling; the most important item comes first.                                                                                                                  | About: "created by need to be on the top … fit a regular phone screen" | Manual: screenshot                         |
+| F8  | No stage crashes: a blank page passes every other rule, so page errors fail the review test.                                                                                                                                                    | (found while building exp33: React #185 in set R′)                     | Auto: `review-rules.spec.ts` page errors   |
 
 ### Language
 

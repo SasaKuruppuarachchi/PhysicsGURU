@@ -557,3 +557,61 @@ What it found and what was done:
   - "Auto-do" for repeated steps.
   - Phrasing mistake advice from the student's own result.
   - The pouring beaker "through the rod": it is behind the rod, seen through the glass.
+
+## D38 — 2026-12-20 — Sheet 33: circuit platform, straight-line graph and the metre bridge
+
+- **Circuit solver (`src/sim/circuit.ts`):**
+  - Nodal analysis. Cells are Norton sources; resistors and keys are conductances. Every node
+    has a 1e-12 S leak, so an unconnected part does not make the matrix singular.
+  - Power balance (delivered = dissipated) holds to 3e-10 relative on 50 random bridges.
+  - The first run missed the 1e-9 rule by a factor of 2.6. The cause: the jockey's two wire
+    pieces had a 1e-7 Ω floor, which made the matrix stiff. Now, when a piece would be under
+    1 µΩ, the jockey sits on the nearer node instead (a shift of at most 5e-5 cm). The rule was
+    not changed.
+- **Bridge model (`src/sim/bridgeLab.ts`):**
+  - A wire of 100 one-centimetre segments, with end resistances of 0.2–1.2 cm of wire [estimated].
+  - Dragging the jockey wears the segments it covers.
+  - The Leclanché cell polarises while k₂ is closed and recovers with τ = 90 s [estimated].
+  - The galvanometer needle is a damped oscillator (1.2 s period) with stop pins at 1.1 × full
+    scale. A first touch with a target above 2 × full scale counts as a slam.
+- **Checks (`tests/unit/bridge.accuracy.test.ts`, pass rules written first):**
+  - The bisection balance matches the end-corrected formula within 0.01 cm (100 seeds × 3 R′).
+  - The ideal procedure over 100 seeds:
+    - every reading within 0.069 cm of the balance (rule: 0.15);
+    - R from the least-squares graph within 3.72 % (rule: 4 %);
+    - R with the true end corrections within 0.47 % (rule: 0.5 %).
+      So the bias is the end corrections and nothing else.
+  - Needle at dt and dt/4 within 0.05 division.
+  - The ΔG hand value in the test was first written wrong (Σres² 0.107, not 0.1); the code was
+    right.
+- **Straight-line graph (`src/ui/LineGraph.tsx`, shared):**
+  - The axes start at the origin, so the intercept is visible.
+  - The student drags two handles, P₁ and P₂, which snap to a fiftieth of a tick. A tenth of a
+    tick was tried first: the snap alone then gave up to 3 % gradient error on a short rise.
+  - Score: full marks within 2 % of the least-squares gradient, none from 10 %. Practice mode
+    asks before keeping a line more than 5 % off.
+- **Sheet 33 flow:**
+  - set-up: the box must go in the left gap, else `swapped_gaps`, refused;
+  - wiring on a diagram (tap two terminals). Equivalent circuits pass: k₂ on either side of the
+    cell, and G and the protective resistor in either order and either way round. The first
+    problem is named against the circuit the student seems to be building;
+  - for each R′, "set R′" then "balance and read l", repeated 6 times (the offer to go on comes
+    after 4). The galvanometer dial and a magnified scale under the jockey stay in view;
+  - a table where the student works out the first row; the notebook fills in the rest;
+  - graph, then the calculation: G and C from the handles, R = 100 G, ΔR = (ΔG/G)·R;
+  - viva and results.
+  - After the first balance, the notice gives R ≈ R′(100 − l)/l so that the next R′ values keep
+    l near the middle.
+- **Mistakes, live in practice mode:**
+  - the needle slamming (k₁ closed far from balance);
+  - the jockey dragged;
+  - k₂ closed for over 120 s;
+  - k₁ closed at the first touch after a new R′ (`no_protection`);
+  - a balance outside 30–70 cm;
+  - a reading away from the balance.
+- **Review rule added:** `review-rules.spec.ts` now fails on any page error. A selector that
+  returned a new array every call crashed the set-R′ step (React #185), and a blank page passed
+  every other rule.
+- Shared pieces for sheets 32–37: `src/ui/circuit.tsx` (dial, plug box, key, jockey strip,
+  magnified scale, wiring board), `src/apparatus/MetreBridge.tsx`, `src/ui/RepeatButton.tsx`
+  (moved out of the balance controls).

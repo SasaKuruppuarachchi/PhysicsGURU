@@ -1,0 +1,770 @@
+{
+  "title": {
+    "text": "පරීක්ෂණ අංකය 33",
+    "_review": true
+  },
+  "stage.setup.title": {
+    "text": "උපකරණ ඇටවීම",
+    "_review": true
+  },
+  "stage.setup.instr": {
+    "text": "කෝෂය, k₂ ජේනු යතුර, ගැල්වනෝමීටරය, ආරක්ෂක ප්‍රතිරෝධය සහ සර්පණ ස්පර්ශකය මේසය මත තබන්න. ඉන්පසු මීටර් සේතුවේ වම් හිඩැසට සම්බන්ධ කරන්නේ කුමක්දැයි තෝරන්න.",
+    "_review": true
+  },
+  "stage.setup.hint": {
+    "text": "පත්‍රිකාවට අනුව ප්‍රතිරෝධ පෙට්ටිය R′ වම් හිඩැසට ද නොදන්නා ප්‍රතිරෝධය R දකුණු හිඩැසට ද සම්බන්ධ කෙරේ. එවිට 1/l = (R/100)(1/R′) + 1/100 වේ.",
+    "_review": true
+  },
+  "stage.wire.title": {
+    "text": "පරිපථය සම්බන්ධ කිරීම",
+    "_review": true
+  },
+  "stage.wire.instr": {
+    "text": "33.1 රූපයේ ආකාරයට අග්‍ර සම්බන්ධ කරන්න: කම්බියකින් යා කිරීමට එක් අග්‍රයක් ද ඉන්පසු තවත් අග්‍රයක් ද තට්ටු කරන්න. ඉන්පසු පරිපථය පරීක්ෂා කරන්න.",
+    "_review": true
+  },
+  "stage.wire.hint": {
+    "text": "කෝෂයේ ධන අග්‍රය A කෙළවරට, සෘණ අග්‍රය k₂ හරහා B කෙළවරට. O සිට: ගැල්වනෝමීටරය, ඉන්පසු ආරක්ෂක ප්‍රතිරෝධය (k₁ ඊට හරහා), ඉන්පසු සර්පණ ස්පර්ශකය.",
+    "_review": true
+  },
+  "stage.setR.title": {
+    "text": "R′ සැකසීම",
+    "_review": true
+  },
+  "stage.setR.instr": {
+    "text": "R′ සැකසීමට ප්‍රතිරෝධ පෙට්ටියේ ජේනු ගලවන්න: ගලවන සෑම ජේනුවකම දඟරය R′ ට එකතු වේ. සෑම ලක්ෂ්‍යයකටම R′ හි නව අගයක් යොදන්න.",
+    "_review": true
+  },
+  "stage.setR.hint": {
+    "text": "සංතුලන ලක්ෂ්‍යය සේතු කම්බියේ මැදට ආසන්නව (30 cm ත් 70 cm ත් අතර) ලැබෙන පරිදි R′, R ට ආසන්න අගයක් ලෙස තෝරන්න.",
+    "_review": true
+  },
+  "stage.balance.title": {
+    "text": "සංතුලන ලක්ෂ්‍යය සෙවීම",
+    "_review": true
+  },
+  "stage.balance.instr": {
+    "text": "k₂ වසන්න. k₁ විවෘතව තිබියදී සර්පණ ස්පර්ශකය සේතු කම්බිය මත තට්ටු කර දර්ශකය උත්ක්‍රමණය වන දිශාව බලන්න; එය දිශාව මාරු වන තැන සොයන්න. ඉන්පසු k₁ වසා, දර්ශකය නොසෙල්වෙන තෙක් ඒ අසල තට්ටු කරන්න. l කියවා k₂ විවෘත කරන්න.",
+    "_review": true
+  },
+  "stage.balance.hint": {
+    "text": "තට්ටු කරන්න, අදින්න එපා: සර්පණ ස්පර්ශකය ඇද්දොත් කම්බිය සීරේ. k₁ වසන්නේ සංතුලනය අසලදී පමණයි, නැතිනම් දර්ශකය කෙළවරේ වදියි.",
+    "_review": true
+  },
+  "stage.table.title": {
+    "text": "වගුව",
+    "_review": true
+  },
+  "stage.table.instr": {
+    "text": "පළමු පේළිය සඳහා 1/R′ සහ 1/l (සාර්ථක සංඛ්‍යා 3කට) ගණනය කරන්න. ඉන්පසු සටහන් පොත අනෙක් පේළි එලෙසම පුරවයි.",
+    "_review": true
+  },
+  "stage.table.hint": {
+    "text": "R′ = 5.0 Ω නම් 1/R′ = 1 ÷ 5.0 = 0.200 Ω⁻¹. l = 48.6 cm නම් 1/l = 1 ÷ 48.6 = 0.0206 cm⁻¹.",
+    "_review": true
+  },
+  "stage.graph.title": {
+    "text": "ප්‍රස්තාරය",
+    "_review": true
+  },
+  "stage.graph.instr": {
+    "text": "1/R′ ට එදිරිව 1/l ලක්ෂ්‍ය ඇඳ ඇත. ඒවා හරහා හොඳම සරල රේඛාව ඇඳීමට P₁ සහ P₂ හසුරු දෙක අදින්න.",
+    "_review": true
+  },
+  "stage.graph.hint": {
+    "text": "හොඳම රේඛාවට ඉහළින් සහ පහළින් ආසන්න වශයෙන් සමාන ලක්ෂ්‍ය ගණනක් ඇත. P₁ සහ P₂ රේඛාව මත එකිනෙකට දුරින් තබන්න: අනුක්‍රමණය G ඒවායින් ලැබේ.",
+    "_review": true
+  },
+  "stage.calc.instr": {
+    "text": "ඔබේ රේඛාවෙන්: අනුක්‍රමණය G සහ අන්තඃඛණ්ඩය C, ඉන්පසු R = 100 G සහ ΔR = (ΔG/G)·R.",
+    "_review": true
+  },
+  "stage.calc.hint": {
+    "text": "P₁ සහ P₂ යොදා G = (y₂ − y₁)/(x₂ − x₁). C = y₁ − G x₁. ඉන්පසු R = 100 × G.",
+    "_review": true
+  },
+  "stage.viva.instr": {
+    "text": "පරීක්ෂණය පිළිබඳ ප්‍රශ්නවලට පිළිතුරු දෙන්න.",
+    "_review": true
+  },
+  "stage.viva.hint": {
+    "text": "පරිපථයේ එක් එක් කොටසේ කාර්යය ගැන සිතන්න.",
+    "_review": true
+  },
+  "item.cell": {
+    "text": "ලෙක්ලාන්ච් කෝෂය",
+    "_review": true
+  },
+  "item.k2": {
+    "text": "k₂ ජේනු යතුර",
+    "_review": true
+  },
+  "item.box": {
+    "text": "ප්‍රතිරෝධ පෙට්ටිය R′",
+    "_review": true
+  },
+  "item.coil": {
+    "text": "නොදන්නා ප්‍රතිරෝධය R",
+    "_review": true
+  },
+  "item.galvo": {
+    "text": "මධ්‍ය ශූන්‍ය ගැල්වනෝමීටරය",
+    "_review": true
+  },
+  "item.protect": {
+    "text": "k₁ සහිත ආරක්ෂක ප්‍රතිරෝධය",
+    "_review": true
+  },
+  "item.jockey": {
+    "text": "සර්පණ ස්පර්ශකය",
+    "_review": true
+  },
+  "setup.gapAsk": {
+    "text": "සේතුවේ වම් හිඩැසට සම්බන්ධ කරන්නේ කුමක්ද?",
+    "_review": true
+  },
+  "setup.gapsDone": {
+    "text": "R′ වම් හිඩැසේ, R දකුණු හිඩැසේ",
+    "_review": true
+  },
+  "setup.swapped": {
+    "text": "A සිට l මැනීමේදී 1/l = (R/100)(1/R′) + 1/100 වීමට පත්‍රිකාව R′ වම් හිඩැසට යොදයි. ප්‍රතිරෝධ පෙට්ටිය වම් හිඩැසට සම්බන්ධ කරන්න.",
+    "_review": true
+  },
+  "term.cell.+": {
+    "text": "කෝෂය +",
+    "_review": true
+  },
+  "term.cell.-": {
+    "text": "කෝෂය −",
+    "_review": true
+  },
+  "term.k2.a": {
+    "text": "k₂ වම",
+    "_review": true
+  },
+  "term.k2.b": {
+    "text": "k₂ දකුණ",
+    "_review": true
+  },
+  "term.bridge.A": {
+    "text": "A කෙළවර",
+    "_review": true
+  },
+  "term.bridge.B": {
+    "text": "B කෙළවර",
+    "_review": true
+  },
+  "term.bridge.O": {
+    "text": "O අග්‍රය",
+    "_review": true
+  },
+  "term.galvo.a": {
+    "text": "ගැල්වනෝමීටරය වම",
+    "_review": true
+  },
+  "term.galvo.b": {
+    "text": "ගැල්වනෝමීටරය දකුණ",
+    "_review": true
+  },
+  "term.prot.a": {
+    "text": "ආරක්ෂක ප්‍රතිරෝධය වම",
+    "_review": true
+  },
+  "term.prot.b": {
+    "text": "ආරක්ෂක ප්‍රතිරෝධය දකුණ",
+    "_review": true
+  },
+  "term.jockey": {
+    "text": "සර්පණ ස්පර්ශකය",
+    "_review": true
+  },
+  "wire.boardLabel": {
+    "text": "පරිපථ පුවරුව: යා කිරීමට අග්‍ර දෙකක් තට්ටු කරන්න",
+    "_review": true
+  },
+  "wire.from": {
+    "text": "{{a}} සිට: දැන් අනෙක් කෙළවර තට්ටු කරන්න",
+    "_review": true
+  },
+  "wire.count": {
+    "text": "කම්බි: {{n}}",
+    "_review": true
+  },
+  "wire.remove": {
+    "text": "මෙම කම්බිය ඉවත් කරන්න",
+    "_review": true
+  },
+  "wire.check": {
+    "text": "පරිපථය පරීක්ෂා කරන්න",
+    "_review": true
+  },
+  "wire.ok": {
+    "text": "පරිපථය නිවැරදියි. ✓",
+    "_review": true
+  },
+  "wire.short": {
+    "text": "මෙය කෝෂයේ අග්‍ර දෙක යා කරයි: ලුහුවත් පරිපථයකි! කම්බියක් ඉවත් කරන්න.",
+    "_review": true
+  },
+  "wire.missing": {
+    "text": "{{a}}, {{b}} ට යා කළ යුතුයි.",
+    "_review": true
+  },
+  "wire.extra": {
+    "text": "{{a}} සහ {{b}} යා වී ඇත, නමුත් පත්‍රිකාවේ පරිපථයේ ඒවා යා නොවේ. කම්බියක් ඉවත් කරන්න.",
+    "_review": true
+  },
+  "wait.setup": {
+    "text": "සියල්ල තබා වම් හිඩැස තෝරන්න",
+    "_review": true
+  },
+  "wait.wire": {
+    "text": "පරිපථය සම්බන්ධ කර {{check}} ඔබන්න",
+    "_review": true
+  },
+  "wait.setR": {
+    "text": "අවම වශයෙන් එක් ජේනුවක් ගලවන්න",
+    "_review": true
+  },
+  "wait.setRUsed": {
+    "text": "මෙම R′ දැනටමත් යොදා ඇත: වෙනත් අගයක් තෝරන්න",
+    "_review": true
+  },
+  "wait.balance": {
+    "text": "සංතුලන ලක්ෂ්‍යය සොයා l කියවන්න",
+    "_review": true
+  },
+  "wait.table": {
+    "text": "පළමු පේළිය පුරවා {{check}} ඔබන්න",
+    "_review": true
+  },
+  "wait.graph": {
+    "text": "ඔබේ රේඛාව ඇඳීමට P₁ සහ P₂ අදින්න",
+    "_review": true
+  },
+  "setR.estimate": {
+    "text": "ඔබේ පළමු සංතුලනයෙන් R ≈ {{r}} Ω. ඒ අවට R′ අගයන් තෝරන්න.",
+    "_review": true
+  },
+  "setR.out": {
+    "text": "ගලවා",
+    "_review": true
+  },
+  "setR.in": {
+    "text": "සවිකර",
+    "_review": true
+  },
+  "setR.used": {
+    "text": "යොදා ඇත:",
+    "_review": true
+  },
+  "key.open": {
+    "text": "විවෘත",
+    "_review": true
+  },
+  "key.closed": {
+    "text": "වසා ඇත",
+    "_review": true
+  },
+  "key.k2On": {
+    "text": "කෝෂය ක්‍රියාත්මකයි",
+    "_review": true
+  },
+  "key.k2Off": {
+    "text": "කෝෂය විවේකයේ",
+    "_review": true
+  },
+  "key.k1On": {
+    "text": "ආරක්ෂාව නැත: පූර්ණ සංවේදිතාව",
+    "_review": true
+  },
+  "key.k1Off": {
+    "text": "ආරක්ෂක ප්‍රතිරෝධය ඇත",
+    "_review": true
+  },
+  "jockey.strip": {
+    "text": "සේතු කම්බිය: සර්පණ ස්පර්ශකය කම්බියේ ස්පර්ශ කිරීමට තට්ටු කරන්න",
+    "_review": true
+  },
+  "jockey.tap": {
+    "text": "තට්ටු කරන්න",
+    "_review": true
+  },
+  "jockey.left": {
+    "text": "වමට 1 cm",
+    "_review": true
+  },
+  "jockey.right": {
+    "text": "දකුණට 1 cm",
+    "_review": true
+  },
+  "jockey.fineLeft": {
+    "text": "වමට 1 mm",
+    "_review": true
+  },
+  "jockey.fineRight": {
+    "text": "දකුණට 1 mm",
+    "_review": true
+  },
+  "jockey.down": {
+    "text": "▼ කම්බිය ස්පර්ශ කරයි",
+    "_review": true
+  },
+  "jockey.up": {
+    "text": "▽ ඔසවා ඇත",
+    "_review": true
+  },
+  "balance.readL": {
+    "text": "l කියවන්න",
+    "_review": true
+  },
+  "balance.openK2": {
+    "text": "පළමුව k₂ විවෘත කරන්න: එය වසා ඇති තාක් කෝෂය බැසයයි.",
+    "_review": true
+  },
+  "balance.slamNotice": {
+    "text": "දර්ශකය කෙළවරේ වැදුණා! සංතුලනයට ළඟා වන තෙක් k₁ විවෘත කරන්න (ආරක්ෂක ප්‍රතිරෝධය සහිතව).",
+    "_review": true
+  },
+  "balance.dragNotice": {
+    "text": "සර්පණ ස්පර්ශකය කම්බිය දිගේ අදින්න එපා: එය කම්බිය සූරයි. ඔසවා තට්ටු කරන්න.",
+    "_review": true
+  },
+  "balance.cellNotice": {
+    "text": "k₂ බොහෝ වේලාවක් වසා ඇත: කෝෂය බැසයයි. පාඨාංක අතර එය විවෘත කරන්න.",
+    "_review": true
+  },
+  "balance.nullNotice": {
+    "text": "උත්ක්‍රමණයක් නැත: මෙය සංතුලන ලක්ෂ්‍යයයි!",
+    "_review": true
+  },
+  "balance.nearEnd": {
+    "text": "මෙම සංතුලනය කම්බියේ කෙළවරට ආසන්නයි; එහි අන්ත ප්‍රතිරෝධ සහ කියවීමේ දෝෂය වැඩිපුර බලපායි. ඊළඟ වර l, 30 cm ත් 70 cm ත් අතර වන ලෙස R′ තෝරන්න.",
+    "_review": true
+  },
+  "balance.offBalance": {
+    "text": "මෙම ස්ථානයේ දර්ශකය තවමත් චලනය වේ: සර්පණ ස්පර්ශකය සංතුලන ලක්ෂ්‍යයේ නොතිබුණි.",
+    "_review": true
+  },
+  "balance.misread": {
+    "text": "සර්පණ ස්පර්ශකය යට පරිමාණය නැවත බලා මිලිමීටරයට කියවන්න.",
+    "_review": true
+  },
+  "reading.lPrompt": {
+    "text": "සංතුලන දිග l (A කෙළවරේ සිට)",
+    "_review": true
+  },
+  "trial.note": {
+    "text": "ලක්ෂ්‍යය {{n}}/{{total}}",
+    "_review": true
+  },
+  "trial.done": {
+    "text": "{{n}} වන ලක්ෂ්‍යය ඔබේ ප්‍රස්තාරයේ ඇත",
+    "_review": true
+  },
+  "trial.starting": {
+    "text": "දැන් {{n}} වන R′ සකසන්න",
+    "_review": true
+  },
+  "trial.estimate": {
+    "text": "මෙම සංතුලනයෙන් R ≈ {{r}} Ω: ඊළඟ R′ ඊට ආසන්නව තෝරන්න",
+    "_review": true
+  },
+  "trial.stopAsk": {
+    "text": "ඔබට ලක්ෂ්‍ය {{n}}ක් ඇත. පත්‍රිකාව හයක් ගනී; ලක්ෂ්‍ය වැඩි වූ විට රේඛාව වඩා හොඳයි. {{from}}–{{to}} ලක්ෂ්‍ය ද ගන්නද?",
+    "_review": true
+  },
+  "trial.doRest": {
+    "text": "{{from}}–{{to}} ලක්ෂ්‍ය ගන්න",
+    "_review": true
+  },
+  "trial.stop": {
+    "text": "වගුවට යන්න",
+    "_review": true
+  },
+  "table.title": {
+    "text": "පාඨාංක",
+    "_review": true
+  },
+  "table.invRp": {
+    "text": "1 වන පේළියේ 1/R′",
+    "_review": true
+  },
+  "table.invL": {
+    "text": "1 වන පේළියේ 1/l",
+    "_review": true
+  },
+  "table.right": {
+    "text": "නිවැරදියි! සටහන් පොත අනෙක් පේළි පුරවයි.",
+    "_review": true
+  },
+  "table.wrongRp": {
+    "text": "1/R′ නිවැරදි නැත: 1, R′ (Ω) න් බෙදන්න.",
+    "_review": true
+  },
+  "table.wrongL": {
+    "text": "1/l නිවැරදි නැත: 1, l (cm) න් බෙදන්න.",
+    "_review": true
+  },
+  "table.filled": {
+    "text": "අනෙක් පේළි එලෙසම ගණනය කෙරිණි.",
+    "_review": true
+  },
+  "table.firstRow": {
+    "text": "පළමු පේළිය ගණනය කරන්න; ඉතිරිය සටහන් පොත කරයි.",
+    "_review": true
+  },
+  "graph.aria": {
+    "text": "ඔබේ රේඛාව සහිත 1/R′ ට එදිරිව 1/l ප්‍රස්තාරය",
+    "_review": true
+  },
+  "graph.dragHelp": {
+    "text": "ඔබේ රේඛාව චලනය කිරීමට ◇ හසුරුවක් අදින්න.",
+    "_review": true
+  },
+  "graph.confirmSteep": {
+    "text": "ඔබේ රේඛාව ලක්ෂ්‍යවලට වඩා බෑවුම් වැඩියි. කෙසේ වුවත් තබා ගන්නද?",
+    "_review": true
+  },
+  "graph.confirmFlat": {
+    "text": "ඔබේ රේඛාව ලක්ෂ්‍යවලට වඩා බෑවුම් අඩුයි. කෙසේ වුවත් තබා ගන්නද?",
+    "_review": true
+  },
+  "calc.G": {
+    "text": "ඔබේ රේඛාවේ අනුක්‍රමණය G",
+    "_review": true
+  },
+  "calc.C": {
+    "text": "අන්තඃඛණ්ඩය C (x = 0 දී y)",
+    "_review": true
+  },
+  "calc.R": {
+    "text": "R = 100 G",
+    "_review": true
+  },
+  "calc.dR": {
+    "text": "ΔR = (ΔG/G)·R",
+    "_review": true
+  },
+  "calc.lineTitle": {
+    "text": "ඔබේ රේඛාව",
+    "_review": true
+  },
+  "calc.dGNote": {
+    "text": "ΔG ගණනය කර ඇත්තේ ඔබේ ලක්ෂ්‍ය හොඳම රේඛාවෙන් කොපමණ දුරින් පිහිටියේද යන්නෙනි.",
+    "_review": true
+  },
+  "calc.wrong.G": {
+    "text": "{{n}} වන පියවර: P₁ සහ P₂ හි ඛණ්ඩාංක යොදා G = (y₂ − y₁)/(x₂ − x₁).",
+    "_review": true
+  },
+  "calc.wrong.C": {
+    "text": "{{n}} වන පියවර: C = y₁ − G x₁.",
+    "_review": true
+  },
+  "calc.wrong.R": {
+    "text": "{{n}} වන පියවර: R = 100 × G.",
+    "_review": true
+  },
+  "calc.wrong.dR": {
+    "text": "{{n}} වන පියවර: ΔR = (ΔG ÷ G) × R.",
+    "_review": true
+  },
+  "galvo.aria": {
+    "text": "ගැල්වනෝමීටර දර්ශකය",
+    "_review": true
+  },
+  "scale.aria": {
+    "text": "සර්පණ ස්පර්ශකය යට පරිමාණය, විශාලනය කර",
+    "_review": true
+  },
+  "results.trueR": {
+    "text": "දඟරයේ සත්‍ය ප්‍රතිරෝධය: {{r}} Ω",
+    "_review": true
+  },
+  "results.diff": {
+    "text": "ඔබේ R, {{p}} Ω කින් වෙනස් වේ",
+    "_review": true
+  },
+  "results.ends": {
+    "text": "කම්බියේ අන්ත ප්‍රතිරෝධ කම්බියේ {{a}} cm සහ {{b}} cm කට සමානයි. ඒවා සඳහා නිවැරදි කළ විට ඔබේ ලක්ෂ්‍යවලින් R = {{r}} Ω ලැබේ.",
+    "_review": true
+  },
+  "results.badgeWhy": {
+    "text": "සත්‍ය R ඔබේ R ± ΔR තුළ ඇත",
+    "_review": true
+  },
+  "results.noBadge": {
+    "text": "සත්‍ය R ඔබේ R ± ΔR ට පිටතින් ඇත. ΔR ආවරණය කරන්නේ ඔබේ ලක්ෂ්‍යවල විසිරීම පමණි; අන්ත ප්‍රතිරෝධ සෑම l එකක්ම එකම ලෙස වෙනස් කරයි (ඉහත බලන්න).",
+    "_review": true
+  },
+  "results.againNote": {
+    "text": "සෑම උත්සාහයකදීම නව දඟරයක් ඇත.",
+    "_review": true
+  },
+  "mistake.swapped_gaps.title": {
+    "text": "R′ සහ R වැරදි හිඩැස්වල",
+    "_review": true
+  },
+  "mistake.swapped_gaps.why": {
+    "text": "1/l = (R/100)(1/R′) + 1/100 සමීකරණයට R′ වම් හිඩැසේ තිබිය යුතුයි.",
+    "_review": true
+  },
+  "mistake.wiring_error.title": {
+    "text": "පළමුව පරිපථය වැරදියට සම්බන්ධ කෙරිණි",
+    "_review": true
+  },
+  "mistake.wiring_error.why": {
+    "text": "පරීක්ෂා කිරීමට පෙර 33.1 රූපය අග්‍රයෙන් අග්‍රයට අනුගමනය කරන්න.",
+    "_review": true
+  },
+  "mistake.no_protection.title": {
+    "text": "නව R′ සමඟ k₁ වසා තිබිණි",
+    "_review": true
+  },
+  "mistake.no_protection.why": {
+    "text": "R′ වෙනස් කළ පසු, පළමුව ආරක්ෂක ප්‍රතිරෝධය සහිතව (k₁ විවෘතව) සංතුලනය කරන්න.",
+    "_review": true
+  },
+  "mistake.galvo_slam.title": {
+    "text": "ගැල්වනෝමීටර දර්ශකය කෙළවරේ වැදුණි",
+    "_review": true
+  },
+  "mistake.galvo_slam.why": {
+    "text": "සංතුලනයෙන් ඈතදී විශාල ධාරාවක් ගලයි: ළඟා වන තෙක් k₁ විවෘතව තබන්න.",
+    "_review": true
+  },
+  "mistake.jockey_dragged.title": {
+    "text": "සර්පණ ස්පර්ශකය කම්බිය දිගේ ඇදගෙන ගියා",
+    "_review": true
+  },
+  "mistake.jockey_dragged.why": {
+    "text": "ඇදීමෙන් කම්බිය සීරී එහි සෙන්ටිමීටරයකට ප්‍රතිරෝධය සෑම තැනම සමාන නොවේ. තට්ටු කරන්න.",
+    "_review": true
+  },
+  "mistake.cell_left_on.title": {
+    "text": "k₂ වසා තබා තිබිණි",
+    "_review": true
+  },
+  "mistake.cell_left_on.why": {
+    "text": "කෝෂය ධ්‍රැවීකරණය වී කම්බිය රත් වේ. පාඨාංක අතර k₂ විවෘත කරන්න.",
+    "_review": true
+  },
+  "mistake.balance_near_end.title": {
+    "text": "කම්බියේ කෙළවරට ආසන්න සංතුලන ලක්ෂ්‍යයක්",
+    "_review": true
+  },
+  "mistake.balance_near_end.why": {
+    "text": "l, 30 cm ත් 70 cm ත් අතර වන ලෙස R′ තෝරන්න.",
+    "_review": true
+  },
+  "mistake.off_balance.title": {
+    "text": "සංතුලන ලක්ෂ්‍යයෙන් ඈත දිගක් කියවා ඇත",
+    "_review": true
+  },
+  "mistake.off_balance.why": {
+    "text": "k₁ වසා එහි තට්ටු කිරීමේදී උත්ක්‍රමණයක් නැති විට පමණක් l කියවන්න.",
+    "_review": true
+  },
+  "mistake.graph_line_off.title": {
+    "text": "රේඛාව ලක්ෂ්‍ය අනුගමනය නොකරයි",
+    "_review": true
+  },
+  "mistake.graph_line_off.why": {
+    "text": "ලක්ෂ්‍ය ඉහළින් සහ පහළින් ආසන්න වශයෙන් සමාන වන තෙක් රේඛාව කරකවන්න.",
+    "_review": true
+  },
+  "viva.middle.q": {
+    "text": "මීටර් සේතුවේ සංතුලන ලක්ෂ්‍යය කම්බියේ මැදට ආසන්න විය යුත්තේ ඇයි?",
+    "_review": true
+  },
+  "viva.middle.o0": {
+    "text": "කම්බියේ කෙළවරවල් අසල ගැල්වනෝමීටරය වඩාත් සංවේදී නිසා",
+    "_review": true
+  },
+  "viva.middle.o1": {
+    "text": "කම්බිය මැද ඝනම නිසා එහි අඩුවෙන් රත් වේ",
+    "_review": true
+  },
+  "viva.middle.o2": {
+    "text": "එවිට අන්ත ප්‍රතිරෝධ සහ කියවීමේ දෝෂ l ට අඩුවෙන්ම බලපායි",
+    "_review": true
+  },
+  "viva.middle.o3": {
+    "text": "සර්පණ ස්පර්ශකය මැද ඇති විට කෝෂය ස්ථායී ධාරාවක් දෙයි",
+    "_review": true
+  },
+  "viva.middle.why": {
+    "text": "කෙළවරක් අසල l හෝ 100 − l කුඩායි: ±0.1 cm කියවීමේ දෝෂය සහ කුඩා අන්ත ප්‍රතිරෝධ එහි විශාල කොටසක් වේ.",
+    "_review": true
+  },
+  "viva.drag.q": {
+    "text": "සර්පණ ස්පර්ශකය කම්බිය දිගේ නොඇද තට්ටු කරන්නේ ඇයි?",
+    "_review": true
+  },
+  "viva.drag.o0": {
+    "text": "ඇදීමෙන් කම්බිය සීරී එය ඒකාකාර නොවේ",
+    "_review": true
+  },
+  "viva.drag.o1": {
+    "text": "ඇදගෙන යන අතරතුර කෝෂයේ විද්‍යුත් ගාමක බලය වෙනස් වේ",
+    "_review": true
+  },
+  "viva.drag.o2": {
+    "text": "අදින සර්පණ ස්පර්ශකය cm වෙනුවට mm වලින් කියවයි",
+    "_review": true
+  },
+  "viva.drag.o3": {
+    "text": "ඇදීමෙන් පෙට්ටිය තුළ ආරක්ෂක ප්‍රතිරෝධය කැඩේ",
+    "_review": true
+  },
+  "viva.drag.why": {
+    "text": "සේතු සමීකරණයට මුළු කම්බිය දිගේම සෙන්ටිමීටරයකට එකම ප්‍රතිරෝධයක් අවශ්‍යයි. සීරීමෙන් අදින තැන කම්බිය සිහින් වේ.",
+    "_review": true
+  },
+  "viva.protect.q": {
+    "text": "මුලින් ආරක්ෂක ප්‍රතිරෝධය (k₁ විවෘතව) තබන්නේ ඇයි?",
+    "_review": true
+  },
+  "viva.protect.o0": {
+    "text": "එය සංතුලන ලක්ෂ්‍යය මැදට ළං කරයි",
+    "_review": true
+  },
+  "viva.protect.o1": {
+    "text": "සංතුලනයෙන් ඈතදී ගැල්වනෝමීටර ධාරාව කුඩාව තබයි",
+    "_review": true
+  },
+  "viva.protect.o2": {
+    "text": "k₂ වසා ඇති විට කෝෂය ධ්‍රැවීකරණය වීම නවත්වයි",
+    "_review": true
+  },
+  "viva.protect.o3": {
+    "text": "R′ ට එකතු වී ගැලවිය යුතු ජේනු ගණන අඩු කරයි",
+    "_review": true
+  },
+  "viva.protect.why": {
+    "text": "සංතුලනයෙන් ඈතදී G හරහා විශාල ධාරාවක් ගලයි; ප්‍රතිරෝධය එය සීමා කරයි. පූර්ණ සංවේදිතාව සඳහා k₁ වසන්නේ සංතුලනය අසලදී පමණයි.",
+    "_review": true
+  },
+  "viva.emf.q": {
+    "text": "සංතුලන දිග කෝෂයේ විද්‍යුත් ගාමක බලය මත රඳා පවතීද?",
+    "_review": true
+  },
+  "viva.emf.o0": {
+    "text": "ඔව්: විශාල විද්‍යුත් ගාමක බලයක් සංතුලනය B දෙසට ගෙනයයි",
+    "_review": true
+  },
+  "viva.emf.o1": {
+    "text": "ඔව්: කුඩා විද්‍යුත් ගාමක බලයක් සංතුලනය A දෙසට ගෙනයයි",
+    "_review": true
+  },
+  "viva.emf.o2": {
+    "text": "ආරක්ෂක ප්‍රතිරෝධය ලුහුවත් කළ විට පමණි",
+    "_review": true
+  },
+  "viva.emf.o3": {
+    "text": "නැත: සංතුලනයේදී ගැල්වනෝමීටරය හරහා ධාරාවක් නොගලයි",
+    "_review": true
+  },
+  "viva.emf.why": {
+    "text": "සංතුලනය රඳා පවතින්නේ ප්‍රතිරෝධවල අනුපාතය මත පමණි. විද්‍යුත් ගාමක බලය වෙනස් කරන්නේ සංතුලනයෙන් ඈතදී දර්ශකය උත්ක්‍රමණය වන ප්‍රමාණය පමණි.",
+    "_review": true
+  },
+  "viva.intercept.q": {
+    "text": "න්‍යායට අනුව 1/R′ ට එදිරිව 1/l ප්‍රස්තාරයේ අන්තඃඛණ්ඩය C කුමක්ද?",
+    "_review": true
+  },
+  "viva.intercept.o0": {
+    "text": "ශුන්‍යයි, රේඛාව මූල ලක්ෂ්‍යය හරහා යන නිසා",
+    "_review": true
+  },
+  "viva.intercept.o1": {
+    "text": "සමීකරණයේ 1/100 පදයෙන්, 1/100 cm⁻¹",
+    "_review": true
+  },
+  "viva.intercept.o2": {
+    "text": "R/100, රේඛාවේ අනුක්‍රමණයට සමානයි",
+    "_review": true
+  },
+  "viva.intercept.o3": {
+    "text": "100 cm, මුළු සේතු කම්බියේ දිග",
+    "_review": true
+  },
+  "viva.intercept.why": {
+    "text": "1/l = (R/100)(1/R′) + 1/100, එබැවින් අන්තඃඛණ්ඩය 1/100 = 0.01 cm⁻¹. අන්ත ප්‍රතිරෝධ එය මඳක් වෙනස් කරයි.",
+    "_review": true
+  },
+  "viva.gradient.q": {
+    "text": "ප්‍රස්තාරයේ අනුක්‍රමණය G වලින් R සොයන්නේ කෙසේද?",
+    "_review": true
+  },
+  "viva.gradient.o0": {
+    "text": "R = G/100, l සෙන්ටිමීටරවලින් මනින නිසා",
+    "_review": true
+  },
+  "viva.gradient.o1": {
+    "text": "R = 1/G, අනුක්‍රමණයේ ප්‍රතිලෝමය",
+    "_review": true
+  },
+  "viva.gradient.o2": {
+    "text": "සමීකරණයේ G = R/100 නිසා R = 100 G",
+    "_review": true
+  },
+  "viva.gradient.o3": {
+    "text": "R = 100/G, 1/l y අක්ෂයේ ලකුණු කර ඇති නිසා",
+    "_review": true
+  },
+  "viva.gradient.why": {
+    "text": "1/R′ ට එදිරිව 1/l හි අනුක්‍රමණය R/100 වේ, එබැවින් R = 100 G.",
+    "_review": true
+  },
+  "viva.centreZero.q": {
+    "text": "මධ්‍ය ශූන්‍ය ගැල්වනෝමීටරයක් යොදන්නේ ඇයි?",
+    "_review": true
+  },
+  "viva.centreZero.o0": {
+    "text": "සර්පණ ස්පර්ශකය සංතුලනයේ කුමන පැත්තේදැයි දර්ශකය පෙන්වයි",
+    "_review": true
+  },
+  "viva.centreZero.o1": {
+    "text": "සාමාන්‍ය මීටරයකට වඩා විශාල ධාරාවක් මැනිය හැක",
+    "_review": true
+  },
+  "viva.centreZero.o2": {
+    "text": "පරිපථයේ කිසිවිටෙක ආරක්ෂක ප්‍රතිරෝධයක් අවශ්‍ය නොවේ",
+    "_review": true
+  },
+  "viva.centreZero.o3": {
+    "text": "කෝෂය විසන්ධි කළ සෑම විටම දර්ශකය ශුන්‍යයේ පවතී",
+    "_review": true
+  },
+  "viva.centreZero.why": {
+    "text": "දර්ශකය සංතුලනයේ එක් පැත්තක එක් දිශාවකට ද අනෙක් පැත්තේ අනෙක් දිශාවට ද උත්ක්‍රමණය වේ; එබැවින් දෙපැත්තෙන්ම ළඟා විය හැක.",
+    "_review": true
+  },
+  "viva.keyOpen.q": {
+    "text": "පාඨාංක අතර k₂ විවෘත කරන්නේ ඇයි?",
+    "_review": true
+  },
+  "viva.keyOpen.o0": {
+    "text": "ගැල්වනෝමීටර දර්ශකය ශුන්‍යයට පැමිණීමට",
+    "_review": true
+  },
+  "viva.keyOpen.o1": {
+    "text": "ඊළඟ R′ අගය සඳහා මීටර කම්බියේ පරිමාණය වෙනස් කිරීමට",
+    "_review": true
+  },
+  "viva.keyOpen.o2": {
+    "text": "පෙට්ටියේ ජේනු ගැලවීමට හැකි වීමට",
+    "_review": true
+  },
+  "viva.keyOpen.o3": {
+    "text": "කෝෂය නොබැසීමටත් කම්බිය රත් නොවීමටත්",
+    "_review": true
+  },
+  "viva.keyOpen.why": {
+    "text": "නොකඩවා ධාරාවක් ගැලීමෙන් ලෙක්ලාන්ච් කෝෂය ධ්‍රැවීකරණය වී කම්බිය රත් වේ; එයින් කම්බියේ ප්‍රතිරෝධය වෙනස් වේ.",
+    "_review": true
+  }
+}

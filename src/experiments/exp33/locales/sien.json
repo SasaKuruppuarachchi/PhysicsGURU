@@ -1,0 +1,21 @@
+{
+  "trial.note": "Point {{n}}/{{total}}",
+  "trial.done": "Point {{n}} on your graph",
+  "trial.starting": "Now set R′ no. {{n}}",
+  "trial.doRest": "Take points {{from}}–{{to}}",
+  "trial.stop": "Go to the table",
+  "wire.check": "Check circuit",
+  "wire.remove": "Remove wire",
+  "wire.count": "Wires: {{n}}",
+  "setR.out": "out",
+  "setR.in": "in",
+  "setR.used": "Used:",
+  "key.open": "open",
+  "key.closed": "closed",
+  "jockey.tap": "Tap",
+  "jockey.left": "1 cm left",
+  "jockey.right": "1 cm right",
+  "jockey.fineLeft": "1 mm left",
+  "jockey.fineRight": "1 mm right",
+  "balance.readL": "Read l"
+}

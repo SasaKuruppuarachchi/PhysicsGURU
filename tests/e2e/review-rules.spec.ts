@@ -37,10 +37,25 @@ async function skipTo(page: Page, id: string) {
 
 /** UI rules on the current screen: touch targets, waiting line, text sizes, no clipping. */
 async function uiRules(page: Page) {
+  // measure after the finite animations (a scale-in measured half-way is not the real size)
+  await page.waitForFunction(
+    () =>
+      document
+        .getAnimations()
+        .filter((a) => a.effect?.getComputedTiming().iterations !== Infinity)
+        .every((a) => a.playState !== 'running'),
+    undefined,
+    { timeout: 5000 },
+  );
   return page.evaluate(() => {
     const shown = (e: Element) => {
       const r = e.getBoundingClientRect();
-      return r.width > 0 && r.height > 0 && !e.closest('.debug-panel');
+      return (
+        r.width > 0 &&
+        r.height > 0 &&
+        !e.closest('.debug-panel') &&
+        getComputedStyle(e).visibility !== 'hidden'
+      );
     };
     const name = (e: Element) =>
       (e as HTMLElement).dataset.testid || (e.textContent ?? '').trim().slice(0, 24) || e.tagName;
@@ -76,6 +91,9 @@ async function uiRules(page: Page) {
 
 test('every stage of every experiment keeps the owner review rules', async ({ page }) => {
   test.setTimeout(240_000);
+  // a stage that crashes leaves a blank page, which would pass every UI rule below
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('/?debug=1&seed=7');
   const cards = await page
     .locator('[data-testid^="start-"]')
@@ -109,6 +127,7 @@ test('every stage of every experiment keeps the owner review rules', async ({ pa
       expect(ui.tiny, `${where}: text too small`).toEqual([]);
       expect(ui.clippedX, `${where}: panel content wider than the panel`).toBe(false);
       expect(ui.silentNext, `${where}: Next disabled without saying why`).toBe(false);
+      expect(errors, `${where}: page errors`).toEqual([]);
     }
   }
 });

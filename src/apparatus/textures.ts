@@ -306,3 +306,78 @@ export function polishedEnvTexture(): THREE.CanvasTexture {
   shine.colorSpace = THREE.SRGBColorSpace;
   return shine;
 }
+
+// ---------------- metre bridge scale ----------------
+
+let metreScale: THREE.CanvasTexture | null = null;
+
+/** The bridge's metre scale: mm ticks, cm numbers every 10 cm (digits only). 0 at u = 0. */
+export function metreScaleTexture(): THREE.CanvasTexture {
+  if (metreScale) return metreScale;
+  const W = 4096;
+  const H = 72;
+  const [c, ctx] = canvas(W, H);
+  ctx.fillStyle = '#f6f1e2';
+  ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = '#1e2a3a';
+  ctx.fillStyle = '#1e2a3a';
+  const pad = 6;
+  const px = (mm: number) => pad + (mm / 1000) * (W - 2 * pad);
+  for (let mm = 0; mm <= 1000; mm++) {
+    const cm = mm % 10 === 0;
+    const five = mm % 50 === 0;
+    const ten = mm % 100 === 0;
+    ctx.lineWidth = ten ? 2.4 : cm ? 1.6 : 1;
+    ctx.beginPath();
+    ctx.moveTo(px(mm), 0);
+    ctx.lineTo(px(mm), ten ? 34 : five ? 26 : cm ? 20 : 11);
+    ctx.stroke();
+  }
+  ctx.font = `700 30px ${DIGIT_FONT}`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'bottom';
+  for (let cm = 0; cm <= 100; cm += 10) {
+    ctx.textAlign = cm === 0 ? 'left' : cm === 100 ? 'right' : 'center';
+    ctx.fillText(String(cm), px(cm * 10), H - 2);
+  }
+  metreScale = toTexture(c);
+  metreScale.anisotropy = 8;
+  return metreScale;
+}
+
+// ---------------- centre-zero galvanometer dial ----------------
+
+let galvoDial: THREE.CanvasTexture | null = null;
+
+/** Centre-zero dial, 30–0–30 divisions over ±45° (digits only). The pivot is at the bottom centre. */
+export function galvoDialTexture(): THREE.CanvasTexture {
+  if (galvoDial) return galvoDial;
+  const W = 512;
+  const H = 288;
+  const [c, ctx] = canvas(W, H);
+  ctx.fillStyle = '#fbfbf7';
+  ctx.fillRect(0, 0, W, H);
+  const cx = W / 2;
+  const cy = H - 24;
+  const R = 230;
+  ctx.strokeStyle = '#1e2a3a';
+  ctx.fillStyle = '#1e2a3a';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = `700 30px ${DIGIT_FONT}`;
+  for (let d = -30; d <= 30; d++) {
+    const a = (d / 30) * (Math.PI / 4) - Math.PI / 2;
+    const long = d % 10 === 0;
+    const mid = d % 5 === 0;
+    const r0 = R - (long ? 34 : mid ? 24 : 14);
+    ctx.lineWidth = long ? 4 : mid ? 2.5 : 1.4;
+    ctx.beginPath();
+    ctx.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0);
+    ctx.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R);
+    ctx.stroke();
+    if (long)
+      ctx.fillText(String(Math.abs(d)), cx + Math.cos(a) * (R - 58), cy + Math.sin(a) * (R - 58));
+  }
+  galvoDial = toTexture(c);
+  return galvoDial;
+}

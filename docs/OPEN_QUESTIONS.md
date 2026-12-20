@@ -195,3 +195,27 @@ Each choice is in `src/experiments/exp30/content.ts` `CONFIG` unless noted:
 9. **Thermometer liquid:** the column is drawn red (alcohol). If school thermometers are mercury,
    should the thread be silver and the Sinhala say "රසදිය කඳ" again?
 10. **Number:** the sheet's 30 follows the teacher's set; the NIE 2017 handbook numbers it 29.
+
+## Q22 — Sheet 33 as built (2026-12-20): choices the sheet does not settle
+
+Each choice is in `src/experiments/exp33/content.ts` `CONFIG` unless noted:
+
+1. **ΔG:** the least-squares standard error of the gradient until pages 11–14 give the sheet's
+   method (Q15). With readings to the millimetre the points lie very close to a line, so ΔR is
+   tiny (about 0.002–0.01 Ω). The end-resistance bias (1–4 %) is far larger, so the precision
+   badge is almost never earned. Should ΔR also include the reading error, or the end
+   correction?
+2. **Points:** six values of R′, with the offer to go on after four (`offerSkipAfter: 4`).
+3. **Middle of the wire:** a balance outside 30–70 cm is "near the end" (`middle`).
+4. **End corrections** (sheet p5, optional): not a stage. The results show what the student's
+   points give once corrected with the model's true end resistances. Should students do the
+   end-correction procedure (swap the gaps) as an extra stage?
+5. **Words:**
+   - "අනුක්‍රමණය" (gradient) and "අන්තඃඛණ්ඩය" (intercept) are drafted, not taken from the sheet.
+   - Terminal names such as "k₂ වම" are drafted too.
+6. **The ohmmeter** is in the apparatus list but the procedure never uses it, so it is left out.
+7. **Wiring:** the cell's + must go to A (as on the sheet), although the balance does not depend
+   on the polarity. Should a reversed cell be accepted?
+8. **First row by hand:** the student works out 1/R′ and 1/l for the first row only (3
+   significant figures); the notebook does the other rows. Practice mode moves on after two
+   wrong checks.

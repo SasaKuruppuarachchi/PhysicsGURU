@@ -1,0 +1,52 @@
+/* Sheet 33 only. Shared circuit controls are in src/ui/lab.css. */
+.instruments {
+  position: absolute;
+  left: 8px;
+  top: calc(60px + env(safe-area-inset-top));
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: flex-start;
+  pointer-events: none;
+}
+.instruments > * {
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.15);
+}
+.schematic-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+.wire-list {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+}
+.wire-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+}
+.gap-choice {
+  margin-top: 8px;
+}
+.gap-buttons {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.big-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0 0 4px;
+  font-variant-numeric: tabular-nums;
+}
+.balance-panel,
+.setr-panel,
+.wire-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}

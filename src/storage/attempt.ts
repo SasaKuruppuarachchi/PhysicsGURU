@@ -216,7 +216,59 @@ export interface Exp30Attempt extends AttemptBase {
   viva: { ids: string[]; answers: number[]; correct: number };
 }
 
-export type AttemptRecord = Exp26Attempt | Exp28Attempt | Exp30Attempt;
+/** One balance of sheet 33: R′ in the left gap and the balance length l. */
+export interface Exp33Trial {
+  /** R′ set on the box, Ω */
+  Rp: number;
+  /** l as entered, cm; the scale under the jockey (to 0.1 cm); the true balance point, cm */
+  l: { value: number; truth: number; balance: number } | null;
+}
+
+export interface Exp33Attempt extends AttemptBase {
+  experimentId: 'exp33';
+  hidden: {
+    /** the coil's resistance, Ω */
+    R: number;
+    endACm: number;
+    endBCm: number;
+    /** R with the true end corrections from the student's readings, Ω (null if too few) */
+    endCorrectedR: number | null;
+  };
+  readings: { trials: Exp33Trial[] };
+  procedure: {
+    trials: number;
+    trialsChoice: 'all' | 'stop' | null;
+    /** times "check the circuit" was pressed, and how many wires the final circuit had */
+    wiringChecks: number;
+    wires: number;
+  };
+  /** the first row worked by hand: 1/R′ and 1/l */
+  table: { entered: Record<string, number>; checks: number; firstOk: boolean | null };
+  graph: {
+    /** the two handles of the student's line (x = 1/R′ in Ω⁻¹, y = 1/l in cm⁻¹) */
+    p1: { x: number; y: number } | null;
+    p2: { x: number; y: number } | null;
+    G: number | null;
+    C: number | null;
+    /** least squares through the plotted points */
+    bestG: number | null;
+    bestC: number | null;
+    dG: number | null;
+    gradientError: number | null;
+  };
+  calc: {
+    entered: Record<string, number>;
+    firstWrong: number;
+    firstCorrect: number;
+    checks: number;
+    /** from the student's own line */
+    R: number | null;
+    dR: number | null;
+  };
+  viva: { ids: string[]; answers: number[]; correct: number };
+}
+
+export type AttemptRecord = Exp26Attempt | Exp28Attempt | Exp30Attempt | Exp33Attempt;
 
 /** Light structural check for records read back from storage or imported. */
 export function isAttemptRecord(x: unknown): x is AttemptRecord {

@@ -1010,3 +1010,172 @@ body:has(.toast) .view-hint {
 .balance-controls .coarse-more {
   grid-column: 6;
 }
+
+/* ---------- circuit controls (src/ui/circuit.tsx; sheets 32–37) ---------- */
+.galvo-dial {
+  width: 160px;
+  height: 100px;
+  display: block;
+}
+.galvo-digit {
+  font-size: 13px;
+  font-weight: 700;
+  fill: #1e2a3a;
+}
+.scale-zoom {
+  width: min(300px, 70vw);
+  height: auto;
+  display: block;
+  border-radius: 6px;
+}
+.scale-digit {
+  font-size: 14px;
+  font-weight: 700;
+  fill: #1e2a3a;
+}
+.plug-box {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 6px;
+}
+.plug {
+  min-height: 52px;
+  min-width: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  border: 2px solid #33414f;
+  background: #2a2f36;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.plug.out {
+  background: #fff;
+  color: #1e2a3a;
+  border-style: dashed;
+}
+.plug-value {
+  font-weight: 700;
+  font-size: 1rem;
+}
+.plug-state {
+  font-size: 12px;
+}
+.key-row {
+  gap: 8px;
+}
+.key-switch {
+  flex: 1;
+  min-height: 56px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas: 'name icon' 'state state' 'note note';
+  gap: 0 8px;
+  text-align: left;
+}
+.key-switch .key-name {
+  grid-area: name;
+  font-weight: 700;
+}
+.key-switch .key-icon {
+  grid-area: icon;
+  font-family: monospace;
+}
+.key-switch .key-state {
+  grid-area: state;
+  font-size: 13px;
+}
+.key-switch .key-note {
+  grid-area: note;
+  font-size: 12px;
+  color: #4a5866;
+}
+.key-switch.closed {
+  border-width: 3px;
+}
+.jockey-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.jstrip-bar {
+  position: relative;
+  height: 56px;
+  background: #f6f1e2;
+  border: 1px solid #9aa6b2;
+  border-radius: 8px;
+  touch-action: none;
+  cursor: pointer;
+  margin: 0 10px;
+}
+.jstrip-wire {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 14px;
+  height: 2px;
+  background: #6c7884;
+}
+.jstrip-tick {
+  position: absolute;
+  bottom: 2px;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: #33414f;
+  pointer-events: none;
+}
+.jstrip-jockey {
+  position: absolute;
+  top: -2px;
+  transform: translateX(-50%);
+  font-size: 22px;
+  line-height: 1;
+  color: #1e2a3a;
+  pointer-events: none;
+}
+.jstrip-jockey.down {
+  top: 4px;
+  color: #d55e00;
+}
+.jstrip-row {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+.jstrip-row .nudge {
+  min-width: 48px;
+}
+.jstrip-row .tap-btn {
+  flex: 1;
+  max-width: 160px;
+}
+.jstrip-state {
+  margin: 0;
+  text-align: center;
+}
+.wiring-board {
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  border-radius: 12px;
+  touch-action: manipulation;
+}
+.wiring-board .terminal {
+  cursor: pointer;
+}
+.wiring-board .terminal:focus-visible circle:last-of-type {
+  stroke: #0072b2;
+}
+.sch-label,
+.term-mark {
+  font-size: 14px;
+  font-weight: 700;
+  fill: #1e2a3a;
+}
+.line-graph {
+  touch-action: none;
+}

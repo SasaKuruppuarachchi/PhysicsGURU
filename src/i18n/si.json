@@ -42,6 +42,14 @@
     "_review": true,
     "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied. Shortened: 'at that moment' left out."
   },
+  "home.exp33.number": {
+    "text": "පරීක්ෂණ අංකය 33",
+    "_review": true
+  },
+  "home.exp33.title": {
+    "text": "මීටර් සේතුව භාවිතයෙන් නොදන්නා ප්‍රතිරෝධයක් සෙවීම",
+    "_review": true
+  },
   "home.start": {
     "text": "ආරම්භ කරන්න",
     "_review": true
@@ -443,11 +451,6 @@
   },
   "plan.32": {
     "text": "වියළි කෝෂයක අභ්‍යන්තර ප්‍රතිරෝධය සහ විද්‍යුත් ගාමක බලය සෙවීම",
-    "_review": true,
-    "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied."
-  },
-  "plan.33": {
-    "text": "මීටර්සේතුව භාවිතයෙන් නොදන්නා R ප්‍රතිරෝධයක් සෙවීම",
     "_review": true,
     "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied."
   },
