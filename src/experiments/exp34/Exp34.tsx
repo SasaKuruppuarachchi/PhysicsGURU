@@ -128,7 +128,7 @@ function ThermoZoom() {
         unit="°C"
         width={170}
         half={6}
-        major={2}
+        major={4}
         label={et('thermo.aria')}
       />
     </div>

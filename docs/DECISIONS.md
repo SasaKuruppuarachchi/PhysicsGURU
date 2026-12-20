@@ -785,3 +785,43 @@ of the true cell. What it found and what was done:
 - **Home screen:** a control scrolled into view now stops above the fixed bottom nav
   (`scroll-padding-bottom`). With seven cards, a start button scrolled into view ended up
   under the nav, which also stalled the review-rules e2e test.
+
+## D44 — 2026-12-20 — Teen tester, round 5 (sheet 34): what changed
+
+A subagent played sheet 34 on a phone as an A/L student, with six deliberate mistakes, through
+all 11 readings in about 35 minutes. Its α came within +0.4 % (inside its Δα). Fun 7/10,
+clarity 6/10. It liked the balance hunt, the ×10 heating and the hold flame. What was done:
+
+- **R for falling readings:** the box tip now says "use the same R as on the way up at
+  this temperature", and auto-fill does it. The hand-worked table column is one with the same R,
+  so the mean l means something (Q24 item 3 stays open for the teacher).
+- **"Rounded too far"** (sheets 33 and 34) is said only when the answer is the right value
+  rounded or cut (`src/engine/rounding.ts`). The message echoes the student's value, not the
+  answer (T18).
+- **Graph handles** show 4 figures, as in the calc notebook (sheets 32–34; T19).
+- **Key switches** keep one size: both notes are laid out with one hidden, and a closed key
+  has a thicker edge from an inset shadow, not a wider border (T20). Most of the 144 px jump the
+  tester saw came from its own driver: Playwright scrolls a half-hidden button into view before
+  clicking. The e2e test scrolls first, then measures.
+- **The bath panel** now says, for as long as it applies: "Hold the flame now" near the
+  temperature on Full, "past it: let it cool", "wait until it stops changing", and "stir while
+  you heat". "At the temperature" now needs the bath steady too (T21, T22).
+- **Speed:** near the target, ×1 only while heating on Full; cooling or holding drops to ×10.
+  The notice names the new speed.
+- **Readout:** shows whole degrees (≈ 49 °C), so θ is read from the thermometer's scale. A
+  misread balance in practice mode offers "read l and θ again" (the mistake stays recorded).
+- **Smaller fixes:**
+  - the Δα hint says where ΔG and ΔC are;
+  - the thermometer zoom is labelled every 2 °C;
+  - the Off flame icon showed a missing glyph;
+  - the wrong-gap warning stays until the gaps are right;
+  - "wired wrong" is now "checked before it was right" (sheets 32–34);
+  - a double ✓ and a stray space before "ට" are gone;
+  - a sheet pulled all the way up comes down on a new stage (half-way stays, for the trial
+    loops).
+- **Not done:**
+  - toasts still take taps where they sit;
+  - the burner model (same as sheet 26) and its flame look;
+  - the bath is small in the set-up view;
+  - balancing straight after reaching a temperature is accepted when the coil is in fact within
+    0.5 °C, which is the sim's rule, not a bug.

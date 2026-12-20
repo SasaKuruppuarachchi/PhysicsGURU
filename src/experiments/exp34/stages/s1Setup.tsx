@@ -13,7 +13,8 @@ export function placeItem(item: SetupItem): boolean {
   if (run.placed[item]) return true;
   if (GAP_ITEMS.includes(item)) return chooseLeftGap(item === 'box' ? 'box' : 'coil');
   useRun.setState({ placed: { ...run.placed, [item]: true } });
-  useGame.setState({ feedback: null });
+  // the wrong-gap warning stays until the gaps are chosen right
+  if (useGame.getState().feedback?.key !== 'setup.swapped') useGame.setState({ feedback: null });
   return true;
 }
 

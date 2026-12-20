@@ -125,6 +125,9 @@ export function KeySwitch(props: {
   closedWord: string;
   testId: string;
   note?: ReactNode;
+  /** a note for each state: both are laid out (one hidden), so the key keeps one height and
+   * what is under it does not jump when it is toggled */
+  notes?: { open: ReactNode; closed: ReactNode };
 }) {
   return (
     <button
@@ -138,7 +141,14 @@ export function KeySwitch(props: {
         {props.closed ? '─●─' : '─ ○ ─'}
       </span>
       <span className="key-state">{props.closed ? props.closedWord : props.openWord}</span>
-      {props.note && <small className="key-note">{props.note}</small>}
+      {props.notes ? (
+        <small className="key-note key-notes">
+          <span className={props.closed ? 'off' : undefined}>{props.notes.open}</span>
+          <span className={props.closed ? undefined : 'off'}>{props.notes.closed}</span>
+        </small>
+      ) : (
+        props.note && <small className="key-note">{props.note}</small>
+      )}
     </button>
   );
 }

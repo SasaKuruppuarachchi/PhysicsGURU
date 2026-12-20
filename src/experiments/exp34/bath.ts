@@ -3,6 +3,7 @@
  * point whether it has been above the temperature first (so the reading is taken on the way
  * down).
  */
+import { ALPHA_PARAMS } from '../../sim/alphaParams';
 import { CONFIG } from './content';
 import { currentTrial, useGame } from './game';
 import { useRun } from './run';
@@ -15,6 +16,11 @@ export interface TempStatus {
   thermo: number;
   /** a falling point: the bath has been above the target since this point began */
   wentAbove: boolean;
+  /** near the target (and, falling, after going above it) */
+  near: boolean;
+  /** the thermometer changes by less than the temp_changing limit */
+  steady: boolean;
+  /** near and steady: the reading can be taken */
   there: boolean;
 }
 
@@ -22,10 +28,14 @@ export function tempStatus(): TempStatus {
   const t = currentTrial(useGame.getState());
   const run = useRun.getState();
   const thermo = run.lab.bath.thermo;
-  if (t.target === null) return { target: null, dir: t.dir, thermo, wentAbove: false, there: true };
-  const near = Math.abs(thermo - t.target) <= CONFIG.targetBand;
-  const there = t.dir === 'up' ? near : near && run.wentAbove;
-  return { target: t.target, dir: t.dir, thermo, wentAbove: run.wentAbove, there };
+  const steady = Math.abs(run.lab.thermoRate()) <= ALPHA_PARAMS.tags.changingCPerMin;
+  if (t.target === null)
+    return { target: null, dir: t.dir, thermo, wentAbove: false, near: true, steady, there: true };
+  const inBand = Math.abs(thermo - t.target) <= CONFIG.targetBand;
+  const near = t.dir === 'up' ? inBand : inBand && run.wentAbove;
+  // "there" only once the bath has stopped moving: still heating on Full is not there yet
+  const there = near && steady;
+  return { target: t.target, dir: t.dir, thermo, wentAbove: run.wentAbove, near, steady, there };
 }
 
 /** Note when a falling point's bath has been above its temperature (called every frame). */

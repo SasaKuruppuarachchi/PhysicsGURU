@@ -68,7 +68,7 @@
     "_review": true
   },
   "stage.calc.hint": {
-    "text": "P₁ සහ P₂ යොදා G = (y₂ − y₁)/(x₂ − x₁). C = y₁ − G x₁ (0 °C දී Rθ, එනම් R₀). ඉන්පසු α = G ÷ C.",
+    "text": "P₁ සහ P₂ යොදා G = (y₂ − y₁)/(x₂ − x₁). C = y₁ − G x₁ (0 °C දී Rθ, එනම් R₀). ඉන්පසු α = G ÷ C. ΔG සහ ΔC ඉහත සටහන් පොතේ ඇත.",
     "_review": true
   },
   "stage.viva.instr": {
@@ -176,7 +176,7 @@
     "_review": true
   },
   "wire.ok": {
-    "text": "පරිපථය නිවැරදියි. ✓",
+    "text": "පරිපථය නිවැරදියි.",
     "_review": true
   },
   "wire.short": {
@@ -184,7 +184,7 @@
     "_review": true
   },
   "wire.missing": {
-    "text": "{{a}}, {{b}} ට යා කළ යුතුයි.",
+    "text": "{{a}}, {{b}}ට යා කළ යුතුයි.",
     "_review": true
   },
   "wire.extra": {
@@ -348,7 +348,7 @@
     "_review": true
   },
   "table.moreFigures": {
-    "text": "ආසන්නයි: ඔබ වැඩිපුර වටයා ඇත. වෙසෙසි අංක 4කට දෙන්න ({{v}}).",
+    "text": "ආසන්නයි: {{v}} යනු නිවැරදි අගය වැඩිපුර වටයූ අගයයි. වෙසෙසි අංක 4කට දෙන්න.",
     "_review": true
   },
   "table.filled": {
@@ -404,7 +404,7 @@
     "_review": true
   },
   "mistake.wiring_error.title": {
-    "text": "පළමුව පරිපථය වැරදියට සම්බන්ධ කෙරිණි",
+    "text": "පරිපථය නිවැරදි වීමට පෙර පරීක්ෂා කෙරිණි",
     "_review": true
   },
   "mistake.wiring_error.why": {
@@ -540,7 +540,7 @@
     "_review": true
   },
   "temp.speedBack": {
-    "text": "කාලය නැවත සාමාන්‍ය වේගයට.",
+    "text": "උෂ්ණත්වය ආසන්නයේදී කාලය ×{{x}} ට අඩු කළා.",
     "_review": true
   },
   "flame.label": {
@@ -901,6 +901,30 @@
   },
   "viva.gradient.why": {
     "text": "අනුක්‍රමණය αR₀ ද අන්තඃඛණ්ඩය R₀ ද වේ, එබැවින් α = G/C.",
+    "_review": true
+  },
+  "temp.boxSame": {
+    "text": "ඉහළ යන විට {{t}} °C හිදී ඔබ R = {{r}} Ω භාවිත කළා. l සහ l′ හි මධ්‍යන්‍යය ගත හැකි වන සේ එම R ම සකසන්න.",
+    "_review": true
+  },
+  "temp.holdNow": {
+    "text": "{{t}} °C ට ආසන්නයි: දැන් දැල්ල 'Hold' කරන්න, නැතහොත් ජලය එය පසු කර යයි.",
+    "_review": true
+  },
+  "temp.tooHot": {
+    "text": "{{t}} °C පසු කළා: දැල්ල නිවා, {{t}} °C දක්වා සිසිල් වීමට ඉඩ දී, ඉන්පසු 'Hold' කරන්න.",
+    "_review": true
+  },
+  "temp.waitSteady": {
+    "text": "ආසන්නයි: උෂ්ණත්වය වෙනස් වීම නවතින තෙක් දැල්ල 'Hold' කර මන්ථනය කරන්න.",
+    "_review": true
+  },
+  "bath.stirNow": {
+    "text": "රත් කරන අතරතුර මන්ථනය කරන්න!",
+    "_review": true
+  },
+  "balance.readAgain": {
+    "text": "l සහ θ නැවත කියවන්න",
     "_review": true
   }
 }

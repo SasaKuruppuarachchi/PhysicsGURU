@@ -7,7 +7,7 @@
 import { BRIDGE_PARAMS } from '../../sim/bridgeParams';
 import { ALPHA_DT } from '../../sim/alphaParams';
 import { tempStatus, trackAbove } from './bath';
-import { useRun } from './run';
+import { useRun, type Speed } from './run';
 import { CONFIG } from './content';
 import { addMistake, notify, useGame } from './game';
 
@@ -49,14 +49,16 @@ function watchBath(): void {
       : st.wentAbove && st.thermo <= st.target + CONFIG.targetBand;
   if (!coming) return;
   nearShown = true;
-  const fast = run.speed !== 1;
-  if (fast) useRun.setState({ speed: 1 });
+  // heating on Full overshoots fast: back to ×1; cooling or holding is slow: ×10 is enough
+  const slow: Speed = run.lab.bath.flame === 'high' ? 1 : 10;
+  const slowed = run.speed > slow;
+  if (slowed) useRun.setState({ speed: slow });
   notify({
     icon: '🌡️',
     cue: 'ok',
     lines: [
       { key: 'temp.nearNotice', vars: { t: st.target } },
-      ...(fast ? [{ key: 'temp.speedBack' }] : []),
+      ...(slowed ? [{ key: 'temp.speedBack', vars: { x: slow } }] : []),
     ],
   });
 }

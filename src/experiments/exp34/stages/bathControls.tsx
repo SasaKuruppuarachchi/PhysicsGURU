@@ -5,12 +5,13 @@ import { useExpT } from '../i18n';
 import type { Flame } from '../../../sim/alphaLab';
 
 const FLAMES: { f: Flame; icon: string; key: 'flame.off' | 'flame.hold' | 'flame.high' }[] = [
-  { f: 'off', icon: '⭘', key: 'flame.off' },
+  { f: 'off', icon: '⚫', key: 'flame.off' },
   { f: 'hold', icon: '🕯️', key: 'flame.hold' },
   { f: 'high', icon: '🔥', key: 'flame.high' },
 ];
 
-/** The thermometer now and how fast it moves (words and an arrow, not colour alone). */
+/** Roughly where the thermometer is and how fast it moves (words and an arrow, not colour
+ * alone). Whole degrees only: the reading itself is taken from the thermometer's scale. */
 export function BathReadout() {
   const et = useExpT();
   useRun((s) => s.hudTick);
@@ -19,7 +20,7 @@ export function BathReadout() {
   const arrow = rate > 0.3 ? '↑' : rate < -0.3 ? '↓' : '→';
   return (
     <p className="bath-readout" data-testid="bath-readout">
-      🌡️ {lab.bath.thermo.toFixed(1)} °C{' '}
+      🌡️ ≈ {Math.round(lab.bath.thermo)} °C{' '}
       <span className="muted">
         {arrow} {et('bath.rate', { r: Math.abs(rate).toFixed(1) })}
       </span>

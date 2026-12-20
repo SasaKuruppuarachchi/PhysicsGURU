@@ -47,7 +47,7 @@ function storeJudgement(): ReturnType<typeof judgeLine> {
 }
 
 function fmt(v: number): string {
-  return Number(v.toPrecision(3)).toString();
+  return Number(v.toPrecision(4)).toString(); // as in the calc notebook
 }
 
 export function GraphOverlay() {

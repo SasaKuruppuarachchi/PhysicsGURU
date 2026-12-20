@@ -47,7 +47,10 @@ export function columns(g: Pick<GameState, 'readings'> = useGame.getState()): Al
 /** The column worked by hand: the first with both readings (else the first). */
 export function handColumn(g: Pick<GameState, 'readings'> = useGame.getState()) {
   const cols = columns(g);
-  return cols.find((c) => c.down) ?? cols[0] ?? null;
+  // a column with l and l′ at the same R (mean l is meaningful), else any with both
+  return (
+    cols.find((c) => c.down && c.down.R === c.up.R) ?? cols.find((c) => c.down) ?? cols[0] ?? null
+  );
 }
 
 /** The hand-worked column: the mean l and Rθ = R·l/(100 − l). */

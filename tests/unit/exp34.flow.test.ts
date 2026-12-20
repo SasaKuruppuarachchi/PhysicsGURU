@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { nextStage, skipTo, startAttempt } from '../../src/experiments/exp34/flow';
 import { useRun } from '../../src/experiments/exp34/run';
-import { useGame } from '../../src/experiments/exp34/game';
+import { currentTrial, doneReadings, useGame } from '../../src/experiments/exp34/game';
 import { CONFIG, PLAN } from '../../src/experiments/exp34/content';
 import { SHEET_WIRES } from '../../src/experiments/exp34/wiring';
 import { chooseLeftGap } from '../../src/experiments/exp34/stages/s1Setup';
@@ -9,6 +9,9 @@ import { checkCircuit, tapTerminal } from '../../src/experiments/exp34/stages/sW
 import { setFlame, setStir } from '../../src/experiments/exp34/actions';
 import { advanceSim } from '../../src/experiments/exp34/driver';
 import { isAttemptRecord } from '../../src/storage/attempt';
+import { roundedTooFar } from '../../src/engine/rounding';
+import { risingR } from '../../src/experiments/exp34/stages/sTemp';
+import { tempStatus } from '../../src/experiments/exp34/bath';
 import { exp34Translator } from '../../src/experiments/exp34/i18n';
 import en from '../../src/experiments/exp34/locales/en.json';
 import si from '../../src/experiments/exp34/locales/si.json';
@@ -118,5 +121,55 @@ describe('exp34 locales', () => {
     expect(t('flame.hold')).toBe('Hold');
     expect(t('jockey.tap')).toBe('Tap');
     expect(t('stage.temp.instr')).toBe(exp34Translator('si')('stage.temp.instr'));
+  });
+});
+
+describe('exp34 tester round 5', () => {
+  it('"rounded too far" is said only for the right value rounded, never for a wrong one', () => {
+    expect(roundedTooFar(97.3, 97.31)).toBe(true);
+    expect(roundedTooFar(97, 97.31)).toBe(true);
+    expect(roundedTooFar(0.026, 0.02625)).toBe(true);
+    expect(roundedTooFar(99.0, 97.31)).toBe(false);
+    expect(roundedTooFar(undefined, 97.31)).toBe(false);
+  });
+
+  it('a falling reading is told to use the R of the rising one, and its column averages l', async () => {
+    startAttempt(9);
+    await skipTo('results');
+    const rec = useGame.getState().record!;
+    for (const d of rec.readings.trials.filter((t) => t.dir === 'down')) {
+      const up = rec.readings.trials.find((t) => t.dir === 'up' && t.target === d.target)!;
+      expect(d.R, `${d.target} °C`).toBe(up.R);
+    }
+    startAttempt(9);
+    await skipTo('temp');
+    // the first falling point: once the rising one at 70 °C is done
+    while (currentTrial(useGame.getState()).dir === 'up') {
+      await skipTo('balance');
+      await skipTo('temp');
+    }
+    const t = currentTrial(useGame.getState());
+    const up = doneReadings().find((r) => r.dir === 'up' && r.target === t.target)!;
+    expect(risingR()).toBe(up.R);
+  });
+
+  it('"at the temperature" waits until the bath stops changing', async () => {
+    startAttempt(10);
+    await skipTo('temp');
+    while (currentTrial(useGame.getState()).target === null) {
+      await skipTo('balance');
+      await skipTo('temp');
+    }
+    const target = currentTrial(useGame.getState()).target!;
+    const lab = useRun.getState().lab;
+    setStir(true);
+    setFlame('high');
+    for (let i = 0; i < 2000 && lab.bath.thermo < target - 1; i++) advanceSim(1);
+    expect(tempStatus().near).toBe(true);
+    expect(tempStatus().steady).toBe(false);
+    expect(tempStatus().there).toBe(false);
+    setFlame('hold');
+    advanceSim(90);
+    expect(tempStatus().there).toBe(true);
   });
 });

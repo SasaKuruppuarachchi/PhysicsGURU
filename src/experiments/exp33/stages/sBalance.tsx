@@ -30,7 +30,7 @@ function Panel() {
           openWord={et('key.open')}
           closedWord={et('key.closed')}
           testId="key-k2"
-          note={s.k2 ? et('key.k2On') : et('key.k2Off')}
+          notes={{ open: et('key.k2Off'), closed: et('key.k2On') }}
         />
         <KeySwitch
           name="k₁"
@@ -39,7 +39,7 @@ function Panel() {
           openWord={et('key.open')}
           closedWord={et('key.closed')}
           testId="key-k1"
-          note={s.k1 ? et('key.k1On') : et('key.k1Off')}
+          notes={{ open: et('key.k1Off'), closed: et('key.k1On') }}
         />
       </div>
       <JockeyStrip

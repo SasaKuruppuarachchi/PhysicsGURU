@@ -22,5 +22,6 @@
   "flame.high": "Full",
   "bath.stirOn": "Stirring… (tap to stop)",
   "bath.stirOff": "Stir",
-  "bath.autoStir": "Auto-stir at ×{{x}}"
+  "bath.autoStir": "Auto-stir at ×{{x}}",
+  "balance.readAgain": "Read l and θ again"
 }

@@ -56,3 +56,19 @@ test('exp34: auto run reaches the graph and the results with α', async ({ page 
   await expect(page.getByTestId('results-alpha')).toContainText('°C');
   await expect(page.getByTestId('results-points')).toBeVisible();
 });
+
+test('exp34: toggling the keys does not move the jockey strip (tester round 5)', async ({
+  page,
+}) => {
+  await openExp(page);
+  await skipTo(page, 'balance');
+  const strip = page.getByTestId('jockey-strip');
+  // Playwright scrolls a half-hidden button into view before it clicks: do that first
+  await page.getByTestId('key-k1').scrollIntoViewIfNeeded();
+  const y0 = (await strip.boundingBox())!.y;
+  await page.getByTestId('key-k1').click();
+  await expect(page.getByTestId('key-k1')).toHaveAttribute('aria-pressed', 'true');
+  expect((await strip.boundingBox())!.y).toBeCloseTo(y0, 0);
+  await page.getByTestId('key-k1').click();
+  expect((await strip.boundingBox())!.y).toBeCloseTo(y0, 0);
+});

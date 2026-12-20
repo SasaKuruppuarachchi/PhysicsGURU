@@ -200,7 +200,7 @@
     "_review": true
   },
   "wire.ok": {
-    "text": "පරිපථය නිවැරදියි. ✓",
+    "text": "පරිපථය නිවැරදියි.",
     "_review": true
   },
   "wire.short": {
@@ -208,7 +208,7 @@
     "_review": true
   },
   "wire.missing": {
-    "text": "{{a}}, {{b}} ට යා කළ යුතුයි.",
+    "text": "{{a}}, {{b}}ට යා කළ යුතුයි.",
     "_review": true
   },
   "wire.extra": {
@@ -404,7 +404,7 @@
     "_review": true
   },
   "table.moreFigures": {
-    "text": "ආසන්නයි: ඔබ වැඩිපුර වටයා ඇත. සාර්ථක සංඛ්‍යා 3කට දෙන්න ({{v}}).",
+    "text": "ආසන්නයි: {{v}} යනු නිවැරදි අගය වැඩිපුර වටයූ අගයයි. වෙසෙසි අංක 3කට දෙන්න.",
     "_review": true
   },
   "table.wrongRp": {
@@ -524,7 +524,7 @@
     "_review": true
   },
   "mistake.wiring_error.title": {
-    "text": "පළමුව පරිපථය වැරදියට සම්බන්ධ කෙරිණි",
+    "text": "පරිපථය නිවැරදි වීමට පෙර පරීක්ෂා කෙරිණි",
     "_review": true
   },
   "mistake.wiring_error.why": {

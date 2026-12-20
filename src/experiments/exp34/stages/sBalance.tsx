@@ -1,13 +1,19 @@
 import type { StageModule } from '../../../engine/stages';
 import { touch, useRun } from '../run';
-import { currentTrial, useGame } from '../game';
+import { currentTrial, patchTrial, useGame } from '../game';
 import { useExpT } from '../i18n';
 import { JockeyStrip, KeySwitch } from '../../../ui/circuit';
 import { moveLifted, setK1, setK2, tapHere, wireDown, wireMove, wireUp } from '../actions';
 import { balanceIdeal } from '../../../sim/bridgeProcedure';
-import { submitBalance, thermoReading } from '../readings';
+import { readingGood, submitBalance, thermoReading } from '../readings';
 import { BathControls, BathReadout } from './bathControls';
 import { offerStop } from '../trials';
+
+/** Practice: clear this point's l and θ and read again (the mistake stays recorded). */
+function readAgain(): void {
+  patchTrial({ l: null, theta: null });
+  useGame.setState({ feedback: null });
+}
 
 export function openBalanceReading(): void {
   useGame.setState({ reading: { kind: 'balance' } });
@@ -21,6 +27,8 @@ function Panel() {
   const l = useGame((g) => currentTrial(g).l);
   const theta = useGame((g) => currentTrial(g).theta);
   const R = useGame((g) => currentTrial(g).R);
+  const practice = useGame((g) => g.mode === 'practice');
+  const good = useGame((g) => readingGood(currentTrial(g)));
   return (
     <div className="balance-panel">
       <p className="muted small">R = {R.toFixed(0)} Ω</p>
@@ -32,7 +40,7 @@ function Panel() {
           openWord={et('key.open')}
           closedWord={et('key.closed')}
           testId="key-k2"
-          note={s.k2 ? et('key.k2On') : et('key.k2Off')}
+          notes={{ open: et('key.k2Off'), closed: et('key.k2On') }}
         />
         <KeySwitch
           name="k₁"
@@ -41,7 +49,7 @@ function Panel() {
           openWord={et('key.open')}
           closedWord={et('key.closed')}
           testId="key-k1"
-          note={s.k1 ? et('key.k1On') : et('key.k1Off')}
+          notes={{ open: et('key.k1Off'), closed: et('key.k1On') }}
         />
       </div>
       <JockeyStrip
@@ -68,7 +76,12 @@ function Panel() {
           <span className="done-tag" aria-hidden>
             ✓
           </span>{' '}
-          l = {l.value.toFixed(1)} cm · θ = {theta.value.toFixed(1)} °C
+          l = {l.value.toFixed(1)} cm · θ = {theta.value.toFixed(1)} °C {good ? '✓' : '⚠'}
+          {practice && !good && (
+            <button className="btn" data-testid="read-again" onClick={readAgain}>
+              ↺ {et('balance.readAgain')}
+            </button>
+          )}
         </p>
       ) : (
         <button className="btn primary" data-testid="read-l" onClick={openBalanceReading}>

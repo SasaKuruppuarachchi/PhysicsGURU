@@ -37,7 +37,10 @@ export function StagePanel() {
   const instrOpen = foldedFor !== stage;
   // Portrait: the sheet can be pulled up to half or all of the screen; it keeps its size from
   // stage to stage (a trial loop would otherwise need it pulled up again every time)
-  const [size, setSize] = useState<SheetSize>('low');
+  // except all the way up: that comes down on a new stage, so its scene or graph is not hidden
+  const [sheet, setSheet] = useState<{ size: SheetSize; stage: string }>({ size: 'low', stage });
+  const size: SheetSize = sheet.size === 'full' && sheet.stage !== stage ? 'low' : sheet.size;
+  const setSize = (v: SheetSize) => setSheet({ size: v, stage });
   const expanded = size !== 'low';
   // each new stage starts at the top of its part
   const scrollRef = useRef<HTMLDivElement>(null);

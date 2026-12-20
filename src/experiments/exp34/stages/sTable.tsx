@@ -1,12 +1,10 @@
+import { roundedTooFar } from '../../../engine/rounding';
 import type { StageModule } from '../../../engine/stages';
 import { addMistake, useGame } from '../game';
 import { useExpT } from '../i18n';
 import { CalcSteps } from '../../../ui/CalcSteps';
 import { checkTable, columns, handColumn, tableExpected } from '../analysis';
 import { columnPoint } from '../../../sim/alphaCalc';
-
-/** within this share the value is right but rounded too far (e.g. 104 for 104.3) */
-const ROUNDED = 0.05;
 
 const STEPS = ['meanL', 'Rtheta'] as const;
 
@@ -28,14 +26,13 @@ export function checkTableNow(): void {
   const wrong = ok.meanL ? 'Rtheta' : 'meanL';
   const v = g.table.entered[wrong];
   const want = exp?.[wrong];
-  const rounded =
-    v !== undefined && want !== undefined && Math.abs(v - want) <= ROUNDED * Math.abs(want);
+  const rounded = roundedTooFar(v, want);
   useGame.setState({
     table: { ...g.table, checks: g.table.checks + 1, firstOk: first ? all : g.table.firstOk },
     feedback: all
       ? { key: g.table.firstOk === false ? 'table.rightLate' : 'table.right', tone: 'ok' }
       : rounded
-        ? { key: 'table.moreFigures', tone: 'warn', vars: { v: want!.toPrecision(3) } }
+        ? { key: 'table.moreFigures', tone: 'warn', vars: { v: v! } }
         : { key: ok.meanL ? 'table.wrongR' : 'table.wrongMean', tone: 'warn' },
   });
 }
