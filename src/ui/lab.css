@@ -1291,5 +1291,6 @@ body:has(.instruments) .view-hint {
   top: 10px;
 }
 .jockey-strip.multi .jstrip-tick {
-  font-size: 11px;
+  /* the review rule's floor for short labels */
+  font-size: 12px;
 }

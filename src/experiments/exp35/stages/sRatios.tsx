@@ -60,15 +60,30 @@ function Panel() {
   const ratios = useGame((s) => s.ratios);
   const mode = useGame((s) => s.mode);
   const res = ratios.checks > 0 ? checkRatios(ratios.entered) : null;
+  const locked = ratiosFilled() && ratios.checks > 0;
+  // locked with a step still wrong: the right values, so the student can see what they were (T27)
+  const right = ratiosExpected({ ...useGame.getState(), ratios: { ...ratios, entered: {} } });
+  const missed =
+    locked && res && right && mode === 'practice' ? RATIO_STEPS.filter((s) => !res.ok[s]) : [];
+  const fig = (s: RatioStep) => right![s].toPrecision(s === 'a' || s === 'b' ? 4 : 2);
   return (
-    <CalcSteps
-      steps={RATIO_STEPS.map((id) => ({ id, label: et(`ratios.${id}`), unit: UNIT[id] }))}
-      entered={ratios.entered}
-      marks={res && mode === 'practice' ? res.ok : null}
-      locked={ratiosFilled() && ratios.checks > 0}
-      onEnter={setRatioEntry}
-      onCheck={checkRatiosNow}
-    />
+    <>
+      <CalcSteps
+        steps={RATIO_STEPS.map((id) => ({ id, label: et(`ratios.${id}`), unit: UNIT[id] }))}
+        entered={ratios.entered}
+        marks={res && mode === 'practice' ? res.ok : null}
+        locked={locked}
+        onEnter={setRatioEntry}
+        onCheck={checkRatiosNow}
+      />
+      {missed.length > 0 && (
+        <p className="muted" data-testid="ratios-answers">
+          {et('ratios.answers', {
+            list: missed.map((s) => `${et(`ratios.${s}`)} = ${fig(s)}`).join(' · '),
+          })}
+        </p>
+      )}
+    </>
   );
 }
 
@@ -97,6 +112,7 @@ function Notebook() {
       </dl>
       <h3>{et('calc.formulaTitle')}</h3>
       <p className="formula">{FORMULA.balance}</p>
+      <p className="muted">{et('formula.k')}</p>
       {[...FORMULA.a, ...FORMULA.b, FORMULA.dl].map((l) => (
         <p className="formula" key={l}>
           {l}

@@ -8,13 +8,16 @@ import { create } from 'zustand';
 export interface LabViewState {
   viewChanged: boolean;
   suggestLite: boolean;
+  /** how far the portrait stage sheet is pulled up: the camera frames the bench above it */
+  sheet: 'low' | 'mid' | 'full';
 }
 
 export const useLabView = create<LabViewState>()(() => ({
   viewChanged: false,
   suggestLite: false,
+  sheet: 'low',
 }));
 
 export function resetLabView(): void {
-  useLabView.setState({ viewChanged: false, suggestLite: false });
+  useLabView.setState({ viewChanged: false, suggestLite: false, sheet: 'low' });
 }

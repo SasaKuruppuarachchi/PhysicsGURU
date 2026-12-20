@@ -8,8 +8,9 @@ import { CONFIG } from '../content';
 import { MistakesCard, ResultsActions, StarsCard } from '../../../ui/ResultsParts';
 
 /** decimals that show the error to two significant figures (at least 3) */
+/** Decimals that show the error to one significant figure, and the value to the same place. */
 const decimals = (d: number | null) =>
-  d !== null && d > 0 ? Math.max(3, 1 - Math.floor(Math.log10(d))) : 3;
+  d !== null && d > 0 ? Math.max(1, -Math.floor(Math.log10(d))) : 3;
 
 function Row({
   label,

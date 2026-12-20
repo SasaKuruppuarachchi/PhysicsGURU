@@ -35,6 +35,8 @@ export function CalcSteps({
   const et = useLab().useExpT();
   const [active, setActive] = useState<CalcStepSpec | null>(null);
   const [value, setValue] = useState('');
+  /** the pad opened on an old value: the first digit typed replaces it */
+  const [fresh, setFresh] = useState(false);
   const t = useT();
   const padRef = useRef<HTMLDivElement>(null);
   // the pad opens where the step list was: bring its end (Confirm) into view; the value row
@@ -50,7 +52,16 @@ export function CalcSteps({
           unit={active.unit}
           value={value}
           maxLength={9}
-          onChange={setValue}
+          onChange={(nv) => {
+            if (fresh) {
+              setFresh(false);
+              if (nv.length > value.length && nv.startsWith(value)) {
+                setValue(nv.slice(value.length));
+                return;
+              }
+            }
+            setValue(nv);
+          }}
           submitLabel={et('reading.confirm')}
           deleteLabel={et('numpad.del')}
           onSubmit={() => {
@@ -85,6 +96,7 @@ export function CalcSteps({
                 aria-label={`${i + 1}. ${s.label}`}
                 onClick={() => {
                   setValue(v !== undefined ? String(v) : '');
+                  setFresh(v !== undefined);
                   setActive(s);
                 }}
               >

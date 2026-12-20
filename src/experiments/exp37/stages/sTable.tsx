@@ -51,19 +51,33 @@ function Panel() {
   const table = useGame((s) => s.table);
   const mode = useGame((s) => s.mode);
   const res = table.checks > 0 ? checkTable(table.entered) : null;
+  const locked = tableFilled() && table.checks > 0;
+  const exp = tableExpected();
+  // locked with a value still wrong: the right values (T27)
+  const missed =
+    locked && res && exp && mode === 'practice' ? TABLE_STEPS.filter((s) => !res[s]) : [];
   return (
-    <CalcSteps
-      steps={TABLE_STEPS.map((id) => ({
-        id,
-        label: et(`table.${id}`),
-        unit: id === 'invR' ? 'Ω⁻¹' : '10⁻³ cm⁻¹',
-      }))}
-      entered={table.entered}
-      marks={res && mode === 'practice' ? res : null}
-      locked={tableFilled() && table.checks > 0}
-      onEnter={setTableEntry}
-      onCheck={checkTableNow}
-    />
+    <>
+      <CalcSteps
+        steps={TABLE_STEPS.map((id) => ({
+          id,
+          label: et(`table.${id}`),
+          unit: id === 'invR' ? 'Ω⁻¹' : '10⁻³ cm⁻¹',
+        }))}
+        entered={table.entered}
+        marks={res && mode === 'practice' ? res : null}
+        locked={locked}
+        onEnter={setTableEntry}
+        onCheck={checkTableNow}
+      />
+      {missed.length > 0 && (
+        <p className="muted" data-testid="table-answers">
+          {et('table.answers', {
+            list: missed.map((s) => `${et(`table.${s}`)} = ${exp![s].toPrecision(4)}`).join(' · '),
+          })}
+        </p>
+      )}
+    </>
   );
 }
 

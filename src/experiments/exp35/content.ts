@@ -56,6 +56,8 @@ export const CONFIG = {
   readTol: 0.1,
   /** the jockey within this of the balance point, cm */
   balanceTol: 0.3,
+  /** practice: a length further than this from the balance point must be read again, cm */
+  redoFromCm: 1,
   graph: { fullWithin: 0.02, noneFrom: 0.1, warnFrom: 0.05 },
   categories: ['procedure', 'readings', 'graph', 'calculation', 'viva'] as readonly Category[],
   weights: { ...DEFAULT_WEIGHTS, procedure: 0.25, readings: 0.25, graph: 0.2 } as CategoryScores,
@@ -96,7 +98,7 @@ export const VIVA: readonly VivaQuestion[] = [
 
 /** Maths shown in the notebook (symbols only, not translated). */
 export const FORMULA = {
-  balance: 'E = k·l   (k: the potential gradient along the wire, V cm⁻¹)',
+  balance: 'E = k·l',
   a: ['E₁/E₂ = l₁/l₂', 'Δ(E₁/E₂) = (Δl/l₁ + Δl/l₂)·E₁/E₂'],
   b: [
     'E₁ = k·l₁′  ·  E₁ − E₂ = k·l₂′   →   E₁/E₂ = l₁′/(l₁′ − l₂′)',

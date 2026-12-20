@@ -126,7 +126,7 @@ export const graphStage: StageModule = {
       y: snapTo(fit.G * snapTo(x, ax.xStep) + fit.C, ax.yStep),
     });
     // a careful student puts the two points far apart on the line
-    setHandles([at(0), at(380)]);
+    setHandles([at(0), at(Math.max(...pts.map((p) => p.x)))]);
     storeJudgement();
   },
   Panel,

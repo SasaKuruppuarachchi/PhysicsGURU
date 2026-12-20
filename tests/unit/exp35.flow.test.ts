@@ -6,7 +6,8 @@ import { CONFIG, planFor } from '../../src/experiments/exp35/content';
 import { SHEET_WIRES, wiringProblem, rewireFromA } from '../../src/experiments/exp35/wiring';
 import { checkCircuit, tapTerminal } from '../../src/experiments/exp35/stages/sWire';
 import { setQ, setShort, tapHere } from '../../src/experiments/exp35/actions';
-import { submitBalance } from '../../src/experiments/exp35/readings';
+import { scaleReading, submitBalance } from '../../src/experiments/exp35/readings';
+import { checkRatios, ratiosExpected } from '../../src/experiments/exp35/analysis';
 import { advanceSim } from '../../src/experiments/exp35/driver';
 import { setR0To } from '../../src/experiments/exp35/actions';
 import { isAttemptRecord } from '../../src/storage/attempt';
@@ -135,6 +136,31 @@ describe('exp35 balance rules', () => {
     const tags = useGame.getState().mistakes.map((m) => m.tag);
     expect(tags).toContain('galvo_slam');
     expect(tags).toContain('no_protection');
+  });
+
+  it('practice refuses a balance read far from the balance point (T24)', async () => {
+    startAttempt(8);
+    useGame.setState({ mode: 'practice' });
+    await skipTo('balance');
+    const lab = useRun.getState().lab;
+    setQ('C');
+    lab.setDriverKey(true);
+    lab.moveJockey(lab.balancePoint()! + 5);
+    submitBalance(scaleReading());
+    await nextStage();
+    expect(useGame.getState().stage).toBe('balance');
+    expect(useGame.getState().feedback?.key).toBe('balance.farOff');
+  });
+
+  it('Δ worked from the right ratio counts even when the ratio itself is wrong (T27)', async () => {
+    startAttempt(9);
+    await skipTo('ratios');
+    const g = useGame.getState();
+    const right = ratiosExpected({ ...g, ratios: { ...g.ratios, entered: {} } })!;
+    const res = checkRatios({ a: right.a * 1.1, dA: right.dA, b: right.b, dB: right.dB }, g);
+    expect(res.ok.a).toBe(false);
+    expect(res.ok.dA).toBe(true);
+    expect(res.ok.b && res.ok.dB).toBe(true);
   });
 
   it('an R₀ that leaves no balance on the wire is refused in the driver step', async () => {

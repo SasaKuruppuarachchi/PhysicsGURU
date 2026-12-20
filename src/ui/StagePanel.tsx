@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useStore } from 'zustand';
 import { useLab } from '../engine/lab';
+import { useLabView } from '../engine/labView';
 import { useT } from '../i18n';
 import { enLang } from '../i18n/translator';
 import type { Waiting } from '../engine/stages';
@@ -30,7 +31,13 @@ export function StagePanel() {
   if (!mod) throw new Error(`unknown stage ${stage}`);
   // the last stage (results) is not counted as a step
   const total = lab.ids.length - 1;
-  const n = lab.ids.indexOf(stage) + 1;
+  // a loop back to an earlier stage (the next trial) does not count the steps down: the furthest
+  // step reached is shown (T23); a new attempt starts again at step 1
+  const idx = lab.ids.indexOf(stage) + 1;
+  const [furthest, setFurthest] = useState(idx);
+  const n = idx === 1 ? 1 : Math.max(furthest, idx);
+  // state adjusted during render (React's pattern for state derived from a changing prop)
+  if (n !== furthest) setFurthest(n);
   const practice = mode === 'practice';
   // The instruction can be folded away (short landscape screens); it opens again on each new stage.
   const [foldedFor, setFoldedFor] = useState<string | null>(null);
@@ -39,8 +46,16 @@ export function StagePanel() {
   // stage to stage (a trial loop would otherwise need it pulled up again every time)
   // except all the way up: that comes down on a new stage, so its scene or graph is not hidden
   const [sheet, setSheet] = useState<{ size: SheetSize; stage: string }>({ size: 'low', stage });
-  const size: SheetSize = sheet.size === 'full' && sheet.stage !== stage ? 'low' : sheet.size;
+  // a stage with many controls opens the sheet half way unless the student chose a size there
+  const size: SheetSize =
+    sheet.stage !== stage && sheet.size === 'full'
+      ? 'low'
+      : sheet.stage !== stage && sheet.size === 'low' && mod.sheet === 'mid'
+        ? 'mid'
+        : sheet.size;
   const setSize = (v: SheetSize) => setSheet({ size: v, stage });
+  // the camera frames the bench above the sheet
+  useEffect(() => useLabView.setState({ sheet: size }), [size]);
   const expanded = size !== 'low';
   // each new stage starts at the top of its part
   const scrollRef = useRef<HTMLDivElement>(null);

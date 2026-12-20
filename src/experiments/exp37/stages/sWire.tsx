@@ -2,7 +2,8 @@ import type { StageModule } from '../../../engine/stages';
 import { useRun } from '../run';
 import { addMistake, patchProcedure, useGame } from '../game';
 import { useExpT, type Exp37Key } from '../i18n';
-import { SHEET_WIRES, shortsCell, wiringProblem, type TerminalId } from '../wiring';
+import { SHEET_WIRES, shortsCell, wiringFault, wiringProblem, type TerminalId } from '../wiring';
+import { openKeys } from '../actions';
 import { Schematic } from '../ui/Schematic';
 import { exp37Translator } from '../i18n';
 import { useSettings } from '../../../app/settings';
@@ -64,7 +65,9 @@ export function checkCircuit(): void {
   const name = (t: string) => tr(`term.${t}` as Exp37Key);
   useGame.setState({
     feedback: {
-      key: shortsCell(wires) ? 'wire.short' : p.kind === 'missing' ? 'wire.missing' : 'wire.extra',
+      key: shortsCell(wires)
+        ? 'wire.short'
+        : (wiringFault(wires) ?? (p.kind === 'missing' ? 'wire.missing' : 'wire.extra')),
       tone: 'warn',
       vars: { a: name(p.a), b: name(p.b) },
     },
@@ -113,6 +116,7 @@ export const wireStage: StageModule = {
   instrKey: 'stage.wire.instr',
   hintKey: 'stage.wire.hint',
   enter: () => {
+    openKeys();
     const wires = useRun.getState().wires;
     wiringOk = wires.length > 0 && wiringProblem(wires) === null;
   },

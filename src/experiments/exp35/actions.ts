@@ -6,7 +6,7 @@
 import { POT_PARAMS } from '../../sim/potParams';
 import { CONFIG } from './content';
 import { touch, useRun } from './run';
-import { addMistake, useGame } from './game';
+import { addMistake, notify, useGame } from './game';
 
 const lab = () => useRun.getState().lab;
 
@@ -125,10 +125,17 @@ export function wireDown(x: number): void {
   useRun.setState({ holdFor: 0, tapLeft: null });
 }
 
-/** Finger moved while down: the jockey slides along the wire (and scrapes it). */
+/**
+ * Finger moved while down: the jockey lifts and follows the finger, so a slide never reads the
+ * needle (sliding a pressed jockey scrapes the wire, and would make the search a sweep).
+ */
 export function wireMove(x: number): void {
   if (useRun.getState().holdFor === null) return;
-  lab().moveJockey(x);
+  const l = lab();
+  // a finger's jitter during a hold is not a slide
+  if (l.state.pressed && Math.abs(x - l.state.x) < 0.5) return;
+  if (l.state.pressed) l.press(false);
+  l.moveJockey(x);
   touch();
 }
 
@@ -136,6 +143,12 @@ export function wireMove(x: number): void {
 export function wireUp(): void {
   const held = useRun.getState().holdFor;
   if (held === null) return;
+  // after a slide: the jockey touches down where the finger left it, as a tap
+  if (!lab().state.pressed) {
+    pressDown();
+    useRun.setState({ holdFor: null, tapLeft: CONFIG.minTap * 1.7 });
+    return;
+  }
   if (held < CONFIG.minTap) useRun.setState({ holdFor: null, tapLeft: CONFIG.minTap - held });
   else liftJockey();
 }
@@ -144,3 +157,22 @@ export function wireUp(): void {
 export function balancing(): boolean {
   return useGame.getState().stage === 'balance';
 }
+
+/**
+ * Back to the wires or the driver: the keys open by themselves (a real student opens k₁ before
+ * touching the circuit, so the accumulator does not run down), and a notice says so.
+ */
+export function openKeys(): void {
+  const s = lab().state;
+  if (!s.driverKey && !s.shortProtect) return;
+  if (s.pressed) liftJockey();
+  lab().setDriverKey(false);
+  lab().setShortProtect(false);
+  changed();
+  touch();
+  // the notice once per attempt: it teaches the habit, and repeating it every reading would nag
+  if (!keysNoticed.has(lab())) notify({ icon: '🔑', lines: [{ key: 'keys.opened' }] });
+  keysNoticed.add(lab());
+}
+
+const keysNoticed = new WeakSet<object>();

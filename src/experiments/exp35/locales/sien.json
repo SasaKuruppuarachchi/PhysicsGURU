@@ -20,7 +20,5 @@
   "q.C": "C",
   "q.D": "D",
   "power.usePack": "Use the 4 V power pack",
-  "power.packIn": "4 V power pack in",
-  "power.boxIn": "Put the box R₀ between k₁ and A",
-  "power.boxInDone": "Box R₀ in the driver circuit"
+  "power.packIn": "4 V power pack in"
 }

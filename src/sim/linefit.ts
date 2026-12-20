@@ -92,6 +92,21 @@ export function lineQuality(
 }
 
 /**
+ * Least-squares y = G·x through the origin (C = 0), for a law with no intercept (sheet 35's
+ * l₂″ = G·l₁″). Points at x = 0 add nothing; null for no point off x = 0.
+ */
+export function fitThroughOrigin(points: readonly XY[]): LineFit | null {
+  const pts = points.filter((p) => p.x !== 0);
+  const sxx = pts.reduce((a, p) => a + p.x * p.x, 0);
+  if (pts.length === 0 || !(sxx > 0)) return null;
+  const G = pts.reduce((a, p) => a + p.x * p.y, 0) / sxx;
+  const ss = pts.reduce((a, p) => a + (p.y - G * p.x) ** 2, 0);
+  const syy = pts.reduce((a, p) => a + p.y * p.y, 0);
+  const dG = pts.length > 1 ? Math.sqrt(ss / (pts.length - 1) / sxx) : 0;
+  return { G, C: 0, dG, dC: 0, r2: syy > 0 ? 1 - ss / syy : 1 };
+}
+
+/**
  * The standard errors of G and C that the reading uncertainty alone gives: least squares with a
  * known uncertainty σ_y of each y value (x taken as exact) [textbook]. A floor for ΔG and ΔC when
  * the points happen to lie on a line to the reading resolution (the scatter is then 0).

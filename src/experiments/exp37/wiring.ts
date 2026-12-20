@@ -127,3 +127,14 @@ export function shortsCell(wires: readonly Wire[]): boolean {
     joined('L.+', 'L.-', wires, [['k1.a', 'k1.b']])
   );
 }
+
+/**
+ * A wiring fault named in physics terms, before the terminal-by-terminal message: the
+ * accumulator or the cell the wrong way round. k₃ counts as closed here.
+ */
+export function wiringFault(wires: readonly Wire[]): 'wire.accReversed' | 'wire.LReversed' | null {
+  const k: TerminalId[][] = [['k3.a', 'k3.b']];
+  if (joined('acc.-', 'pot.A', wires, k)) return 'wire.accReversed';
+  if (joined('L.-', 'pot.A', wires, k)) return 'wire.LReversed';
+  return null;
+}

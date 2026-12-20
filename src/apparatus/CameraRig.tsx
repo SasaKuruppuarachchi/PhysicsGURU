@@ -42,7 +42,7 @@ export function CameraRig({
       attachViewControls(gl.domElement, () => ({
         camera: camera as THREE.PerspectiveCamera,
         size: get().size,
-        inset: insetFor(get().size.width, get().size.height),
+        inset: insetFor(get().size.width, get().size.height, useLabView.getState().sheet),
         target: look.current,
         enabled: () => !zoomed.current,
         onChange: (changed) => useLabView.setState({ viewChanged: changed }),
@@ -60,7 +60,7 @@ export function CameraRig({
       lastPreset.current = id;
     }
     const aspect = size.width / Math.max(1, size.height);
-    const inset = insetFor(size.width, size.height);
+    const inset = insetFor(size.width, size.height, useLabView.getState().sheet);
     const cam = camera as THREE.PerspectiveCamera;
     const offX = (inset.right * size.width) / 2;
     const offY = (inset.bottom * size.height) / 2;

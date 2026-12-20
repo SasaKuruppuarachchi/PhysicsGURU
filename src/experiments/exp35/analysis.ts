@@ -4,13 +4,7 @@
  * checked against the student's own earlier steps).
  */
 import { DL, ratioA, ratioB, ratioFromG } from '../../sim/potCalc';
-import {
-  fitLeastSquares,
-  lineQuality,
-  lineThrough,
-  resolutionErrors,
-  type XY,
-} from '../../sim/linefit';
+import { fitThroughOrigin, lineQuality, lineThrough, type XY } from '../../sim/linefit';
 import { CALC_STEPS, CONFIG, RATIO_STEPS, type CalcStep, type RatioStep } from './content';
 import { lengthOf, pairs, useGame } from './game';
 
@@ -48,25 +42,32 @@ export function ratiosExpected(g = useGame.getState()): Record<RatioStep, number
 
 export function checkRatios(entered: Record<string, number>, g = useGame.getState()) {
   const exp = ratiosExpected(g);
+  // Δ worked from the right ratio counts as well as from the student's own (T27)
+  const right = ratiosExpected({ ...g, ratios: { ...g.ratios, entered: {} } });
   const ok = {} as Record<RatioStep, boolean>;
   let correct = 0;
   for (const s of RATIO_STEPS) {
     const rel = s === 'a' || s === 'b' ? CONFIG.calcTolerance.rel : CONFIG.calcTolerance.errRel;
-    ok[s] = !!exp && near(entered[s], exp[s], rel);
+    ok[s] =
+      !!exp && (near(entered[s], exp[s], rel) || (!!right && near(entered[s], right[s], rel)));
     if (ok[s]) correct++;
   }
   return { ok, correct };
 }
 
-/** The graph's points from the student's own pairs (x = l₁″, y = l₂″, cm). */
+/**
+ * The graph's points from the student's own pairs (x = l₁″, y = l₂″, cm), and the origin: the
+ * law l₂″ = G·l₁″ goes through it (T26). The origin adds nothing to the fit through the origin.
+ */
 export function graphPoints(g = useGame.getState()): XY[] {
-  return pairs(g).map((p) => ({ x: p.x, y: p.y }));
+  return [{ x: 0, y: 0 }, ...pairs(g).map((p) => ({ x: p.x, y: p.y }))];
 }
 
-/** The axes from the origin (the line goes through it), to 400 cm and above the points. */
+/** The axes from the origin, just past the points (the axis code adds its margin). */
 export function graphExtent(points: readonly XY[]): { x: [number, number]; y: [number, number] } {
   const hi = Math.max(...points.map((p) => p.y), 10);
-  return { x: [0, 400], y: [0, Math.ceil((hi * 1.15) / 20) * 20] };
+  const right = Math.max(...points.map((p) => p.x), 100);
+  return { x: [0, right], y: [0, hi] };
 }
 
 /** Where the handles start: a flat line low on the graph, for the student to turn. */
@@ -79,21 +80,25 @@ export function startHandles(points: readonly XY[]): [XY, XY] {
   ];
 }
 
-/** The student's line against the least-squares line. */
+/** The student's line against the least-squares line through the origin. */
 export function judgeLine(points: readonly XY[], h: readonly [XY, XY]) {
-  const best = fitLeastSquares(points);
+  const best = fitThroughOrigin(points);
   const line = lineThrough(h[0], h[1]);
   if (!best || !line) return null;
   const q = lineQuality(points, line, best);
   return { line, best, quality: q };
 }
 
-/** ΔG: the least-squares error, floored by the reading resolution (sheet: Δl = 0.5 mm). */
+/**
+ * ΔG: the least-squares error of the line through the origin, floored by the reading resolution
+ * (sheet: Δl = 0.5 mm): σ/√Σx² for a line through the origin.
+ */
 export function lineErrors(points: readonly XY[]) {
-  const best = fitLeastSquares(points);
+  const best = fitThroughOrigin(points);
   if (!best) return null;
-  const floor = resolutionErrors(points, DL);
-  return { dG: Math.max(best.dG, floor?.dG ?? 0), dC: Math.max(best.dC, floor?.dC ?? 0) };
+  const sxx = points.reduce((a, p) => a + p.x * p.x, 0);
+  const floor = sxx > 0 ? DL / Math.sqrt(sxx) : 0;
+  return { dG: Math.max(best.dG, floor), dC: 0 };
 }
 
 /** Score for the line: full within CONFIG.graph.fullWithin of the best gradient, none from noneFrom. */

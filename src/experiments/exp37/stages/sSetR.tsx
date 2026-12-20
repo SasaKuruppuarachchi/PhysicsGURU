@@ -3,7 +3,7 @@ import { useRun } from '../run';
 import { useGame, usedR } from '../game';
 import { useExpT } from '../i18n';
 import { PlugBox } from '../../../ui/circuit';
-import { COILS, boxR, plugsOut, setPlug, setRTo } from '../actions';
+import { COILS, boxR, openKeys, plugsOut, setPlug, setRTo } from '../actions';
 import { CONFIG } from '../content';
 import { suggestedR } from '../trials';
 
@@ -43,6 +43,7 @@ export const setRStage: StageModule = {
   titleKey: 'stage.setR.title',
   instrKey: 'stage.setR.instr',
   hintKey: 'stage.setR.hint',
+  enter: openKeys,
   useWaitingFor: () => {
     useRun((s) => s.ver);
     return boxR() >= CONFIG.minR ? null : { key: 'wait.setR', vars: { min: CONFIG.minR } };

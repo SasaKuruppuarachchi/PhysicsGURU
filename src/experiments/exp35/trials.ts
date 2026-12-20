@@ -35,9 +35,11 @@ export async function offerStop(): Promise<void> {
     return;
   }
   const n = pairsDone();
-  const rest = R0_PLAN.slice(n).join(', ');
-  const all = await askChoice('trial.stopAsk', 'trial.doRest', 'trial.stop', { n, rest });
-  if (all) {
+  const used = pairs().map((p) => p.R0);
+  const rest = R0_PLAN.filter((r) => !used.includes(r)).join(', ');
+  // the main button goes on to the graph: enough pairs for a line through the origin (T25)
+  const stop = await askChoice('trial.stopAsk', 'trial.stop', 'trial.doRest', { n, rest });
+  if (!stop) {
     patchProcedure({ trialsChoice: 'all' });
     return;
   }

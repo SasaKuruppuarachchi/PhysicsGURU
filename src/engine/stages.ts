@@ -34,6 +34,8 @@ export interface StageModule<Id extends string = string> {
   Overlay?: ComponentType;
   /** the Panel fills the whole screen (results) and the 3D view pauses */
   fullScreen?: boolean;
+  /** portrait: open the sheet half way on entry (many controls), unless the student chose a size */
+  sheet?: 'mid';
 }
 
 export interface StageProgress<Id extends string> {

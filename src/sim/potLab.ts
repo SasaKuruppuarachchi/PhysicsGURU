@@ -228,7 +228,13 @@ export class PotentiometerLab {
    * joins the wire between its ends, so this is exact).
    */
   netlist(
-    o: { x?: number; pressed?: boolean; shortProtect?: boolean; load?: boolean } = {},
+    o: {
+      x?: number;
+      pressed?: boolean;
+      shortProtect?: boolean;
+      load?: boolean;
+      driverKey?: boolean;
+    } = {},
   ): CircuitElement[] {
     const s = this.state;
     const h = this.hidden;
@@ -246,7 +252,7 @@ export class PotentiometerLab {
     const rb = Rk * (1 - f) + h.rhoPerCm * after + h.endB;
     const d = this.driver();
     const els: CircuitElement[] = [{ kind: 'cell', id: 'acc', a: 'P', b: 'B', E: d.E, r: d.r }];
-    if (s.driverKey) {
+    if (o.driverKey ?? s.driverKey) {
       if (s.seriesR > 0) {
         els.push({ kind: 'resistor', id: 'key', a: 'P', b: 'R0', R: P.keyOhms });
         els.push({ kind: 'resistor', id: 'R0', a: 'R0', b: 'A', R: s.seriesR });
@@ -264,7 +270,13 @@ export class PotentiometerLab {
   }
 
   private solve(
-    o: { x?: number; pressed?: boolean; shortProtect?: boolean; load?: boolean } = {},
+    o: {
+      x?: number;
+      pressed?: boolean;
+      shortProtect?: boolean;
+      load?: boolean;
+      driverKey?: boolean;
+    } = {},
   ): Solved {
     const sol = solveCircuit(this.netlist(o), 'B');
     const pressed = o.pressed ?? this.state.pressed;
@@ -357,11 +369,13 @@ export class PotentiometerLab {
 
   /**
    * The true balance point, cm from A: where the galvanometer current is zero with the
-   * protective resistor shorted, by bisection on the circuit (wear counts). Null if it is off
-   * the wire.
+   * protective resistor shorted and the driver key closed (the balance belongs to the circuit,
+   * not to whether k₁ is closed at this moment), by bisection on the circuit (wear counts).
+   * Null if it is off the wire.
    */
   balancePoint(o: { load?: boolean } = {}): number | null {
-    const g = (x: number) => this.solve({ x, pressed: true, shortProtect: true, load: o.load }).ig;
+    const g = (x: number) =>
+      this.solve({ x, pressed: true, shortProtect: true, load: o.load, driverKey: true }).ig;
     let lo = 0.01;
     let hi = SEG - 0.01;
     let glo = g(lo);

@@ -45,8 +45,9 @@ export async function offerStop(): Promise<void> {
   const n = doneReadings().length;
   const used = usedR();
   const rest = R_PLAN.filter((r) => !used.includes(r)).join(', ');
-  const all = await askChoice('trial.stopAsk', 'trial.doRest', 'trial.stop', { n, rest });
-  if (all) {
+  // the main button goes on to the table (T25)
+  const stop = await askChoice('trial.stopAsk', 'trial.stop', 'trial.doRest', { n, rest });
+  if (!stop) {
     patchProcedure({ trialsChoice: 'all' });
     return;
   }

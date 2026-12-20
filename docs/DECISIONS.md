@@ -880,3 +880,44 @@ clarity 6/10. It liked the balance hunt, the ×10 heating and the hold flame. Wh
   required: Δr comes from the reading error only). Hand check, seed 7: the line through
   (0.029, 3.64) and (0.1, 4.09) gives G ≈ 6.3 and C ≈ 3.46, so r ≈ 1.82 Ω (shown: 1.815 Ω, true:
   1.822 Ω).
+
+## D47 — 2026-12-20 — Teen tester, round 6 (sheet 35): what changed
+
+A subagent played sheet 35 on a phone as an A/L student in about 21 minutes. Fun 6/10,
+clarity 7/10. What was done (sheet 37 shares most of it):
+
+- **Far-off balances:** practice refuses a balance read more than `redoFromCm` (1 cm) from the
+  balance point and says to read again (T24). The tester had a reading 12 cm off accepted. The
+  ✓ on the balance step shows only for a good reading.
+- **The balance point belongs to the circuit:** `PotLab.balancePoint()` now solves with the
+  driver key closed whatever its state now, so the checks hold after the keys are opened.
+- **Keys:** going back to the wires (and to the driver or the box) opens k₁/k₂ (k₃/k₁/k₂ on
+  sheet 37) by itself, with a notice once per attempt (T29).
+- **Sliding the jockey:** a finger that moves more than 0.5 cm lifts the jockey; it touches down
+  where the finger leaves it, as a tap. A slide never reads the needle (T29).
+- **Graph (sheet 35):** the line is fitted through the origin, as the hint says, and the origin is
+  plotted. The x axis starts at 0 (T26).
+- **Ratios and table:** a reopened step on the number pad is replaced by the first digit typed.
+  Δ worked from the right ratio counts too. In practice, fields that lock with a value still
+  wrong show the right values (T27).
+- **Wiring:** the instruction points to the 💡 hint (no diagram is shown apart from the board). A
+  cell or the accumulator the wrong way round, cells aiding in (b), or the Daniell cell left as
+  in (a) are named in physics terms (T28).
+- **Stop offers:** they list only the R₀ values not used yet, and "stop" is the main button (T25).
+- **The step counter** shows the furthest step reached, so it never counts down on a loop (T23).
+- **Results:** the error is shown to one significant figure, and the value to the same decimal
+  place.
+- **Sheets with many controls** (the balance steps) open half way. The camera frames the bench
+  above the sheet at its height (`useLabView.sheet`, `insetFor(…, sheet)`; T30).
+- **Text:**
+  - the mistake text for a misread balance names the balance length, not a thermometer;
+  - `E = k·l` is shown in symbols, with a translated line for k;
+  - the power-step instruction says why the larger driver is needed;
+  - the viva question with "NOT" is now positive;
+  - two English instructions left in `sien` were removed;
+  - the four-row jockey strip's tick labels are 12 px.
+- **Not done:**
+  - the lite-mode prompt can still appear mid-experiment (app level);
+  - 14 balances stay the sheet's count, with the stop offer after the first pairs;
+  - the galvanometer and zoom-scale overlays still cover part of the wire's left end in the
+    half-way view.

@@ -3,7 +3,7 @@ import { useRun } from '../run';
 import { useGame } from '../game';
 import { useExpT } from '../i18n';
 import { PlugBox } from '../../../ui/circuit';
-import { COILS, boxR0, setBoxIn, setPlug, setPowerPack, setR0To } from '../actions';
+import { COILS, boxR0, openKeys, setBoxIn, setPlug, setPowerPack, setR0To } from '../actions';
 import { R0_PLAN } from '../content';
 import { pairs } from '../game';
 
@@ -86,6 +86,7 @@ export const powerStage: StageModule = {
   titleKey: 'stage.power.title',
   instrKey: 'stage.power.instr',
   hintKey: 'stage.power.hint',
+  enter: openKeys,
   useWaitingFor: () => {
     const ready = useRun((s) => s.pack && s.boxIn);
     return ready ? null : 'wait.power';

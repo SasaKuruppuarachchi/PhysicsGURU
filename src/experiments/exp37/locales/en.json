@@ -4,7 +4,7 @@
   "stage.setup.instr": "Place the accumulator, its key k₃, the Leclanché cell, the resistance box R (0–50 Ω), the plug key k₁, the galvanometer, the protective resistor (with k₂) and the jockey. The potentiometer's 4 m wire is already on the bench.",
   "stage.setup.hint": "The accumulator drives a steady current through the wire. With k₁ open, the cell balances at its emf E. With k₁ closed a current flows through R, and the cell balances at the smaller terminal voltage V = E·R/(R + r): the difference comes from the internal resistance r.",
   "stage.wire.title": "Wire the circuit",
-  "stage.wire.instr": "Join the terminals as in the circuit diagram above: tap one terminal, then another, to connect them with a wire. Then check the circuit.",
+  "stage.wire.instr": "Join the terminals on the board: tap one terminal, then another, to connect them with a wire. The 💡 hint says which terminals go together. Then check the circuit.",
   "stage.wire.hint": "The accumulator through k₃ across AB with its + to A. The Leclanché cell's + to A (C on the sheet), its − is D. The box R and k₁ in series from C to D, across the cell. From D through the protective resistor and the galvanometer to the jockey.",
   "stage.setR.title": "Set the box R",
   "stage.setR.instr": "Pull plugs out of the box to set R for this reading. The sheet takes R = 10, 15, 20, 25, 30 and 35 Ω.",
@@ -141,7 +141,7 @@
   "results.noBadge": "The true r is outside your error this time.",
   "results.againNote": "Try again with a new cell: each attempt has a slightly different r.",
   "mistake.wiring_error.title": "The circuit was checked before it was right",
-  "mistake.wiring_error.why": "Follow the circuit diagram terminal by terminal before checking.",
+  "mistake.wiring_error.why": "Follow the 💡 hint terminal by terminal before checking.",
   "mistake.no_protection.title": "Fine balance without the coarse one",
   "mistake.no_protection.why": "After a change in the circuit, find the approximate balance with the protective resistor in (k₂ open): far from balance the current through the galvanometer is large.",
   "mistake.galvo_slam.title": "The galvanometer needle hit its stop",
@@ -201,5 +201,12 @@
   "viva.emf.o1": "Read the voltmeter across the accumulator",
   "viva.emf.o2": "Open k₁, balance to l₀: E = k·l₀",
   "viva.emf.o3": "Add the six balance lengths in the table",
-  "viva.emf.why": "With k₁ open no current flows in the cell, so it balances at E = k·l₀ (k must be known)."
+  "viva.emf.why": "With k₁ open no current flows in the cell, so it balances at E = k·l₀ (k must be known).",
+  "mistake.reading_error.title": "A balance length was misread",
+  "mistake.reading_error.why": "Read l on the zoomed scale under the jockey, to the millimetre.",
+  "balance.farOff": "This l is far from the balance point (the needle was not at zero). Read l again before going on.",
+  "table.answers": "The right values were: {list}",
+  "wire.accReversed": "The accumulator is the wrong way round: its + must go to A. Then the current in the wire flows from A to B and the potential falls along it.",
+  "wire.LReversed": "The Leclanché cell is the wrong way round: its + must go to A, like the accumulator's. Otherwise the needle never balances.",
+  "keys.opened": "The keys were opened for you. Open k₃ and k₁ whenever you change the circuit, so the accumulator and the cell do not run down."
 }

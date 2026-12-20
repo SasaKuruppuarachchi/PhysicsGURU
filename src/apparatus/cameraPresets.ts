@@ -14,8 +14,14 @@ export interface Inset {
   right: number;
 }
 
-export function insetFor(width: number, height: number): Inset {
-  return width > height * 1.15 ? { bottom: 0, right: 0.38 } : { bottom: 0.4, right: 0 };
+export function insetFor(
+  width: number,
+  height: number,
+  sheet: 'low' | 'mid' | 'full' = 'low',
+): Inset {
+  if (width > height * 1.15) return { bottom: 0, right: 0.38 };
+  // the sheet pulled half way (62 % of the height, lab.css) leaves the bench the top 38 %
+  return { bottom: sheet === 'mid' ? 0.62 : 0.4, right: 0 };
 }
 
 /** Camera pose for a preset: distance so that `fit` (w × h, metres) fits beside the panel. */

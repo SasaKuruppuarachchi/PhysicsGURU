@@ -38,6 +38,8 @@ export const CONFIG = {
   readTol: 0.1,
   /** the jockey within this of the balance point, cm */
   balanceTol: 0.3,
+  /** practice: a length further than this from the balance point must be read again, cm */
+  redoFromCm: 1,
   /** 1/R and 1/l in the table: within this fraction */
   tableTol: 0.005,
   /** k₁ closed this long without a break: a warning (the cell is left on at POT_PARAMS.tags) */

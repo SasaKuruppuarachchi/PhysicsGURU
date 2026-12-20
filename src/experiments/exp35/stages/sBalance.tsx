@@ -16,6 +16,7 @@ import {
 import { balanceIdeal } from '../../../sim/potProcedure';
 import { qNow, readingGood, submitBalance } from '../readings';
 import { offerStop } from '../trials';
+import { CONFIG } from '../content';
 
 /** Practice: clear this balance's l and read again (the mistake stays recorded). */
 function readAgain(): void {
@@ -109,9 +110,11 @@ function Panel() {
       />
       {t.l ? (
         <p data-testid="l-recorded">
-          <span className="done-tag" aria-hidden>
-            ✓
-          </span>{' '}
+          {good && (
+            <span className="done-tag" aria-hidden>
+              ✓
+            </span>
+          )}{' '}
           l = {t.l.value.toFixed(1)} cm {good ? '✓' : '⚠'}
           {practice && !good && (
             <button className="btn" data-testid="read-again" onClick={readAgain}>
@@ -131,6 +134,7 @@ function Panel() {
 export const balanceStage: StageModule = {
   id: 'balance',
   camera: 'wire',
+  sheet: 'mid',
   titleKey: 'stage.balance.title',
   instrKey: 'stage.balance.instr',
   hintKey: 'stage.balance.hint',
@@ -140,7 +144,14 @@ export const balanceStage: StageModule = {
   },
   beforeNext: async () => {
     const lab = useRun.getState().lab;
-    if (lab.state.shortProtect && useGame.getState().mode === 'practice') {
+    const practice = useGame.getState().mode === 'practice';
+    const t = currentTrial();
+    // practice: a length far from the balance point is read again, not taken into the graph (T24)
+    if (practice && t.l && Math.abs(t.l.truth - t.l.balance) > CONFIG.redoFromCm) {
+      useGame.setState({ feedback: { key: 'balance.farOff', tone: 'warn' } });
+      return false;
+    }
+    if (lab.state.shortProtect && practice) {
       useGame.setState({ feedback: { key: 'balance.openK2', tone: 'warn' } });
       return false;
     }

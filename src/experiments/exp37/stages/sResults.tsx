@@ -7,9 +7,9 @@ import { saveAttempt } from '../../../storage/db';
 import { CONFIG } from '../content';
 import { MistakesCard, ResultsActions, StarsCard } from '../../../ui/ResultsParts';
 
-/** decimals that show the error to two significant figures (at least 2) */
+/** Decimals that show the error to one significant figure, and the value to the same place. */
 const decimals = (d: number | null) =>
-  d !== null && d > 0 ? Math.max(2, 1 - Math.floor(Math.log10(d))) : 2;
+  d !== null && d > 0 ? Math.max(1, -Math.floor(Math.log10(d))) : 2;
 
 function Results() {
   const et = useExpT();
