@@ -153,6 +153,9 @@ Each rule names the review it came from. **Auto** = a test fails when it is brok
 | T8  | Something to come back for: best stars on the home card, and "Next experiment →" on the results.                                                         | "the card shows no stars"; "no next experiment button"           | Manual                                   |
 | T9  | A wide table scrolls in its own box (both ways, header row and first column kept in view); a notebook never grows wider than the panel.                  | "the vapour table is 578 px wide; the T₁ column is hidden"       | Manual: screenshot at 390 px             |
 | T10 | Routine events (a piece of ice melting) never stop fast-forward or raise a toast; only the event the student waits for does, once per stage.             | "every melted piece reset ×60 and covered the fan button"        | Auto: `exp30.flow.test.ts`               |
+| T11 | Feedback a student causes is brought into view; each stage starts at the top; the sheet keeps its size from stage to stage.                              | "I tapped Check and nothing happened (the message was above)"    | Manual: screenshot after a wrong check   |
+| T12 | No notice or hint covers the instrument it talks about (notices sit below the instrument overlay).                                                       | "the needle-hit-the-stop notice covers the needle"               | Manual: screenshot                       |
+| T13 | A once-only notice is judged on the state now (the key closed now), so it never comes after its cause has gone, nor again on a later stage.              | "k₂ closed a long time" on the viva, with k₂ open                | Auto: unit test of the watch             |
 
 ### Demo video
 

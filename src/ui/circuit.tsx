@@ -9,14 +9,17 @@ import { RepeatButton } from './RepeatButton';
 
 // ---------------- galvanometer dial ----------------
 
-/** Centre-zero dial, 30–0–30 over ±45°; `needle()` in divisions, read every animation frame. */
+/** Centre-zero dial, 30–0–30 over ±SWEEP°; `needle()` in divisions, read every animation frame. */
+/** half the dial's sweep, degrees: wide enough that the digits 30 20 10 0 do not touch */
+const SWEEP = 62;
+
 export function GalvoDial({ needle, label }: { needle: () => number; label: string }) {
   const hand = useRef<SVGLineElement>(null);
   useEffect(() => {
     let raf = 0;
     const tick = () => {
       const d = Math.max(-33, Math.min(33, needle()));
-      hand.current?.setAttribute('transform', `rotate(${(d / 30) * 45} 80 92)`);
+      hand.current?.setAttribute('transform', `rotate(${(d / 30) * SWEEP} 80 92)`);
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
@@ -24,7 +27,7 @@ export function GalvoDial({ needle, label }: { needle: () => number; label: stri
   }, [needle]);
   const ticks = [];
   for (let d = -30; d <= 30; d++) {
-    const a = ((d / 30) * 45 - 90) * (Math.PI / 180);
+    const a = ((d / 30) * SWEEP - 90) * (Math.PI / 180);
     const long = d % 10 === 0;
     const r0 = long ? 60 : d % 5 === 0 ? 66 : 70;
     ticks.push(
@@ -42,8 +45,8 @@ export function GalvoDial({ needle, label }: { needle: () => number; label: stri
       ticks.push(
         <text
           key={'t' + d}
-          x={80 + Math.cos(a) * 48}
-          y={92 + Math.sin(a) * 48 + 5}
+          x={80 + Math.cos(a) * 47}
+          y={92 + Math.sin(a) * 47 + 5}
           textAnchor="middle"
           className="galvo-digit"
         >

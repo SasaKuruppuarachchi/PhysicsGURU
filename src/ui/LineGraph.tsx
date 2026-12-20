@@ -253,10 +253,12 @@ export function LineGraph(props: LineGraphProps) {
             width={16}
             height={16}
             transform={`rotate(45 ${sx(h.x)} ${sy(h.y)})`}
-            fill="#fff"
+            fill="none"
             stroke={C.line}
             strokeWidth={3}
           />
+          {/* hollow, so a data point under the handle stays visible; a dot marks its centre */}
+          <circle cx={sx(h.x)} cy={sy(h.y)} r={1.5} fill={C.line} />
           <text x={sx(h.x) + 12} y={sy(h.y) - 12} className="mark-label">
             {names[i]}
           </text>

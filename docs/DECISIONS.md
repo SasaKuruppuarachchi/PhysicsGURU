@@ -655,3 +655,45 @@ What it found and what was done:
   is still on. Switching the fan off shows a short "Good: still air" notice.
 - **Not done:** the mistakes list does not say which trial a mistake came from; the fan's
   effect on T₂ stays small (open question Q21.11).
+
+## D40 — 2026-12-20 — Teen tester, round 3 (sheet 33): what changed
+
+A subagent played sheet 33 as a 16–17-year-old student. It found the balance without help and
+liked the needle, the wiring board and the graph handles. What it found and what was done:
+
+- **Feedback out of sight:** a ⚠ or ✓ line sits above the stage's controls, so after a tap on
+  a control further down nothing seemed to happen. New feedback is now scrolled into view
+  (every experiment). Each new stage starts scrolled to the top (the R′ step had opened
+  half-way down, with R′ hidden).
+- **The sheet keeps its size from stage to stage.** It used to drop back on every stage: 12
+  pulls in a six-point trial loop. This replaces the "drops back on each new stage" rule of
+  the stage panel.
+- **Notices over the needle:** while instruments are shown over the scene (the galvanometer
+  and the scale), notices and the "drag to look around" hint sit below them. The notice about
+  the needle had covered the needle.
+- **k₂ notice after k₂ was opened:** a bug. The watch used the longest stretch so far, which
+  stays over the limit, and its "already said" flag was cleared on every stage, so the notice
+  came again on later stages (even in the viva). It now uses the stretch k₂ is closed now and
+  fires while it is closed. The 120 s limit is unchanged.
+- **How near is "near the balance":** the hint and the slam notice now say to close k₁ within
+  about 1 cm, where the needle hardly moves with k₁ open. With k₁ closed the needle pins about
+  1.8 cm from balance. That is the model's sensitivity [estimated], left as it is.
+- **Table:** a value right but rounded too far (0.026 for 0.02625) is told "give 3 significant
+  figures" instead of "divide 1 by l". After a wrong first check, "Right!" also says that the
+  score counts the first check. Before, "All correct" in the calculation stood beside a 67 %
+  calculation score that came from the table.
+- **Results:** when the end resistances explain most of the gap (the end-corrected R is at
+  least twice as close), the result says so positively: the line is good, and the gap is a
+  real effect of the bridge.
+- **Smaller fixes:**
+  - The galvanometer's digits no longer touch: the dial sweeps ±62° instead of ±45°.
+  - The graph handles are hollow, so a point under one stays visible.
+  - Notebook table cells are wider.
+  - The viva's "Next question" sticks to the bottom of the panel.
+- **Not done:**
+  - The cell's wire drawn across the − terminal in the schematic.
+  - A live "how good is my line" rating.
+  - A speed-run badge.
+  - The 0.3 cm difference between the coarse (k₁ open) and fine zero. This is the needle's
+    small swing with the protective resistor in, not a different balance point; the model has
+    one balance point.

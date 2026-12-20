@@ -4,6 +4,9 @@ import { useExpT } from '../i18n';
 import { CalcSteps } from '../../../ui/CalcSteps';
 import { checkTable, tableExpected } from '../analysis';
 
+/** within this share the value is right but rounded too far (e.g. 0.026 for 0.02625) */
+const ROUNDED = 0.05;
+
 const STEPS = ['invRp', 'invL'] as const;
 
 /** Practice mode may move on after this many checks even if the row is still wrong. */
@@ -20,11 +23,19 @@ export function checkTableNow(): void {
   const all = ok.invRp && ok.invL;
   const first = g.table.checks === 0;
   if (first && !all) addMistake('calc_error');
+  const exp = tableExpected(g);
+  const wrong = ok.invRp ? 'invL' : 'invRp';
+  const v = g.table.entered[wrong];
+  const want = exp?.[wrong];
+  const rounded =
+    v !== undefined && want !== undefined && Math.abs(v - want) <= ROUNDED * Math.abs(want);
   useGame.setState({
     table: { ...g.table, checks: g.table.checks + 1, firstOk: first ? all : g.table.firstOk },
     feedback: all
-      ? { key: 'table.right', tone: 'ok' }
-      : { key: ok.invRp ? 'table.wrongL' : 'table.wrongRp', tone: 'warn' },
+      ? { key: g.table.firstOk === false ? 'table.rightLate' : 'table.right', tone: 'ok' }
+      : rounded
+        ? { key: 'table.moreFigures', tone: 'warn', vars: { v: want!.toPrecision(3) } }
+        : { key: ok.invRp ? 'table.wrongL' : 'table.wrongRp', tone: 'warn' },
   });
 }
 

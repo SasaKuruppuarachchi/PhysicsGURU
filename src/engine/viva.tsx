@@ -110,7 +110,7 @@ export function createVivaStage<T extends VivaHost>(cfg: {
           <p className="hint">{et(`viva.${q.id}.why`)}</p>
           {n < viva.ids.length && (
             <button
-              className="btn primary"
+              className="btn primary sticky-next"
               data-testid="viva-next"
               onClick={() => setReview(null)}
               {...enLang(et('viva.next'))}

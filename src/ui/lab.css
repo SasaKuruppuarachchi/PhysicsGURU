@@ -761,6 +761,13 @@ body:has(.exp) .toast {
   padding: 4px 12px;
   font-weight: 700;
 }
+.result-note {
+  background: #fff1d6;
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-weight: 700;
+}
 .star-list {
   list-style: none;
   margin: 0;
@@ -936,6 +943,12 @@ body:has(.toast) .view-hint {
 .toast.notice .notice-head {
   font-weight: 700;
 }
+/* while instruments are shown over the scene (sheets 32–37), notices sit below them: a notice
+   about the needle must not hide the needle */
+body:has(.instruments) .toast.notice,
+body:has(.instruments) .view-hint {
+  top: calc(250px + env(safe-area-inset-top));
+}
 @keyframes notice-in {
   from {
     opacity: 0;
@@ -1023,7 +1036,7 @@ body:has(.toast) .view-hint {
   display: block;
 }
 .galvo-digit {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   fill: #1e2a3a;
 }
@@ -1194,11 +1207,20 @@ body:has(.toast) .view-hint {
 }
 .nb-table th,
 .nb-table td {
-  padding: 2px 6px;
+  padding: 3px 8px;
   border-bottom: 1px solid #d8dee4;
   text-align: right;
 }
 .nb-table th:first-child,
 .nb-table td:first-child {
   text-align: left;
+}
+
+/* a button that must stay reachable under a long explanation (viva): it sticks to the bottom of
+   the stage's scrolling part */
+.sticky-next {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  box-shadow: 0 -6px 10px rgb(255 255 255 / 0.9);
 }

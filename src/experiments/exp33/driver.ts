@@ -42,7 +42,10 @@ function watch(): void {
     seen.dragCm = s.log.dragCm;
   }
   if (!s.pressed) dragShown = false;
-  if (s.log.longestCellOn > BRIDGE_PARAMS.tags.cellOnS && !seen.cellOn) {
+  // judged on the stretch k₂ is closed now, so the notice comes while it is closed (the longest
+  // stretch stays over the limit after k₂ is opened, which made it fire on every later stage)
+  if (!s.k2) seen.cellOn = false;
+  else if (s.log.cellOnRun > BRIDGE_PARAMS.tags.cellOnS && !seen.cellOn) {
     seen.cellOn = true;
     addMistake('cell_left_on');
     if (practice) notify({ icon: '🔋', lines: [{ key: 'balance.cellNotice' }] });

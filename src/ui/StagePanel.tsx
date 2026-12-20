@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useStore } from 'zustand';
 import { useLab } from '../engine/lab';
 import { useT } from '../i18n';
@@ -35,12 +35,21 @@ export function StagePanel() {
   // The instruction can be folded away (short landscape screens); it opens again on each new stage.
   const [foldedFor, setFoldedFor] = useState<string | null>(null);
   const instrOpen = foldedFor !== stage;
-  // Portrait: the sheet can be pulled up to half or all of the screen; it drops back on each
-  // new stage.
-  const [sizeFor, setSizeFor] = useState<{ stage: string; size: SheetSize } | null>(null);
-  const size: SheetSize = sizeFor?.stage === stage ? sizeFor.size : 'low';
-  const setSize = (v: SheetSize) => setSizeFor({ stage, size: v });
+  // Portrait: the sheet can be pulled up to half or all of the screen; it keeps its size from
+  // stage to stage (a trial loop would otherwise need it pulled up again every time)
+  const [size, setSize] = useState<SheetSize>('low');
   const expanded = size !== 'low';
+  // each new stage starts at the top of its part
+  const scrollRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    scrollRef.current?.scrollTo?.({ top: 0 });
+  }, [stage]);
+  // new feedback is brought into view: it sits above the controls, out of sight once the
+  // student has scrolled down to the button that caused it
+  const feedbackRef = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (feedback) feedbackRef.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
+  }, [feedback]);
 
   return (
     <section
@@ -115,7 +124,7 @@ export function StagePanel() {
       ) : (
         <>
           {/* the stage's own part scrolls above the footer, never under it */}
-          <div className="stage-scroll" data-testid="stage-scroll">
+          <div className="stage-scroll" data-testid="stage-scroll" ref={scrollRef}>
             {instrOpen && (
               // low sheet: clamped to 3 lines; a tap pulls the sheet up to show all of it
               <p
@@ -134,7 +143,12 @@ export function StagePanel() {
               </p>
             )}
             {feedback && (
-              <p className={'feedback ' + feedback.tone} role="status">
+              <p
+                className={'feedback ' + feedback.tone}
+                role="status"
+                ref={feedbackRef}
+                key={feedback.key + JSON.stringify(feedback.vars ?? {})}
+              >
                 {feedback.tone === 'ok' ? '✓ ' : '⚠ '}
                 {et(feedback.key, feedback.vars)}
               </p>

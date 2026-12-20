@@ -20,6 +20,9 @@ function Results() {
   const { R, dR } = rec.calc;
   const trueR = rec.hidden.R;
   const diff = R !== null ? R - trueR : null;
+  // the gap is mostly the end resistances (a real effect of the bridge, not careless work)
+  const ec = rec.hidden.endCorrectedR;
+  const endsExplain = diff !== null && ec !== null && Math.abs(ec - trueR) < Math.abs(diff) / 2;
   return (
     <div className="results" data-testid="results">
       <h2 {...enLang(et('results.title'))}>{et('results.title')}</h2>
@@ -46,6 +49,10 @@ function Results() {
           <p className="badge pop-in" data-testid="precision-badge">
             🎯 <b {...enLang(et('results.badgeName'))}>{et('results.badgeName')}</b> —{' '}
             {et('results.badgeWhy')}
+          </p>
+        ) : endsExplain ? (
+          <p className="result-note" data-testid="results-ends-found">
+            🔍 {et('results.noBadgeEnds', { p: `${Math.abs(ec! - trueR).toFixed(2)} Ω` })}
           </p>
         ) : (
           <p className="muted">{et('results.noBadge')}</p>

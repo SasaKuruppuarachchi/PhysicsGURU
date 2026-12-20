@@ -14,7 +14,7 @@ import {
   setK1,
   setK2,
 } from '../../src/experiments/exp33/actions';
-import { advanceSim } from '../../src/experiments/exp33/driver';
+import { advanceSim, resetWatch } from '../../src/experiments/exp33/driver';
 import { isAttemptRecord } from '../../src/storage/attempt';
 import { exp33Translator } from '../../src/experiments/exp33/i18n';
 import en from '../../src/experiments/exp33/locales/en.json';
@@ -132,6 +132,21 @@ describe('exp33 balancing by hand', () => {
     expect(tags()).toContain('cell_left_on');
     // Next waits for l, and in practice k₂ must be opened first
     expect(useGame.getState().notice).not.toBeNull();
+  });
+
+  it('the k₂ notice comes while k₂ is closed, and not again once it is open', async () => {
+    startAttempt(8);
+    await skipTo('balance');
+    const lab = useRun.getState().lab;
+    lab.setK2(true);
+    advanceSim(130);
+    const cell = () => useGame.getState().notice?.lines[0]?.key === 'balance.cellNotice';
+    expect(cell()).toBe(true);
+    lab.setK2(false);
+    useGame.setState({ notice: null });
+    resetWatch();
+    advanceSim(5);
+    expect(cell()).toBe(false);
   });
 
   it('a tap lifts the jockey by itself', async () => {
