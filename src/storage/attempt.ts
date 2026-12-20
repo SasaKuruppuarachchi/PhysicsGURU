@@ -276,6 +276,65 @@ export interface Exp31Attempt extends AttemptBase {
   mistakes: { tag: MistakeTag; stage: string; detail?: number }[];
 }
 
+/** One vernier reading of the spectrometer, as the student read it and as it was. */
+export interface VernierEntry {
+  /** the main-scale mark before the vernier's zero, degrees (as entered) */
+  main: number;
+  /** the coinciding vernier division (as entered) */
+  div: number;
+  /** main + div × 1′, arc-minutes */
+  value: number;
+  /** what the vernier showed (to the least count), arc-minutes */
+  truth: number;
+}
+
+/** One telescope position of sheet 21: both verniers, where the cross-wire was. */
+export interface Exp21Position {
+  v1: VernierEntry | null;
+  v2: VernierEntry | null;
+  /** the vertical cross-wire off the image when read, arc-minutes (null: no image in view) */
+  offMin: number | null;
+}
+
+/** Sheets 21(i) and 21(ii): the spectrometer (prism angle; minimum deviation and n). */
+export interface Exp21Attempt extends AttemptBase {
+  experimentId: 'exp21i' | 'exp21ii';
+  hidden: {
+    /** prism angle, degrees, and refractive index for the sodium D line */
+    A: number;
+    n: number;
+    /** vernier eccentricity, arc-minutes */
+    eccMin: number;
+    /** 21(ii): the minimum deviation, degrees */
+    minDev: number;
+  };
+  readings: { Q: Exp21Position; P: Exp21Position };
+  procedure: {
+    /** as each adjustment was left: right or not */
+    eyepiece: boolean | null;
+    telescope: boolean | null;
+    collimator: boolean | null;
+    slit: boolean | null;
+    levelled: boolean | null;
+    /** 21(ii): the deviation where the table was clamped, minus the minimum, arc-minutes */
+    pastMinMin: number | null;
+    /** 21(ii): the prism angle given to the student, arc-minutes */
+    givenA: number | null;
+  };
+  /** 21(i): the scale's main division, the vernier's divisions and span, the least count */
+  count: { entered: Record<string, number>; checks: number; firstCorrect: number };
+  calc: {
+    entered: Record<string, number>;
+    firstWrong: number;
+    firstCorrect: number;
+    checks: number;
+    /** the result from the student's own readings: A (arc-minutes) or n */
+    result: number | null;
+  };
+  viva: { ids: string[]; answers: number[]; correct: number };
+  mistakes: { tag: MistakeTag; stage: string; detail?: number }[];
+}
+
 /** Any experiment's record (one branch per experiment, by `experimentId`). */
 /** One cooling–warming trial of sheet 30. */
 export interface Exp30Trial {
@@ -840,6 +899,7 @@ export type AttemptRecord =
   | Exp35Attempt
   | Exp37Attempt
   | Exp22Attempt
+  | Exp21Attempt
   | Exp27Attempt;
 
 /** Light structural check for records read back from storage or imported. */

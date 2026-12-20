@@ -463,3 +463,46 @@ export function meterDialTexture(): THREE.CanvasTexture {
   meterDial = toTexture(c);
   return meterDial;
 }
+
+let circleScale: THREE.CanvasTexture | null = null;
+/**
+ * The spectrometer's main circular scale (sheet 21), for a ring whose UVs span its outer
+ * diameter: a mark every 0.5°, longer every 5°, and the degrees every 10° (digits only). The
+ * numbers grow anticlockwise seen from above, from the ring's +x; the experiment turns the ring.
+ */
+export function circleScaleTexture(): THREE.CanvasTexture {
+  if (circleScale) return circleScale;
+  const W = 1024;
+  const [c, ctx] = canvas(W, W);
+  const cx = W / 2;
+  const R = W / 2 - 4;
+  ctx.fillStyle = '#e9e2cf';
+  ctx.fillRect(0, 0, W, W);
+  ctx.strokeStyle = '#1e2a3a';
+  ctx.fillStyle = '#1e2a3a';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = `700 22px ${DIGIT_FONT}`;
+  for (let k = 0; k < 720; k++) {
+    const deg = k / 2;
+    const a = (deg * Math.PI) / 180;
+    const ten = k % 20 === 0;
+    const five = k % 10 === 0;
+    const r0 = R - (ten ? 34 : five ? 26 : 16);
+    ctx.lineWidth = ten ? 3 : five ? 2.2 : 1.3;
+    ctx.beginPath();
+    ctx.moveTo(cx + Math.cos(a) * r0, cx - Math.sin(a) * r0);
+    ctx.lineTo(cx + Math.cos(a) * R, cx - Math.sin(a) * R);
+    ctx.stroke();
+    if (ten) {
+      const rt = R - 56;
+      ctx.save();
+      ctx.translate(cx + Math.cos(a) * rt, cx - Math.sin(a) * rt);
+      ctx.rotate(-a + Math.PI / 2);
+      ctx.fillText(String(deg), 0, 0);
+      ctx.restore();
+    }
+  }
+  circleScale = toTexture(c);
+  return circleScale;
+}

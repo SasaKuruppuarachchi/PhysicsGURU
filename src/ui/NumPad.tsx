@@ -1,8 +1,11 @@
 import { useEffect } from 'react';
 import { useLabView } from '../engine/labView';
+import { parseAngle } from './angle';
 
 // 4 × 3: short enough that the value, every key and Confirm fit in the bottom sheet at once.
 const KEYS = ['7', '8', '9', '⌫', '4', '5', '6', '.', '1', '2', '3', '0'] as const;
+/** an angle in degrees and minutes: the decimal point's key types ° instead */
+const ANGLE_KEYS = ['7', '8', '9', '⌫', '4', '5', '6', '°', '1', '2', '3', '0'] as const;
 
 /**
  * Big-key numeric keypad (no OS keyboard popping up over the 3D view). Also accepts a physical
@@ -23,6 +26,8 @@ export function NumPad(props: {
   /** a ± key in the display row (a value that may be negative: an intercept, 1/v) */
   signed?: boolean;
   signLabel?: string;
+  /** degrees and minutes (the ° key in place of the point) */
+  angle?: boolean;
 }) {
   const { value, onChange, onSubmit } = props;
   const max = props.maxLength ?? 7;
@@ -30,6 +35,9 @@ export function NumPad(props: {
     if (k === '±') return onChange(value.startsWith('-') ? value.slice(1) : '-' + value);
     if (k === '⌫') return onChange(value.slice(0, -1));
     if (k === '.' && value.includes('.')) return;
+    if (k === '°' && (value.includes('°') || value === '' || value === '-')) return;
+    // two digits of minutes at most
+    if (props.angle && /°\d\d$/.test(value) && k !== '°') return;
     if (value.length >= max) return;
     const neg = value.startsWith('-') ? '-' : '';
     onChange(value.slice(neg.length) === '0' && k !== '.' ? neg + k : value + k);
@@ -41,7 +49,8 @@ export function NumPad(props: {
   }, []);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (/^[0-9.]$/.test(e.key)) press(e.key);
+      if (props.angle && (e.key === '.' || e.key === ' ' || e.key === 'd')) press('°');
+      else if (/^[0-9.]$/.test(e.key)) press(e.key);
       else if (e.key === '-' && props.signed) press('±');
       else if (e.key === 'Backspace') press('⌫');
       else if (e.key === 'Enter') onSubmit();
@@ -57,6 +66,7 @@ export function NumPad(props: {
         <span className="numpad-label">{props.label}</span>
         <output data-testid="numpad-value">
           {value ? value.replace('-', '−') : ' '}
+          {props.angle && value.includes('°') && /\d$/.test(value) ? '′' : ''}
           <small> {props.unit}</small>
         </output>
         {props.signed && (
@@ -82,7 +92,7 @@ export function NumPad(props: {
         )}
       </div>
       <div className="numpad-keys">
-        {KEYS.map((k) => (
+        {(props.angle ? ANGLE_KEYS : KEYS).map((k) => (
           <button
             key={k}
             className="btn numpad-key"
@@ -97,7 +107,9 @@ export function NumPad(props: {
         className="btn primary big"
         data-testid="numpad-ok"
         onClick={onSubmit}
-        disabled={!value || value === '-' || value === '-.'}
+        disabled={
+          !value || value === '-' || value === '-.' || (!!props.angle && parseAngle(value) === null)
+        }
       >
         {props.submitLabel}
       </button>

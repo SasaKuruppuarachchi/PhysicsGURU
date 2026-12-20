@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { fmtDM } from '../sim/spectroCalc';
 import { useNav } from './nav';
 import { useSettings } from './settings';
 import { useT, type CommonKey } from '../i18n';
@@ -171,6 +172,24 @@ export function History() {
                         {r.precisionBadge && ' 🎯'}
                       </p>
                     )}
+                  {r.experimentId === 'exp21i' && r.calc.result !== null && (
+                    <p className="history-s">
+                      A = {fmtDM(r.calc.result)}{' '}
+                      <span className="muted">
+                        ({t('history.true', { v: fmtDM(r.hidden.A * 60, 1) })})
+                      </span>
+                      {r.precisionBadge && ' 🎯'}
+                    </p>
+                  )}
+                  {r.experimentId === 'exp21ii' && r.calc.result !== null && (
+                    <p className="history-s">
+                      n = {r.calc.result.toFixed(4)}{' '}
+                      <span className="muted">
+                        ({t('history.true', { v: r.hidden.n.toFixed(4) })})
+                      </span>
+                      {r.precisionBadge && ' 🎯'}
+                    </p>
+                  )}
                   {(r.experimentId === 'exp22i' || r.experimentId === 'exp22ii') &&
                     r.calc.f !== null &&
                     r.calc.df !== null && (

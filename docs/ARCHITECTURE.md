@@ -168,7 +168,7 @@ Top-level apparatus groups are named `part:<id>` (a nested part, e.g. the balanc
 `userData.part`). With `?debug=1`, `<LayoutProbe>` publishes `window.__pgLayout()`: oriented boxes
 for every mesh, and for every piece of a merged mesh (`mergeColored` keeps them in
 `geometry.userData.pieces`), are tested pairwise, except pairs declared in the experiment's
-`LAYOUT_RULES.touching`; each part must rest on one of its `supports` (bench, another part's top,
-or `held`), on its `userData.base` meshes if it has any; nothing may reach below the bench.
+`LAYOUT_RULES.touching`; each part must rest on one of its `supports` (bench, another part's top
+or an inner floor marked `userData.floor`, or `held`), on its `userData.base` meshes if it has any; nothing may reach below the bench.
 Non-solid effects carry `userData.noCollide`. `tests/e2e/review-rules.spec.ts` runs it in the
 tray, half set up, and in every stage.

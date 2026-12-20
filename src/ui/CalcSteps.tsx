@@ -3,6 +3,7 @@ import { useT } from '../i18n';
 import { useLab } from '../engine/lab';
 import { enLang } from '../i18n/translator';
 import { NumPad } from './NumPad';
+import { angleText, parseAngle } from './angle';
 
 export interface CalcStepSpec {
   id: string;
@@ -11,6 +12,8 @@ export interface CalcStepSpec {
   unit: string;
   /** the value may be negative (the pad gets a ± key) */
   signed?: boolean;
+  /** an angle: typed in degrees and minutes, kept in arc-minutes */
+  angle?: boolean;
 }
 
 /**
@@ -55,6 +58,7 @@ export function CalcSteps({
           value={value}
           maxLength={9}
           signed={active.signed}
+          angle={active.angle}
           onChange={(nv) => {
             if (fresh) {
               setFresh(false);
@@ -69,8 +73,8 @@ export function CalcSteps({
           deleteLabel={et('numpad.del')}
           signLabel={et('numpad.sign')}
           onSubmit={() => {
-            const v = Number(value);
-            if (!value || !Number.isFinite(v)) return;
+            const v = active.angle ? parseAngle(value) : Number(value);
+            if (!value || v === null || !Number.isFinite(v)) return;
             onEnter(active.id, v);
             setActive(null);
             setValue('');
@@ -99,12 +103,17 @@ export function CalcSteps({
                 disabled={locked}
                 aria-label={`${i + 1}. ${s.label}`}
                 onClick={() => {
-                  setValue(v !== undefined ? String(v) : '');
+                  setValue(v !== undefined ? (s.angle ? angleText(v) : String(v)) : '');
                   setFresh(v !== undefined);
                   setActive(s);
                 }}
               >
-                {v === undefined ? '—' : String(v).replace('-', '−')} <small>{s.unit}</small>
+                {v === undefined
+                  ? '—'
+                  : s.angle
+                    ? angleText(v).replace('-', '−') + '′'
+                    : String(v).replace('-', '−')}{' '}
+                <small>{s.unit}</small>
               </button>
               {mark && (
                 <span

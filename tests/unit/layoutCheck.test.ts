@@ -69,6 +69,18 @@ describe('layout check', () => {
     expect(r.unsupported).toEqual(['d']);
   });
 
+  it('a part may stand on an inner floor of another (supports in a vessel)', () => {
+    const vessel = { ...part('a', [0, 0, 0], [0.1, 0.1, 0.1]), floors: [0.004] };
+    const inside = part('c', [0.03, 0.004, 0.03], [0.07, 0.02, 0.07]);
+    expect(checkLayout([vessel, inside], { ...rules, touching: [['a', 'c']] }).floating).toEqual(
+      [],
+    );
+    const above = part('c', [0.03, 0.01, 0.03], [0.07, 0.02, 0.07]);
+    expect(checkLayout([vessel, above], { ...rules, touching: [['a', 'c']] }).floating).toEqual([
+      { id: 'c', on: 'a', gap: 0.006 },
+    ]);
+  });
+
   it('a part with several supports must rest on one of them', () => {
     const supports = { cal: ['tripod', 'bench'], tripod: 'bench' };
     const onTripod = [

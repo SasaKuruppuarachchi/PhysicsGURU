@@ -205,7 +205,11 @@ export function Jacket() {
       <mesh name="jacket_body" material={mat} position={[0, JACKET.h / 2, 0]} renderOrder={2}>
         <cylinderGeometry args={[JACKET.r, JACKET.r, JACKET.h, 24, 1, true]} />
       </mesh>
-      <mesh material={mat} position={[0, JACKET.floor / 2, 0]} userData={{ base: true }}>
+      <mesh
+        material={mat}
+        position={[0, JACKET.floor / 2, 0]}
+        userData={{ base: true, floor: true }}
+      >
         <cylinderGeometry args={[JACKET.r, JACKET.r, JACKET.floor, 24]} />
       </mesh>
     </group>

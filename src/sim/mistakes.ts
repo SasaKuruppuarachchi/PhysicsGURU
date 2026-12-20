@@ -88,6 +88,14 @@ export const MISTAKES = {
   level_falling: { category: 'procedure', effect: 'varies' },
   head_out_of_range: { category: 'procedure', effect: 'low' },
   d_metre_rule: { category: 'readings', effect: 'low' },
+  // spectrometer (sheets 21(i), 21(ii))
+  crosswires_blurred: { category: 'procedure', effect: 'low' },
+  telescope_unfocused: { category: 'procedure', effect: 'varies' },
+  not_parallel: { category: 'procedure', effect: 'varies' },
+  slit_wide: { category: 'procedure', effect: 'low' },
+  table_not_level: { category: 'procedure', effect: 'low' },
+  crosswire_off: { category: 'readings', effect: 'varies' },
+  not_min_deviation: { category: 'procedure', effect: 'varies' },
 } as const satisfies Record<
   string,
   { category: Category; effect: 'high' | 'low' | 'varies' | 'none' }

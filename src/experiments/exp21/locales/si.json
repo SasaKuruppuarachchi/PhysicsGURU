@@ -1,0 +1,1090 @@
+{
+  "title": {
+    "text": "පරීක්ෂණ අංකය 21(i)",
+    "_review": true
+  },
+  "title@ii": {
+    "text": "පරීක්ෂණ අංකය 21(ii)",
+    "_review": true
+  },
+  "stage.setup.title": {
+    "text": "වර්ණාවලීමානය සැකසීම",
+    "_review": true
+  },
+  "stage.setup.instr": {
+    "text": "සෝඩියම් ලාම්පුව සමාන්තරකයේ සිදුර ඉදිරියෙන් තබා දල්වන්න. ප්‍රිස්මයේ කෝණය A සෙවීමට එය භාවිත කරයි.",
+    "_review": true
+  },
+  "stage.setup.instr@ii": {
+    "text": "සෝඩියම් ලාම්පුව සමාන්තරකයේ සිදුර ඉදිරියෙන් තබා දල්වන්න. මෙවර ප්‍රිස්මයේ වර්තනාංකය n සොයයි; ප්‍රිස්මයේ කෝණය A (21(i) න්) දී ඇත.",
+    "_review": true
+  },
+  "stage.setup.hint": {
+    "text": "සෝඩියම් ආලෝකය කහ පැහැති ඒකවර්ණ ආලෝකයකි: සිදුරේ එක් තියුණු ප්‍රතිබිම්බයක් ලැබේ, වර්ණාවලියක් නොවේ.",
+    "_review": true
+  },
+  "item.lamp": {
+    "text": "සිදුර ඉදිරියේ සෝඩියම් ලාම්පුව",
+    "_review": true
+  },
+  "lamp.on": {
+    "text": "ලාම්පුව දල්වන්න",
+    "_review": true
+  },
+  "lamp.off": {
+    "text": "ලාම්පුව නිවන්න",
+    "_review": true
+  },
+  "lamp.note": {
+    "text": "සෝඩියම් ලාම්පුව කහ පැහැයෙන් දිලිසේ. මුළු පරීක්ෂණය පුරාම එය දල්වා තබන්න.",
+    "_review": true
+  },
+  "wait.lamp": {
+    "text": "සෝඩියම් ලාම්පුව සිදුර ඉදිරියෙන් තබන්න",
+    "_review": true
+  },
+  "wait.lampOn": {
+    "text": "ලාම්පුව දල්වන්න",
+    "_review": true
+  },
+  "stage.count.title": {
+    "text": "වර්නියරයේ කුඩාම මිනුම",
+    "_review": true
+  },
+  "stage.count.instr": {
+    "text": "පහත වෘත්තාකාර පරිමාණය සහ වර්නියරය බලන්න. ප්‍රධාන පරිමාණයේ එක් කොටසක ප්‍රමාණය කීයද, වර්නියරයේ කොටස් කීයද, ඒවා ප්‍රධාන පරිමාණයේ කොටස් කීයකට සමානද? ඉන්පසු කුඩාම මිනුම ගණනය කරන්න.",
+    "_review": true
+  },
+  "stage.count.hint": {
+    "text": "කුඩාම මිනුම = ප්‍රධාන පරිමාණයේ එක් කොටසක් − (ආවරණය කරන ප්‍රධාන කොටස් ගණන × එක් කොටසක්) ÷ වර්නියර කොටස් ගණන.",
+    "_review": true
+  },
+  "count.mainDiv": {
+    "text": "ප්‍රධාන පරිමාණයේ එක් කොටසක් (°)",
+    "_review": true
+  },
+  "count.divs": {
+    "text": "වර්නියරයේ කොටස් ගණන",
+    "_review": true
+  },
+  "count.span": {
+    "text": "ඒවා ආවරණය කරන ප්‍රධාන කොටස් ගණන",
+    "_review": true
+  },
+  "count.lc": {
+    "text": "කුඩාම මිනුම (මිනිත්තු ′)",
+    "_review": true
+  },
+  "count.wrong.mainDiv": {
+    "text": "නැවත බලන්න: අංක යෙදූ අංශක දෙකක් අතර කොටස් දෙකක් ඇත; එනම් එක් කොටසක් 0.5° කි.",
+    "_review": true
+  },
+  "count.wrong.divs": {
+    "text": "වර්නියරයේ 0 සිට අවසාන රේඛාව දක්වා කොටස් නැවත ගණන් කරන්න.",
+    "_review": true
+  },
+  "count.wrong.span": {
+    "text": "වර්නියරයේ අවසාන රේඛාව ප්‍රධාන පරිමාණයට ගැළපෙන තැන බලන්න: එය වර්නියර කොටස් ගණනට වඩා එක් කොටසක් අඩුවෙන් ආවරණය කරයි.",
+    "_review": true
+  },
+  "count.wrong.lc": {
+    "text": "නැවත ගණනය කරන්න: 0.5° − (29 × 0.5°) ÷ 30 = 0.5° ÷ 30. එය මිනිත්තු කීයද?",
+    "_review": true
+  },
+  "count.allRight": {
+    "text": "සියල්ල නිවැරදියි: කුඩාම මිනුම 1′ කි. සෑම වර්නියර රේඛාවක්ම මිනිත්තුවක් එකතු කරයි.",
+    "_review": true
+  },
+  "stage.eyepiece.title": {
+    "text": "හරස් කම්බි නාභිගත කිරීම",
+    "_review": true
+  },
+  "stage.eyepiece.instr": {
+    "text": "දුරේක්ෂය දීප්තිමත් සුදු බිත්තියක් දෙසට යොමු කර, හරස් කම්බි තියුණුව කළු පැහැයෙන් පෙනෙන තෙක් උපනෙත චලනය කරන්න.",
+    "_review": true
+  },
+  "stage.eyepiece.hint": {
+    "text": "උපනෙත සකසන්නේ ඔබේම ඇසට ගැළපෙන සේය. මෙය පළමුව කරන්න: පසුව දකින සියල්ල හරස් කම්බිවලට සාපේක්ෂව විනිශ්චය කෙරේ.",
+    "_review": true
+  },
+  "wait.wires": {
+    "text": "හරස් කම්බි තියුණු කරන්න",
+    "_review": true
+  },
+  "cheer.wires": {
+    "text": "හරස් කම්බි තියුණුයි!",
+    "_review": true
+  },
+  "stage.telescope.title": {
+    "text": "දුරේක්ෂය දුර වස්තුවකට නාභිගත කිරීම",
+    "_review": true
+  },
+  "stage.telescope.instr": {
+    "text": "දුරේක්ෂය ජනේලයෙන් පිටත දුර ඇති ගසක් දෙසට යොමු කරන්න. ගස තියුණු වී හරස් කම්බි සමඟ සාපේක්ෂ චලිතයක් නැති වන තෙක් අවනෙත (දුරේක්ෂයේ නාභිගත කිරීම) චලනය කරන්න.",
+    "_review": true
+  },
+  "stage.telescope.hint": {
+    "text": "දුර වස්තුවකින් එන ආලෝකය සමාන්තරයි. ගස තියුණු වූ පසු දුරේක්ෂය සමාන්තර ආලෝකයට සැකසී ඇත: එහි නාභිගත කිරීම නැවත වෙනස් නොකරන්න.",
+    "_review": true
+  },
+  "wait.distant": {
+    "text": "දුර ඇති ගස තියුණු කරන්න",
+    "_review": true
+  },
+  "cheer.distant": {
+    "text": "තියුණුයි! දුරේක්ෂය සමාන්තර ආලෝකයට සැකසී ඇත.",
+    "_review": true
+  },
+  "stage.collimator.title": {
+    "text": "සමාන්තරකය සහ සිදුර සැකසීම",
+    "_review": true
+  },
+  "stage.collimator.instr": {
+    "text": "දුරේක්ෂය සිදුරේ සෘජු ප්‍රතිබිම්බය දෙසට කරකවන්න. සිදුර පටු කර, ඉන්පසු සිදුර දුරේක්ෂය තුළ තියුණු වන තෙක් සමාන්තරකයේ කාචය චලනය කරන්න.",
+    "_review": true
+  },
+  "stage.collimator.hint": {
+    "text": "දුරේක්ෂය තියුණුව පෙන්වන්නේ සමාන්තර ආලෝකය පමණි. සිදුර එහි තියුණු නම්, සමාන්තරකය සමාන්තර ආලෝකය ලබා දෙයි.",
+    "_review": true
+  },
+  "wait.direct": {
+    "text": "දුරේක්ෂය සිදුරේ සෘජු ප්‍රතිබිම්බය දෙසට කරකවන්න",
+    "_review": true
+  },
+  "wait.slitWide": {
+    "text": "සිදුර මඳක් විවෘත කරන්න: ආලෝකය නොඑයි",
+    "_review": true
+  },
+  "wait.slitNarrow": {
+    "text": "සිදුර තවත් පටු කරන්න",
+    "_review": true
+  },
+  "wait.slitSharp": {
+    "text": "සමාන්තරකයෙන් සිදුර තියුණු කරන්න",
+    "_review": true
+  },
+  "cheer.slit": {
+    "text": "තියුණු පටු සිදුරක්: සමාන්තරකය සමාන්තර ආලෝකය ලබා දෙයි!",
+    "_review": true
+  },
+  "cheer.found.direct": {
+    "text": "සිදුරේ සෘජු ප්‍රතිබිම්බය හමු විය!",
+    "_review": true
+  },
+  "cheer.found.reflectAB": {
+    "text": "AB මුහුණතෙන් පරාවර්තිත ප්‍රතිබිම්බය හමු විය!",
+    "_review": true
+  },
+  "cheer.found.reflectAC": {
+    "text": "AC මුහුණතෙන් පරාවර්තිත ප්‍රතිබිම්බය හමු විය!",
+    "_review": true
+  },
+  "cheer.found.refracted": {
+    "text": "වර්තිත ප්‍රතිබිම්බය හමු විය!",
+    "_review": true
+  },
+  "stage.level.title": {
+    "text": "ප්‍රිස්ම මේසය මට්ටම් කිරීම",
+    "_review": true
+  },
+  "stage.level.instr": {
+    "text": "ප්‍රිස්මයේ A ශීර්ෂය සමාන්තරකය දෙසට සිටින සේ ප්‍රිස්මය මේසය මත තබන්න. එක් එක් මුහුණතෙන් පරාවර්තනය වූ සිදුරේ ප්‍රතිබිම්බය සොයා, මට්ටම් ඉස්කුරුප්පු මගින් ප්‍රතිබිම්බ දෙකම දර්ශන ක්ෂේත්‍රයේ මැදට ගෙන එන්න.",
+    "_review": true
+  },
+  "stage.level.hint": {
+    "text": "P හිදී (AB මුහුණත) F ඉස්කුරුප්පුව, ඉන්පසු E මඳක් කරකවන්න; Q හිදී (AC මුහුණත) D, ඉන්පසු E. දෙකම මැදට පවතින තෙක් නැවත නැවත කරන්න.",
+    "_review": true
+  },
+  "prism.placeApex": {
+    "text": "ප්‍රිස්මය මේසය මත තබන්න (ශීර්ෂය සමාන්තරකය දෙසට)",
+    "_review": true
+  },
+  "prism.placeRefract": {
+    "text": "ප්‍රිස්මය මේසය මත තබන්න",
+    "_review": true
+  },
+  "prism.remove": {
+    "text": "ප්‍රිස්මය ඉවත් කරන්න",
+    "_review": true
+  },
+  "level.row": {
+    "text": "{{pos}} හි ප්‍රතිබිම්බය ({{face}} මුහුණත):",
+    "_review": true
+  },
+  "level.centred": {
+    "text": "මැදයි",
+    "_review": true
+  },
+  "level.high": {
+    "text": "ඉහළ වැඩියි",
+    "_review": true
+  },
+  "level.low": {
+    "text": "පහළ වැඩියි",
+    "_review": true
+  },
+  "level.order": {
+    "text": "පත්‍රිකාවේ පිළිවෙළ: P හිදී F, ඉන්පසු E මඳක්; Q හිදී D, ඉන්පසු E. නැවත නැවත කරන්න.",
+    "_review": true
+  },
+  "screw.aria": {
+    "text": "මට්ටම් ඉස්කුරුප්පුව {{k}}",
+    "_review": true
+  },
+  "screw.down": {
+    "text": "{{k}} ඉස්කුරුප්පුව පහතට",
+    "_review": true
+  },
+  "screw.up": {
+    "text": "{{k}} ඉස්කුරුප්පුව ඉහළට",
+    "_review": true
+  },
+  "wait.prism": {
+    "text": "ප්‍රිස්මය මේසය මත තබන්න",
+    "_review": true
+  },
+  "wait.bothImages": {
+    "text": "මුහුණත් දෙකෙන්ම පරාවර්තිත ප්‍රතිබිම්බ සොයන්න",
+    "_review": true
+  },
+  "wait.level": {
+    "text": "මට්ටම් ඉස්කුරුප්පු මගින් ප්‍රතිබිම්බ දෙකම මැදට ගන්න",
+    "_review": true
+  },
+  "cheer.level": {
+    "text": "ප්‍රතිබිම්බ දෙකම මැදයි: මේසය මට්ටම්!",
+    "_review": true
+  },
+  "stage.mindev.title": {
+    "text": "අවම අපගමනය සෙවීම",
+    "_review": true
+  },
+  "stage.mindev.instr": {
+    "text": "ප්‍රිස්මය මේසය මත තබා, දුරේක්ෂයෙන් සිදුරේ වර්තිත ප්‍රතිබිම්බය සොයන්න. ප්‍රතිබිම්බය සෘජු පිහිටීම දෙසට චලනය වන සේ මේසය කරකවා, දුරේක්ෂයෙන් එය පසුපස යන්න; එය ආපසු හැරෙන තැන නවතින්න. එතැන මේසය සිර කරන්න.",
+    "_review": true
+  },
+  "stage.mindev.hint": {
+    "text": "මේසය එක් දිශාවකට පමණක් කරකවන්න. ඔබ දිගටම කරකවන නමුත් ප්‍රතිබිම්බය චලනය වී, නැවතී, ආපසු හැරේ: එම හැරෙන ලක්ෂ්‍යය අවම අපගමනයයි.",
+    "_review": true
+  },
+  "mindev.tableLabel": {
+    "text": "ප්‍රිස්ම මේසය කරකවන්න:",
+    "_review": true
+  },
+  "mindev.notYet": {
+    "text": "ප්‍රතිබිම්බය තවම ආපසු හැරී නැත: අපගමනය තවත් අඩු විය හැක. කෙසේ වෙතත් මෙතැන පාඨාංක ගන්නද?",
+    "_review": true
+  },
+  "trace.aria": {
+    "text": "ප්‍රස්තාරය: මේසයේ භ්‍රමණයට එදිරිව අපගමනය",
+    "_review": true
+  },
+  "trace.caption": {
+    "text": "මේසය කරකවන විට අපගමනය: එහි අවම ලක්ෂ්‍යය අවම අපගමනයයි.",
+    "_review": true
+  },
+  "wait.prismRefract": {
+    "text": "ප්‍රිස්මය මේසය මත තබන්න",
+    "_review": true
+  },
+  "wait.refracted": {
+    "text": "දුරේක්ෂයෙන් වර්තිත ප්‍රතිබිම්බය සොයන්න",
+    "_review": true
+  },
+  "wait.turnTable": {
+    "text": "ප්‍රතිබිම්බය ආපසු හැරෙන තෙක් මේසය කරකවන්න",
+    "_review": true
+  },
+  "wait.clampTable": {
+    "text": "අවම අපගමනයේදී මේසය සිර කරන්න",
+    "_review": true
+  },
+  "cheer.turnBack": {
+    "text": "එන්න! ප්‍රතිබිම්බය ආපසු හැරුණා: එය අවම අපගමනයයි.",
+    "_review": true
+  },
+  "stage.readQ.title": {
+    "text": "AC මුහුණතෙන් පරාවර්තනය (Q)",
+    "_review": true
+  },
+  "stage.readQ.title@ii": {
+    "text": "අවම අපගමනයේදී (Q)",
+    "_review": true
+  },
+  "stage.readQ.instr": {
+    "text": "දුරේක්ෂය AC මුහුණතෙන් පරාවර්තිත ප්‍රතිබිම්බය දෙසට කරකවා සිර කරන්න. සියුම් සීරුමාරු ඉස්කුරුප්පුවෙන් සිරස් හරස් කම්බිය ප්‍රතිබිම්බය මත තබා, වර්නියර දෙකම කියවන්න: V₁ හි θ₁ සහ V₂ හි θ₂.",
+    "_review": true
+  },
+  "stage.readQ.instr@ii": {
+    "text": "අවම අපගමනයේදී මේසය සිර කර තබන්න. දුරේක්ෂය සිර කර, සියුම් සීරුමාරු ඉස්කුරුප්පුවෙන් සිරස් හරස් කම්බිය වර්තිත ප්‍රතිබිම්බය මත තබා, වර්නියර දෙකම කියවන්න: V₁ හි θ₁ සහ V₂ හි θ₂.",
+    "_review": true
+  },
+  "stage.readQ.hint": {
+    "text": "වර්නියරයේ ශුන්‍යයට පෙර අවසාන සලකුණෙන් ප්‍රධාන පරිමාණය කියවා, ප්‍රධාන පරිමාණයේ රේඛාවකට ගැළපෙන වර්නියර රේඛාව සොයන්න: එතරම් මිනිත්තු ගණනක් එකතු කරන්න.",
+    "_review": true
+  },
+  "stage.readP.title": {
+    "text": "AB මුහුණතෙන් පරාවර්තනය (P)",
+    "_review": true
+  },
+  "stage.readP.title@ii": {
+    "text": "සෘජු ප්‍රතිබිම්බය (P)",
+    "_review": true
+  },
+  "stage.readP.instr": {
+    "text": "දැන් දුරේක්ෂය AB මුහුණතෙන් පරාවර්තිත ප්‍රතිබිම්බය දෙසට කරකවන්න. එය සිර කර, හරස් කම්බිය ප්‍රතිබිම්බය මත තබා වර්නියර දෙකම කියවන්න: V₁ හි θ₃ සහ V₂ හි θ₄.",
+    "_review": true
+  },
+  "stage.readP.instr@ii": {
+    "text": "ප්‍රිස්මය ඉවත් කරන්න. දුරේක්ෂය සිදුරේ සෘජු ප්‍රතිබිම්බය දෙසට කරකවා සිර කර, හරස් කම්බිය ප්‍රතිබිම්බය මත තබා වර්නියර දෙකම කියවන්න: V₁ හි θ₃ සහ V₂ හි θ₄.",
+    "_review": true
+  },
+  "stage.readP.hint": {
+    "text": "පරාවර්තන දෙක අතර දුරේක්ෂය 2A කෝණයකින් කැරකේ: එනම් ප්‍රිස්මයේ කෝණය මෙන් දෙගුණයක්.",
+    "_review": true
+  },
+  "stage.readP.hint@ii": {
+    "text": "සෘජු ප්‍රතිබිම්බය සහ අවම අපගමනයේ ප්‍රතිබිම්බය අතර කෝණය අවම අපගමනය d_m වේ.",
+    "_review": true
+  },
+  "read.button": {
+    "text": "{{v}} කියවන්න ({{t}})",
+    "_review": true
+  },
+  "read.name": {
+    "text": "{{pos}} හි {{v}}",
+    "_review": true
+  },
+  "read.mainHelp": {
+    "text": "ප්‍රධාන පරිමාණය: වර්නියරයේ ශුන්‍යයට පෙර අවසාන සලකුණ, 0.5° පියවරින්.",
+    "_review": true
+  },
+  "read.divHelp": {
+    "text": "ප්‍රධාන පරිමාණය {{m}}°. ප්‍රධාන පරිමාණයේ රේඛාවකට වඩාත්ම ගැළපෙන වර්නියර රේඛාව කුමක්ද? සෑම රේඛාවක්ම 1′ කි.",
+    "_review": true
+  },
+  "read.mainLabel": {
+    "text": "{{r}}: ප්‍රධාන පරිමාණය (°)",
+    "_review": true
+  },
+  "read.divLabel": {
+    "text": "{{r}}: වර්නියර රේඛාව",
+    "_review": true
+  },
+  "read.mainHalf": {
+    "text": "අර්ධ අංශකය නැවත බලන්න: වර්නියරයේ ශුන්‍යය මැද සලකුණ පසු කර ඇත්ද?",
+    "_review": true
+  },
+  "read.mainWrong": {
+    "text": "නැවත බලන්න: වර්නියරයේ ශුන්‍යයට පෙර ඇති ප්‍රධාන පරිමාණ සලකුණ.",
+    "_review": true
+  },
+  "read.divRange": {
+    "text": "වර්නියරයේ රේඛා 0 සිට 29 දක්වා ඇත.",
+    "_review": true
+  },
+  "read.divNear": {
+    "text": "ආසන්නයි: ඊට යාබද රේඛාව වඩා හොඳින් ගැළපේ. නැවත බලන්න.",
+    "_review": true
+  },
+  "read.divWrong": {
+    "text": "එම රේඛාව ප්‍රධාන පරිමාණ සලකුණකට නොගැළපේ. ගැළපෙන රේඛාව වර්නියරය දිගේ සොයන්න.",
+    "_review": true
+  },
+  "read.ok": {
+    "text": "පාඨාංකය {{r}} ✓",
+    "_review": true
+  },
+  "read.why.noImage": {
+    "text": "දර්ශන ක්ෂේත්‍රයේ සිදුරේ ප්‍රතිබිම්බයක් නැත: පළමුව එය සොයන්න.",
+    "_review": true
+  },
+  "read.why.otherImage": {
+    "text": "මෙම පිහිටීමට අදාළ ප්‍රතිබිම්බය එය නොවේ.",
+    "_review": true
+  },
+  "read.why.unclamped": {
+    "text": "පළමුව දුරේක්ෂය සිර කරන්න.",
+    "_review": true
+  },
+  "read.why.off": {
+    "text": "හරස් කම්බිය හරියටම ප්‍රතිබිම්බය මත තබන්න (සියුම් සීරුමාරු ඉස්කුරුප්පුව භාවිත කරන්න).",
+    "_review": true
+  },
+  "wait.read": {
+    "text": "{{pos}} හි වර්නියර දෙකම කියවන්න",
+    "_review": true
+  },
+  "vernier.which": {
+    "text": "විශාලනය කළ {{v}}: ප්‍රධාන පරිමාණයේ කොටසක් 0.5°, වර්නියර රේඛාවක් 1′",
+    "_review": true
+  },
+  "vernier.countHelp": {
+    "text": "මුළු වර්නියරයම: එහි කොටස් ද, ඒවා ආවරණය කරන ප්‍රධාන පරිමාණ කොටස් ද ගණන් කරන්න.",
+    "_review": true
+  },
+  "vernier.aria": {
+    "text": "විශාලනය කළ වර්නියරය {{v}}",
+    "_review": true
+  },
+  "view.aria.wall": {
+    "text": "දුරේක්ෂ දර්ශනය: දීප්තිමත් බිත්තියක් සහ හරස් කම්බි",
+    "_review": true
+  },
+  "view.aria.distant": {
+    "text": "දුරේක්ෂ දර්ශනය: දුර ඇති ගසක් සහ හරස් කම්බි",
+    "_review": true
+  },
+  "view.aria.slit": {
+    "text": "දුරේක්ෂ දර්ශනය: සිදුරේ ප්‍රතිබිම්බය සහ හරස් කම්බි",
+    "_review": true
+  },
+  "knob.eyepiece": {
+    "text": "උපනෙත",
+    "_review": true
+  },
+  "knob.objective": {
+    "text": "දුරේක්ෂයේ නාභිගත කිරීම",
+    "_review": true
+  },
+  "knob.collimator": {
+    "text": "සමාන්තරකයේ නාභිගත කිරීම",
+    "_review": true
+  },
+  "knob.slit": {
+    "text": "සිදුරේ පළල",
+    "_review": true
+  },
+  "knob.less": {
+    "text": "{{k}}: අඩු කරන්න",
+    "_review": true
+  },
+  "knob.more": {
+    "text": "{{k}}: වැඩි කරන්න",
+    "_review": true
+  },
+  "tel.left": {
+    "text": "දුරේක්ෂය වමට",
+    "_review": true
+  },
+  "tel.leftBig": {
+    "text": "දුරේක්ෂය වමට බොහෝ",
+    "_review": true
+  },
+  "tel.right": {
+    "text": "දුරේක්ෂය දකුණට",
+    "_review": true
+  },
+  "tel.rightBig": {
+    "text": "දුරේක්ෂය දකුණට බොහෝ",
+    "_review": true
+  },
+  "tel.fineLeft": {
+    "text": "සියුම් ඉස්කුරුප්පුව: වමට",
+    "_review": true
+  },
+  "tel.fineRight": {
+    "text": "සියුම් ඉස්කුරුප්පුව: දකුණට",
+    "_review": true
+  },
+  "tel.clamp": {
+    "text": "දුරේක්ෂය සිර කරන්න",
+    "_review": true
+  },
+  "tel.clamped": {
+    "text": "දුරේක්ෂය සිර කර ඇත",
+    "_review": true
+  },
+  "tel.magnify": {
+    "text": "විශාලනය",
+    "_review": true
+  },
+  "tel.unmagnify": {
+    "text": "සාමාන්‍ය දර්ශනය",
+    "_review": true
+  },
+  "table.acw": {
+    "text": "මේසය වාමාවර්තව",
+    "_review": true
+  },
+  "table.acwBig": {
+    "text": "මේසය වාමාවර්තව, බොහෝ",
+    "_review": true
+  },
+  "table.cw": {
+    "text": "මේසය දක්ෂිණාවර්තව",
+    "_review": true
+  },
+  "table.cwBig": {
+    "text": "මේසය දක්ෂිණාවර්තව, බොහෝ",
+    "_review": true
+  },
+  "table.clamp": {
+    "text": "මේසය සිර කරන්න",
+    "_review": true
+  },
+  "table.clamped": {
+    "text": "මේසය සිර කර ඇත",
+    "_review": true
+  },
+  "stage.calc.hint": {
+    "text": "θ′ සහ θ″ යනු පරාවර්තන දෙක අතර එක් එක් වර්නියරය කැරකුණු කෝණයි; එක එකක් 2A වේ. එබැවින් A = (θ′ + θ″)/4.",
+    "_review": true
+  },
+  "stage.calc.hint@ii": {
+    "text": "d₁ සහ d₂ යනු අවම අපගමනය සහ සෘජු ප්‍රතිබිම්බය අතර එක් එක් වර්නියරය කැරකුණු කෝණයි. n = sin((A + d_m)/2) ÷ sin(A/2).",
+    "_review": true
+  },
+  "calc.t1": {
+    "text": "θ′ = θ₁ − θ₃ (V₁)",
+    "_review": true
+  },
+  "calc.t2": {
+    "text": "θ″ = θ₂ − θ₄ (V₂)",
+    "_review": true
+  },
+  "calc.twoA": {
+    "text": "2A = (θ′ + θ″)/2",
+    "_review": true
+  },
+  "calc.A": {
+    "text": "ප්‍රිස්මයේ කෝණය A",
+    "_review": true
+  },
+  "calc.d1": {
+    "text": "d₁ = θ₁ − θ₃ (V₁)",
+    "_review": true
+  },
+  "calc.d2": {
+    "text": "d₂ = θ₂ − θ₄ (V₂)",
+    "_review": true
+  },
+  "calc.dm": {
+    "text": "අවම අපගමනය d_m = (d₁ + d₂)/2",
+    "_review": true
+  },
+  "calc.n": {
+    "text": "වර්තනාංකය n",
+    "_review": true
+  },
+  "calc.wrong.t1": {
+    "text": "{{n}} වන පියවර වැරදියි: V₁ හි θ′ = θ₁ − θ₃. V₁ අතරමගදී 0° පසු කළේ නම් 360° එකතු කරන්න.",
+    "_review": true
+  },
+  "calc.wrong.t2": {
+    "text": "{{n}} වන පියවර වැරදියි: V₂ හි θ″ = θ₂ − θ₄. V₂ 0° පසු කළේ නම් 360° එකතු කරන්න.",
+    "_review": true
+  },
+  "calc.wrong.twoA": {
+    "text": "{{n}} වන පියවර වැරදියි: 2A යනු θ′ සහ θ″ හි මධ්‍යන්‍යයයි.",
+    "_review": true
+  },
+  "calc.wrong.A": {
+    "text": "{{n}} වන පියවර වැරදියි: A යනු 2A හි භාගයයි.",
+    "_review": true
+  },
+  "calc.wrong.d1": {
+    "text": "{{n}} වන පියවර වැරදියි: V₁ හි d₁ = θ₁ − θ₃. V₁ අතරමගදී 0° පසු කළේ නම් 360° එකතු කරන්න.",
+    "_review": true
+  },
+  "calc.wrong.d2": {
+    "text": "{{n}} වන පියවර වැරදියි: V₂ හි d₂ = θ₂ − θ₄. V₂ 0° පසු කළේ නම් 360° එකතු කරන්න.",
+    "_review": true
+  },
+  "calc.wrong.dm": {
+    "text": "{{n}} වන පියවර වැරදියි: d_m යනු d₁ සහ d₂ හි මධ්‍යන්‍යයයි.",
+    "_review": true
+  },
+  "calc.wrong.n": {
+    "text": "{{n}} වන පියවර වැරදියි: දී ඇති A සමඟ n = sin((A + d_m)/2) ÷ sin(A/2). අංශකවලින් ගණනය කරන්න.",
+    "_review": true
+  },
+  "calc.position": {
+    "text": "පිහිටීම",
+    "_review": true
+  },
+  "calc.pos.Q": {
+    "text": "Q: AC මගින් පරාවර්තනය",
+    "_review": true
+  },
+  "calc.pos.Q@ii": {
+    "text": "Q: අවම අපගමනය",
+    "_review": true
+  },
+  "calc.pos.P": {
+    "text": "P: AB මගින් පරාවර්තනය",
+    "_review": true
+  },
+  "calc.pos.P@ii": {
+    "text": "P: සෘජු ප්‍රතිබිම්බය",
+    "_review": true
+  },
+  "calc.crossedV1": {
+    "text": "ස්ථාන දෙක අතර V₁ 0° පසු කළේය: එහි වෙනසට 360° එකතු කරන්න.",
+    "_review": true
+  },
+  "calc.crossedV2": {
+    "text": "ස්ථාන දෙක අතර V₂ 0° පසු කළේය: එහි වෙනසට 360° එකතු කරන්න.",
+    "_review": true
+  },
+  "calc.givenA": {
+    "text": "දී ඇත (21(i) න්): A = {{a}}",
+    "_review": true
+  },
+  "calc.angleNote": {
+    "text": "කෝණ අංශක ° මිනිත්තු ලෙස ලියන්න: 60°22 යනු 60°22′ වේ. ° යතුර 0 අසල ඇත.",
+    "_review": true
+  },
+  "calc.allRight": {
+    "text": "සියලු පියවර නිවැරදියි!",
+    "_review": true
+  },
+  "stage.viva.instr": {
+    "text": "වර්ණාවලීමානය සැකසීම සහ කියවීම ගැන ප්‍රශ්න පහකට පිළිතුරු දෙන්න.",
+    "_review": true
+  },
+  "stage.viva.hint": {
+    "text": "සමාන්තර ආලෝකය ගැනත්, එක් එක් වර්නියරය මනින්නේ කුමක්ද යන්න ගැනත් සිතන්න.",
+    "_review": true
+  },
+  "results.trueA": {
+    "text": "ප්‍රිස්මයේ සත්‍ය කෝණය: A = {{a}}",
+    "_review": true
+  },
+  "results.trueN": {
+    "text": "සත්‍ය වර්තනාංකය: n = {{n}}",
+    "_review": true
+  },
+  "results.trueDm": {
+    "text": "සත්‍ය අවම අපගමනය: d_m = {{d}}",
+    "_review": true
+  },
+  "results.diffA": {
+    "text": "ඔබේ A එයින් {{d}}′ කින් වෙනස් වේ.",
+    "_review": true
+  },
+  "results.diffN": {
+    "text": "ඔබේ n එයින් {{d}} කින් වෙනස් වේ.",
+    "_review": true
+  },
+  "results.eccNote": {
+    "text": "මෙම වෘත්තය කේන්ද්‍රයෙන් {{e}}′ ක් ඉවත්ව තිබුණි: වර්නියර දෙකේ මධ්‍යන්‍යය එම දෝෂය ඉවත් කළේය.",
+    "_review": true
+  },
+  "results.badgeName": {
+    "text": "තියුණු ඇස් ලාංඡනය",
+    "_review": true
+  },
+  "results.badgeWhy": {
+    "text": "ඔබේ A සත්‍ය කෝණයට 1′ ක් ඇතුළතයි!",
+    "_review": true
+  },
+  "results.badgeWhy@ii": {
+    "text": "ඔබේ n සත්‍ය අගයට 0.0005 ක් ඇතුළතයි!",
+    "_review": true
+  },
+  "results.noBadge": {
+    "text": "මෙවර 1′ ක් ඇතුළත නැත: වර්නියර දෙකේම සෑම පාඨාංකයක්ම පරීක්ෂා කරන්න.",
+    "_review": true
+  },
+  "results.noBadge@ii": {
+    "text": "මෙවර 0.0005 ක් ඇතුළත නැත: මේසය හරියටම අවම අපගමනයේ තිබුණාද?",
+    "_review": true
+  },
+  "results.againNote": {
+    "text": "නව ප්‍රිස්මයක්, නව වර්ණාවලීමානයක්",
+    "_review": true
+  },
+  "mistake.crosswires_blurred.title": {
+    "text": "හරස් කම්බි තියුණු නොවීය",
+    "_review": true
+  },
+  "mistake.crosswires_blurred.why": {
+    "text": "බොඳ හරස් කම්බි ප්‍රතිබිම්බයක් මත හරියටම තැබිය නොහැක; ඒවාට සාපේක්ෂව දුරේක්ෂය නාභිගත කිරීමද වැරදේ.",
+    "_review": true
+  },
+  "mistake.telescope_unfocused.title": {
+    "text": "දුරේක්ෂය සමාන්තර ආලෝකයට සකසා නොතිබුණි",
+    "_review": true
+  },
+  "mistake.telescope_unfocused.why": {
+    "text": "පළමුව දුර වස්තුවකට නාභිගත නොකළහොත්, සමාන්තරකයේ ආලෝකය සමාන්තරදැයි දුරේක්ෂයෙන් දැනගත නොහැක.",
+    "_review": true
+  },
+  "mistake.not_parallel.title": {
+    "text": "සමාන්තරකය සමාන්තර ආලෝකය නොදුන්නේය",
+    "_review": true
+  },
+  "mistake.not_parallel.why": {
+    "text": "අපසාරී කදම්බයක් නිසා සිදුරේ ප්‍රතිබිම්බය තියුණු නොවූ අතර එහි පිහිටීම මුහුණත් සමඟ විස්ථාපනය විය: කෝණ වැරදි විය.",
+    "_review": true
+  },
+  "mistake.slit_wide.title": {
+    "text": "සිදුර පළල වැඩිය",
+    "_review": true
+  },
+  "mistake.slit_wide.why": {
+    "text": "පළල් සිදුරු ප්‍රතිබිම්බයක් හරස් කම්බිය මත හරියටම තැබිය නොහැක.",
+    "_review": true
+  },
+  "mistake.table_not_level.title": {
+    "text": "ප්‍රිස්ම මේසය මට්ටම් නොකළේය",
+    "_review": true
+  },
+  "mistake.table_not_level.why": {
+    "text": "මුහුණත් දුරේක්ෂය කැරකෙන තලයට ලම්බ නොවූ නිසා ප්‍රතිබිම්බ මැදින් ඉවත් වූ අතර කෝණ වැරදි විය.",
+    "_review": true
+  },
+  "mistake.crosswire_off.title": {
+    "text": "හරස් කම්බිය ප්‍රතිබිම්බය මත නොවීය",
+    "_review": true
+  },
+  "mistake.crosswire_off.why": {
+    "text": "සිරස් හරස් කම්බිය ප්‍රතිබිම්බය මත නොව ඒ අසල තිබියදී පාඨාංකයක් ගන්නා ලදී.",
+    "_review": true
+  },
+  "mistake.not_min_deviation.title": {
+    "text": "අවම අපගමනයේ නොවීය",
+    "_review": true
+  },
+  "mistake.not_min_deviation.why": {
+    "text": "ප්‍රතිබිම්බය ආපසු හැරීමට පෙර මේසය සිර කළේය: මනින ලද අපගමනය d_m ට වඩා විශාල නිසා n ද විශාල වේ.",
+    "_review": true
+  },
+  "viva.lc.q": {
+    "text": "මෙම වර්ණාවලීමානයේ වර්නියරයේ කුඩාම මිනුම කුමක්ද?",
+    "_review": true
+  },
+  "viva.lc.o0": {
+    "text": "අර්ධ අංශකයක්: ප්‍රධාන පරිමාණයේ එක් කොටසක ප්‍රමාණය",
+    "_review": true
+  },
+  "viva.lc.o1": {
+    "text": "එක් මිනිත්තුවක්: 0.5° − 29 × 0.5° ÷ 30 = 1′",
+    "_review": true
+  },
+  "viva.lc.o2": {
+    "text": "තත්පර තිහක්: එක් වර්නියර කොටසකින් අඩක්",
+    "_review": true
+  },
+  "viva.lc.o3": {
+    "text": "එක් අංශකයක්: ප්‍රධාන කොටස් දෙකක් එකට",
+    "_review": true
+  },
+  "viva.lc.why": {
+    "text": "වර්නියර කොටස් 30 ක් 0.5° බැගින් වූ ප්‍රධාන කොටස් 29 කට සමාන නිසා, එක එකක් 0.5° ÷ 30 = 1′ කින් කෙටිය.",
+    "_review": true
+  },
+  "viva.distant.q": {
+    "text": "දුරේක්ෂය පළමුව දුර වස්තුවකට නාභිගත කරන්නේ ඇයි?",
+    "_review": true
+  },
+  "viva.distant.o0": {
+    "text": "උපනෙත තුළ හරස් කම්බි තියුණු වීමට",
+    "_review": true
+  },
+  "viva.distant.o1": {
+    "text": "සිදුරේ ප්‍රතිබිම්බය හැකි තරම් දීප්තිමත් වීමට",
+    "_review": true
+  },
+  "viva.distant.o2": {
+    "text": "සමාන්තර ආලෝකය තියුණු ප්‍රතිබිම්බයක් ලෙස පෙන්වීමට",
+    "_review": true
+  },
+  "viva.distant.o3": {
+    "text": "එහි දර්ශන ක්ෂේත්‍රය හැකි තරම් පුළුල් වීමට",
+    "_review": true
+  },
+  "viva.distant.why": {
+    "text": "දුර වස්තුවකින් එන ආලෝකය සමාන්තරයි. එයට නාභිගත කළ පසු දුරේක්ෂය සමාන්තර ආලෝකය තියුණුව පෙන්වයි; සමාන්තරකය එවිය යුත්තේ එවැනි ආලෝකයයි.",
+    "_review": true
+  },
+  "viva.collimator.q": {
+    "text": "සමාන්තරකය සමාන්තර ආලෝකය ලබා දෙන බව දැනගන්නේ කෙසේද?",
+    "_review": true
+  },
+  "viva.collimator.o0": {
+    "text": "සමාන්තර ආලෝකයට සැකසූ දුරේක්ෂයේ සිදුර තියුණුයි",
+    "_review": true
+  },
+  "viva.collimator.o1": {
+    "text": "පියවි ඇසට සිදුර දීප්තිමත්ව පටුව පෙනේ",
+    "_review": true
+  },
+  "viva.collimator.o2": {
+    "text": "උපනෙතින් බලන විට හරස් කම්බි තියුණුයි",
+    "_review": true
+  },
+  "viva.collimator.o3": {
+    "text": "සිදුරේ ප්‍රතිබිම්බය සිරස් කම්බිය මත හරියටම ඇත",
+    "_review": true
+  },
+  "viva.collimator.why": {
+    "text": "දුරේක්ෂය තියුණුව පෙන්වන්නේ සමාන්තර ආලෝකය පමණි. සිදුර එහි තියුණු නම්, සමාන්තරකය සමාන්තර ආලෝකය එවයි.",
+    "_review": true
+  },
+  "viva.twoVerniers.q": {
+    "text": "සෑම පිහිටීමකදීම වර්නියර දෙකම කියවන්නේ ඇයි?",
+    "_review": true
+  },
+  "viva.twoVerniers.o0": {
+    "text": "එක් වර්නියරයක් පෙනීම අපහසු නම් අමතර පාඨාංකයකට",
+    "_review": true
+  },
+  "viva.twoVerniers.o1": {
+    "text": "එක් එක් වර්නියරයට කියවිය හැක්කේ වෘත්තයෙන් අඩක් පමණක් නිසා",
+    "_review": true
+  },
+  "viva.twoVerniers.o2": {
+    "text": "ශිෂ්‍යයාට සහ පරීක්ෂකට එකක් බැගින් කියවිය හැකි වීමට",
+    "_review": true
+  },
+  "viva.twoVerniers.o3": {
+    "text": "ඒවායේ මධ්‍යන්‍යය කේන්ද්‍රයෙන් ඉවත් වෘත්තයේ දෝෂය ඉවත් කරයි",
+    "_review": true
+  },
+  "viva.twoVerniers.why": {
+    "text": "පරිමාණයේ කේන්ද්‍රය අක්ෂය මත හරියටම නැත්නම්, එක් වර්නියරයක් වැඩියෙන් ද අනෙක අඩුවෙන් ද කියවයි: දෙකේ මධ්‍යන්‍යයේ එම දෝෂය නැත.",
+    "_review": true
+  },
+  "viva.level.q": {
+    "text": "මුහුණත් දෙකේම පරාවර්තන භාවිතයෙන් ප්‍රිස්ම මේසය මට්ටම් කරන්නේ ඇයි?",
+    "_review": true
+  },
+  "viva.level.o0": {
+    "text": "මේසය කැරකෙන විට ප්‍රිස්මය ලිස්සා නොවැටීමට",
+    "_review": true
+  },
+  "viva.level.o1": {
+    "text": "මුහුණත් දුරේක්ෂයේ තලයට ලම්බ වීමට",
+    "_review": true
+  },
+  "viva.level.o2": {
+    "text": "දුරේක්ෂයේ සිදුරේ ප්‍රතිබිම්බය වඩා දීප්තිමත් වීමට",
+    "_review": true
+  },
+  "viva.level.o3": {
+    "text": "ප්‍රිස්මයේ කෝණය අඩුවෙන් වෙනස් වීමට",
+    "_review": true
+  },
+  "viva.level.why": {
+    "text": "එවිට පමණක් දුරේක්ෂය කැරකෙන විට පරාවර්තිත ප්‍රතිබිම්බ මැදට පවතින අතර මනින කෝණ මුහුණත් අතර කෝණ වේ.",
+    "_review": true
+  },
+  "viva.twoA.q": {
+    "text": "දුරේක්ෂය එක් මුහුණතක ප්‍රතිබිම්බයේ සිට අනෙක් මුහුණතේ ප්‍රතිබිම්බයට කැරකේ. කොපමණ කෝණයකින්ද?",
+    "_review": true
+  },
+  "viva.twoA.o0": {
+    "text": "A: ප්‍රිස්මයේ කෝණයම",
+    "_review": true
+  },
+  "viva.twoA.o1": {
+    "text": "A/2: ප්‍රිස්මයේ කෝණයෙන් අඩක්",
+    "_review": true
+  },
+  "viva.twoA.o2": {
+    "text": "2A: ප්‍රිස්මයේ කෝණය මෙන් දෙගුණයක්",
+    "_review": true
+  },
+  "viva.twoA.o3": {
+    "text": "180° − A: අර්ධ භ්‍රමණයකට A ට අඩු ප්‍රමාණය",
+    "_review": true
+  },
+  "viva.twoA.why": {
+    "text": "මුහුණත් දෙකෙන් පරාවර්තනය වන ආලෝකය 2A කෝණයකින් වෙන් වූ දිශාවලට යයි. එබැවින් A = (θ′ + θ″)/4.",
+    "_review": true
+  },
+  "viva.crossing.q": {
+    "text": "V₁ P හි 300°40′ ද Q හි 61°16′ ද කියවයි. ඔබ කරන්නේ කුමක්ද?",
+    "_review": true
+  },
+  "viva.crossing.o0": {
+    "text": "360° එකතු කරන්න: θ′ = 360° − 300°40′ + 61°16′ = 120°36′",
+    "_review": true
+  },
+  "viva.crossing.o1": {
+    "text": "මෙහි V₂ පමණක් භාවිත කරන්න, V₁ වැරදී ඇති නිසා",
+    "_review": true
+  },
+  "viva.crossing.o2": {
+    "text": "විශාලයෙන් කුඩාව අඩු කරන්න: 300°40′ − 61°16′ = 239°24′",
+    "_review": true
+  },
+  "viva.crossing.o3": {
+    "text": "දුරේක්ෂය ආපසු හරවා P සිට නැවත කියවන්න",
+    "_review": true
+  },
+  "viva.crossing.why": {
+    "text": "අතරමගදී V₁ 0° පසු කළ නිසා 360° එකතු කෙරේ: දුරේක්ෂය 120°36′ ක්, එනම් 2A පමණ කැරකිණි.",
+    "_review": true
+  },
+  "viva.crossing.q@ii": {
+    "text": "V₁ සෘජු ප්‍රතිබිම්බයේදී 359°40′ ද අවම අපගමනයේදී 37°10′ ද කියවයි. d₁ කීයද?",
+    "_review": true
+  },
+  "viva.crossing.o0@ii": {
+    "text": "37°30′: 360° − 359°40′ + 37°10′",
+    "_review": true
+  },
+  "viva.crossing.o1@ii": {
+    "text": "322°30′: 359°40′ − 37°10′",
+    "_review": true
+  },
+  "viva.crossing.o2@ii": {
+    "text": "36°50′: 37°10′ − 0°20′",
+    "_review": true
+  },
+  "viva.crossing.o3@ii": {
+    "text": "37°10′: සෘජු ප්‍රතිබිම්බය 0° ලෙස ගැනේ",
+    "_review": true
+  },
+  "viva.crossing.why@ii": {
+    "text": "අතරමගදී V₁ 0° පසු කළේය: d₁ = 360° − 359°40′ + 37°10′ = 37°30′.",
+    "_review": true
+  },
+  "viva.narrow.q": {
+    "text": "සිදුර පටු කරන්නේ ඇයි?",
+    "_review": true
+  },
+  "viva.narrow.o0": {
+    "text": "ප්‍රිස්මයට අඩු ආලෝකයක් ලැබී එය රත් නොවීමට",
+    "_review": true
+  },
+  "viva.narrow.o1": {
+    "text": "සමාන්තරකය පුළුල් ආලෝක කදම්බයක් ලබා දීමට",
+    "_review": true
+  },
+  "viva.narrow.o2": {
+    "text": "ලාම්පුවේ කහ ආලෝකය එක් වර්ණයක් පමණක් වීමට",
+    "_review": true
+  },
+  "viva.narrow.o3": {
+    "text": "සිහින් රේඛාවක් මත කම්බිය හරියටම තැබිය හැකි නිසා",
+    "_review": true
+  },
+  "viva.narrow.why": {
+    "text": "පළල් ප්‍රතිබිම්බයක් චාප මිනිත්තු කිහිපයක් ආවරණය කරයි; සිහින් දීප්තිමත් රේඛාවක් හරස් කම්බිය මත 1′ ක් ඇතුළත තැබිය හැක.",
+    "_review": true
+  },
+  "viva.turnBack.q": {
+    "text": "ඔබ මේසය එක් දිශාවකට කරකවයි; වර්තිත ප්‍රතිබිම්බය චලනය වී, නැවතී, ආපසු හැරේ. එම ලක්ෂ්‍යය කුමක්ද?",
+    "_review": true
+  },
+  "viva.turnBack.o0": {
+    "text": "ප්‍රිස්මය සියලු ආලෝකය ඇතුළතට පරාවර්තනය කරන තැන",
+    "_review": true
+  },
+  "viva.turnBack.o1": {
+    "text": "අවම අපගමනයේ පිහිටීම",
+    "_review": true
+  },
+  "viva.turnBack.o2": {
+    "text": "ආලෝකය මුහුණතට අභිලම්බය දිගේ ඇතුළු වන තැන",
+    "_review": true
+  },
+  "viva.turnBack.o3": {
+    "text": "ආලෝකයට තවදුරටත් ප්‍රිස්මයෙන් පිට විය නොහැකි තැන",
+    "_review": true
+  },
+  "viva.turnBack.why": {
+    "text": "මේසය කරකවන විට පතන කෝණය වෙනස් වේ; අපගමනය අවමයක් දක්වා අඩු වී නැවත වැඩි වන නිසා ප්‍රතිබිම්බය d_m හිදී ආපසු හැරේ.",
+    "_review": true
+  },
+  "viva.clamp.q": {
+    "text": "අවම අපගමනයේ ප්‍රතිබිම්බය මත දුරේක්ෂය තැබීමට පෙර මේසය සිර කරන්නේ ඇයි?",
+    "_review": true
+  },
+  "viva.clamp.o0": {
+    "text": "පාඨාංක ගන්නා අතර පතන කෝණය නොවෙනස්ව තබා ගැනීමට",
+    "_review": true
+  },
+  "viva.clamp.o1": {
+    "text": "වර්නියර පරිමාණය දුරේක්ෂය සමඟ කැරකීමට",
+    "_review": true
+  },
+  "viva.clamp.o2": {
+    "text": "උපනෙත තුළ සිදුරේ ප්‍රතිබිම්බය තියුණු වීමට",
+    "_review": true
+  },
+  "viva.clamp.o3": {
+    "text": "පාඨාංක ගන්නා අතර ප්‍රිස්මය පෙරළී නොයාමට",
+    "_review": true
+  },
+  "viva.clamp.why": {
+    "text": "මේසය චලනය වුවහොත් පතන කෝණය සහ අපගමනය ද වෙනස් වේ: එවිට පාඨාංකය d_m හි නොවේ.",
+    "_review": true
+  },
+  "viva.sodium.q": {
+    "text": "මෙම පරීක්ෂණයට සෝඩියම් ලාම්පුවක් භාවිත කරන්නේ ඇයි?",
+    "_review": true
+  },
+  "viva.sodium.o0": {
+    "text": "සාමාන්‍ය සූත්‍රිකා ලාම්පුවකට වඩා බොහෝ දීප්තිමත් නිසා",
+    "_review": true
+  },
+  "viva.sodium.o1": {
+    "text": "අනෙක් ලාම්පුවලට වඩා ප්‍රිස්මය අඩුවෙන් රත් කරන නිසා",
+    "_review": true
+  },
+  "viva.sodium.o2": {
+    "text": "එහි ආලෝකය ඒකවර්ණ නිසා ප්‍රතිබිම්බය විසිරී නොයයි",
+    "_review": true
+  },
+  "viva.sodium.o3": {
+    "text": "එහි ආලෝකය දැනටමත් සමාන්තර නිසා සමාන්තරකයක් අවශ්‍ය නැත",
+    "_review": true
+  },
+  "viva.sodium.why": {
+    "text": "සෝඩියම් ආලෝකය (බොහෝ දුරට) ඒකවර්ණයි: එක් තරංග ආයාමයක්, එක් n, එක් තියුණු ප්‍රතිබිම්බයක්. සුදු ආලෝකය වර්ණාවලියක් ලෙස විසිරේ (විසරණය).",
+    "_review": true
+  },
+  "viva.symmetric.q": {
+    "text": "අවම අපගමනයේදී ආලෝකය ප්‍රිස්මය හරහා ගමන් කරන්නේ කෙසේද?",
+    "_review": true
+  },
+  "viva.symmetric.o0": {
+    "text": "වර්තනයකින් තොරව ප්‍රිස්මයේ පාදය දිගේ",
+    "_review": true
+  },
+  "viva.symmetric.o1": {
+    "text": "එක් මුහුණතකට අභිලම්බය දිගේ ඇතුළු වී කෙළින්ම",
+    "_review": true
+  },
+  "viva.symmetric.o2": {
+    "text": "ප්‍රිස්මය ඇතුළත පාදයෙන් එක් වරක් පරාවර්තනය වී",
+    "_review": true
+  },
+  "viva.symmetric.o3": {
+    "text": "සමමිතිකව: පාදයට සමාන්තරව, i = e ලෙස",
+    "_review": true
+  },
+  "viva.symmetric.why": {
+    "text": "d_m හිදී ඇතුළත කිරණය පාදයට සමාන්තර වන අතර i = e වේ; එයින් n = sin((A + d_m)/2) / sin(A/2) ලැබේ.",
+    "_review": true
+  },
+  "viva.nFormula.q": {
+    "text": "A = 60° සහ d_m = 38°. n ලැබෙන්නේ කුමකින්ද?",
+    "_review": true
+  },
+  "viva.nFormula.o0": {
+    "text": "sin 60° ÷ sin 38°",
+    "_review": true
+  },
+  "viva.nFormula.o1": {
+    "text": "sin 49° ÷ sin 30°",
+    "_review": true
+  },
+  "viva.nFormula.o2": {
+    "text": "sin 98° ÷ sin 60°",
+    "_review": true
+  },
+  "viva.nFormula.o3": {
+    "text": "sin 38° ÷ sin 30°",
+    "_review": true
+  },
+  "viva.nFormula.why": {
+    "text": "(A + d_m)/2 = 49° සහ A/2 = 30°: n = sin 49° ÷ sin 30° = 1.51.",
+    "_review": true
+  }
+}

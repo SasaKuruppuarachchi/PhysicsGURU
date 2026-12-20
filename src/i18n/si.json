@@ -478,12 +478,20 @@
     "_review": true,
     "note": "Folded list of lab sheets that are planned but not built yet."
   },
-  "plan.21i": {
+  "home.exp21i.number": {
+    "text": "පරීක්ෂණ අංකය 21(i)",
+    "_review": true
+  },
+  "home.exp21i.title": {
     "text": "වර්ණාවලිමානය සීරුමාරු කිරීම සහ ප්‍රිස්මයක ප්‍රිස්ම කෝණය සෙවීම",
     "_review": true,
     "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied."
   },
-  "plan.21ii": {
+  "home.exp21ii.number": {
+    "text": "පරීක්ෂණ අංකය 21(ii)",
+    "_review": true
+  },
+  "home.exp21ii.title": {
     "text": "වර්ණාවලිමානය භාවිතයෙන් අවම අපගමන කෝණය සොයා ප්‍රිස්ම ද්‍රව්‍යයේ වර්තන අංකය සෙවීම",
     "_review": true,
     "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied. Shortened: the sheet adds 'for a monochromatic ray through a prism'."

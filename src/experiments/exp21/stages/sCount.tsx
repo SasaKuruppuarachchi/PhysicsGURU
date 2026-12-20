@@ -1,0 +1,101 @@
+/**
+ * 21(i): before any reading, the scale's own numbers: one main division, the vernier's divisions
+ * and the main divisions they cover, and the least count (sheet: 0.5°, 30, 29, 1′).
+ */
+import type { StageModule } from '../../../engine/stages';
+import { CalcSteps } from '../../../ui/CalcSteps';
+import { useGame } from '../game';
+import { useExpT, type Exp21Key } from '../i18n';
+import { CONFIG, COUNT_STEPS, type CountStep } from '../content';
+
+const UNIT: Record<CountStep, string> = { mainDiv: '°', divs: '', span: '', lc: '′' };
+
+export function countOk(entered: Record<string, number>): Record<CountStep, boolean> {
+  const want = CONFIG.count;
+  const near = (v: number | undefined, w: number) => v !== undefined && Math.abs(v - w) < 1e-6;
+  return {
+    mainDiv: near(entered.mainDiv, want.mainDiv),
+    divs: near(entered.divs, want.divs),
+    span: near(entered.span, want.span),
+    // the least count from the student's own numbers (or the right one)
+    lc:
+      near(entered.lc, want.lc) ||
+      (entered.mainDiv !== undefined &&
+        entered.divs !== undefined &&
+        entered.span !== undefined &&
+        entered.divs > 0 &&
+        near(
+          entered.lc,
+          entered.mainDiv * 60 - (entered.span * entered.mainDiv * 60) / entered.divs,
+        )),
+  };
+}
+
+export function setCount(step: string, v: number): void {
+  const g = useGame.getState();
+  useGame.setState({
+    count: { ...g.count, entered: { ...g.count.entered, [step]: v } },
+    feedback: null,
+  });
+}
+
+export function checkCount(): void {
+  const g = useGame.getState();
+  const ok = countOk(g.count.entered);
+  const right = COUNT_STEPS.filter((s) => ok[s]).length;
+  const first = g.count.checks === 0;
+  const wrong = COUNT_STEPS.find((s) => !ok[s]);
+  useGame.setState({
+    count: {
+      ...g.count,
+      checks: g.count.checks + 1,
+      firstCorrect: first ? right : g.count.firstCorrect,
+    },
+    feedback: wrong
+      ? { key: `count.wrong.${wrong}`, tone: 'warn' }
+      : { key: 'count.allRight', tone: 'ok' },
+  });
+}
+
+function Panel() {
+  const et = useExpT();
+  const count = useGame((s) => s.count);
+  const mode = useGame((s) => s.mode);
+  const marks = count.checks > 0 && mode === 'practice' ? countOk(count.entered) : null;
+  return (
+    <CalcSteps
+      steps={COUNT_STEPS.map((id) => ({
+        id,
+        label: et(`count.${id}` as Exp21Key),
+        unit: UNIT[id],
+      }))}
+      entered={count.entered}
+      marks={marks}
+      locked={mode === 'exam' && count.checks > 0}
+      onEnter={setCount}
+      onCheck={checkCount}
+    />
+  );
+}
+
+export const countStage: StageModule = {
+  id: 'count',
+  camera: 'overview',
+  titleKey: 'stage.count.title',
+  instrKey: 'stage.count.instr',
+  hintKey: 'stage.count.hint',
+  useWaitingFor: () => {
+    const et = useExpT();
+    const checked = useGame((s) => s.count.checks > 0);
+    return checked ? null : { key: 'wait.calc', vars: { check: et('calc.check') } };
+  },
+  autoFill: () => {
+    const w = CONFIG.count;
+    setCount('mainDiv', w.mainDiv);
+    setCount('divs', w.divs);
+    setCount('span', w.span);
+    setCount('lc', w.lc);
+    checkCount();
+  },
+  Panel,
+};

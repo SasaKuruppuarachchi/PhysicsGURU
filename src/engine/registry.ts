@@ -126,6 +126,22 @@ export const EXPERIMENTS: readonly ExperimentEntry[] = [
     load: () => import('../experiments/exp37/Exp37'),
   },
   {
+    id: 'exp21i',
+    version: '0.1.0',
+    section: 'light',
+    numberKey: 'home.exp21i.number',
+    titleKey: 'home.exp21i.title',
+    load: () => import('../experiments/exp21/Exp21i'),
+  },
+  {
+    id: 'exp21ii',
+    version: '0.1.0',
+    section: 'light',
+    numberKey: 'home.exp21ii.number',
+    titleKey: 'home.exp21ii.title',
+    load: () => import('../experiments/exp21/Exp21ii'),
+  },
+  {
     id: 'exp22i',
     version: '0.1.0',
     section: 'light',
@@ -143,10 +159,8 @@ export const EXPERIMENTS: readonly ExperimentEntry[] = [
   },
 ];
 
-export const PLANNED: readonly PlannedExperiment[] = [
-  { number: '21(i)', section: 'light', titleKey: 'plan.21i' },
-  { number: '21(ii)', section: 'light', titleKey: 'plan.21ii' },
-];
+/** Every sheet in the folder is built (M10, 2026-12-20); the list stays for new sheets. */
+export const PLANNED: readonly PlannedExperiment[] = [];
 
 export function experimentById(id: string): ExperimentEntry | undefined {
   return EXPERIMENTS.find((e) => e.id === id);

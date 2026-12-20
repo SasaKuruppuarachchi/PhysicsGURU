@@ -384,3 +384,21 @@ Each choice is in `src/experiments/exp31/content.ts` `CONFIG` or `src/sim/searle
 5. **The fifth thermometer** on the list is not used (probably the steam chamber's).
 6. **Sinhala terms:** සර්ල් උපකරණය (the scan prints ස'ල්), නියත මට්ටම් උපකරණය, වර්නියර් කැලිපරය,
    ජල සංසරණ නළය, හුමාල කුටීරය, පරිවාරක ආවරණය (glossary). Are these the words schools use?
+
+## Q32 — Sheets 21(i) and 21(ii) as built (2026-12-20): choices the sheets do not settle
+
+Each choice is in `src/experiments/exp21/content.ts` `CONFIG` or `src/sim/spectroParams.ts`:
+
+1. **Small-angle prism:** 21(i) lists a "small-angle" (සුළුකෝණී) prism but works A ≈ 60°. The
+   app uses 59°20′–60°40′. Is that right?
+2. **21(ii)'s A:** the app gives A to the minute, as if measured in 21(i). Should 21(ii) ask for
+   the student's own A from a 21(i) attempt instead?
+3. **The formulas' labels:** 21(ii)'s general formulas swap θ labels against its worked
+   examples; the app follows the examples (d₁ = θ₁ − θ₃ on V₁, d₂ = θ₂ − θ₄ on V₂).
+4. **Error:** the sheet gives an instrument error of 0.5′ with a least count of 1′. The app
+   accepts readings within 1′ and does not ask for an error calculation. Should it?
+5. **Levelling:** the app uses the sheet's order (F and E at P, D and E at Q). Some schools use
+   the Schuster method or a spirit level: is the sheet's order what teachers expect?
+6. **Sinhala terms:** වර්ණාවලීමානය, සමාන්තරකය, දුරේක්ෂය, උපනෙත, අවනෙත, හරස් කම්බි, සිදුර, ප්‍රිස්ම
+   මේසය, මට්ටම් ඉස්කුරුප්පු, කුඩාම මිනුම, අවම අපගමනය, වර්තනාංකය (glossary). Are these the words
+   schools use?

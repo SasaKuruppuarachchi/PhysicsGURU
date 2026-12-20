@@ -1,0 +1,104 @@
+/* Sheets 21(i)/(ii) only. Shared styles: src/ui/lab.css. */
+
+.spectro-instruments {
+  flex-direction: column;
+  max-width: calc(100vw - 16px);
+}
+.telescope-view,
+.vernier-panel {
+  pointer-events: auto;
+}
+.telescope-view {
+  border-radius: 50%;
+}
+.telescope-view svg {
+  display: block;
+  border-radius: 50%;
+}
+.vernier-panel {
+  background: #fff;
+  border-radius: 8px;
+  padding: 4px 6px 6px;
+  max-width: min(420px, calc(100vw - 16px));
+}
+.vernier-panel p {
+  margin: 0 0 2px;
+}
+.tel-controls .btn[aria-pressed='true'] {
+  outline: 3px solid currentColor;
+  outline-offset: -3px;
+  font-weight: 700;
+}
+.turn-row {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.turn-row .btn {
+  min-width: 52px;
+}
+.knob-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.knob-label {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.knob-label input[type='range'],
+.screw-row input[type='range'] {
+  width: 100%;
+  min-height: 44px;
+}
+.knob-steps {
+  gap: 6px;
+}
+.screws {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.screw-row {
+  display: grid;
+  grid-template-columns: 24px 1fr auto auto;
+  align-items: center;
+  gap: 6px;
+}
+.screw-name {
+  font-size: 1.1rem;
+  text-align: center;
+}
+.read-row {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.plain-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.plain-list li {
+  min-height: 28px;
+}
+.trace {
+  margin: 0;
+}
+.trace svg {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.nb-table {
+  width: 100%;
+  margin-top: 6px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.nb-table th,
+.nb-table td {
+  padding: 2px 6px;
+  border-bottom: 1px solid #d8dee4;
+  text-align: left;
+}

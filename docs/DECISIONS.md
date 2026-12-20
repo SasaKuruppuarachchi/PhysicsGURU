@@ -1240,3 +1240,37 @@ k −4.0 %, with the badge. The fixes, and the rules they became (playbook T55�
 - **Not changed:** the formula in the calculation's labels (it helps here); the pale rectangle
   over the scene in one screenshot (not reproduced; likely a software-GL frame); the burner flame
   out of the default view.
+
+## D59 — 2026-12-20 — Sheets 21(i) and 21(ii) as built (the spectrometer)
+
+One folder (`src/experiments/exp21`) serves both sheets, as exp22 does: `setVariant` in the
+entry component, `@ii` twins for the text that differs, two stage lists over the same modules.
+
+- **Sim** (`src/sim/spectrometer.ts`, pure, seeded): light leaves the collimator along 0°; the
+  telescope's angle φ (0 = the direct image), the table's ψ. A vernier reads
+  R = C − φ + ψ + e·sin(φ − ψ − β), V₂ = R + 180° − the same eccentricity term, so the mean of the
+  two verniers cancels an off-centre circle (e 0.8′–2.5′, shown on the results). The telescope
+  cannot pass within 28° of 180° (the collimator). Prism A 59°20′–60°40′, n 1.50–1.65.
+- **Images:** reflections off AB and AC, the refracted image (vector Snell's law), and the direct
+  image; each is seen only within the 2° field, blurred by the eyepiece, objective and collimator
+  settings; a collimator off parallel shifts the images (2.5′ per mm). The view is an HTML/SVG
+  circle over the scene (no text in WebGL).
+- **Levelling:** screws D, E, F at 240°, 0°, 120° in the table's frame, so the sheet's order
+  (at P turn F then E, at Q turn D then E) converges; within 6′ counts as level. 21(ii) starts
+  levelled for the refracting position (it was levelled in 21(i)).
+- **21(i):** θ′ = θ₁ − θ₃, θ″ = θ₂ − θ₄ (+ 360° when a vernier passes 0°; the scale's offset makes
+  V₁ pass it in about half the attempts), A = (θ′ + θ″)/4. A least-count stage first (0.5°, 30
+  divisions over 29, 1′).
+- **21(ii):** A is given to the minute (the true A rounded, as if from 21(i)). The table turns the
+  prism; a small graph traces the deviation as the student turns, and the image's turning back
+  is cheered. d₁, d₂ (+ 360°), d_m = (d₁ + d₂)/2, n = sin((A + d_m)/2)/sin(A/2).
+- **Readings:** main scale first (practice checks the half degree at once), then the vernier
+  line; practice compares with the unrounded reading (either of two equally good lines is
+  right). Angles are typed as 60°22 on the number pad (a ° key).
+- **Mistakes:** `crosswires_blurred`, `telescope_unfocused`, `not_parallel`, `slit_wide`,
+  `table_not_level`, `crosswire_off`, `not_min_deviation` (exam: n comes out high), with
+  `reading_error` and `calc_error`.
+- **Badge:** A within 1′ (i); n within 0.0005 (ii). Unit test: 16 seeds each, all with the badge.
+- **Layout check (shared):** a part may stand on an inner floor marked `userData.floor` (exp29's
+  wooden supports stand on the jacket's floor, 4 mm up; the check only knew the jacket's top).
+- **Viva balance test:** now covers VIVA_I / VIVA_II and their `@ii` twins.

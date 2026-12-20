@@ -134,7 +134,7 @@ the easiest experiment first.
 | M7   | **Exp 27** cooling: built 2026-12-20, open in Q28                                      | needs the tangent tool and auto-timed readings                     |
 | M8   | **Exp 25** constant-volume gas: built 2026-12-20, open in Q29                          | reuses the water bath and linear graph; new manometer              |
 | M9   | **Exp 29** steam: built 2026-12-20, open in Q30; **Exp 31** Searle: built, open in Q31 | share the steam generator; the heaviest scenes                     |
-| M10  | spectrometer (3.7) + **Exp 21(i)**, **21(ii)**                                         | the most precise interaction; built last                           |
+| M10  | spectrometer (3.7) + **Exp 21(i)**, **21(ii)**: built 2026-12-20, open in Q32          | the most precise interaction; built last                           |
 
 Each step ends like exp26 did:
 

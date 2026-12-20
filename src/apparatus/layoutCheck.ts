@@ -33,13 +33,16 @@ export interface PartBox {
   pieces: Piece[];
   /** height of the surface it stands on: the lowest point of its base meshes (or of all) */
   rest: number;
+  /** tops of its inner floors (meshes with `userData.floor`), where a part inside it may stand */
+  floors?: number[];
 }
 
 export interface LayoutRules {
   /** pairs allowed to overlap (stands on, sits in, is held by) */
   touching: readonly (readonly [string, string])[];
   /**
-   * what each part rests on: 'bench' (y = 0), another part id (its top), 'held' (no check), or a
+   * what each part rests on: 'bench' (y = 0), another part id (its top, or an inner floor marked
+   * `userData.floor`, e.g. a vessel's bottom), 'held' (no check), or a
    * list when it moves between supports during the experiment (it must rest on one of them)
    */
   supports: Readonly<Record<string, string | readonly string[]>>;
@@ -80,6 +83,7 @@ export function collectPartBoxes(root: THREE.Object3D): PartBox[] {
   const measure = (id: string, o: THREE.Object3D) => {
     const box = new THREE.Box3();
     let rest = Infinity;
+    const floors: number[] = [];
     const pieces: Piece[] = [];
     // this part's visible meshes; a nested part (e.g. a balance pan) is measured on its own
     const visit = (m: THREE.Object3D) => {
@@ -94,6 +98,7 @@ export function collectPartBoxes(root: THREE.Object3D): PartBox[] {
             tmp.expandByPoint(v.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld));
           box.union(tmp);
           if (m.userData.base) rest = Math.min(rest, tmp.min.y);
+          if (m.userData.floor) floors.push(tmp.max.y);
           const g = m.geometry as THREE.BufferGeometry;
           if (!g.boundingBox) g.computeBoundingBox();
           const parts: GeometryPiece[] = g.userData.pieces ?? [
@@ -126,6 +131,7 @@ export function collectPartBoxes(root: THREE.Object3D): PartBox[] {
         max: box.max.toArray(),
         pieces,
         rest: Number.isFinite(rest) ? rest : box.min.y,
+        floors,
       });
   };
   const find = (o: THREE.Object3D) => {
@@ -192,10 +198,13 @@ export function checkLayout(parts: readonly PartBox[], rules: LayoutRules): Layo
     // the support it rests on best (the smallest gap): it must sit on one of them
     let best: { on: string; gap: number } | null = null;
     for (const on of options) {
-      const top = on === 'bench' ? 0 : byId.get(on)?.max[1];
-      if (top === undefined) continue; // that support is not in the scene now
-      const gap = p.rest - top;
-      if (!best || Math.abs(gap) < Math.abs(best.gap)) best = { on, gap };
+      const q = byId.get(on);
+      const tops = on === 'bench' ? [0] : q ? [q.max[1], ...(q.floors ?? [])] : [];
+      // no tops: that support is not in the scene now
+      for (const top of tops) {
+        const gap = p.rest - top;
+        if (!best || Math.abs(gap) < Math.abs(best.gap)) best = { on, gap };
+      }
     }
     if (best && Math.abs(best.gap) > tol)
       floating.push({ id: p.id, on: best.on, gap: r4(best.gap) });
