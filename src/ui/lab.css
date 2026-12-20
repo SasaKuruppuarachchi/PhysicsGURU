@@ -1284,3 +1284,12 @@ body:has(.instruments) .view-hint {
   flex-direction: column;
   gap: 8px;
 }
+.jockey-strip.multi .jstrip-bar {
+  height: 44px;
+}
+.jockey-strip.multi .jstrip-wire {
+  top: 10px;
+}
+.jockey-strip.multi .jstrip-tick {
+  font-size: 11px;
+}

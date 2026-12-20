@@ -345,6 +345,54 @@ export function metreScaleTexture(): THREE.CanvasTexture {
   return metreScale;
 }
 
+// ---------------- potentiometer scales ----------------
+
+const potScales = new Map<number, THREE.CanvasTexture>();
+
+/**
+ * The scale beside one metre of a potentiometer's zig-zag wire: millimetre ticks and the length
+ * from A in cm, so wire `row` (0-based) reads 100·row … 100·(row + 1). Odd rows run back (their
+ * numbers grow to the left). Digits only.
+ */
+export function potScaleTexture(row: number): THREE.CanvasTexture {
+  const cached = potScales.get(row);
+  if (cached) return cached;
+  const W = 4096;
+  const H = 72;
+  const [c, ctx] = canvas(W, H);
+  ctx.fillStyle = '#f6f1e2';
+  ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = '#1e2a3a';
+  ctx.fillStyle = '#1e2a3a';
+  const pad = 6;
+  const back = row % 2 === 1;
+  const px = (mm: number) => {
+    const f = mm / 1000;
+    return pad + (back ? 1 - f : f) * (W - 2 * pad);
+  };
+  for (let mm = 0; mm <= 1000; mm++) {
+    const cm = mm % 10 === 0;
+    const five = mm % 50 === 0;
+    const ten = mm % 100 === 0;
+    ctx.lineWidth = ten ? 2.4 : cm ? 1.6 : 1;
+    ctx.beginPath();
+    ctx.moveTo(px(mm), 0);
+    ctx.lineTo(px(mm), ten ? 34 : five ? 26 : cm ? 20 : 11);
+    ctx.stroke();
+  }
+  ctx.font = `700 30px ${DIGIT_FONT}`;
+  ctx.textBaseline = 'bottom';
+  for (let cm = 0; cm <= 100; cm += 10) {
+    const x = px(cm * 10);
+    ctx.textAlign = x < W * 0.02 ? 'left' : x > W * 0.98 ? 'right' : 'center';
+    ctx.fillText(String(row * 100 + cm), x, H - 2);
+  }
+  const t = toTexture(c);
+  t.anisotropy = 8;
+  potScales.set(row, t);
+  return t;
+}
+
 // ---------------- centre-zero galvanometer dial ----------------
 
 let galvoDial: THREE.CanvasTexture | null = null;

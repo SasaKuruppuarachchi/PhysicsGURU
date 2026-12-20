@@ -1,0 +1,42 @@
+/* Sheet 35 only. Shared circuit controls are in src/ui/lab.css. */
+.big-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0 0 4px;
+  font-variant-numeric: tabular-nums;
+}
+.balance-panel,
+.power-panel,
+.box-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.balance-target {
+  font-weight: 600;
+  margin: 0;
+}
+.q-switch {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.q-switch .q-name {
+  font-weight: 700;
+  min-width: 1.5em;
+}
+.q-switch .btn[aria-pressed='true'],
+.power-steps .btn[aria-pressed='true'] {
+  outline: 3px solid currentColor;
+  outline-offset: -3px;
+  font-weight: 700;
+}
+.power-steps {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ratio-list {
+  margin: 4px 0;
+  padding-left: 1.2em;
+}

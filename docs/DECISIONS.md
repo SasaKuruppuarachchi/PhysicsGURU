@@ -825,3 +825,35 @@ clarity 6/10. It liked the balance hunt, the ×10 heating and the hold flame. Wh
   - the bath is small in the set-up view;
   - balancing straight after reaching a temperature is accepted when the coil is in fact within
     0.5 °C, which is the sim's rule, not a bug.
+
+## D45 — 2026-12-20 — The potentiometer rig and sheet 35 (compare two emfs) as built
+
+- **One rig for sheets 35 and 37** (`PotentiometerLab` in `src/sim/potLab.ts`, parameters in
+  `potParams.ts`, all [estimated] unless the sheet gives them). A 4 m board: four 1 m wires in a
+  zig-zag with A and B on the left, about 20 Ω in all, end corrections 1–6 mm. The circuit is a
+  lumped netlist solved by `src/sim/circuit.ts`; with the jockey lifted an exact shortcut is used
+  (a test checks it against the solver), so a sheet-37 run takes 3.5 s instead of 16 s.
+- **Cells:** E₁ = Leclanché (1.45–1.55 V, r 1.5–3 Ω), E₂ = Daniell (1.07–1.10 V, r 2–5 Ω),
+  driver accumulator 2.02–2.08 V. The sheet names E₁ the Daniell cell, but circuit (b) and the
+  graph need E₁ > E₂, so the app swaps them (Q25). Cells polarise slowly while current flows
+  and recover; the accumulator drains a little.
+- **Galvanometer:** 25 µA per division, ±30 divisions, with the sheet's 1000 Ω protective
+  resistor and its shorting key k₂. A slam counts only when unprotected and the needle would go
+  past twice full scale. Dragging the jockey wears the wire where it drags.
+- **Sheet 35 route** (`src/experiments/exp35/flow.ts`): wire circuit (a) → balance l₁, l₂ →
+  rewire for (b) (series opposing) → l₁′, l₂′ → E₁/E₂ by (a) and (b) with Δ from Δl = 0.5 mm →
+  for each R₀ in 0, 5, 10, 15, 20 Ω in series with the driver: balance l₁″ and l₂″ → graph
+  l₂″ against l₁″ → E₁/E₂ = 1/(1 − G). The student may stop after 3 pairs.
+- **Driver for the graph:** with the accumulator, R₀ = 10 Ω already pushes l₁″ off the 4 m wire,
+  so the graph method uses a 4 V power pack (the sheet mentions one; Q25).
+- **Wiring check:** names a reversed cell by its join and refuses circuit (b) wired aiding. If
+  both ends of the wire send the needle the same way, a notice says there is no balance point
+  and why.
+- **Engineering check** (pass rules written first, `tests/unit/pot.sim.test.ts` and
+  `exp35.flow.test.ts`): balance point against the hand formula within 0.01 cm; taps within
+  0.1 cm; over 20 seeds the auto run has no mistakes and every ratio is within 0.5 % (worst
+  (a) 0.09 %, (b) 0.24 %, graph 0.31 %). A 4× smaller time step gives identical lengths. The
+  badge is the shared precision badge on the graph ratio (true value inside ± in 12/20).
+- **Shared code:** `JockeyStrip` takes `rows` for a zig-zag wire; `ScaleZoom` takes `max` and
+  `reversed`; `Potentiometer.tsx` holds the board, accumulator, Daniell cell, two-way key and
+  power pack.

@@ -1,0 +1,862 @@
+{
+  "title": {
+    "text": "පරීක්ෂණ අංකය 35",
+    "_review": true
+  },
+  "stage.setup.title": {
+    "text": "උපකරණ ඇටවීම",
+    "_review": true
+  },
+  "stage.setup.instr": {
+    "text": "ඇකියුමිලේටරය, එහි k₁ ජේනු යතුර, ලෙක්ලාන්ච් කෝෂය, ඩැනියල් කෝෂය, Q දෙමං යතුර, ගැල්වනෝමීටරය, ආරක්ෂක ප්‍රතිරෝධය (k₂ සහිත) සහ සර්පණ ස්පර්ශකය ස්ථානගත කරන්න. විභවමානයේ මීටර් 4 ක කම්බිය දැනටමත් මේසය මත ඇත.",
+    "_review": true
+  },
+  "stage.setup.hint": {
+    "text": "2 V ඇකියුමිලේටරය කම්බිය හරහා නියත ධාරාවක් යවයි. එක් එක් කෝෂය කම්බිය දිගේ විභව බැස්මට එරෙහිව සංතුලනය කෙරේ; සංතුලනයේ දී කෝෂය හරහා ධාරාවක් නොගලයි. එබැවින් විභවමානය මනින්නේ විද්‍යුත් ගාමක බලයමයි.",
+    "_review": true
+  },
+  "stage.wire.title": {
+    "text": "(a) පරිපථය සම්බන්ධ කිරීම",
+    "_review": true
+  },
+  "stage.wire.instr": {
+    "text": "ඉහත පරිපථ සටහනේ පරිදි අග්‍ර සම්බන්ධ කරන්න: එක් අග්‍රයක් තට්ටු කර, ඉන්පසු තවත් එකක් තට්ටු කළ විට ඒවා කම්බියකින් සම්බන්ධ වේ. ඉන්පසු පරිපථය පරීක්ෂා කරන්න.",
+    "_review": true
+  },
+  "stage.wire.hint": {
+    "text": "(a) පරිපථය: ඇකියුමිලේටරය k₁ හරහා AB ට, එහි ධන අග්‍රය A ට. කෝෂ දෙකෙහිම ධන අග්‍ර A ට; ලෙක්ලාන්ච් කෝෂයේ සෘණ අග්‍රය C ට, ඩැනියල් කෝෂයේ සෘණ අග්‍රය D ට. Q හි මැද අග්‍රය ගැල්වනෝමීටරය සහ ආරක්ෂක ප්‍රතිරෝධය හරහා සර්පණ ස්පර්ශකයට.",
+    "_review": true
+  },
+  "stage.balance.title": {
+    "text": "සංතුලන ලක්ෂ්‍යය සෙවීම",
+    "_review": true
+  },
+  "stage.balance.instr": {
+    "text": "k₁ වසන්න. මෙම පාඨාංකය සඳහා Q සකසන්න. k₂ විවෘතව (ආරක්ෂක ප්‍රතිරෝධය පරිපථයේ) තිබියදී කම්බියේ විවිධ තැන් ස්පර්ශ කර, දෙපසින් දර්ශකය ප්‍රතිවිරුද්ධ දිශාවලට යන තැන සොයන්න: එය ආසන්න සංතුලන ලක්ෂ්‍යයයි. ඉන්පසු k₂ වසා, දර්ශකය ශූන්‍යයේ නවතින තැන තට්ටු කර සොයන්න. A සිට l කියවන්න.",
+    "_review": true
+  },
+  "stage.balance.hint": {
+    "text": "පළමුව A අසල සහ B අසල ස්පර්ශ කරන්න: කෙළවර දෙකේම දර්ශකය එකම දිශාවට යයි නම් කම්බිය මත සංතුලන ලක්ෂ්‍යයක් නැත. සෑම වරම පරතරය අඩකට අඩු කරන්න. සර්පණ ස්පර්ශකය කම්බිය දිගේ කිසිවිටෙක අදින්න එපා: ඔසවා නැවත ස්පර්ශ කරන්න.",
+    "_review": true
+  },
+  "stage.rewire.title": {
+    "text": "(b) පරිපථයට නැවත සම්බන්ධ කිරීම",
+    "_review": true
+  },
+  "stage.rewire.instr": {
+    "text": "(b) පරිපථය සඳහා ඩැනියල් කෝෂයේ සම්බන්ධක කම්බි වෙනස් කරන්න: කෝෂ දෙක විරුද්ධ දිශාවට ශ්‍රේණිගතව. ඒවායේ සෘණ අග්‍ර C හි එක් වේ; ඩැනියල් කෝෂයේ ධන අග්‍රය D ට යයි. ඉන්පසු පරිපථය පරීක්ෂා කරන්න.",
+    "_review": true
+  },
+  "stage.rewire.hint": {
+    "text": "Q, C ට ඇති විට සර්පණ ස්පර්ශකය E₁ පමණක් සංතුලනය කරයි (l₁′). Q, D ට ඇති විට විරුද්ධ දිශාවට ශ්‍රේණිගත E₁ සහ E₂ සංතුලනය කරයි: E₁ − E₂ = k·l₂′. එවිට E₁/E₂ = l₁′/(l₁′ − l₂′).",
+    "_review": true
+  },
+  "stage.ratios.title": {
+    "text": "(a) සහ (b) පරිපථවලින් E₁/E₂",
+    "_review": true
+  },
+  "stage.ratios.instr": {
+    "text": "සටහන් පොතේ ඇති ඔබේ සංතුලන දිග යොදා, (a) පරිපථයෙන් ද නැවත (b) පරිපථයෙන් ද E₁/E₂ සහ එහි දෝෂය ගණනය කරන්න.",
+    "_review": true
+  },
+  "stage.ratios.hint": {
+    "text": "(a): E₁ = k·l₁ සහ E₂ = k·l₂, එබැවින් E₁/E₂ = l₁/l₂. (b): E₁/E₂ = l₁′/(l₁′ − l₂′). සංතුලන දිගක ඇති එකම දෝෂය මිලිමීටර් පරිමාණය කියවීමේ දෝෂයයි: Δl = 0.5 mm.",
+    "_review": true
+  },
+  "stage.power.title": {
+    "text": "ප්‍රස්තාරික ක්‍රමය: ධාවක කෝෂය සහ R₀",
+    "_review": true
+  },
+  "stage.power.instr": {
+    "text": "ප්‍රස්තාරික ක්‍රමය සඳහා කම්බියට වඩා විශාල ධාවකයක් අවශ්‍යයි: ඇකියුමිලේටරය වෙනුවට 4 V ජව ඇසුරුම යොදා, ධාවක පරිපථයට R₀ ප්‍රතිරෝධ පෙට්ටිය ශ්‍රේණිගතව යොදන්න. මෙම යුගලය සඳහා R₀ සකසන්න.",
+    "_review": true
+  },
+  "stage.power.hint": {
+    "text": "ශ්‍රේණිගත R₀ ධාරාව අඩු කරයි; එවිට විභව අනුක්‍රමණය k අඩු වී සංතුලන දිග දෙකම එකම සාධකයකින් වැඩි වේ: සෑම R₀ කටම l₂″ = (1 − E₂/E₁)·l₁″. සෑම යුගලයක්ම මූලය හරහා යන සරල රේඛාවක එක් ලක්ෂ්‍යයකි.",
+    "_review": true
+  },
+  "stage.graph.title": {
+    "text": "l₁″ ට එරෙහිව l₂″ ප්‍රස්තාරය",
+    "_review": true
+  },
+  "stage.graph.instr": {
+    "text": "ඔබේ ලක්ෂ්‍ය (සහ මූලය) හරහා හොඳම සරල රේඛාව ඇඳීමට හසුරු දෙක අදින්න.",
+    "_review": true
+  },
+  "stage.graph.hint": {
+    "text": "රේඛාව මූලය හරහා යා යුතුයි: l₂″ = G·l₁″, G = 1 − E₂/E₁. ඔබ කියවන ලක්ෂ්‍ය දෙක රේඛාව මත එකිනෙකට ඈතින් තබන්න.",
+    "_review": true
+  },
+  "stage.calc.hint": {
+    "text": "ඔබේ රේඛාවේ ලක්ෂ්‍ය දෙකෙන් G = (y₂ − y₁)/(x₂ − x₁). E₁/E₂ = 1/(1 − G). ΔG සටහන් පොතේ ඇත: Δ(E₁/E₂) = ΔG/(1 − G) × E₁/E₂.",
+    "_review": true
+  },
+  "stage.viva.instr": {
+    "text": "පරීක්ෂණය පිළිබඳ ප්‍රශ්නවලට පිළිතුරු දෙන්න.",
+    "_review": true
+  },
+  "stage.viva.hint": {
+    "text": "විභවමානය මනින්නේ කුමක්ද, කම්බියේ ධාරාව නොවෙනස්ව තිබිය යුත්තේ ඇයි දැයි සිතන්න.",
+    "_review": true
+  },
+  "item.acc": {
+    "text": "2 V ඇකියුමිලේටරය",
+    "_review": true
+  },
+  "item.k1": {
+    "text": "k₁ ජේනු යතුර",
+    "_review": true
+  },
+  "item.lecl": {
+    "text": "ලෙක්ලාන්ච් කෝෂය (E₁)",
+    "_review": true
+  },
+  "item.dan": {
+    "text": "ඩැනියල් කෝෂය (E₂)",
+    "_review": true
+  },
+  "item.q": {
+    "text": "Q දෙමං යතුර",
+    "_review": true
+  },
+  "item.galvo": {
+    "text": "මධ්‍ය ශූන්‍ය ගැල්වනෝමීටරය",
+    "_review": true
+  },
+  "item.protect": {
+    "text": "ආරක්ෂක ප්‍රතිරෝධය (k₂ සහිත)",
+    "_review": true
+  },
+  "item.jockey": {
+    "text": "සර්පණ ස්පර්ශකය",
+    "_review": true
+  },
+  "term.acc.+": {
+    "text": "ඇකියුමිලේටරයේ +",
+    "_review": true
+  },
+  "term.acc.-": {
+    "text": "ඇකියුමිලේටරයේ −",
+    "_review": true
+  },
+  "term.k1.a": {
+    "text": "k₁ වම",
+    "_review": true
+  },
+  "term.k1.b": {
+    "text": "k₁ දකුණ",
+    "_review": true
+  },
+  "term.pot.A": {
+    "text": "කම්බියේ A කෙළවර",
+    "_review": true
+  },
+  "term.pot.B": {
+    "text": "කම්බියේ B කෙළවර",
+    "_review": true
+  },
+  "term.L.+": {
+    "text": "ලෙක්ලාන්ච් කෝෂයේ +",
+    "_review": true
+  },
+  "term.L.-": {
+    "text": "ලෙක්ලාන්ච් කෝෂයේ −",
+    "_review": true
+  },
+  "term.D.+": {
+    "text": "ඩැනියල් කෝෂයේ +",
+    "_review": true
+  },
+  "term.D.-": {
+    "text": "ඩැනියල් කෝෂයේ −",
+    "_review": true
+  },
+  "term.q.C": {
+    "text": "Q හි C අග්‍රය",
+    "_review": true
+  },
+  "term.q.D": {
+    "text": "Q හි D අග්‍රය",
+    "_review": true
+  },
+  "term.q.com": {
+    "text": "Q හි මැද අග්‍රය",
+    "_review": true
+  },
+  "term.galvo.a": {
+    "text": "ගැල්වනෝමීටරය වම",
+    "_review": true
+  },
+  "term.galvo.b": {
+    "text": "ගැල්වනෝමීටරය දකුණ",
+    "_review": true
+  },
+  "term.prot.a": {
+    "text": "ආරක්ෂක ප්‍රතිරෝධය වම",
+    "_review": true
+  },
+  "term.prot.b": {
+    "text": "ආරක්ෂක ප්‍රතිරෝධය දකුණ",
+    "_review": true
+  },
+  "term.jockey": {
+    "text": "සර්පණ ස්පර්ශකය",
+    "_review": true
+  },
+  "wire.boardLabel": {
+    "text": "පරිපථ පුවරුව: යා කිරීමට අග්‍ර දෙකක් තට්ටු කරන්න",
+    "_review": true
+  },
+  "wire.from": {
+    "text": "{{a}} සිට: දැන් අනෙක් කෙළවර තට්ටු කරන්න",
+    "_review": true
+  },
+  "wire.count": {
+    "text": "කම්බි: {{n}}",
+    "_review": true
+  },
+  "wire.remove": {
+    "text": "මෙම කම්බිය ඉවත් කරන්න",
+    "_review": true
+  },
+  "wire.check": {
+    "text": "පරිපථය පරීක්ෂා කරන්න",
+    "_review": true
+  },
+  "wire.ok": {
+    "text": "පරිපථය නිවැරදියි.",
+    "_review": true
+  },
+  "wire.short": {
+    "text": "පරිස්සමින්: මෙය කෝෂයක හෝ ඇකියුමිලේටරයේ අග්‍ර දෙක යා කරයි (ලුහුවත් පරිපථයකි). කම්බියක් ඉවත් කරන්න.",
+    "_review": true
+  },
+  "wire.missing": {
+    "text": "{{a}}, {{b}}ට යා කළ යුතුයි.",
+    "_review": true
+  },
+  "wire.extra": {
+    "text": "{{a}} සහ {{b}} යා වී ඇත, නමුත් පත්‍රිකාවේ පරිපථයේ ඒවා යා නොවේ. කම්බියක් ඉවත් කරන්න.",
+    "_review": true
+  },
+  "wait.setup": {
+    "text": "පළමුව සියලු උපකරණ තබන්න",
+    "_review": true
+  },
+  "wait.wire": {
+    "text": "පරිපථය සම්බන්ධ කර {{check}} ඔබන්න",
+    "_review": true
+  },
+  "wait.balance": {
+    "text": "සංතුලන ලක්ෂ්‍යය සොයා l කියවන්න",
+    "_review": true
+  },
+  "wait.ratios": {
+    "text": "අනුපාත ගණනය කර {{check}} ඔබන්න",
+    "_review": true
+  },
+  "wait.power": {
+    "text": "ජව ඇසුරුම යොදා, R₀ පෙට්ටිය ධාවක පරිපථයට යොදන්න",
+    "_review": true
+  },
+  "wait.graph": {
+    "text": "රේඛාවේ හසුරු අදින්න",
+    "_review": true
+  },
+  "key.open": {
+    "text": "විවෘත",
+    "_review": true
+  },
+  "key.closed": {
+    "text": "වසා ඇත",
+    "_review": true
+  },
+  "key.k1On": {
+    "text": "කම්බියේ ධාරාව ගලයි",
+    "_review": true
+  },
+  "key.k1Off": {
+    "text": "කම්බියේ ධාරාවක් නැත",
+    "_review": true
+  },
+  "key.k2On": {
+    "text": "සංවේදී: සියුම් සංතුලනය",
+    "_review": true
+  },
+  "key.k2Off": {
+    "text": "ආරක්ෂිත: ආසන්න සංතුලනය",
+    "_review": true
+  },
+  "q.label": {
+    "text": "Q දෙමං යතුර",
+    "_review": true
+  },
+  "q.C": {
+    "text": "C",
+    "_review": true
+  },
+  "q.D": {
+    "text": "D",
+    "_review": true
+  },
+  "jockey.strip": {
+    "text": "විභවමාන කම්බිය",
+    "_review": true
+  },
+  "jockey.tap": {
+    "text": "තට්ටු කරන්න",
+    "_review": true
+  },
+  "jockey.left": {
+    "text": "A දෙසට 1 cm",
+    "_review": true
+  },
+  "jockey.right": {
+    "text": "B දෙසට 1 cm",
+    "_review": true
+  },
+  "jockey.fineLeft": {
+    "text": "A දෙසට 1 mm",
+    "_review": true
+  },
+  "jockey.fineRight": {
+    "text": "B දෙසට 1 mm",
+    "_review": true
+  },
+  "jockey.down": {
+    "text": "▼ කම්බිය ස්පර්ශ කරයි",
+    "_review": true
+  },
+  "jockey.up": {
+    "text": "▽ ඔසවා ඇත",
+    "_review": true
+  },
+  "target.aC": {
+    "text": "(a) පරිපථය, Q, C ට: ලෙක්ලාන්ච් කෝෂය E₁ → l₁",
+    "_review": true
+  },
+  "target.aD": {
+    "text": "(a) පරිපථය, Q, D ට: ඩැනියල් කෝෂය E₂ → l₂",
+    "_review": true
+  },
+  "target.bC": {
+    "text": "(b) පරිපථය, Q, C ට: E₁ පමණක් → l₁′",
+    "_review": true
+  },
+  "target.bD": {
+    "text": "(b) පරිපථය, Q, D ට: විරුද්ධ දිශාවට E₁ සහ E₂ → l₂′",
+    "_review": true
+  },
+  "target.gC": {
+    "text": "ප්‍රස්තාරික ක්‍රමය, Q, C ට: E₁ → l₁″",
+    "_review": true
+  },
+  "target.gD": {
+    "text": "ප්‍රස්තාරික ක්‍රමය, Q, D ට: E₁ − E₂ → l₂″",
+    "_review": true
+  },
+  "balance.readL": {
+    "text": "l කියවන්න",
+    "_review": true
+  },
+  "balance.readAgain": {
+    "text": "l නැවත කියවන්න",
+    "_review": true
+  },
+  "balance.wrongQ": {
+    "text": "මෙම පාඨාංකය සඳහා Q සකසා නැත: මෙම සංතුලනය කුමක් සඳහාදැයි බලන්න.",
+    "_review": true
+  },
+  "balance.openK2": {
+    "text": "ඊළඟ පාඨාංකයට පෙර k₂ නැවත විවෘත කරන්න (ආරක්ෂක ප්‍රතිරෝධය නැවත පරිපථයට).",
+    "_review": true
+  },
+  "balance.slamNotice": {
+    "text": "දර්ශකය කෙළවරේ වැදුණා: සංතුලන ලක්ෂ්‍යයෙන් ඈතදී k₂ වසා තිබුණි. පළමුව k₂ විවෘතව ආසන්න සංතුලනය සොයන්න.",
+    "_review": true
+  },
+  "balance.dragNotice": {
+    "text": "සර්පණ ස්පර්ශකය කම්බිය දිගේ අදින්න එපා: එය කම්බිය සූරයි. ඔසවා තට්ටු කරන්න.",
+    "_review": true
+  },
+  "balance.nullNotice": {
+    "text": "උත්ක්‍රමණයක් නැත: මෙය සංතුලන ලක්ෂ්‍යයයි!",
+    "_review": true
+  },
+  "balance.noBalance": {
+    "text": "කෙළවර දෙකේම දර්ශකය එකම දිශාවට යයි: කම්බිය මත සංතුලන ලක්ෂ්‍යයක් නැත.",
+    "_review": true
+  },
+  "balance.noBalanceWhy": {
+    "text": "k₁ වසා තිබේද? සෑම කෝෂයකම ධන අග්‍රය A ට යා කර තිබේද? කෝෂයේ විද්‍යුත් ගාමක බලය කම්බිය දිගේ විභව බැස්මට වඩා විශාලද?",
+    "_review": true
+  },
+  "balance.offBalance": {
+    "text": "සටහන් විය, නමුත් සර්පණ ස්පර්ශකය සංතුලන ලක්ෂ්‍යයේ නොතිබුණි: දර්ශකය ශූන්‍යයේ නොතිබුණි.",
+    "_review": true
+  },
+  "balance.misread": {
+    "text": "සර්පණ ස්පර්ශකය යට පරිමාණය නැවත බලා මිලිමීටරයට කියවන්න.",
+    "_review": true
+  },
+  "reading.lPrompt": {
+    "text": "සංතුලන දිග l (A කෙළවරේ සිට)",
+    "_review": true
+  },
+  "trial.note": {
+    "text": "සංතුලනය {{n}}/{{total}}",
+    "_review": true
+  },
+  "trial.done": {
+    "text": "{{n}} වන සංතුලනය අවසන්",
+    "_review": true
+  },
+  "trial.next.aD": {
+    "text": "ඊළඟට: Q, D ට, ඩැනියල් කෝෂය.",
+    "_review": true
+  },
+  "trial.next.bD": {
+    "text": "ඊළඟට: Q, D ට, විරුද්ධ දිශාවට කෝෂ දෙක.",
+    "_review": true
+  },
+  "trial.next.gD": {
+    "text": "ඊළඟට: එම R₀ සමඟම Q, D ට.",
+    "_review": true
+  },
+  "trial.method.b": {
+    "text": "දැන් (b) පරිපථයට නැවත සම්බන්ධ කරන්න.",
+    "_review": true
+  },
+  "trial.method.g": {
+    "text": "දැන් (a) සහ (b) වලින් E₁/E₂, ඉන්පසු ප්‍රස්තාරික ක්‍රමය.",
+    "_review": true
+  },
+  "trial.nextPair": {
+    "text": "ඊළඟ {{n}} වන යුගලය: නව R₀ ක් සකසන්න.",
+    "_review": true
+  },
+  "trial.stopAsk": {
+    "text": "යුගල {{n}}ක් අවසන්. රේඛාව මූලය හරහා යන බැවින් මේවා ප්‍රමාණවත් විය හැක. R₀ = {{rest}} Ω සඳහා යුගල ද ගන්නද?",
+    "_review": true
+  },
+  "trial.doRest": {
+    "text": "ඒවා ද ගන්න",
+    "_review": true
+  },
+  "trial.stop": {
+    "text": "ප්‍රස්තාරයට යන්න",
+    "_review": true
+  },
+  "power.usePack": {
+    "text": "4 V ජව ඇසුරුම යොදන්න",
+    "_review": true
+  },
+  "power.packIn": {
+    "text": "4 V ජව ඇසුරුම යොදා ඇත",
+    "_review": true
+  },
+  "power.boxIn": {
+    "text": "R₀ පෙට්ටිය k₁ සහ A අතරට යොදන්න",
+    "_review": true
+  },
+  "power.boxInDone": {
+    "text": "R₀ පෙට්ටිය ධාවක පරිපථයේ ඇත",
+    "_review": true
+  },
+  "power.tip": {
+    "text": "මෙම යුගලය: R₀ = {{r}} Ω",
+    "_review": true
+  },
+  "power.used": {
+    "text": "භාවිත කළ: {{list}} Ω",
+    "_review": true
+  },
+  "power.usedR0": {
+    "text": "R₀ = {{r}} Ω සඳහා දැනටමත් යුගලයක් ඇත: වෙනත් අගයක් තෝරන්න.",
+    "_review": true
+  },
+  "power.noBalance": {
+    "text": "R₀ = {{r}} Ω විට කම්බිය දිගේ විභව බැස්ම E₁ ට වඩා අඩුයි: සංතුලන ලක්ෂ්‍යයක් නොලැබේ. කුඩා R₀ ක් තෝරන්න.",
+    "_review": true
+  },
+  "setR.out": {
+    "text": "ගලවා",
+    "_review": true
+  },
+  "setR.in": {
+    "text": "සවිකර",
+    "_review": true
+  },
+  "ratios.readingsTitle": {
+    "text": "සංතුලන දිග",
+    "_review": true
+  },
+  "ratios.a": {
+    "text": "(a) E₁/E₂ = l₁/l₂",
+    "_review": true
+  },
+  "ratios.dA": {
+    "text": "(a) Δ(E₁/E₂)",
+    "_review": true
+  },
+  "ratios.b": {
+    "text": "(b) E₁/E₂ = l₁′/(l₁′ − l₂′)",
+    "_review": true
+  },
+  "ratios.dB": {
+    "text": "(b) Δ(E₁/E₂)",
+    "_review": true
+  },
+  "ratios.right": {
+    "text": "සියල්ල නිවැරදියි.",
+    "_review": true
+  },
+  "ratios.wrong.a": {
+    "text": "(a) නැවත බලන්න: l₁, l₂ න් බෙදන්න.",
+    "_review": true
+  },
+  "ratios.wrong.dA": {
+    "text": "(a) හි Δ නැවත බලන්න: (Δl/l₁ + Δl/l₂) × E₁/E₂, Δl = 0.05 cm.",
+    "_review": true
+  },
+  "ratios.wrong.b": {
+    "text": "(b) නැවත බලන්න: l₁′, (l₁′ − l₂′) න් බෙදන්න.",
+    "_review": true
+  },
+  "ratios.wrong.dB": {
+    "text": "(b) හි Δ නැවත බලන්න: (Δl/l₁′ + 2Δl/(l₁′ − l₂′)) × E₁/E₂.",
+    "_review": true
+  },
+  "table.moreFigures": {
+    "text": "ආසන්නයි: {{v}} යනු නිවැරදි අගය වැඩිපුර වටයූ අගයයි. වෙසෙසි අංක 4කට දෙන්න.",
+    "_review": true
+  },
+  "graph.aria": {
+    "text": "ඔබේ රේඛාව සමඟ l₁″ ට එරෙහිව l₂″ ප්‍රස්තාරය",
+    "_review": true
+  },
+  "graph.dragHelp": {
+    "text": "ඔබේ රේඛාව චලනය කිරීමට ◇ හසුරුවක් අදින්න.",
+    "_review": true
+  },
+  "graph.confirmSteep": {
+    "text": "ඔබේ රේඛාව ලක්ෂ්‍යවලට වඩා බෑවුම් වැඩියි. කෙසේ වුවත් තබා ගන්නද?",
+    "_review": true
+  },
+  "graph.confirmFlat": {
+    "text": "ඔබේ රේඛාව ලක්ෂ්‍යවලට වඩා බෑවුම් අඩුයි. කෙසේ වුවත් තබා ගන්නද?",
+    "_review": true
+  },
+  "calc.lineTitle": {
+    "text": "ඔබේ රේඛාව",
+    "_review": true
+  },
+  "calc.dGNote": {
+    "text": "ΔG ලැබෙන්නේ ලක්ෂ්‍ය රේඛාවෙන් කොපමණ විසිරී ඇත්ද යන්නෙනි (ක්‍රමය විද්‍යාගාර පොතේ 11–14 පිටුවල ඇත).",
+    "_review": true
+  },
+  "calc.G": {
+    "text": "ඔබේ රේඛාවේ අනුක්‍රමණය G",
+    "_review": true
+  },
+  "calc.ratio": {
+    "text": "E₁/E₂ = 1/(1 − G)",
+    "_review": true
+  },
+  "calc.dRatio": {
+    "text": "Δ(E₁/E₂)",
+    "_review": true
+  },
+  "calc.wrong.G": {
+    "text": "පියවර {{n}}: ඔබේ රේඛාවේ ලක්ෂ්‍ය දෙකෙන් G = (y₂ − y₁)/(x₂ − x₁).",
+    "_review": true
+  },
+  "calc.wrong.ratio": {
+    "text": "පියවර {{n}} නැවත බලන්න: E₁/E₂ = 1/(1 − G).",
+    "_review": true
+  },
+  "calc.wrong.dRatio": {
+    "text": "පියවර {{n}} නැවත බලන්න: Δ(E₁/E₂) = ΔG/(1 − G) × E₁/E₂.",
+    "_review": true
+  },
+  "galvo.aria": {
+    "text": "ගැල්වනෝමීටර දර්ශකය",
+    "_review": true
+  },
+  "scale.aria": {
+    "text": "සර්පණ ස්පර්ශකය යට පරිමාණය, විශාලනය කර",
+    "_review": true
+  },
+  "results.trueRatio": {
+    "text": "කෝෂවල සත්‍ය අනුපාතය: {{r}} (E₁ = {{e1}} V, E₂ = {{e2}} V)",
+    "_review": true
+  },
+  "results.diff": {
+    "text": "සත්‍ය අනුපාතයෙන් {{p}} %",
+    "_review": true
+  },
+  "results.graphMethod": {
+    "text": "ප්‍රස්තාරය",
+    "_review": true
+  },
+  "results.agree": {
+    "text": "ක්‍රම තුන {{p}} % ක් තුළ එකඟ වේ.",
+    "_review": true
+  },
+  "results.disagree": {
+    "text": "ක්‍රම තුන {{p}} % කින් වෙනස් වේ: සංතුලනයෙන් ඈත පාඨාංකයක් සොයන්න.",
+    "_review": true
+  },
+  "results.badgeWhy": {
+    "text": "සත්‍ය අනුපාතය ඔබේ දෝෂය තුළ ඇත",
+    "_review": true
+  },
+  "results.noBadge": {
+    "text": "මෙවර සත්‍ය අනුපාතය ඔබේ දෝෂයෙන් පිටත ඇත.",
+    "_review": true
+  },
+  "results.againNote": {
+    "text": "නව කෝෂ සමඟ නැවත උත්සාහ කරන්න: සෑම උත්සාහයකම විද්‍යුත් ගාමක බල මඳක් වෙනස් වේ.",
+    "_review": true
+  },
+  "mistake.wiring_error.title": {
+    "text": "පරිපථය නිවැරදි වීමට පෙර පරීක්ෂා කෙරිණි",
+    "_review": true
+  },
+  "mistake.wiring_error.why": {
+    "text": "පරීක්ෂා කිරීමට පෙර පරිපථ සටහන අග්‍රයෙන් අග්‍රය අනුගමනය කරන්න.",
+    "_review": true
+  },
+  "mistake.no_protection.title": {
+    "text": "ආසන්න සංතුලනය නොමැතිව සියුම් සංතුලනය",
+    "_review": true
+  },
+  "mistake.no_protection.why": {
+    "text": "පරිපථය වෙනස් කළ පසු, ආරක්ෂක ප්‍රතිරෝධය පරිපථයේ තිබියදී (k₂ විවෘතව) ආසන්න සංතුලනය සොයන්න: සංතුලනයෙන් ඈතදී ගැල්වනෝමීටරය හරහා ධාරාව විශාලයි.",
+    "_review": true
+  },
+  "mistake.galvo_slam.title": {
+    "text": "ගැල්වනෝමීටර දර්ශකය කෙළවරේ වැදුණි",
+    "_review": true
+  },
+  "mistake.galvo_slam.why": {
+    "text": "සංවේදී ගැල්වනෝමීටරය හරහා විශාල ධාරාවක් එයට හානි කළ හැක. සංතුලන ලක්ෂ්‍යයට ළඟා වන තෙක් k₂ විවෘතව තබන්න.",
+    "_review": true
+  },
+  "mistake.jockey_dragged.title": {
+    "text": "සර්පණ ස්පර්ශකය කම්බිය දිගේ ඇදගෙන ගියා",
+    "_review": true
+  },
+  "mistake.jockey_dragged.why": {
+    "text": "ඇදීමෙන් හෝ තදින් එබීමෙන් කම්බිය සීරේ: එය තවදුරටත් ඒකාකාර නොවේ, එබැවින් එය දිගේ විභව අනුක්‍රමණය තැනින් තැන වෙනස් වේ.",
+    "_review": true
+  },
+  "mistake.off_balance.title": {
+    "text": "සංතුලන ලක්ෂ්‍යයෙන් ඈත දිගක් කියවා ඇත",
+    "_review": true
+  },
+  "mistake.off_balance.why": {
+    "text": "k₂ වසා දර්ශකය ශූන්‍යයේ නවතින විට පමණක් l කියවන්න.",
+    "_review": true
+  },
+  "mistake.graph_line_off.title": {
+    "text": "රේඛාව ලක්ෂ්‍ය අනුගමනය නොකරයි",
+    "_review": true
+  },
+  "mistake.graph_line_off.why": {
+    "text": "ලක්ෂ්‍ය ඉහළින් සහ පහළින් ආසන්න වශයෙන් සමාන වන තෙක් රේඛාව කරකවන්න.",
+    "_review": true
+  },
+  "viva.constant.q": {
+    "text": "මුළු පරීක්ෂණය පුරාම විභවමාන කම්බියේ ධාරාව නොවෙනස්ව තිබිය යුත්තේ ඇයි?",
+    "_review": true
+  },
+  "viva.constant.o0": {
+    "text": "ගැල්වනෝමීටර දඟරය රත් වී වෙනස් නොවීමට",
+    "_review": true
+  },
+  "viva.constant.o1": {
+    "text": "පරීක්ෂා කරන කෝෂ ඒ අතරතුර බැස නොයෑමට",
+    "_review": true
+  },
+  "viva.constant.o2": {
+    "text": "විභව අනුක්‍රමණය k සෑම වරම සමාන වීමට",
+    "_review": true
+  },
+  "viva.constant.o3": {
+    "text": "දිගු කම්බිය ඇදී එහි දිග වෙනස් නොවීමට",
+    "_review": true
+  },
+  "viva.constant.why": {
+    "text": "සෑම සංතුලනයක්ම එකම k සමඟ E = k·l යොදයි. ධාරාව වෙනස් වුවහොත් k වෙනස් වී දිග සැසඳිය නොහැක.",
+    "_review": true
+  },
+  "viva.driver.q": {
+    "text": "ධාවක කෝෂයේ විද්‍යුත් ගාමක බලය එක් එක් කෝෂයේ විද්‍යුත් ගාමක බලයට වඩා විශාල විය යුත්තේ ඇයි?",
+    "_review": true
+  },
+  "viva.driver.o0": {
+    "text": "නැතිනම් කම්බියේ කිසිම ලක්ෂ්‍යයක් කෝෂය සංතුලනය නොකරයි",
+    "_review": true
+  },
+  "viva.driver.o1": {
+    "text": "නැතිනම් ගැල්වනෝමීටර දර්ශකය ආපසු කියවයි",
+    "_review": true
+  },
+  "viva.driver.o2": {
+    "text": "නැතිනම් කම්බිය ඒකාකාර නොවන තරමට රත් වේ",
+    "_review": true
+  },
+  "viva.driver.o3": {
+    "text": "එය වැදගත් නැත, ඕනෑම ධාවකයක් සංතුලනය කරයි",
+    "_review": true
+  },
+  "viva.driver.why": {
+    "text": "සර්පණ ස්පර්ශකයට ලබාගත හැකි විශාලතම වෝල්ටීයතාව මුළු AB කම්බිය හරහා බැස්මයි. ඊට වඩා විශාල විද්‍යුත් ගාමක බලයක් ඇති කෝෂයක් කිසිවිටෙක සංතුලනය කළ නොහැක.",
+    "_review": true
+  },
+  "viva.nobalance.q": {
+    "text": "කම්බියේ කොතැනක ස්පර්ශ කළත් දර්ශකය එකම දිශාවට යයි. පහත කුමක් සම්භාව්‍ය හේතුවක් නොවේද?",
+    "_review": true
+  },
+  "viva.nobalance.o0": {
+    "text": "කෝෂයක සෘණ අග්‍රය A ට යා කර ඇත",
+    "_review": true
+  },
+  "viva.nobalance.o1": {
+    "text": "ධාවක යතුර k₁ විවෘතව තබා ඇත",
+    "_review": true
+  },
+  "viva.nobalance.o2": {
+    "text": "කෝෂයේ විද්‍යුත් ගාමක බලය කම්බි බැස්මට වඩා විශාලයි",
+    "_review": true
+  },
+  "viva.nobalance.o3": {
+    "text": "ආරක්ෂක ප්‍රතිරෝධය තවමත් පරිපථයේ ඇත",
+    "_review": true
+  },
+  "viva.nobalance.why": {
+    "text": "ආරක්ෂක ප්‍රතිරෝධය දර්ශකයේ සංවේදිතාව පමණක් අඩු කරයි; සංතුලන ලක්ෂ්‍යය එහිම පවතී.",
+    "_review": true
+  },
+  "viva.drag.q": {
+    "text": "සර්පණ ස්පර්ශකය කම්බිය දිගේ ඇදගෙන නොයා යුත්තේ ඇයි?",
+    "_review": true
+  },
+  "viva.drag.o0": {
+    "text": "එය ගැල්වනෝමීටර දර්ශකය කෙළවරේ වදින්නට සලස්වයි",
+    "_review": true
+  },
+  "viva.drag.o1": {
+    "text": "එය කම්බිය සූරයි, එවිට කම්බිය ඒකාකාර නොවේ",
+    "_review": true
+  },
+  "viva.drag.o2": {
+    "text": "එය ඇකියුමිලේටරය ඉක්මනින් විසර්ජනය කරයි",
+    "_review": true
+  },
+  "viva.drag.o3": {
+    "text": "එය කම්බිය දිගේ ධාරාව ප්‍රතිවර්තනය කරයි",
+    "_review": true
+  },
+  "viva.drag.why": {
+    "text": "මෙම ක්‍රමයට කම්බිය පුරාම සෙන්ටිමීටරයකට එකම ප්‍රතිරෝධය (ඒකාකාර කම්බියක්) අවශ්‍යයි. සූරීමෙන් සර්පණ ස්පර්ශකය ඇදුණු තැන එය වෙනස් වේ.",
+    "_review": true
+  },
+  "viva.protect.q": {
+    "text": "පළමු සෙවීමේදී ආරක්ෂක ප්‍රතිරෝධය පරිපථයේ තබන්නේ (k₂ විවෘතව) ඇයි?",
+    "_review": true
+  },
+  "viva.protect.o0": {
+    "text": "සංතුලන ලක්ෂ්‍යය මැදට ළං කිරීමට",
+    "_review": true
+  },
+  "viva.protect.o1": {
+    "text": "කම්බියේ ධාරාව නියතව තැබීමට",
+    "_review": true
+  },
+  "viva.protect.o2": {
+    "text": "සංතුලනයෙන් ඈතදී ගැල්වනෝමීටර ධාරාව සීමා කිරීමට",
+    "_review": true
+  },
+  "viva.protect.o3": {
+    "text": "කෝෂයේ අභ්‍යන්තර ප්‍රතිරෝධය මැනීමට",
+    "_review": true
+  },
+  "viva.protect.why": {
+    "text": "සංතුලනයෙන් ඈතදී ගැල්වනෝමීටරය හරහා ධාරාව විශාල විය හැක. 1000 Ω එය සීමා කරයි; අවසාන, සංවේදී සංතුලනය සඳහා එය ලුහුවත් කෙරේ.",
+    "_review": true
+  },
+  "viva.nocurrent.q": {
+    "text": "සංතුලන ලක්ෂ්‍යයේ දී පරීක්ෂා කරන කෝෂය හරහා ගලන ධාරාව කුමක්ද?",
+    "_review": true
+  },
+  "viva.nocurrent.o0": {
+    "text": "ධාරාවක් නැත, එබැවින් විද්‍යුත් ගාමක බලයම සංතුලනය වේ",
+    "_review": true
+  },
+  "viva.nocurrent.o1": {
+    "text": "කම්බියේ ඇති ධාරාවම",
+    "_review": true
+  },
+  "viva.nocurrent.o2": {
+    "text": "කම්බියේ ධාරාවෙන් අඩක්",
+    "_review": true
+  },
+  "viva.nocurrent.o3": {
+    "text": "R₀ මත රඳා පවතින ධාරාවක්",
+    "_review": true
+  },
+  "viva.nocurrent.why": {
+    "text": "ධාරාවක් නැති විට කෝෂයේ අභ්‍යන්තර ප්‍රතිරෝධය හරහා විභව බැස්මක් නැත: සංතුලනය කරන විභව අන්තරය විද්‍යුත් ගාමක බලයමයි.",
+    "_review": true
+  },
+  "viva.opposing.q": {
+    "text": "(b) පරිපථයේ Q, D ට ඇති විට සංතුලනය කරන්නේ කුමන විද්‍යුත් ගාමක බලයද?",
+    "_review": true
+  },
+  "viva.opposing.o0": {
+    "text": "E₁ + E₂, කෝෂ දෙක එකතු වී",
+    "_review": true
+  },
+  "viva.opposing.o1": {
+    "text": "E₂ පමණක්, ඩැනියල් කෝෂය",
+    "_review": true
+  },
+  "viva.opposing.o2": {
+    "text": "E₁ පමණක්, ලෙක්ලාන්ච් කෝෂය",
+    "_review": true
+  },
+  "viva.opposing.o3": {
+    "text": "E₁ − E₂, කෝෂ විරුද්ධ දිශාවට",
+    "_review": true
+  },
+  "viva.opposing.why": {
+    "text": "කෝෂ සෘණ අග්‍රයෙන් සෘණ අග්‍රයට යා කර ඇති බැවින් ඒවායේ විද්‍යුත් ගාමක බල එකිනෙකට විරුද්ධයි: E₁ − E₂ = k·l₂′.",
+    "_review": true
+  },
+  "viva.gradient.q": {
+    "text": "ප්‍රස්තාරික ක්‍රමයේ l₁″ ට එරෙහිව l₂″ හි අනුක්‍රමණය G වේ. E₁/E₂ කුමක්ද?",
+    "_review": true
+  },
+  "viva.gradient.o0": {
+    "text": "E₁/E₂ = G",
+    "_review": true
+  },
+  "viva.gradient.o1": {
+    "text": "E₁/E₂ = 1/(1 − G)",
+    "_review": true
+  },
+  "viva.gradient.o2": {
+    "text": "E₁/E₂ = 1 − G",
+    "_review": true
+  },
+  "viva.gradient.o3": {
+    "text": "E₁/E₂ = 1/G + 1",
+    "_review": true
+  },
+  "viva.gradient.why": {
+    "text": "l₂″/l₁″ = (E₁ − E₂)/E₁ = 1 − E₂/E₁ = G, එබැවින් E₂/E₁ = 1 − G සහ E₁/E₂ = 1/(1 − G).",
+    "_review": true
+  }
+}

@@ -433,3 +433,6 @@ export function ConnectingWire({
   });
   return <mesh ref={mesh} material={lambert(color)} geometry={empty} />;
 }
+
+/** Shared with the potentiometer rig (sheets 35, 37). */
+export { post as terminalPost, box as colorBox, POST_H };

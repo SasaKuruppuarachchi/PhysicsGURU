@@ -268,3 +268,17 @@ Each choice is in `src/experiments/exp34/content.ts` `CONFIG` or `src/sim/alphaP
 6. **The coil:** R₀ 80–95 Ω and α 3.9–4.3 × 10⁻³ °C⁻¹ (copper) [estimated]. The real coil's
    R₀ would let the box values match the lab.
 7. **Room temperature:** 26–28.5 °C [estimated].
+
+## Q25 — Sheet 35 as built (2026-12-20): choices the sheet does not settle
+
+Each choice is in `src/experiments/exp35/content.ts` `CONFIG` or `src/sim/potParams.ts`:
+
+1. **Which cell is E₁:** the sheet names E₁ the Daniell cell, but E₁/E₂ = l₁′/(l₁′ − l₂′) and
+   the graph need E₁ > E₂. The app makes the Leclanché cell E₁. Is that what the sheet means?
+2. **Driver for the graph method:** with a 2 V accumulator, 10 Ω in series already pushes the
+   balance off a 4 m wire. The app uses a 4 V power pack for that part. What does the lab use?
+3. **R₀ values:** 0, 5, 10, 15 and 20 Ω (5 pairs, stop allowed after 3). Right?
+4. **Wire:** 4 m of about 20 Ω [estimated]. What length and resistance does the lab's board
+   have?
+5. **Uncertainty:** Δ(E₁/E₂) comes only from the reading error Δl = 0.5 mm. Should the end
+   corrections or the cells' drift be counted too?

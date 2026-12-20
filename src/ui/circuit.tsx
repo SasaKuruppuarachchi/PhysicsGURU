@@ -158,12 +158,14 @@ export function KeySwitch(props: {
 /**
  * The wire from 0 to `length` cm: a finger down touches the jockey to the wire there; moving the
  * finger while down drags it along (as on the real wire); nudge buttons move it lifted, and Tap
- * touches it where it is.
+ * touches it where it is. With `rows` > 1 the wire is drawn as that many lengths joined at
+ * alternate ends (a potentiometer's zig-zag wires): row 1 runs left to right, row 2 back.
  */
 export function JockeyStrip(props: {
   x: number;
   pressed: boolean;
   length?: number;
+  rows?: number;
   onDown: (x: number) => void;
   onMove: (x: number) => void;
   onUp: () => void;
@@ -181,65 +183,32 @@ export function JockeyStrip(props: {
   };
 }) {
   const L = props.length ?? 100;
-  const bar = useRef<HTMLDivElement>(null);
-  const down = useRef(false);
-  const xAt = (e: PointerEvent<HTMLDivElement>) => {
-    const r = bar.current!.getBoundingClientRect();
-    const f = (e.clientX - r.left) / r.width;
-    return Math.round(Math.min(L, Math.max(0, f * L)) * 10) / 10;
-  };
-  const ticks = [];
-  for (let c = 0; c <= L; c += 10)
-    ticks.push(
-      <span key={c} className="jstrip-tick" style={{ left: `${(c / L) * 100}%` }}>
-        {c}
-      </span>,
-    );
+  const rows = Math.max(1, props.rows ?? 1);
+  const per = L / rows;
+  /** which row holds x (the end of a row belongs to it) */
+  const rowOf = (x: number) => Math.min(rows - 1, Math.max(0, Math.ceil(x / per) - 1));
+  const jRow = rowOf(props.x);
   return (
-    <div className="jockey-strip">
-      <div
-        ref={bar}
-        className="jstrip-bar"
-        role="slider"
-        aria-label={props.labels.strip}
-        aria-valuemin={0}
-        aria-valuemax={L}
-        aria-valuenow={props.x}
-        tabIndex={0}
-        data-testid="jockey-strip"
-        onPointerDown={(e) => {
-          e.currentTarget.setPointerCapture?.(e.pointerId);
-          down.current = true;
-          props.onDown(xAt(e));
-        }}
-        onPointerMove={(e) => {
-          if (down.current) props.onMove(xAt(e));
-        }}
-        onPointerUp={() => {
-          down.current = false;
-          props.onUp();
-        }}
-        onPointerCancel={() => {
-          if (!down.current) return;
-          down.current = false;
-          props.onUp();
-        }}
-        onKeyDown={(e) => {
-          if (e.key === 'ArrowLeft') props.onNudge(-0.1);
-          if (e.key === 'ArrowRight') props.onNudge(0.1);
-          if (e.key === 'Enter' || e.key === ' ') props.onTap();
-        }}
-      >
-        <div className="jstrip-wire" />
-        {ticks}
-        <div
-          className={'jstrip-jockey' + (props.pressed ? ' down' : '')}
-          style={{ left: `${(props.x / L) * 100}%` }}
-          aria-hidden
-        >
-          {props.pressed ? '▼' : '▽'}
-        </div>
-      </div>
+    <div className={'jockey-strip' + (rows > 1 ? ' multi' : '')}>
+      {Array.from({ length: rows }, (_, i) => (
+        <StripRow
+          key={i}
+          from={i * per}
+          per={per}
+          reversed={i % 2 === 1}
+          x={jRow === i ? props.x : null}
+          pressed={props.pressed}
+          total={L}
+          single={rows === 1}
+          label={rows === 1 ? props.labels.strip : `${props.labels.strip} ${i + 1}`}
+          testId={rows === 1 ? 'jockey-strip' : `jockey-strip-${i + 1}`}
+          onDown={props.onDown}
+          onMove={props.onMove}
+          onUp={props.onUp}
+          onNudge={props.onNudge}
+          onTap={props.onTap}
+        />
+      ))}
       <div className="jstrip-row">
         <RepeatButton
           className="nudge"
@@ -284,18 +253,120 @@ export function JockeyStrip(props: {
   );
 }
 
+/** One length of the wire, `from` … `from + per` cm (right to left when reversed). */
+function StripRow(props: {
+  from: number;
+  per: number;
+  reversed: boolean;
+  /** the jockey, when it is on this row */
+  x: number | null;
+  pressed: boolean;
+  total: number;
+  single: boolean;
+  label: string;
+  testId: string;
+  onDown: (x: number) => void;
+  onMove: (x: number) => void;
+  onUp: () => void;
+  onNudge: (dx: number) => void;
+  onTap: () => void;
+}) {
+  const bar = useRef<HTMLDivElement>(null);
+  const down = useRef(false);
+  const { from, per, reversed } = props;
+  /** share of the bar's width from its left edge at cm c */
+  const at = (c: number) => (reversed ? 1 - (c - from) / per : (c - from) / per);
+  const xAt = (e: PointerEvent<HTMLDivElement>) => {
+    const r = bar.current!.getBoundingClientRect();
+    let f = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    if (reversed) f = 1 - f;
+    return Math.round((from + f * per) * 10) / 10;
+  };
+  // arrows move the jockey along the wire: on a reversed row "right" is towards A
+  const dir = reversed ? -1 : 1;
+  const ticks = [];
+  const step = per <= 100 ? 10 : per / 10;
+  for (let c = from; c <= from + per + 1e-9; c += step)
+    ticks.push(
+      <span key={c} className="jstrip-tick" style={{ left: `${at(c) * 100}%` }}>
+        {Math.round(c)}
+      </span>,
+    );
+  return (
+    <div
+      ref={bar}
+      className={'jstrip-bar' + (reversed ? ' reversed' : '')}
+      role="slider"
+      aria-label={props.label}
+      aria-valuemin={props.single ? 0 : from}
+      aria-valuemax={props.single ? props.total : from + per}
+      aria-valuenow={props.x ?? undefined}
+      tabIndex={0}
+      data-testid={props.testId}
+      onPointerDown={(e) => {
+        e.currentTarget.setPointerCapture?.(e.pointerId);
+        down.current = true;
+        props.onDown(xAt(e));
+      }}
+      onPointerMove={(e) => {
+        if (down.current) props.onMove(xAt(e));
+      }}
+      onPointerUp={() => {
+        down.current = false;
+        props.onUp();
+      }}
+      onPointerCancel={() => {
+        if (!down.current) return;
+        down.current = false;
+        props.onUp();
+      }}
+      onKeyDown={(e) => {
+        if (e.key === 'ArrowLeft') props.onNudge(-0.1 * dir);
+        if (e.key === 'ArrowRight') props.onNudge(0.1 * dir);
+        if (e.key === 'Enter' || e.key === ' ') props.onTap();
+      }}
+    >
+      <div className="jstrip-wire" />
+      {ticks}
+      {props.x !== null && (
+        <div
+          className={'jstrip-jockey' + (props.pressed ? ' down' : '')}
+          style={{ left: `${at(props.x) * 100}%` }}
+          aria-hidden
+        >
+          {props.pressed ? '▼' : '▽'}
+        </div>
+      )}
+    </div>
+  );
+}
+
 // ---------------- zoomed scale ----------------
 
 /** The scale ±`half` cm around x, mm ticks and cm digits, with the jockey's edge in the middle. */
-export function ScaleZoom({ x, label, half = 2.5 }: { x: number; label: string; half?: number }) {
+export function ScaleZoom({
+  x,
+  label,
+  half = 2.5,
+  max = 100,
+  reversed = false,
+}: {
+  x: number;
+  label: string;
+  half?: number;
+  /** the scale's end, cm */
+  max?: number;
+  /** the scale runs right to left here (a potentiometer's return wire) */
+  reversed?: boolean;
+}) {
   const W = 300;
   const H = 54;
-  const px = (cm: number) => W / 2 + ((cm - x) / (2 * half)) * W;
+  const px = (cm: number) => W / 2 + ((reversed ? x - cm : cm - x) / (2 * half)) * W;
   const marks = [];
   const from = Math.ceil((x - half) * 10);
   const to = Math.floor((x + half) * 10);
   for (let mm = from; mm <= to; mm++) {
-    if (mm < 0 || mm > 1000) continue;
+    if (mm < 0 || mm > max * 10) continue;
     const cm = mm % 10 === 0;
     const five = mm % 5 === 0;
     marks.push(

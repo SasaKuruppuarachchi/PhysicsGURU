@@ -129,7 +129,7 @@ the easiest experiment first.
 | M2   | **Exp 30** dew point: built 2026-12-20, open choices in Q21                        | reuses 28's ice; one new effect (dew film)                         |
 | M3   | circuit platform + linear graph + **Exp 33**: built 2026-12-20, open in Q22        | the simplest circuit opens five experiments                        |
 | M4   | **Exp 32** V–I: built 2026-12-20, open in Q23; **Exp 34** α: built 2026-12-20, Q24 | ammeter and voltmeter; joins the heat and circuit families         |
-| M5   | potentiometer + **Exp 35**, **Exp 37**                                             | one rig, two experiments                                           |
+| M5   | potentiometer + **Exp 35**: built 2026-12-20, Q25; **Exp 37**                      | one rig, two experiments                                           |
 | M6   | optical bench (3.8) + **Exp 22(i)**, **22(ii)**                                    | new family, one rig                                                |
 | M7   | **Exp 27** cooling                                                                 | needs the tangent tool and auto-timed readings                     |
 | M8   | **Exp 25** constant-volume gas                                                     | reuses the water bath and linear graph; new manometer              |

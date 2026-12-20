@@ -327,6 +327,71 @@ export interface Exp34Attempt extends AttemptBase {
   viva: { ids: string[]; answers: number[]; correct: number };
 }
 
+/** One balance of sheet 35: the method, where Q was, R₀ (graph method) and l. */
+export interface Exp35Trial {
+  /** circuit (a), circuit (b), or the graph method (circuit b with the larger driver and R₀) */
+  method: 'a' | 'b' | 'g';
+  /** the two-way key: C (E₁ alone) or D (E₂, or E₁ and E₂ opposing) */
+  q: 'C' | 'D';
+  /** R₀ in series with the driver, Ω (graph method), else 0 */
+  R0: number;
+  /** l as entered, cm; the scale under the jockey (to 0.1 cm); the true balance point, cm */
+  l: { value: number; truth: number; balance: number } | null;
+}
+
+export interface Exp35Attempt extends AttemptBase {
+  experimentId: 'exp35';
+  hidden: {
+    /** the Leclanché cell E₁ and the Daniell cell E₂, V, and their true ratio */
+    E1: number;
+    E2: number;
+    ratio: number;
+    wireOhms: number;
+    endACm: number;
+  };
+  readings: { trials: Exp35Trial[] };
+  procedure: {
+    /** the graph method's pairs planned (fewer if the student stopped early) */
+    pairs: number;
+    trialsChoice: 'all' | 'stop' | null;
+    wiringChecks: number;
+    wires: number;
+    rewiringChecks: number;
+  };
+  /** circuits (a) and (b): E₁/E₂ and its error, worked by hand */
+  ratios: {
+    entered: Record<string, number>;
+    checks: number;
+    firstCorrect: number;
+    a: number | null;
+    dA: number | null;
+    b: number | null;
+    dB: number | null;
+  };
+  graph: {
+    /** the two handles of the student's line (x = l₁″, y = l₂″, cm) */
+    p1: { x: number; y: number } | null;
+    p2: { x: number; y: number } | null;
+    G: number | null;
+    C: number | null;
+    bestG: number | null;
+    bestC: number | null;
+    dG: number | null;
+    dC: number | null;
+    gradientError: number | null;
+  };
+  calc: {
+    entered: Record<string, number>;
+    firstWrong: number;
+    firstCorrect: number;
+    checks: number;
+    /** E₁/E₂ from the student's own line, and its error */
+    ratio: number | null;
+    dRatio: number | null;
+  };
+  viva: { ids: string[]; answers: number[]; correct: number };
+}
+
 /** A meter reading of sheet 32: as entered, what the needle showed, and the range, mA or mV. */
 export interface Exp32Meter {
   value: number;
@@ -390,7 +455,13 @@ export interface Exp32Attempt extends AttemptBase {
 }
 
 export type AttemptRecord =
-  Exp26Attempt | Exp28Attempt | Exp30Attempt | Exp32Attempt | Exp33Attempt | Exp34Attempt;
+  | Exp26Attempt
+  | Exp28Attempt
+  | Exp30Attempt
+  | Exp32Attempt
+  | Exp33Attempt
+  | Exp34Attempt
+  | Exp35Attempt;
 
 /** Light structural check for records read back from storage or imported. */
 export function isAttemptRecord(x: unknown): x is AttemptRecord {
