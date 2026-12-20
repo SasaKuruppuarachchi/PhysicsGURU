@@ -452,12 +452,20 @@
     "_review": true,
     "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied. Shortened: the sheet adds 'for a monochromatic ray through a prism'."
   },
-  "plan.22i": {
+  "home.exp22i.number": {
+    "text": "පරීක්ෂණ අංකය 22(i)",
+    "_review": true
+  },
+  "home.exp22i.title": {
     "text": "උත්තල කාචයක ප්‍රතිබිම්බවල පිහිටීම සමපාත ක්‍රමයෙන් සොයා ගැනීම සහ එමගින් කාචයේ නාභීය දුර සෙවීම",
     "_review": true,
     "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied."
   },
-  "plan.22ii": {
+  "home.exp22ii.number": {
+    "text": "පරීක්ෂණ අංකය 22(ii)",
+    "_review": true
+  },
+  "home.exp22ii.title": {
     "text": "අවතල කාචයක ප්‍රතිබිම්බවල පිහිටීම සමපාත ක්‍රමයෙන් සොයා ගැනීම සහ එමගින් කාචයේ නාභීය දුර සෙවීම",
     "_review": true,
     "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied."

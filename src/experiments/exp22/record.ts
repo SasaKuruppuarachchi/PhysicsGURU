@@ -1,0 +1,51 @@
+/** Build the attempt record (the future sync payload) from the finished run. */
+import { ATTEMPT_SCHEMA, newAttemptId, type Exp22Attempt } from '../../storage/attempt';
+import { precisionBadge, stars, weightedTotalOf, xpFor } from '../../sim/scoring';
+import { useSettings } from '../../app/settings';
+import { useGame } from './game';
+import { useRun } from './run';
+import { CONFIG, EXP22_IDS, EXP22_VERSION, variant } from './content';
+import { scoresOf } from './scoring';
+
+const r4 = (x: number) => Math.round(x * 10000) / 10000;
+
+export function buildAttempt(now = new Date()): Exp22Attempt {
+  const g = useGame.getState();
+  const run = useRun.getState();
+  const s = useSettings.getState();
+  const h = run.bench.hidden;
+  const scores = scoresOf(g);
+  const total = weightedTotalOf(scores, CONFIG.weights, CONFIG.categories);
+  const badge = g.calc.f !== null && g.calc.df !== null && precisionBadge(g.calc.f, g.calc.df, h.f);
+  return structuredClone({
+    schema: ATTEMPT_SCHEMA,
+    id: newAttemptId(),
+    experimentId: EXP22_IDS[variant()],
+    experimentVersion: EXP22_VERSION,
+    appVersion: __APP_VERSION__,
+    mode: g.mode,
+    lang: s.lang,
+    seed: run.seed,
+    altitudeM: s.altitudeM,
+    hidden: { f: r4(h.f), centreOffset: r4(h.centreOffset) },
+    rough: g.rough,
+    readings: g.readings,
+    procedure: g.procedure,
+    table: g.table,
+    graph: g.graph,
+    calc: g.calc,
+    viva: g.viva,
+    scores: Object.fromEntries(
+      CONFIG.categories.map((c) => [c, Math.round((scores[c] ?? 0) * 1000) / 1000]),
+    ),
+    stars: Object.fromEntries(CONFIG.categories.map((c) => [c, stars(scores[c] ?? 0)])),
+    total: Math.round(total * 1000) / 1000,
+    xp: xpFor(total, badge),
+    precisionBadge: badge,
+    mistakes: g.mistakes,
+    hintsUsed: g.hintsUsed,
+    restarts: g.restarts,
+    startedAt: g.startedAt,
+    finishedAt: now.toISOString(),
+  });
+}

@@ -1,0 +1,19 @@
+{
+  "trial.doRest": "Take them too",
+  "trial.stop.real": "Go to the mirror method",
+  "trial.stop.virtual": "Go to the table",
+  "trial.note.real": "Image {{n}}/{{total}}",
+  "trial.note.virtual": "Mirror {{n}}/{{total}}",
+  "trial.done.real": "Image {{n}} done",
+  "trial.done.virtual": "Reading {{n}} with the mirror done",
+  "slide.left1": "1 cm towards 0",
+  "slide.left01": "1 mm towards 0",
+  "slide.right01": "1 mm towards 100",
+  "slide.right1": "1 cm towards 100",
+  "eye.nearer": "Eye nearer",
+  "eye.further": "Eye further back",
+  "eye.side": "Move your eye left or right",
+  "rough.read": "Read the distance",
+  "real.read": "Read u and v",
+  "virtual.read": "Read u, x and y"
+}

@@ -1,0 +1,690 @@
+{
+  "title": {
+    "text": "පරීක්ෂණ අංකය 22(i)",
+    "_review": true
+  },
+  "title@ii": {
+    "text": "පරීක්ෂණ අංකය 22(ii)",
+    "_review": true
+  },
+  "stage.setup.title": {
+    "text": "ප්‍රකාශ බංකුව සකස් කිරීම",
+    "_review": true
+  },
+  "stage.setup.instr": {
+    "text": "මීටර් කෝදුව මේසය මත තබන්න. කාචය එහි ආධාරකයේ මැදට (50 cm) ද, සුදු කඩතිරය දුර කෙළවරට ද, වස්තු කූර ඒ දෙක අතර ද, නිවේශන කූර ඇස පැත්තේ ද තබන්න. තල දර්පණය කෝදුව අසල සූදානම්ව තබන්න.",
+    "_review": true
+  },
+  "stage.setup.instr@ii": {
+    "text": "මීටර් කෝදුව මේසය මත තබන්න. අවතල කාචය එහි ආධාරකයේ මැදට (50 cm) ද, සුදු කඩතිරය දුර කෙළවරට ද, වස්තු කූර ඒ දෙක අතර ද තබන්න. ඇස පැත්තේ තල දර්පණය සහ ආධාරකයේ එල්ලූ B කූර අවශ්‍යයි.",
+    "_review": true
+  },
+  "stage.setup.hint": {
+    "text": "කාචයේ තලය කෝදුවට ලම්බක විය යුතුය; සෑම කූරක තුඩක්ම කාචයේ මධ්‍යයේ උසට තිබිය යුතුය. වස්තු කූර පිටුපස සුදු කඩතිරය නිසා කූර පැහැදිලිව පෙනේ.",
+    "_review": true
+  },
+  "stage.rough.title": {
+    "text": "ආසන්න නාභීය දුර",
+    "_review": true
+  },
+  "stage.rough.instr": {
+    "text": "කාචය දුර ඇති ජනේලයක් දෙසට හරවන්න. අනෙක් පැත්තේ කාඩ්පතේ ජනේලයේ රූපය පැහැදිලි වන තුරු කාඩ්පත සීරුමාරු කර, කාචයේ සිට කාඩ්පතට ඇති දුර කියවන්න.",
+    "_review": true
+  },
+  "stage.rough.hint": {
+    "text": "දුර වස්තුවක ආලෝකය බොහෝ දුරට සමාන්තරයි, එබැවින් එහි ප්‍රතිබිම්බය නාභියේ සෑදේ: කාඩ්පතට ඇති දුර ආසන්න වශයෙන් f වේ. තාත්වික ප්‍රතිබිම්බයක් සඳහා වස්තු කූර f ට වඩා බොහෝ ඈතින් තැබිය යුතු බව එයින් දැනගත හැක.",
+    "_review": true
+  },
+  "stage.real.title": {
+    "text": "සාපේක්ෂ චලිතය නැති කර තාත්වික ප්‍රතිබිම්බය",
+    "_review": true
+  },
+  "stage.real.instr": {
+    "text": "නිවේශන කූරේ තුඩ උඩු යටිකුරු ප්‍රතිබිම්බයේ තුඩට ගැළපෙන තුරු එය සීරුමාරු කරන්න. ඇස වමට සහ දකුණට චලනය කරන්න: තුඩු දෙක එකට පවතින විට සාපේක්ෂ චලිතයක් නැත. ඉන්පසු u සහ v කියවන්න.",
+    "_review": true
+  },
+  "stage.real.hint": {
+    "text": "ප්‍රතිබිම්බයේ තුඩ ඔබේ ඇස යන දිශාවටම චලනය වේ නම්, ප්‍රතිබිම්බය නිවේශන කූරට වඩා ඈතය: කූර කාචයෙන් ඈත් කරන්න. ප්‍රතිවිරුද්ධ දිශාවට චලනය වේ නම්, කූර කාචයට ළං කරන්න.",
+    "_review": true
+  },
+  "stage.virtual.title": {
+    "text": "තල දර්පණයක් සමඟ අතාත්වික ප්‍රතිබිම්බය",
+    "_review": true
+  },
+  "stage.virtual.instr": {
+    "text": "වස්තුව නාභිය ඇතුළත ඇති විට ප්‍රතිබිම්බය උඩුකුරු, විශාල වන අතර කිසිම කූරකට ළඟා විය නොහැකි ලෙස කාචය පිටුපස පිහිටයි. ඇස චලනය කරන විට දර්පණයේ B ගේ ප්‍රතිබිම්බය කාචයේ ප්‍රතිබිම්බය මත පවතින තුරු B කූර සීරුමාරු කරන්න. ඉන්පසු u, x සහ y කියවන්න.",
+    "_review": true
+  },
+  "stage.virtual.instr@ii": {
+    "text": "අවතල කාචයක් සෑම විටම කාචය පිටුපස උඩුකුරු කුඩා ප්‍රතිබිම්බයක් සාදයි. ඇස චලනය කරන විට දර්පණයේ B ගේ ප්‍රතිබිම්බය කාචයේ ප්‍රතිබිම්බය මත පවතින තුරු B කූර සීරුමාරු කරන්න. ඉන්පසු u, x සහ y කියවන්න.",
+    "_review": true
+  },
+  "stage.virtual.hint": {
+    "text": "දර්පණය ඇස පැත්තේ, දර්ශනයේ ඉහළ භාගය වැසෙන සේ ඇත. දර්පණයේ B ගේ ප්‍රතිබිම්බය දර්පණය පිටුපස B දර්පණය ඉදිරියේ ඇති දුරටම (y) පිහිටයි. එබැවින් කාචයේ ප්‍රතිබිම්බය කාචයේ සිට y − x දුරින් ඇත: v = y − x; එය වස්තුවේ පැත්තේ ඇති නිසා v ධනය.",
+    "_review": true
+  },
+  "stage.table.title": {
+    "text": "1/u සහ 1/v",
+    "_review": true
+  },
+  "stage.table.instr": {
+    "text": "පළමු ප්‍රතිබිම්බය සඳහා 1/u සහ 1/v, 10⁻² cm⁻¹ ඒකකවලින්, පත්‍රිකාවේ ලකුණු සමඟ ගණනය කරන්න: u ධනය; තාත්වික ප්‍රතිබිම්බයක v සෘණය.",
+    "_review": true
+  },
+  "stage.table.hint": {
+    "text": "10⁻² cm⁻¹ ඒකකවලින් 1/u = 100/u. u = 25.0 cm සඳහා: 4.000. 1/v හි ලකුණ v හි ලකුණමයි: සෘණ අගයක් සඳහා ± තට්ටු කරන්න.",
+    "_review": true
+  },
+  "stage.graph.title": {
+    "text": "1/u ට එරෙහිව 1/v ප්‍රස්තාරය",
+    "_review": true
+  },
+  "stage.graph.instr": {
+    "text": "ලක්ෂ්‍ය හරහා හොඳම සරල රේඛාව ඇඳීමට හසුරු දෙක අදින්න. අන්තඃඛණ්ඩය C කියවීමට රේඛාව 1/v අක්ෂය දක්වා ද පැමිණිය යුතුය.",
+    "_review": true
+  },
+  "stage.graph.hint": {
+    "text": "කාච සූත්‍රයෙන් 1/v = 1/u + 1/f ලැබේ: අනුක්‍රමණය 1 වූ, 1/v අක්ෂය C = 1/f හිදී කපන සරල රේඛාවකි.",
+    "_review": true
+  },
+  "stage.calc.instr": {
+    "text": "ඔබේ රේඛාවෙන්: අනුක්‍රමණය G, අන්තඃඛණ්ඩය C, ඉන්පසු f = 1/C සහ දෝෂය Δf.",
+    "_review": true
+  },
+  "stage.calc.hint": {
+    "text": "C ඇත්තේ 10⁻² cm⁻¹ ඒකකවලිනි, එබැවින් f = 100/C cm. Δf = |f|·ΔC/|C|. G ආසන්න වශයෙන් 1 විය යුතුය: එයින් ලකුණු සම්මුතිය තහවුරු වේ.",
+    "_review": true
+  },
+  "stage.viva.instr": {
+    "text": "පරීක්ෂණය පිළිබඳ ප්‍රශ්නවලට පිළිතුරු දෙන්න.",
+    "_review": true
+  },
+  "stage.viva.hint": {
+    "text": "තුඩු දෙක වෙනස් තැන්වල ඇති විට ඇසට පෙනෙන්නේ කුමක්දැයි සිතන්න.",
+    "_review": true
+  },
+  "item.lens": {
+    "text": "ආධාරකයේ කාචය",
+    "_review": true
+  },
+  "item.screen": {
+    "text": "සුදු කඩතිරය",
+    "_review": true
+  },
+  "item.object": {
+    "text": "වස්තු කූර",
+    "_review": true
+  },
+  "item.search": {
+    "text": "නිවේශන කූර",
+    "_review": true
+  },
+  "item.search@ii": {
+    "text": "B කූර",
+    "_review": true
+  },
+  "item.mirror": {
+    "text": "තල දර්පණය",
+    "_review": true
+  },
+  "item.pinB": {
+    "text": "B කූර (ආධාරකයේ)",
+    "_review": true
+  },
+  "item.card": {
+    "text": "කාඩ්පත",
+    "_review": true
+  },
+  "wait.setup": {
+    "text": "සියලු උපකරණ මේසය මත තබන්න",
+    "_review": true
+  },
+  "wait.rough": {
+    "text": "රූපය පැහැදිලි කර {{read}} තට්ටු කරන්න",
+    "_review": true
+  },
+  "wait.real": {
+    "text": "සාපේක්ෂ චලිතය නැති කර ප්‍රතිබිම්බය සොයා {{read}} තට්ටු කරන්න",
+    "_review": true
+  },
+  "wait.virtual": {
+    "text": "B ගේ ප්‍රතිබිම්බය කාචයේ ප්‍රතිබිම්බයට ගළපා {{read}} තට්ටු කරන්න",
+    "_review": true
+  },
+  "wait.table": {
+    "text": "අගයන් දෙකම පුරවා {{check}} තට්ටු කරන්න",
+    "_review": true
+  },
+  "wait.graph": {
+    "text": "ඔබේ රේඛාව ඇඳීමට හසුරු අදින්න",
+    "_review": true
+  },
+  "slide.left1": {
+    "text": "0 දෙසට 1 cm",
+    "_review": true
+  },
+  "slide.left01": {
+    "text": "0 දෙසට 1 mm",
+    "_review": true
+  },
+  "slide.right01": {
+    "text": "100 දෙසට 1 mm",
+    "_review": true
+  },
+  "slide.right1": {
+    "text": "100 දෙසට 1 cm",
+    "_review": true
+  },
+  "eye.aria": {
+    "text": "ඔබේ ඇසේ සිට කෝදුව දිගේ පෙනෙන දර්ශනය",
+    "_review": true
+  },
+  "eye.side": {
+    "text": "ඇස වමට හෝ දකුණට ගෙන යන්න",
+    "_review": true
+  },
+  "eye.back": {
+    "text": "ඇස: කූරට {{d}} cm පිටුපසින්",
+    "_review": true
+  },
+  "eye.nearer": {
+    "text": "ඇස ළං කරන්න",
+    "_review": true
+  },
+  "eye.further": {
+    "text": "ඇස ඈත් කරන්න",
+    "_review": true
+  },
+  "card.aria": {
+    "text": "ජනේලයේ රූපය සහිත කාඩ්පත",
+    "_review": true
+  },
+  "scale.aria": {
+    "text": "{{item}} යට ඇති කෝදුව",
+    "_review": true
+  },
+  "rough.read": {
+    "text": "දුර කියවන්න",
+    "_review": true
+  },
+  "rough.done": {
+    "text": "ආසන්න f ≈ {{f}} cm",
+    "_review": true
+  },
+  "rough.blurred": {
+    "text": "රූපය තවමත් බොඳය. ජනේලයේ දාර පැහැදිලි වන තුරු කාඩ්පත සීරුමාරු කරන්න.",
+    "_review": true
+  },
+  "real.tip": {
+    "text": "යෝජිතය: වස්තු කූර ආසන්න වශයෙන් {{at}} cm හි (u ≈ {{u}} cm).",
+    "_review": true
+  },
+  "real.read": {
+    "text": "u සහ v කියවන්න",
+    "_review": true
+  },
+  "real.done": {
+    "text": "u = {{u}} cm, v = {{v}} cm",
+    "_review": true
+  },
+  "virtual.tip": {
+    "text": "යෝජිතය: වස්තු කූර ආසන්න වශයෙන් {{at}} cm හි (u ≈ {{u}} cm).",
+    "_review": true
+  },
+  "virtual.tipI": {
+    "text": "යෝජිතය: වස්තු කූර ආසන්න වශයෙන් {{at}} cm හි (u ≈ {{u}} cm, f ඇතුළත).",
+    "_review": true
+  },
+  "virtual.read": {
+    "text": "u, x සහ y කියවන්න",
+    "_review": true
+  },
+  "virtual.done": {
+    "text": "u = {{u}} cm, x = {{x}} cm, y = {{y}} cm",
+    "_review": true
+  },
+  "image.none.real": {
+    "text": "නිවේශන කූරට ළඟා විය හැකි තාත්වික ප්‍රතිබිම්බයක් නැත: වස්තුව නාභියට ඉතා ළඟය. එය කාචයෙන් ඈත් කරන්න.",
+    "_review": true
+  },
+  "image.none.virtual": {
+    "text": "B කූරට මෙම ප්‍රතිබිම්බයට ළඟා විය නොහැක. වස්තු කූර කාචයට ළං කරන්න.",
+    "_review": true
+  },
+  "image.swingFirst": {
+    "text": "තුඩු වෙන් වේදැයි බැලීමට පළමුව ඇස වමට සහ දකුණට ගෙන යන්න.",
+    "_review": true
+  },
+  "image.notYet": {
+    "text": "ඇස චලනය කරන විට තුඩු තවමත් වෙන් වේ: සාපේක්ෂ චලිතයක් ඇත. ඒවා එකට පවතින තුරු කූර සීරුමාරු කරන්න.",
+    "_review": true
+  },
+  "image.misread": {
+    "text": "එම දුර දර්ශක සලකුණුවලින් නැවත කියවන්න: කෝදුවේ පෙනෙන අගය එය නොවේ.",
+    "_review": true
+  },
+  "reading.rough": {
+    "text": "කාචයේ සිට කාඩ්පතට",
+    "_review": true
+  },
+  "reading.u": {
+    "text": "u: කාචයේ සිට වස්තු කූරට",
+    "_review": true
+  },
+  "reading.v": {
+    "text": "v: කාචයේ සිට නිවේශන කූරට",
+    "_review": true
+  },
+  "reading.x": {
+    "text": "x: කාචයේ සිට දර්පණයට",
+    "_review": true
+  },
+  "reading.y": {
+    "text": "y: දර්පණයේ සිට B කූරට",
+    "_review": true
+  },
+  "trial.note.real": {
+    "text": "ප්‍රතිබිම්බය {{n}}/{{total}}",
+    "_review": true
+  },
+  "trial.note.virtual": {
+    "text": "දර්පණය {{n}}/{{total}}",
+    "_review": true
+  },
+  "trial.done.real": {
+    "text": "ප්‍රතිබිම්බය {{n}} අවසන්",
+    "_review": true
+  },
+  "trial.done.virtual": {
+    "text": "දර්පණය සමඟ පාඨාංකය {{n}} අවසන්",
+    "_review": true
+  },
+  "trial.nextU": {
+    "text": "ඊළඟට: වස්තුව ආසන්න වශයෙන් {{at}} cm හි (u ≈ {{u}} cm)",
+    "_review": true
+  },
+  "trial.virtualNext": {
+    "text": "දැන් අතාත්වික ප්‍රතිබිම්බය: වස්තුව f ඇතුළත (u ≈ {{u}} cm)",
+    "_review": true
+  },
+  "trial.stopAskReal": {
+    "text": "හොඳ රේඛාවකට තාත්වික ප්‍රතිබිම්බ {{n}} ක් ප්‍රමාණවත්ය. අතාත්වික ප්‍රතිබිම්බයට යනවාද, නැතිනම් තවත් {{rest}} ක් ගන්නවාද?",
+    "_review": true
+  },
+  "trial.stopAsk": {
+    "text": "හොඳ රේඛාවකට පාඨාංක {{n}} ක් ප්‍රමාණවත්ය. වගුවට යනවාද, නැතිනම් තවත් {{rest}} ක් ගන්නවාද?",
+    "_review": true
+  },
+  "trial.stop.real": {
+    "text": "දර්පණ ක්‍රමයට යන්න",
+    "_review": true
+  },
+  "trial.stop.virtual": {
+    "text": "වගුවට යන්න",
+    "_review": true
+  },
+  "trial.doRest": {
+    "text": "ඒවාත් ගන්න",
+    "_review": true
+  },
+  "table.title": {
+    "text": "පාඨාංක",
+    "_review": true
+  },
+  "table.right": {
+    "text": "අගයන් දෙකම නිවැරදියි.",
+    "_review": true
+  },
+  "table.rightLate": {
+    "text": "දැන් නිවැරදියි.",
+    "_review": true
+  },
+  "table.moreFigures": {
+    "text": "{{v}} ඕනෑවට වඩා වටයා ඇත: දශමස්ථාන තුනක් තබන්න.",
+    "_review": true
+  },
+  "table.filled": {
+    "text": "අනෙක් පේළි ද එලෙසම ගණනය කෙරේ.",
+    "_review": true
+  },
+  "table.firstRow": {
+    "text": "u = {{u}} cm පේළිය ගණනය කරන්න.",
+    "_review": true
+  },
+  "table.invU": {
+    "text": "1/u",
+    "_review": true
+  },
+  "table.invV": {
+    "text": "1/v (ලකුණ සමඟ)",
+    "_review": true
+  },
+  "table.wrongU": {
+    "text": "1/u නිවැරදි නැත: 10⁻² cm⁻¹ ඒකකවලින් 1/u = 100/u.",
+    "_review": true
+  },
+  "table.wrongV": {
+    "text": "1/v නිවැරදි නැත: 10⁻² cm⁻¹ ඒකකවලින් 1/v = 100/v, v හි ලකුණ සමඟ.",
+    "_review": true
+  },
+  "table.sign": {
+    "text": "1/v හි විශාලත්වය නිවැරදියි, නමුත් ලකුණ නොවේ: තාත්වික ප්‍රතිබිම්බයක v සෘණය.",
+    "_review": true
+  },
+  "table.answers": {
+    "text": "නිවැරදි අගයන් වූයේ: {{list}}",
+    "_review": true
+  },
+  "table.virtualNote": {
+    "text": "* අතාත්වික ප්‍රතිබිම්බය: v = y − x (ධන).",
+    "_review": true
+  },
+  "graph.aria": {
+    "text": "1/u ට එරෙහිව 1/v ප්‍රස්තාරය",
+    "_review": true
+  },
+  "graph.dragHelp": {
+    "text": "රේඛාව චලනය කිරීමට හසුරුවක් අදින්න.",
+    "_review": true
+  },
+  "graph.confirmSteep": {
+    "text": "ඔබේ රේඛාව ලක්ෂ්‍ය පෙන්වන ප්‍රමාණයට වඩා ආනතය. එය තබා ගන්නවාද?",
+    "_review": true
+  },
+  "graph.confirmFlat": {
+    "text": "ඔබේ රේඛාව ලක්ෂ්‍ය පෙන්වන ප්‍රමාණයට වඩා තිරස්ය. එය තබා ගන්නවාද?",
+    "_review": true
+  },
+  "calc.lineTitle": {
+    "text": "ඔබේ රේඛාව",
+    "_review": true
+  },
+  "calc.dCNote": {
+    "text": "ΔC ලැබෙන්නේ රේඛාව වටා ලක්ෂ්‍යවල විසිරීමෙනි (පරීක්ෂණ පොතේ පිටු 11–14).",
+    "_review": true
+  },
+  "calc.unitNote": {
+    "text": "C ඇත්තේ 10⁻² cm⁻¹ ඒකකවලිනි, එබැවින් cm වලින් f = 100/C.",
+    "_review": true
+  },
+  "calc.G": {
+    "text": "අනුක්‍රමණය G",
+    "_review": true
+  },
+  "calc.C": {
+    "text": "අන්තඃඛණ්ඩය C",
+    "_review": true
+  },
+  "calc.f": {
+    "text": "f = 1/C",
+    "_review": true
+  },
+  "calc.df": {
+    "text": "Δf",
+    "_review": true
+  },
+  "calc.wrong.G": {
+    "text": "පියවර {{n}}: ඔබේ හසුරු දෙකෙන් G = (y₂ − y₁)/(x₂ − x₁).",
+    "_review": true
+  },
+  "calc.wrong.C": {
+    "text": "පියවර {{n}}: C = y₁ − G·x₁ (රේඛාව 1/v අක්ෂය කපන තැන).",
+    "_review": true
+  },
+  "calc.wrong.f": {
+    "text": "පියවර {{n}}: C හි ලකුණ සමඟ f = 100/C.",
+    "_review": true
+  },
+  "calc.wrong.df": {
+    "text": "පියවර {{n}}: Δf = |f|·ΔC/|C|.",
+    "_review": true
+  },
+  "results.trueF": {
+    "text": "මෙම කාචයේ නාභීය දුර: f = {{f}} cm.",
+    "_review": true
+  },
+  "results.diff": {
+    "text": "ඔබේ f එයින් {{p}} % කින් වෙනස්ය.",
+    "_review": true
+  },
+  "results.rough": {
+    "text": "ජනේලයෙන් ඔබේ ආසන්න f: {{r}} cm.",
+    "_review": true
+  },
+  "results.badgeWhy": {
+    "text": "සත්‍ය f ඔබේ f ± Δf ඇතුළත පිහිටයි.",
+    "_review": true
+  },
+  "results.noBadge": {
+    "text": "මෙවර සත්‍ය f ඔබේ f ± Δf ට පිටතින් පිහිටයි.",
+    "_review": true
+  },
+  "results.againNote": {
+    "text": "සෑම උත්සාහයකදීම වෙනත් කාචයක් භාවිත වේ.",
+    "_review": true
+  },
+  "mistake.parallax_left.title": {
+    "text": "පාඨාංකයක සාපේක්ෂ චලිතය (parallax) ඉතිරිව ඇත",
+    "_review": true
+  },
+  "mistake.parallax_left.why": {
+    "text": "තුඩු තවමත් වෙනස් තැන්වල තිබුණි (ඇස චලනය කරන විට ඒවා වෙන් විය), එබැවින් u හෝ v වැරදි විය.",
+    "_review": true
+  },
+  "mistake.eye_too_close.title": {
+    "text": "ඇස ඕනෑවට වඩා ළඟින්",
+    "_review": true
+  },
+  "mistake.eye_too_close.why": {
+    "text": "ආසන්න වශයෙන් 25 cm ට වඩා ළඟින් ඇසට කූර නාභිගත කළ නොහැක; එබැවින් සාපේක්ෂ චලිතය විනිශ්චය කළ නොහැක.",
+    "_review": true
+  },
+  "mistake.reading_error.title": {
+    "text": "දුරක් වැරදියට කියවා ඇත",
+    "_review": true
+  },
+  "mistake.reading_error.why": {
+    "text": "සෑම දුරක්ම කෝදුවේ දර්ශක සලකුණු අතරින් මිලිමීටරයට කියවන්න.",
+    "_review": true
+  },
+  "mistake.graph_line_off.title": {
+    "text": "රේඛාව ලක්ෂ්‍යවලින් ඉවත්ය",
+    "_review": true
+  },
+  "mistake.graph_line_off.why": {
+    "text": "හොඳම රේඛාවේ දෙපසින්ම ලක්ෂ්‍ය සමසේ විසිරී ඇත.",
+    "_review": true
+  },
+  "viva.parallax.q": {
+    "text": "ප්‍රතිබිම්බය සහ නිවේශන කූර අතර සාපේක්ෂ චලිතයක් නොමැති වීමෙන් ඔබට දැනගත හැක්කේ කුමක්ද?",
+    "_review": true
+  },
+  "viva.parallax.o0": {
+    "text": "ප්‍රතිබිම්බය සහ කූර එකම ප්‍රමාණයේ පෙනේ",
+    "_review": true
+  },
+  "viva.parallax.o1": {
+    "text": "ප්‍රතිබිම්බය උඩුකුරු සහ පැහැදිලිය",
+    "_review": true
+  },
+  "viva.parallax.o2": {
+    "text": "ඒවා කෝදුවේ එකම තැන පිහිටයි",
+    "_review": true
+  },
+  "viva.parallax.o3": {
+    "text": "කූර ප්‍රතිබිම්බය සම්පූර්ණයෙන් වසයි",
+    "_review": true
+  },
+  "viva.parallax.why": {
+    "text": "වෙනස් දුරවල ඇති දේවල් ඇස චලනය කරන විට වෙන් වේ; එකම තැන ඇති දේවල් පමණක් එකට පවතී.",
+    "_review": true
+  },
+  "viva.screen.q": {
+    "text": "වස්තු කූර පිටුපස සුදු කඩතිරය තබන්නේ ඇයි?",
+    "_review": true
+  },
+  "viva.screen.o0": {
+    "text": "එයට එරෙහිව කූර පැහැදිලිව පෙනීමට",
+    "_review": true
+  },
+  "viva.screen.o1": {
+    "text": "ප්‍රතිබිම්බය කඩතිරය මත සෑදීමට",
+    "_review": true
+  },
+  "viva.screen.o2": {
+    "text": "කාචය චලනය වීම නැවැත්වීමට",
+    "_review": true
+  },
+  "viva.screen.o3": {
+    "text": "කාචය හරහා ආලෝකය නැවත පරාවර්තනයට",
+    "_review": true
+  },
+  "viva.screen.why": {
+    "text": "කඩතිරය කූර පිටුපස ඇති අනෙක් වස්තු වසයි; එවිට කූර සහ එහි ප්‍රතිබිම්බය පැහැදිලිව පෙනේ.",
+    "_review": true
+  },
+  "viva.sign.q": {
+    "text": "පත්‍රිකාවේ ලකුණු සම්මුතිය අනුව උත්තල කාචයකට ප්‍රස්තාරයෙන් සෘණ f ලැබෙන්නේ ඇයි?",
+    "_review": true
+  },
+  "viva.sign.o0": {
+    "text": "u මනින්නේ කාචයෙන් නොව කඩතිරයෙනි",
+    "_review": true
+  },
+  "viva.sign.o1": {
+    "text": "වස්තුව දෙසට ඇති දුර ධන ලෙස ගැනේ",
+    "_review": true
+  },
+  "viva.sign.o2": {
+    "text": "උත්තල කාචයක ප්‍රතිබිම්බය සෑම විටම අතාත්විකය",
+    "_review": true
+  },
+  "viva.sign.o3": {
+    "text": "1/u y අක්ෂය මත ලකුණු කර ඇත",
+    "_review": true
+  },
+  "viva.sign.why": {
+    "text": "දුර ධන වන්නේ වස්තුව දෙසටය; තාත්වික ප්‍රතිබිම්බය අනෙක් පැත්තේ ඇති නිසා v සහ f සෘණ වේ.",
+    "_review": true
+  },
+  "viva.gradient.q": {
+    "text": "1/u ට එරෙහිව 1/v ප්‍රස්තාරයේ අනුක්‍රමණය කුමක් විය යුතුද?",
+    "_review": true
+  },
+  "viva.gradient.o0": {
+    "text": "නාභීය දුර f",
+    "_review": true
+  },
+  "viva.gradient.o1": {
+    "text": "විශාලනය v/u",
+    "_review": true
+  },
+  "viva.gradient.o2": {
+    "text": "කාචයේ බලය වන 1/f",
+    "_review": true
+  },
+  "viva.gradient.o3": {
+    "text": "1/v = 1/u + 1/f අනුව 1",
+    "_review": true
+  },
+  "viva.gradient.why": {
+    "text": "1/v = 1/u + 1/f යනු G = 1 සහ C = 1/f වූ y = Gx + C වේ.",
+    "_review": true
+  },
+  "viva.mirror.q": {
+    "text": "අතාත්වික ප්‍රතිබිම්බය සඳහා තල දර්පණයක් අවශ්‍ය වන්නේ ඇයි?",
+    "_review": true
+  },
+  "viva.mirror.o0": {
+    "text": "අතාත්වික ප්‍රතිබිම්බය ඇසට පෙනීමට ඉතා අඳුරුය",
+    "_review": true
+  },
+  "viva.mirror.o1": {
+    "text": "අතාත්වික ප්‍රතිබිම්බය ඇති තැනට කූරක් තැබිය නොහැක",
+    "_review": true
+  },
+  "viva.mirror.o2": {
+    "text": "දර්පණය ප්‍රතිබිම්බය විශාල කරයි",
+    "_review": true
+  },
+  "viva.mirror.o3": {
+    "text": "එය අතාත්වික ප්‍රතිබිම්බය තාත්වික කරයි",
+    "_review": true
+  },
+  "viva.mirror.why": {
+    "text": "අතාත්වික ප්‍රතිබිම්බය කාචය පිටුපස, කිරණ අතර ඇත; එහි කූරක් කිරණ අවහිර කරයි. දර්පණය B ගේ ප්‍රතිබිම්බය එතැනට ගෙන එයි.",
+    "_review": true
+  },
+  "viva.near.q": {
+    "text": "ඇස කූරට අවම වශයෙන් 25 cm පමණ පිටුපසින් තිබිය යුත්තේ ඇයි?",
+    "_review": true
+  },
+  "viva.near.o0": {
+    "text": "ඊට වඩා ළඟින් ඇසට එය නාභිගත කළ නොහැක",
+    "_review": true
+  },
+  "viva.near.o1": {
+    "text": "ඊට වඩා ළඟින් ප්‍රතිබිම්බය උඩු යටිකුරු වේ",
+    "_review": true
+  },
+  "viva.near.o2": {
+    "text": "කාචය ක්‍රියා කරන්නේ දුර ඇති ඇසකට පමණි",
+    "_review": true
+  },
+  "viva.near.o3": {
+    "text": "දර්පණයේ ඇස නොපෙනීමට",
+    "_review": true
+  },
+  "viva.near.why": {
+    "text": "25 cm යනු සාමාන්‍ය ඇසක අවිදූර ලක්ෂ්‍යයයි: ඊට ළඟින් කූර බොඳ වන අතර සාපේක්ෂ චලිතය විනිශ්චය කළ නොහැක.",
+    "_review": true
+  },
+  "viva.rough.q": {
+    "text": "පළමුව දුර ජනේලයකින් ආසන්න නාභීය දුර සොයන්නේ ඇයි?",
+    "_review": true
+  },
+  "viva.rough.o0": {
+    "text": "කාචය පිරිසිදු සහ ඉරිතැලීම් නැති බව බැලීමට",
+    "_review": true
+  },
+  "viva.rough.o1": {
+    "text": "ජනේලයට ඇති දුර මැනීමට",
+    "_review": true
+  },
+  "viva.rough.o2": {
+    "text": "සෑම ප්‍රතිබිම්බයකටම වස්තුව තැබිය යුතු තැන දැනීමට",
+    "_review": true
+  },
+  "viva.rough.o3": {
+    "text": "කූරුවල උස සැකසීමට",
+    "_review": true
+  },
+  "viva.rough.why": {
+    "text": "තාත්වික ප්‍රතිබිම්බයකට වස්තුව f ට ඔබ්බෙන් ද, අතාත්වික එකකට f ඇතුළත ද තිබිය යුතුය: ආසන්න f එම තැන් පෙන්වයි.",
+    "_review": true
+  },
+  "viva.lamp.q": {
+    "text": "ආසන්න නාභීය දුර සඳහා කාමරයේ පහනක ප්‍රතිබිම්බය භාවිත නොකරන්නේ ඇයි?",
+    "_review": true
+  },
+  "viva.lamp.o0": {
+    "text": "සුදු කාඩ්පතට පහන ඉතා දීප්තිමත්ය",
+    "_review": true
+  },
+  "viva.lamp.o1": {
+    "text": "පහනක ප්‍රතිබිම්බය සෑම විටම අතාත්විකය",
+    "_review": true
+  },
+  "viva.lamp.o2": {
+    "text": "පහනේ ආලෝකයේ වර්ණය වැරදිය",
+    "_review": true
+  },
+  "viva.lamp.o3": {
+    "text": "එහි කිරණ සමාන්තර නොවේ: ප්‍රතිබිම්බය f ට ඔබ්බෙනි",
+    "_review": true
+  },
+  "viva.lamp.why": {
+    "text": "ළඟ වස්තුවක ප්‍රතිබිම්බය කාචයෙන් f ට වඩා ඈතින් සෑදේ; දුර සිට එන ආලෝකය පමණක් බොහෝ දුරට සමාන්තරයි.",
+    "_review": true
+  }
+}

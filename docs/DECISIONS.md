@@ -921,3 +921,40 @@ clarity 7/10. What was done (sheet 37 shares most of it):
   - 14 balances stay the sheet's count, with the stop offer after the first pairs;
   - the galvanometer and zoom-scale overlays still cover part of the wire's left end in the
     half-way view.
+
+## D48 — 2026-12-20 — The optical bench and sheets 22(i) and 22(ii) as built
+
+- **One folder, two cards:** `src/experiments/exp22/` serves both sheets (`exp22i`: convex lens,
+  `exp22ii`: concave lens). `setVariant()` picks the stage list, the viva set and the text: a
+  locale key with an `@ii` twin is used for 22(ii) (`i18n.ts` `keyFor`). Each card has its own
+  attempt record (`Exp22Attempt`, `experimentId` `exp22i` | `exp22ii`).
+- **Rig:** `src/apparatus/OpticalBench.tsx` (rule, lens on its holder, standing and hanging pins,
+  mirror stand, backing screen, card screen, eye marker). The sim is `src/sim/lensBench.ts`
+  (345a5df); parameters with their sources in `src/sim/lensParams.ts`.
+- **Route, 22(i):** setup → rough f on a card (the window's image, sharp within 1 cm) → 6 real
+  images by no parallax → 2 virtual images with the plane mirror → table → graph → calc → viva
+  → results. **22(ii):** setup → 6 virtual images with the mirror → table → graph → calc → viva
+  → results. The offer to stop comes after 4 images of a kind.
+- **The eye view is an HTML SVG** over the scene, not WebGL: what the eye sees along the axis
+  (lens rim, the image's tip, the search pin's tip, the mirror over the upper half, B's image).
+  Angles come from `view.ts` `eyeScene()` from the sim state; the slider swings the eye ±3 cm and
+  −/+ moves it back (8–60 cm, blurred nearer than 25 cm). Practice refuses a reading before the
+  eye has swung both ways, and while the tips move apart.
+- **Sign convention** as on the sheets: distances are positive towards the object; u > 0; a real
+  image has v < 0; convex f < 0, concave f > 0. 1/v = 1/u + 1/f, so the graph of 1/v against 1/u
+  has gradient 1 and intercept C = 1/f. Both axes are in 10⁻² cm⁻¹, so f = 100/C cm and
+  Δf = |f|·ΔC/|C|. A virtual image: v = y − x (the text), pin B at 50 − 2x − v on the rule.
+- **Suggested positions:** u for the real images is 1.6–2.9 × the rough f; for 22(i)'s virtual
+  images 0.55 and 0.65 × f, capped so that pin B stays on the rule (v ≤ 50 − 2x − 3 cm). 22(ii)
+  suggests u = 15–40 cm.
+- **Shared changes:** the `NumPad` has a ± key when `signed` (1/v, C and f), and shows −; the
+  calc steps show − too. Stages may open the sheet half way (`sheet: 'mid'`); the HTML overlay
+  then sits above it (`.stage-overlay.over-mid`).
+- **Engineering check** (`tests/unit/exp22.flow.test.ts`, pass rules written first: no mistakes
+  in the auto run; f within 3 % of the true f (convex) or 4 % (concave), mean 1.5 % or 2 %): over
+  20 seeds, convex worst 1.23 %, mean
+  0.51 %; concave worst 2.04 %, mean 0.78 %. The true f lies inside f ± Δf in 4/20 (convex) and
+  19/20 (concave): reported, not required, because the lens centre's hidden offset (≤ 0.15 cm) is
+  a systematic error that Δf does not cover. ΔC is the least-squares error of the intercept,
+  floored by the reading resolution (Δ(1/v) = Δv/v²). Hand check, seed 5: u = 27,
+  v = −42.8 gives f = −16.56 cm (true −16.55).

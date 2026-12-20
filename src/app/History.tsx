@@ -131,6 +131,17 @@ export function History() {
                         {r.precisionBadge && ' 🎯'}
                       </p>
                     )}
+                  {(r.experimentId === 'exp22i' || r.experimentId === 'exp22ii') &&
+                    r.calc.f !== null &&
+                    r.calc.df !== null && (
+                      <p className="history-s">
+                        f = {r.calc.f.toFixed(1)} ± {r.calc.df.toPrecision(1)} cm{' '}
+                        <span className="muted">
+                          ({t('history.true', { v: r.hidden.f.toFixed(1) })})
+                        </span>
+                        {r.precisionBadge && ' 🎯'}
+                      </p>
+                    )}
                   {r.experimentId === 'exp37' && r.calc.r !== null && r.calc.dr !== null && (
                     <p className="history-s">
                       r = {r.calc.r.toFixed(2)} ± {r.calc.dr.toPrecision(1)} Ω{' '}

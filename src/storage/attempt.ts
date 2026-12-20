@@ -513,6 +513,79 @@ export interface Exp32Attempt extends AttemptBase {
   viva: { ids: string[]; answers: number[]; correct: number };
 }
 
+/** A distance read on the optical bench's rule: as entered and from the marks (to 1 mm), cm. */
+export interface Exp22Mark {
+  value: number;
+  truth: number;
+}
+
+/**
+ * One image on the optical bench of sheets 22(i)/(ii). Real: u and v (lens to the search pin).
+ * Virtual (mirror method): u, x (lens to mirror) and y (mirror to pin B), v = y − x. Distances
+ * are entered without signs; the sheets' signs come in the table (v of a real image is negative).
+ */
+export interface Exp22Trial {
+  kind: 'real' | 'virtual';
+  u: Exp22Mark | null;
+  v: Exp22Mark | null;
+  x: Exp22Mark | null;
+  y: Exp22Mark | null;
+  /** the matched tip minus the image along the rule when it was read, cm */
+  gap: number | null;
+  /** the true image distance in the sheets' convention, cm */
+  vTrue: number | null;
+  /** the eye's distance behind the nearest pin when it was read, cm */
+  eyeBack: number | null;
+}
+
+export interface Exp22Attempt extends AttemptBase {
+  experimentId: 'exp22i' | 'exp22ii';
+  hidden: {
+    /** focal length in the sheets' convention (convex < 0), cm */
+    f: number;
+    /** the lens's optical centre minus the holder's index mark, cm */
+    centreOffset: number;
+  };
+  /** (i) the rough focal length from a distant window: as read, and the true |f|, cm */
+  rough: { value: number; truth: number; card: number } | null;
+  readings: { trials: Exp22Trial[] };
+  procedure: {
+    plannedReal: number;
+    plannedVirtual: number;
+    trialsChoice: 'all' | 'stop' | null;
+    /** readings taken without moving the eye to both sides first */
+    noSwing: number;
+  };
+  /** one column of 1/u and 1/v (10⁻² cm⁻¹, signed) worked by hand */
+  table: {
+    entered: Record<string, number>;
+    checks: number;
+    firstOk: boolean | null;
+  };
+  graph: {
+    /** the two handles of the student's line (x = 1/u, y = 1/v, in 10⁻² cm⁻¹) */
+    p1: { x: number; y: number } | null;
+    p2: { x: number; y: number } | null;
+    G: number | null;
+    C: number | null;
+    bestG: number | null;
+    bestC: number | null;
+    dG: number | null;
+    dC: number | null;
+    gradientError: number | null;
+  };
+  calc: {
+    entered: Record<string, number>;
+    firstWrong: number;
+    firstCorrect: number;
+    checks: number;
+    /** f from the student's own line, and its error, cm */
+    f: number | null;
+    df: number | null;
+  };
+  viva: { ids: string[]; answers: number[]; correct: number };
+}
+
 export type AttemptRecord =
   | Exp26Attempt
   | Exp28Attempt
@@ -521,7 +594,8 @@ export type AttemptRecord =
   | Exp33Attempt
   | Exp34Attempt
   | Exp35Attempt
-  | Exp37Attempt;
+  | Exp37Attempt
+  | Exp22Attempt;
 
 /** Light structural check for records read back from storage or imported. */
 export function isAttemptRecord(x: unknown): x is AttemptRecord {

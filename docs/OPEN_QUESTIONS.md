@@ -295,3 +295,17 @@ Each choice is in `src/experiments/exp37/content.ts` `CONFIG` or `src/sim/potPar
 4. **1/l in 10⁻³ cm⁻¹:** do schools use that unit on the graph, or 1/l in cm⁻¹ with small
    numbers?
 5. **Uncertainty:** Δr comes only from Δl = 0.5 mm. Should the cell's drift be counted too?
+
+## Q27 — Sheets 22(i) and 22(ii) as built (2026-12-20): choices the sheets do not settle
+
+Each choice is in `src/experiments/exp22/content.ts` `CONFIG` or `src/sim/lensParams.ts`:
+
+1. **Sinhala terms:** search pin නිවේශන කූර, object pin වස්තු කූර, no parallax සාපේක්ෂ චලිතයක්
+   නැති, backing screen කඩතිරය (glossary). Are these the words schools use?
+2. **v for a virtual image (22(i)):** the figure has v = u′ − x, the text v = y − x. The app uses
+   y − x (mirror to B is y, so B's image is y behind the mirror). Is the figure a misprint?
+3. **How many virtual images in 22(i):** the app asks for 2 (the table has room for few). Enough?
+4. **ΔC:** the app gives ΔC from the scatter of the points about the best line (least squares),
+   never smaller than the reading error of 1 mm allows, and Δf = |f|·ΔC/|C|. The student reads
+   ΔC from the notebook. Is a by-hand method (the lab book, pp. 11–14) expected instead?
+5. **Lens focal lengths:** 13–17 cm [estimated] for both lenses. Do school kits use other values?

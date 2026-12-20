@@ -84,5 +84,19 @@
   "balance length": "සංතුලන දිග",
   "in series": "ශ්‍රේණිගතව",
   "terminal voltage": "අග්‍ර අතර විභව අන්තරය",
-  "open circuit": "විවෘත පරිපථය"
+  "open circuit": "විවෘත පරිපථය",
+  "convex lens": "උත්තල කාචය",
+  "concave lens": "අවතල කාචය",
+  "focal length": "නාභීය දුර",
+  "search pin": "නිවේශන කූර",
+  "object pin": "වස්තු කූර",
+  "optical pin": "දර්ශක කූර",
+  "plane mirror": "තල දර්පණය",
+  "real image": "තාත්වික ප්‍රතිබිම්බය",
+  "virtual image": "අතාත්වික ප්‍රතිබිම්බය",
+  "no parallax": "සාපේක්ෂ චලිතයක් නැති",
+  "sign convention": "ලකුණු සම්මුතිය",
+  "metre rule": "මීටර් කෝදුව",
+  "lens holder": "කාච ආධාරකය",
+  "backing screen": "කඩතිරය"
 }
