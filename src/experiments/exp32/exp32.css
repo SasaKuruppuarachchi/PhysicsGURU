@@ -23,6 +23,7 @@
   min-width: 7em;
 }
 .rheostat-ctl input[type='range'] {
+  accent-color: var(--primary);
   width: 100%;
   min-height: 44px;
 }
@@ -41,4 +42,7 @@
   background: #1f6f43;
   color: #fff;
   border-color: #1f6f43;
+}
+.point-done p {
+  margin: 4px 0;
 }

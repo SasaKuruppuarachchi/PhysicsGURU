@@ -30,7 +30,8 @@ export function setRange(m: Meter, range: number): void {
 export function swapLeads(m: Meter): void {
   const swap = (t: string) => (t === `${m}.+` ? `${m}.-` : t === `${m}.-` ? `${m}.+` : t);
   const wires = useRun.getState().wires.map((w) => ({ a: swap(w.a), b: swap(w.b) }));
-  useRun.setState({ wires, seen: null });
+  const backwards = useRun.getState().backwards.filter((b) => b !== m);
+  useRun.setState({ wires, seen: null, backwards });
   useRun.getState().lab.setWires(wires);
   patchProcedure({ leadSwaps: useGame.getState().procedure.leadSwaps + 1 });
   useGame.setState({ feedback: null });

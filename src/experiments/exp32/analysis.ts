@@ -98,7 +98,20 @@ export function expectedCalc(g = useGame.getState()): Record<CalcStep, number> |
 const near = (v: number | undefined, want: number, rel: number, abs = 0) =>
   v !== undefined && Number.isFinite(v) && Math.abs(v - want) <= rel * Math.abs(want) + abs + 1e-12;
 
-export function checkCalc(entered: Record<string, number>, exp: Record<CalcStep, number>) {
+/** The calculation straight from the line, ignoring what the student entered (no follow-through). */
+export function lineCalc(g = useGame.getState()): Record<CalcStep, number> | null {
+  return expectedCalc({ ...g, calc: { ...g.calc, entered: {} } });
+}
+
+/**
+ * Check each step against the follow-through value. An error (Δr, ΔE) worked from the right r or
+ * E counts too, so a slip in E does not also mark a correct ΔE wrong.
+ */
+export function checkCalc(
+  entered: Record<string, number>,
+  exp: Record<CalcStep, number>,
+  line: Record<CalcStep, number> | null = null,
+) {
   const ok = {} as Record<CalcStep, boolean>;
   const { rel, rAbs, errRel } = CONFIG.calcTolerance;
   let correct = 0;
@@ -109,7 +122,7 @@ export function checkCalc(entered: Record<string, number>, exp: Record<CalcStep,
       s === 'r'
         ? near(v, exp.r, rel, rAbs)
         : s === 'dr' || s === 'dE'
-          ? near(v, exp[s], errRel)
+          ? near(v, exp[s], errRel) || (line !== null && near(v, line[s], errRel))
           : near(v, exp[s], rel);
     ok[s] = good;
     if (good) correct++;

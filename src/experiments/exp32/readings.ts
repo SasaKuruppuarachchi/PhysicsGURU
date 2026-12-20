@@ -36,6 +36,8 @@ export interface Submitted {
   retry: boolean;
   /** the step from the last point is far from the sheet's 25 mA */
   uneven: boolean;
+  /** which meters were misread (more than half a division off) */
+  misread: ('volt' | 'amm')[];
 }
 
 const r2 = (x: number) => Math.round(x * 100) / 100;
@@ -48,7 +50,7 @@ export function submitMeters(V: number, I: number, seen: Seen): Submitted {
   const offI = off(I, t.I, t.dI);
   if ((offV > CONFIG.retryDiv || offI > CONFIG.retryDiv) && !retried) {
     retried = true;
-    return { ok: false, retry: true, uneven: false };
+    return { ok: false, retry: true, uneven: false, misread: [] };
   }
   retried = false;
   const before = doneReadings();
@@ -63,7 +65,11 @@ export function submitMeters(V: number, I: number, seen: Seen): Submitted {
     I: meter(I, t.I, fullScale('amm', seen.ammRange)),
     keyS: r2(useRun.getState().pressS),
   });
-  const ok = offV <= CONFIG.readDiv + 1e-9 && offI <= CONFIG.readDiv + 1e-9;
+  const misread = [
+    ...(offV > CONFIG.readDiv + 1e-9 ? ['volt' as const] : []),
+    ...(offI > CONFIG.readDiv + 1e-9 ? ['amm' as const] : []),
+  ];
+  const ok = misread.length === 0;
   if (!ok) addMistake('reading_error');
   if (before.length === 0 && I > VI_PARAMS.tags.startMaxMA) addMistake('start_low_R', I);
   const last = before[before.length - 1];
@@ -71,7 +77,7 @@ export function submitMeters(V: number, I: number, seen: Seen): Submitted {
   const uneven = step !== null && (step < VI_PARAMS.tags.stepMin || step > VI_PARAMS.tags.stepMax);
   if (uneven) addMistake('uneven_steps', step!);
   useGame.setState({ reading: null });
-  return { ok, retry: false, uneven };
+  return { ok, retry: false, uneven, misread };
 }
 
 /** A point counts when both meters were read to half a division of the needle. */

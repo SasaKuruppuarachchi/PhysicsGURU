@@ -9,6 +9,8 @@ import type { Meter } from '../../sim/viLab';
 import { useRun } from './run';
 import { CONFIG } from './content';
 import { addMistake, notify, useGame } from './game';
+import { exp32Translator } from './i18n';
+import { useSettings } from '../../app/settings';
 
 /** the key has been down this long before the needles count as settled, s */
 export const SETTLE_S = 0.8;
@@ -32,10 +34,14 @@ function watch(): void {
   const run = useRun.getState();
   const s = run.lab.state;
   const practice = useGame.getState().mode === 'practice';
-  const meterName = (m: Meter | null) => (m === 'volt' ? 'term.voltmeter' : 'term.ammeter');
+  // the meter's name in the student's language (notice vars are not translated)
+  const meterName = (m: Meter | null) =>
+    exp32Translator(useSettings.getState().lang)(m === 'volt' ? 'term.voltmeter' : 'term.ammeter');
   if (s.log.reversed > seen.reversed) {
     seen.reversed = s.log.reversed;
     addMistake('meter_reversed');
+    const m = onStop('low');
+    if (m && !run.backwards.includes(m)) useRun.setState({ backwards: [...run.backwards, m] });
     if (practice)
       notify({
         icon: '↩️',

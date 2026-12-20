@@ -156,6 +156,10 @@ Each rule names the review it came from. **Auto** = a test fails when it is brok
 | T11 | Feedback a student causes is brought into view; each stage starts at the top; the sheet keeps its size from stage to stage.                              | "I tapped Check and nothing happened (the message was above)"    | Manual: screenshot after a wrong check   |
 | T12 | No notice or hint covers the instrument it talks about (notices sit below the instrument overlay).                                                       | "the needle-hit-the-stop notice covers the needle"               | Manual: screenshot                       |
 | T13 | A once-only notice is judged on the state now (the key closed now), so it never comes after its cause has gone, nor again on a later stage.              | "k₂ closed a long time" on the viva, with k₂ open                | Auto: unit test of the watch             |
+| T14 | A check never says "correct" while a fault the student will meet later is left (a meter the wrong way round): practice names it, exam stays neutral.     | "✓ circuit correct" with the voltmeter backwards                 | Auto: `exp32.flow.test.ts`               |
+| T15 | A button that fixes a fault stays until the fault is fixed; no action needs two fingers or a button held down.                                           | "swap the leads" only while k was held                           | Manual: play the fault on a phone        |
+| T16 | After a repeated step, say what comes next ("Press Next → for point 3"). Practice offers to redo a misread reading and says which reading was off.       | "the Read button vanished; I had to guess Next"                  | Manual: screenshot after a reading       |
+| T17 | Words put into a notice or feedback through a placeholder are translated first: no raw key on screen.                                                    | "term.voltmeter ආපසු කියවයි!"                                       | Auto: unit test of the watch notice      |
 
 ### Demo video
 

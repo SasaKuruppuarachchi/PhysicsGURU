@@ -725,3 +725,34 @@ liked the needle, the wiring board and the graph handles. What it found and what
   repeated six times) is not taken as a stage that refuses to finish.
 - **Checks:** 20 seeds by the auto run: worst |Δr| 0.167 Ω (rule 0.2 Ω), worst E 0.58 % (rule
   1 %); the sim alone, with ideal readings, 0.081 Ω and 0.31 %.
+
+## D42 — 2026-12-20 — Teen tester, round 4 (sheet 32): what changed
+
+A subagent played sheet 32 by hand on a phone, as a 16–17-year-old student, with six deliberate
+mistakes. It liked holding k and watching the needles settle, reading the zoomed scales to half a
+division, and the warnings for overload and for holding k. Its r and E came within the error bars
+of the true cell. What it found and what was done:
+
+- **Raw key in a notice:** the reversed-meter notice showed "term.voltmeter". Words that go
+  into a placeholder are now translated first (playbook T17, with a unit test).
+- **"Circuit correct" with a meter backwards:** in practice mode the check now names the meter
+  and asks for its + to face the cell's +. In exam mode it says only that the wires are
+  connected. A circuit that is right gives a "circuit complete" notice with a sound (T14).
+- **The swap button appeared only while k was held:** it now stays from the first backwards
+  kick until the leads are swapped. It sits below k, so k no longer moves under the finger (T15).
+- **Hidden next point:** after a reading the panel says "Press Next → for point n". A misread
+  point shows ⚠ and names the meter, and practice mode offers to read it again. The mistake
+  stays recorded (T16).
+- **Wrong wire blamed:** a rheostat joined by A and B without its slider now gets its own
+  message (use one end and C).
+- **ΔE marked wrong after a slip in E:** an error worked from the right r or E now counts as
+  well as one worked from the student's own value.
+- **Smaller fixes:** the instruction says "the circuit diagram above" instead of figure 32.1,
+  which is not shown; the rheostat slider is in the app's colour.
+- **Not done:**
+  - Polarisation is too small to see (about 2 mV for an 8 s hold). A larger value would also
+    move the ideal readings beyond the accuracy rule, so it stays [estimated] until the teacher
+    answers Q23.
+  - The read camera does not show the key and the cell.
+  - The zoom strip's ticks are finer than the dial's.
+  - A streak for clean first-try readings; drag-to-place in setup.

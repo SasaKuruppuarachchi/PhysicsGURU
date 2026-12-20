@@ -2,7 +2,7 @@ import type { StageModule } from '../../../engine/stages';
 import { addMistake, useGame } from '../game';
 import { useExpT, type Exp32Key } from '../i18n';
 import { CALC_STEPS, CONFIG, FORMULA, type CalcStep } from '../content';
-import { checkCalc, expectedCalc, R1 } from '../analysis';
+import { R1, checkCalc, expectedCalc, lineCalc } from '../analysis';
 import { CalcSteps } from '../../../ui/CalcSteps';
 
 const UNIT: Record<CalcStep, string> = {
@@ -29,7 +29,7 @@ export function checkNow(): void {
   const g = useGame.getState();
   const exp = expectedCalc(g);
   if (!exp) return;
-  const res = checkCalc(g.calc.entered, exp);
+  const res = checkCalc(g.calc.entered, exp, lineCalc(g));
   const first = g.calc.checks === 0;
   if (first) {
     if (!res.ok.G || !res.ok.C || !res.ok.r || !res.ok.E) addMistake('calc_error');
@@ -61,7 +61,7 @@ function Panel() {
   const calc = useGame((s) => s.calc);
   const mode = useGame((s) => s.mode);
   const exp = calc.checks > 0 ? expectedCalc() : null;
-  const res = exp ? checkCalc(calc.entered, exp) : null;
+  const res = exp ? checkCalc(calc.entered, exp, lineCalc()) : null;
   return (
     <CalcSteps
       steps={CALC_STEPS.map((id) => ({

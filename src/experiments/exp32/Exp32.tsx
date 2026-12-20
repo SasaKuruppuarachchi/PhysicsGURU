@@ -53,7 +53,15 @@ function MetersPad({ seen }: { seen: Seen }) {
               ? { key: 'read.uneven', tone: 'warn' }
               : r.ok
                 ? { key: 'reading.ok', tone: 'ok' }
-                : { key: 'read.misread', tone: 'warn' },
+                : {
+                    key: 'read.misread',
+                    tone: 'warn',
+                    vars: {
+                      m: r.misread
+                        .map((m) => et(m === 'volt' ? 'term.voltmeter' : 'term.ammeter'))
+                        .join(' + '),
+                    },
+                  },
         });
         return null;
       }}

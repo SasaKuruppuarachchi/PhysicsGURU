@@ -22,6 +22,8 @@ export interface RunState {
   wireFrom: TerminalId | null;
   /** the needles at the last moment the key was down long enough to settle (null: not yet) */
   seen: Seen | null;
+  /** meters seen reading backwards, until their leads are swapped */
+  backwards: ('amm' | 'volt')[];
   /** the longest press of the key for this point, s */
   pressS: number;
   hudTick: number;
@@ -41,6 +43,7 @@ function fresh(seed: number) {
     wires: [] as Wire[],
     wireFrom: null,
     seen: null,
+    backwards: [] as ('amm' | 'volt')[],
     pressS: 0,
     hudTick: 0,
     ver: 0,

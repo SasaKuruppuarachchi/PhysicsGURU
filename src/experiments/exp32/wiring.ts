@@ -14,6 +14,7 @@ import {
 } from '../../sim/wiring';
 import { VI_TERMINALS, type ViTerminal } from '../../sim/viParams';
 import { VI_SHEET_WIRES } from '../../sim/viProcedure';
+import { ViLab } from '../../sim/viLab';
 
 export const TERMINALS = VI_TERMINALS;
 export type TerminalId = ViTerminal;
@@ -94,4 +95,21 @@ export function shortsCell(wires: readonly Wire[]): boolean {
     ['key.a', 'key.b'],
     ['amm.+', 'amm.-'],
   ]);
+}
+
+/** Meters wired the wrong way round in a circuit that is otherwise right (current into −). */
+export function reversedMeters(wires: readonly Wire[]): ('amm' | 'volt')[] {
+  const lab = new ViLab({ seed: 1 });
+  lab.setWires(wires);
+  const sol = lab.solve({ slider: 0.5, keyDown: true });
+  const out: ('amm' | 'volt')[] = [];
+  if (sol.I < 0) out.push('amm');
+  if (sol.V < 0) out.push('volt');
+  return out;
+}
+
+/** The rheostat joined by both ends and not by its slider C (it cannot change the current). */
+export function sliderUnused(wires: readonly Wire[]): boolean {
+  const used = (t: string) => wires.some((w) => w.a === t || w.b === t);
+  return used('rh.A') && used('rh.B') && !used('rh.C');
 }

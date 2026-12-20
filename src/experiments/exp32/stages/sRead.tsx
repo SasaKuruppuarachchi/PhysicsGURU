@@ -4,12 +4,19 @@ import type { Meter } from '../../../sim/viLab';
 import { bestRange, idealTargets, PRESS_S, readMeter, REST_S } from '../../../sim/viProcedure';
 import { RepeatButton } from '../../../ui/RepeatButton';
 import { useRun } from '../run';
-import { currentTrial, doneReadings, useGame } from '../game';
+import { currentTrial, doneReadings, patchTrial, useGame } from '../game';
 import { useExpT } from '../i18n';
 import { nudgeSlider, pressKey, setRange, setSlider, swapLeads } from '../actions';
 import { advanceSim } from '../driver';
-import { seenOnStop, submitMeters } from '../readings';
+import { readingGood, seenOnStop, submitMeters } from '../readings';
 import { offerStop } from '../trials';
+
+/** Practice: clear this point's V and I and read the meters again (the mistake stays). */
+function readAgain(): void {
+  patchTrial({ V: null, I: null });
+  useRun.setState({ seen: null, pressS: 0 });
+  useGame.setState({ feedback: null });
+}
 
 /** Open the pad for V and I (from the needles as last seen). */
 export function openReading(): void {
@@ -160,13 +167,19 @@ function Panel() {
   const n = useGame((s) => s.readings.trials.length);
   useRun((s) => s.hudTick);
   const s = useRun.getState().lab.state;
-  const backwards = (m: Meter) => s.needle[m] <= VI_PARAMS.stopLow + 1e-9 && s.keyDown;
+  const flagged = useRun((r) => r.backwards);
+  const practice = useGame((g) => g.mode === 'practice');
+  const planned = useGame((g) => g.procedure.trials);
+  // shown from the first backwards kick until the leads are swapped (not only while k is down)
+  const backwards = (m: Meter) =>
+    flagged.includes(m) || (s.needle[m] <= VI_PARAMS.stopLow + 1e-9 && s.keyDown);
   return (
     <div className="stack">
       {n === 1 && !trial.V && <p className="muted">{et('read.firstTip')}</p>}
       <Rheostat />
       <RangeRow m="amm" />
       <RangeRow m="volt" />
+      <TapKeyButton />
       {(['amm', 'volt'] as const).map(
         (m) =>
           backwards(m) && (
@@ -175,11 +188,20 @@ function Panel() {
             </button>
           ),
       )}
-      <TapKeyButton />
       {trial.V && trial.I ? (
-        <p data-testid="point-done">
-          V = {trial.V.value} mV · I = {trial.I.value} mA ✓
-        </p>
+        <div className="point-done" data-testid="point-done">
+          <p>
+            V = {trial.V.value} mV · I = {trial.I.value} mA {readingGood(trial) ? '✓' : '⚠'}
+          </p>
+          {practice && !readingGood(trial) && (
+            <button className="btn" data-testid="read-again" onClick={readAgain}>
+              ↺ {et('read.again')}
+            </button>
+          )}
+          <p className="muted">
+            {n < planned ? et('read.nextPoint', { n: n + 1 }) : et('read.lastPoint')}
+          </p>
+        </div>
       ) : (
         <button
           className="btn primary"

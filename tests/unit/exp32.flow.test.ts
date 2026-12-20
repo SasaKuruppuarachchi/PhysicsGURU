@@ -3,7 +3,14 @@ import { nextStage, skipTo, startAttempt } from '../../src/experiments/exp32/flo
 import { useRun } from '../../src/experiments/exp32/run';
 import { useGame } from '../../src/experiments/exp32/game';
 import { CONFIG } from '../../src/experiments/exp32/content';
-import { SHEET_WIRES, shortsCell, wiringProblem } from '../../src/experiments/exp32/wiring';
+import {
+  SHEET_WIRES,
+  reversedMeters,
+  shortsCell,
+  sliderUnused,
+  wiringProblem,
+} from '../../src/experiments/exp32/wiring';
+import { checkCalc } from '../../src/experiments/exp32/analysis';
 import { checkCircuit } from '../../src/experiments/exp32/stages/sWire';
 import { openReading } from '../../src/experiments/exp32/stages/sRead';
 import { pressKey, setRange, setSlider, swapLeads } from '../../src/experiments/exp32/actions';
@@ -52,6 +59,56 @@ describe('exp32 full auto-filled run (UI logic path, no rendering)', () => {
     expect(worstR).toBeLessThanOrEqual(0.2);
     expect(worstE).toBeLessThanOrEqual(0.01);
   }, 240_000);
+});
+
+describe('exp32 tester round 4', () => {
+  const flip = (m: 'amm' | 'volt') =>
+    SHEET_WIRES.map((w) => {
+      const f = (t: string) => (t === `${m}.+` ? `${m}.-` : t === `${m}.-` ? `${m}.+` : t);
+      return { a: f(w.a), b: f(w.b) };
+    });
+  it('a reversed meter is named by the check, not called correct (practice)', () => {
+    expect(reversedMeters(SHEET_WIRES)).toEqual([]);
+    expect(reversedMeters(flip('volt'))).toEqual(['volt']);
+    expect(reversedMeters(flip('amm'))).toEqual(['amm']);
+    useGame.setState({ mode: 'practice' });
+    useRun.setState({ wires: flip('volt') });
+    checkCircuit();
+    expect(useGame.getState().feedback?.key).toBe('wire.reversed');
+  });
+  it('the reversed-meter notice names the meter in words, and the swap stays offered', async () => {
+    await startAttempt(4);
+    useGame.setState({ mode: 'practice' });
+    await skipTo('read');
+    useRun.setState({ wires: flip('volt') });
+    useRun.getState().lab.setWires(flip('volt'));
+    setSlider(0.5);
+    pressKey(true);
+    advanceSim(1.5);
+    pressKey(false);
+    const m = useGame.getState().notice?.lines[0]?.vars?.m;
+    expect(m).toBeTruthy();
+    expect(String(m)).not.toMatch(/^term\./);
+    expect(useRun.getState().backwards).toEqual(['volt']);
+    swapLeads('volt');
+    expect(useRun.getState().backwards).toEqual([]);
+  });
+  it('the rheostat by both ends without its slider is named', () => {
+    const wires = SHEET_WIRES.map((w) => (w.a === 'rh.C' ? { ...w, a: 'rh.B' } : w)).filter(
+      (w) => !(w.a === 'volt.-'),
+    );
+    expect(sliderUnused(wires)).toBe(true);
+    expect(sliderUnused(SHEET_WIRES)).toBe(false);
+  });
+  it('ΔE worked from the right E counts after a slip in E', () => {
+    // the follow-through ΔE from an E slipped into mV, and the line's own values
+    const exp = { G: 0.08, C: 130, r: 2.5, E: 1.625, dr: 0.1, dE: 30 };
+    const line = { G: 0.08, C: 130, r: 2.5, E: 1.625, dr: 0.1, dE: 0.03 };
+    const entered = { G: 0.08, C: 130, r: 2.5, E: 1625, dr: 0.1, dE: 0.03 };
+    const res = checkCalc(entered, exp, line);
+    expect(res.ok.dE).toBe(true);
+    expect(checkCalc(entered, exp).ok.dE).toBe(false);
+  });
 });
 
 describe('exp32 wiring', () => {

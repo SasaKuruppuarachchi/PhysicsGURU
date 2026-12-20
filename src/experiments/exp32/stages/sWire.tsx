@@ -1,8 +1,15 @@
 import type { StageModule } from '../../../engine/stages';
 import { useRun } from '../run';
-import { addMistake, patchProcedure, useGame } from '../game';
+import { addMistake, notify, patchProcedure, useGame } from '../game';
 import { useExpT, type Exp32Key } from '../i18n';
-import { SHEET_WIRES, shortsCell, wiringProblem, type TerminalId } from '../wiring';
+import {
+  SHEET_WIRES,
+  reversedMeters,
+  shortsCell,
+  sliderUnused,
+  wiringProblem,
+  type TerminalId,
+} from '../wiring';
 import { Schematic } from '../ui/Schematic';
 import { exp32Translator } from '../i18n';
 import { useSettings } from '../../../app/settings';
@@ -55,14 +62,32 @@ export function checkCircuit(): void {
   const checks = g.procedure.wiringChecks + 1;
   patchProcedure({ wiringChecks: checks, wires: wires.length });
   const p = wiringProblem(wires);
+  const tr = exp32Translator(useSettings.getState().lang);
   if (!p) {
+    const back = reversedMeters(wires);
+    // practice mode asks for the + sides; exam mode leaves it to the needle (no "correct" claim)
+    if (back.length > 0) {
+      const practice = g.mode === 'practice';
+      wiringOk = !practice;
+      const m = tr(back[0] === 'volt' ? 'term.voltmeter' : 'term.ammeter');
+      useGame.setState({
+        feedback: practice
+          ? { key: 'wire.reversed', tone: 'warn', vars: { m } }
+          : { key: 'wire.connected', tone: 'ok' },
+      });
+      return;
+    }
+    if (!wiringOk) notify({ icon: '⚡', cue: 'star', lines: [{ key: 'wire.closedNotice' }] });
     wiringOk = true;
     useGame.setState({ feedback: { key: 'wire.ok', tone: 'ok' } });
     return;
   }
   if (checks === 1) addMistake('wiring_error');
   wiringOk = false;
-  const tr = exp32Translator(useSettings.getState().lang);
+  if (sliderUnused(wires) && !shortsCell(wires)) {
+    useGame.setState({ feedback: { key: 'wire.noSlider', tone: 'warn' } });
+    return;
+  }
   const name = (t: string) => tr(`term.${t}` as Exp32Key);
   useGame.setState({
     feedback: {

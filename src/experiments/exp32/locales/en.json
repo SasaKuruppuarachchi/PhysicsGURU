@@ -4,7 +4,7 @@
   "stage.setup.instr": "Place the dry cell, the tap key k, the milliammeter, the 10 Ω resistor R₁, the rheostat and the millivoltmeter. Tap an item to put it in place (you can also drag it).",
   "stage.setup.hint": "The cell, the key, the ammeter, R₁ and the rheostat go in one loop. The voltmeter goes beside the rheostat: it is joined across it, not in the loop.",
   "stage.wire.title": "Connect the circuit",
-  "stage.wire.instr": "Join the terminals as in figure 32.1: tap one terminal, then another, to connect them with a wire. Then check the circuit.",
+  "stage.wire.instr": "Join the terminals as in the circuit diagram above: tap one terminal, then another, to connect them with a wire. Then check the circuit.",
   "stage.wire.hint": "One loop: cell + to the ammeter +, the ammeter − to R₁, R₁ to one end of the rheostat, its slider C through the key k back to cell −. The voltmeter across the rheostat (that end and C), + where the current goes in.",
   "stage.read.title": "Read V and I",
   "stage.read.instr": "Set the rheostat, hold the key k down just long enough for the needles to settle, and read the voltmeter V (mV) and the ammeter I (mA). Start with the most resistance, then raise I by about 25 mA each time.",
@@ -65,7 +65,7 @@
   "read.overloadNotice": "The needle hit the end of the scale! Switch that meter to its larger range.",
   "read.keyNotice": "Let go of k! While current flows the cell runs down and warms up.",
   "read.uneven": "Recorded. The sheet steps the current by about 25 mA: aim for that next time, so the points spread evenly along the line.",
-  "read.misread": "Recorded, but look again at the needles: read each to half a division.",
+  "read.misread": "Recorded, but the {{m}} reading is off: read its needle to half a division.",
   "reading.vPrompt": "Voltmeter reading V",
   "reading.iPrompt": "V = {{v}} mV. Now the ammeter reading I",
   "reading.ok": "Readings recorded.",
@@ -169,5 +169,12 @@
   "viva.meters.o1": "They make the cell last longer between readings",
   "viva.meters.o2": "They read small values finely, zeros corrected",
   "viva.meters.o3": "They let the key stay closed while reading",
-  "viva.meters.why": "The readings are small (tens of mA, hundreds of mV): sensitive meters with corrected zeros read them most precisely."
+  "viva.meters.why": "The readings are small (tens of mA, hundreds of mV): sensitive meters with corrected zeros read them most precisely.",
+  "wire.reversed": "Every wire is in place, but the {{m}} is the wrong way round: its + terminal must be on the side nearer the cell's +. Swap its two wires.",
+  "wire.connected": "The wires are connected.",
+  "wire.noSlider": "The rheostat is joined by both ends, A and B, so its slider does nothing. Use one end (A or B) and the slider C.",
+  "wire.closedNotice": "Circuit complete! ⚡",
+  "read.again": "Read this point again",
+  "read.nextPoint": "Press Next → for point {{n}}.",
+  "read.lastPoint": "That was the last point: press Next →."
 }
