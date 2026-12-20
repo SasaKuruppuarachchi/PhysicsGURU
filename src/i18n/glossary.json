@@ -109,5 +109,19 @@
   "liquid": "ද්‍රවය",
   "coconut oil": "පොල්තෙල්",
   "forced convection": "කෘත සංවහනය",
-  "rate of heat loss": "තාපය හානිවීමේ ශීඝ්‍රතාව"
+  "rate of heat loss": "තාපය හානිවීමේ ශීඝ්‍රතාව",
+  "pressure coefficient at constant volume": "නියත පරිමාවේ දී පීඩන ප්‍රසාරණතාව",
+  "constant-volume gas apparatus": "නියත පරිමා වායු උපකරණය",
+  "constant-volume bulb": "නියත පරිමා බල්බය",
+  "capillary tube": "කේශික නළය",
+  "manometer": "මැනෝමීටරය",
+  "barometer": "බැරෝමීටරය",
+  "atmospheric pressure": "වායුගෝලීය පීඩනය",
+  "fixed-mark pointer": "අචල සලකුණු දර්ශකය",
+  "rubber tube": "රබර් නළය",
+  "set square": "විහිත චතුරස්‍රය",
+  "mercury": "රසදිය",
+  "heat screen": "තාප වැට",
+  "ideal gas": "පරිපූර්ණ වායුව",
+  "absolute zero": "නිරපේක්ෂ ශුන්‍යය"
 }

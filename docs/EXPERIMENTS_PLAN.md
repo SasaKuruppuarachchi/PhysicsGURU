@@ -13,7 +13,7 @@ for the teacher are in section 6 and `docs/OPEN_QUESTIONS.md` (Q15–Q19).
 | `Scan document (8).pdf`  | 21(ii) | 20       | 7     | minimum deviation and refractive index of a prism (spectrometer)         |
 | `Scan document (9).pdf`  | 22(i)  | 21.1     | 6     | convex lens: image by no parallax; focal length                          |
 | `Scan document (10).pdf` | 22(ii) | 21.2     | 5     | concave lens: image by no parallax; focal length (**last page missing**) |
-| `Scan document (5).pdf`  | 25     | 24       | 5     | pressure law at constant volume; γv                                      |
+| `Scan document (5).pdf`  | 25     | 24       | 5     | pressure law at constant volume; γv (built)                              |
 | `Scan document.pdf`      | 26     | 25       | 5     | specific heat capacity of a solid (built)                                |
 | `Scan document (1).pdf`  | 27     | 26       | 6     | specific heat capacity of a liquid by the method of cooling              |
 | `Scan document (2).pdf`  | 28     | 27       | 4     | specific latent heat of fusion of ice (mixtures)                         |
@@ -132,7 +132,7 @@ the easiest experiment first.
 | M5   | potentiometer + **Exp 35**: built 2026-12-20, Q25; **Exp 37**: built 2026-12-20, Q26 | one rig, two experiments                                           |
 | M6   | optical bench (3.8) + **Exp 22(i)**, **22(ii)**: built 2026-12-20, open in Q27       | new family, one rig                                                |
 | M7   | **Exp 27** cooling: built 2026-12-20, open in Q28                                    | needs the tangent tool and auto-timed readings                     |
-| M8   | **Exp 25** constant-volume gas                                                       | reuses the water bath and linear graph; new manometer              |
+| M8   | **Exp 25** constant-volume gas: built 2026-12-20, open in Q29                        | reuses the water bath and linear graph; new manometer              |
 | M9   | **Exp 29** steam, **Exp 31** Searle                                                  | share the steam generator; the heaviest scenes                     |
 | M10  | spectrometer (3.7) + **Exp 21(i)**, **21(ii)**                                       | the most precise interaction; built last                           |
 

@@ -1,0 +1,862 @@
+{
+  "title": {
+    "text": "පරීක්ෂණ අංකය 25",
+    "_review": true
+  },
+  "stage.setup.title": {
+    "text": "උපකරණ ඇටවීම",
+    "_review": true
+  },
+  "stage.setup.instr": {
+    "text": "උෂ්ණත්වමානය ජල බඳුනට ද, තාප වැට දාහකය සහ මැනෝමීටරය අතරට ද තබන්න. ඉන්පසු බල්බය ජලයේ කොපමණ ගැඹුරට ගිල්විය යුතුදැයි තෝරා, මැනෝමීටරය සිරස් දැයි පරීක්ෂා කරන්න.",
+    "_review": true
+  },
+  "stage.setup.hint": {
+    "text": "බල්බය තුළ ඇති සියලු වාතය ජලයේ උෂ්ණත්වයේ තිබිය යුතු නිසා බල්බය සහ කේශික නළයෙන් හැකි තරම් කොටසක් ජලයේ ගිල්විය යුතුය. තාප වැට දැල්ලේ තාපය රසදිය සහ මීටර් කෝදුවෙන් ඈත් කර තබයි.",
+    "_review": true
+  },
+  "item.thermo": {
+    "text": "උෂ්ණත්වමානය (0.5 °C කොටස්)",
+    "_review": true
+  },
+  "item.screen": {
+    "text": "තාප වැට",
+    "_review": true
+  },
+  "setup.depthAsk": {
+    "text": "නියත පරිමා බල්බය ජලයේ කොපමණ ගැඹුරට ගිල්විය යුතුද?",
+    "_review": true
+  },
+  "depth.deep": {
+    "text": "බල්බය සහ කේශික නළය, හැකි තරම් ගැඹුරට",
+    "_review": true
+  },
+  "depth.shallow": {
+    "text": "බල්බයේ පහළ භාගය පමණක්",
+    "_review": true
+  },
+  "setup.depthDone": {
+    "text": "බල්බය සහ කේශික නළය ජලයේ ගැඹුරට ගිල්වා ඇත.",
+    "_review": true
+  },
+  "setup.shallow": {
+    "text": "එවිට බල්බයේ ඉහළ කොටසේ වාතය ජලයට වඩා සිසිල්ව පවතී. පත්‍රිකාව බල්බය සහ කේශික නළයෙන් හැකි තරම් කොටසක් ජලයේ ගිල්වයි.",
+    "_review": true
+  },
+  "setup.verticalAsk": {
+    "text": "පීඩනය වන්නේ රසදිය කඳේ සිරස් උසයි. මැනෝමීටරය සිරස් ද?",
+    "_review": true
+  },
+  "setup.verticalCheck": {
+    "text": "විහිත චතුරස්‍රයෙන් පරීක්ෂා කරන්න",
+    "_review": true
+  },
+  "setup.verticalDone": {
+    "text": "පරීක්ෂා කළා: මැනෝමීටරය සහ මීටර් කෝදුව සිරස්ය.",
+    "_review": true
+  },
+  "wait.setup": {
+    "text": "උෂ්ණත්වමානය සහ තාප වැට තබන්න",
+    "_review": true
+  },
+  "wait.bulb": {
+    "text": "බල්බය කොපමණ ගැඹුරට ගිල්විය යුතුදැයි තෝරන්න",
+    "_review": true
+  },
+  "wait.vertical": {
+    "text": "මැනෝමීටරය සිරස් දැයි පරීක්ෂා කරන්න",
+    "_review": true
+  },
+  "stage.baro.title": {
+    "text": "වායුගෝලීය පීඩනය සහ P සලකුණ",
+    "_review": true
+  },
+  "stage.baro.instr": {
+    "text": "බැරෝමීටරය කියවන්න: වායුගෝලීය පීඩනය h, රසදිය mm වලින්. ඉන්පසු P අචල සලකුණු දර්ශකයේ තුඩ මීටර් කෝදුවේ කොතැනදැයි කියවන්න.",
+    "_review": true
+  },
+  "stage.baro.hint": {
+    "text": "ඇස රසදිය මට්ටමට සමතලව තබා, රසදියේ වක්‍ර පෘෂ්ඨයේ මුදුනෙන් කියවන්න. පසුව ගන්නා සෑම උස වෙනසක්ම h = M හි මට්ටම − P සලකුණ වේ.",
+    "_review": true
+  },
+  "baro.aria": {
+    "text": "රසදිය මුදුන අසල බැරෝමීටර පරිමාණය, විශාලනය කර",
+    "_review": true
+  },
+  "baro.caption": {
+    "text": "බැරෝමීටරය",
+    "_review": true
+  },
+  "baro.read": {
+    "text": "බැරෝමීටරයේ h කියවන්න",
+    "_review": true
+  },
+  "baro.value": {
+    "text": "h = {{v}} mm Hg",
+    "_review": true
+  },
+  "pointer.aria": {
+    "text": "P දර්ශකයේ තුඩ අසල මීටර් කෝදුව, විශාලනය කර",
+    "_review": true
+  },
+  "pointer.caption": {
+    "text": "P දර්ශකය",
+    "_review": true
+  },
+  "pointer.read": {
+    "text": "කෝදුවේ P සලකුණ කියවන්න",
+    "_review": true
+  },
+  "pointer.value": {
+    "text": "P = {{v}} mm",
+    "_review": true
+  },
+  "wait.baro": {
+    "text": "බැරෝමීටරය කියවන්න",
+    "_review": true
+  },
+  "wait.pointer": {
+    "text": "කෝදුවේ P සලකුණ කියවන්න",
+    "_review": true
+  },
+  "reading.atmPrompt": {
+    "text": "බැරෝමීටරය: h (mm Hg)",
+    "_review": true
+  },
+  "reading.pointerPrompt": {
+    "text": "කෝදුවේ P හි තුඩ (mm)",
+    "_review": true
+  },
+  "reading.mPrompt": {
+    "text": "කෝදුව මත M හි රසදිය මට්ටම (mm)",
+    "_review": true
+  },
+  "reading.thetaPrompt": {
+    "text": "M = {{m}} mm. දැන් උෂ්ණත්වමානය θ",
+    "_review": true
+  },
+  "reading.misread.atmosphere": {
+    "text": "බැරෝමීටරයේ රසදිය මුදුන නැවත බලන්න.",
+    "_review": true
+  },
+  "reading.misread.pointer": {
+    "text": "P හි තුඩ කෝදුවේ කොතැනදැයි නැවත බලන්න.",
+    "_review": true
+  },
+  "reading.misread.m": {
+    "text": "නැවත බලන්න: ඇස සමතලව තබා M හි රසදිය මුදුන කෝදුවට එරෙහිව කියවන්න.",
+    "_review": true
+  },
+  "reading.misread.theta": {
+    "text": "උෂ්ණත්වමානය නැවත බලන්න (සෑම කුඩා කොටසක්ම 0.5 °C).",
+    "_review": true
+  },
+  "stage.temp.title": {
+    "text": "ජල බඳුන උෂ්ණත්වයට ගෙන එහි රඳවන්න",
+    "_review": true
+  },
+  "stage.temp.instr": {
+    "text": "බන්සන් දාහකයේ දැල්ලෙන් රත් කරමින් නොකඩවා මන්ථනය කරන්න. උෂ්ණත්වය ළං වූ විට දැල්ල 'Hold' කර, බල්බයේ වාතය එම උෂ්ණත්වයට පැමිණෙන සේ මිනිත්තු 2ක් උෂ්ණත්වය නියතව තබන්න.",
+    "_review": true
+  },
+  "stage.temp.hint": {
+    "text": "උෂ්ණත්වමානය ඉක්මනින් වෙනස් වේ; වීදුරු බල්බය තුළ වාතය සෙමින් වෙනස් වේ. මන්ථනය කර උෂ්ණත්වය නියතව තබන්න; නැතහොත් වාතය රත් වීමට (ඉහළ යන විට) හෝ සිසිල් වීමට (පහළ යන විට) පෙර h කියවේ.",
+    "_review": true
+  },
+  "wait.temp": {
+    "text": "ජල බඳුන ආසන්න වශයෙන් {{t}} °C ට ගෙන එන්න",
+    "_review": true
+  },
+  "wait.hold": {
+    "text": "බල්බයේ වාතය උෂ්ණත්වයට පැමිණෙන තෙක් උෂ්ණත්වය නියතව තබන්න",
+    "_review": true
+  },
+  "temp.room": {
+    "text": "ජලය පරිසර උෂ්ණත්වය θR හි ඇත: රත් කිරීමට අවශ්‍ය නැත. ඉදිරියට ගොස් රසදිය P ට සකසන්න.",
+    "_review": true
+  },
+  "temp.roomThere": {
+    "text": "පරිසර උෂ්ණත්වය: බල්බයේ වාතය දැනටමත් එම උෂ්ණත්වයේ ඇත.",
+    "_review": true
+  },
+  "temp.heatTo": {
+    "text": "ආසන්න වශයෙන් {{t}} °C දක්වා රත් කර, දැල්ල 'Hold' කර මන්ථනය කරගෙන යන්න.",
+    "_review": true
+  },
+  "temp.overTop": {
+    "text": "{{t}} °C ට මඳක් ඉහළට රත් කර, ඉන්පසු සිසිල් වීමට ඉඩ දෙන්න: මෙතැන් සිට පාඨාංක ගන්නේ පහළට යන අතරතුරයි.",
+    "_review": true
+  },
+  "temp.coolTo": {
+    "text": "ජලය (දැල්ල නිවා) ආසන්න වශයෙන් {{t}} °C දක්වා සිසිල් වීමට ඉඩ දී, එහි රඳවා තැබීමට කුඩා දැල්ල ('Hold') නැවත ළං කරන්න.",
+    "_review": true
+  },
+  "temp.there": {
+    "text": "මිනිත්තු 2ක් නියතව තැබුවා: බල්බයේ වාතය එම උෂ්ණත්වයේ ඇත. ඉදිරියට යන්න.",
+    "_review": true
+  },
+  "temp.holding": {
+    "text": "නියතව තබමින්",
+    "_review": true
+  },
+  "temp.heldNotice": {
+    "text": "ප්‍රමාණවත් කාලයක් නියතව තැබුවා: බල්බයේ වාතය උෂ්ණත්වයට පැමිණ ඇත. ඉදිරියට ගොස් කියවන්න.",
+    "_review": true
+  },
+  "temp.nearNotice": {
+    "text": "{{t}} °C ට ආසන්නයි! දැල්ල 'Hold' කර මන්ථනය කරගෙන යන්න.",
+    "_review": true
+  },
+  "temp.speedBack": {
+    "text": "උෂ්ණත්වය ආසන්නයේදී කාලය ×{{x}} ට අඩු කළා.",
+    "_review": true
+  },
+  "temp.holdNow": {
+    "text": "{{t}} °C ට ආසන්නයි: දැන් දැල්ල 'Hold' කරන්න, නැතහොත් ජලය එය පසු කර යයි.",
+    "_review": true
+  },
+  "temp.tooHot": {
+    "text": "{{t}} °C පසු කළා: දැල්ල නිවා, {{t}} °C දක්වා සිසිල් වීමට ඉඩ දී, ඉන්පසු 'Hold' කරන්න.",
+    "_review": true
+  },
+  "temp.tooCold": {
+    "text": "{{t}} °C ට පහළයි: මඳක් නැවත රත් වීමට දැල්ල 'Hold' කරන්න.",
+    "_review": true
+  },
+  "temp.holdDown": {
+    "text": "{{t}} °C ට ආසන්නයි: එහි රැඳී සිටීමට දැන් දැල්ල 'Hold' කරන්න.",
+    "_review": true
+  },
+  "flame.label": {
+    "text": "බන්සන් දාහකයේ දැල්ල",
+    "_review": true
+  },
+  "flame.off": {
+    "text": "නිවා",
+    "_review": true
+  },
+  "flame.hold": {
+    "text": "Hold",
+    "_review": true
+  },
+  "flame.high": {
+    "text": "උපරිම",
+    "_review": true
+  },
+  "bath.rate": {
+    "text": "{{r}} °C/min",
+    "_review": true
+  },
+  "bath.stirOn": {
+    "text": "මන්ථනය වෙමින්… (නැවැත්වීමට තට්ටු කරන්න)",
+    "_review": true
+  },
+  "bath.stirOff": {
+    "text": "ජලය මන්ථනය කරන්න",
+    "_review": true
+  },
+  "bath.autoStir": {
+    "text": "×{{x}} හිදී ඔබ වෙනුවෙන් මන්ථනය කෙරේ",
+    "_review": true
+  },
+  "bath.stirNotice": {
+    "text": "රත් කරන අතරතුර මන්ථනය කරන්න! මන්ථනය නොකළහොත් උෂ්ණත්වමානය ඇති ජලයේ ඉහළ කොටස, බල්බය වටා ඇති ජලයට වඩා උණුසුම් වේ.",
+    "_review": true
+  },
+  "bath.stirNow": {
+    "text": "රත් කරන අතරතුර මන්ථනය කරන්න!",
+    "_review": true
+  },
+  "thermo.aria": {
+    "text": "රසදිය කඳේ මුදුන අසල උෂ්ණත්වමාන පරිමාණය, විශාලනය කර",
+    "_review": true
+  },
+  "stage.level.title": {
+    "text": "රසදිය P ට සකසා කියවන්න",
+    "_review": true
+  },
+  "stage.level.instr": {
+    "text": "C හි රසදිය P හි තුඩ ස්පර්ශ වන තෙක් විවෘත බාහුව M ඉහළ හෝ පහළ කරන්න. ඉන්පසු කෝදුව මත M හි මට්ටම සහ උෂ්ණත්වමානය θ කියවන්න.",
+    "_review": true
+  },
+  "stage.level.hint": {
+    "text": "රත් කරන විට C හි රසදිය පහළට තල්ලු වේ: M ඉහළ කරන්න. සිසිල් වන විට එය කේශික නළය දෙසට ඉහළ යයි: M පහළ කරන්න. C හි රසදිය M ට වඩා අඩුවෙන් චලනය වන නිසා සලකුණ අසලදී 1 mm පියවර භාවිත කරන්න.",
+    "_review": true
+  },
+  "limb.label": {
+    "text": "විවෘත බාහුව M ඉහළ හෝ පහළ කරන්න",
+    "_review": true
+  },
+  "limb.up": {
+    "text": "M, {{d}} mm කින් ඉහළ කරන්න",
+    "_review": true
+  },
+  "limb.down": {
+    "text": "M, {{d}} mm කින් පහළ කරන්න",
+    "_review": true
+  },
+  "level.atMark": {
+    "text": "C හි රසදිය P හි තුඩ ස්පර්ශ කරයි.",
+    "_review": true
+  },
+  "level.below": {
+    "text": "C හි රසදිය P ට පහළින් ඇත.",
+    "_review": true
+  },
+  "level.above": {
+    "text": "C හි රසදිය P ට ඉහළින් ඇත.",
+    "_review": true
+  },
+  "level.belowRaise": {
+    "text": "C හි රසදිය P ට {{d}} mm පහළින් ඇත: M ඉහළ කරන්න.",
+    "_review": true
+  },
+  "level.aboveLower": {
+    "text": "C හි රසදිය P ට {{d}} mm ඉහළින් ඇත: M පහළ කරන්න.",
+    "_review": true
+  },
+  "level.read": {
+    "text": "M සහ θ කියවන්න",
+    "_review": true
+  },
+  "level.readAgain": {
+    "text": "නැවත කියවන්න",
+    "_review": true
+  },
+  "level.capillaryNotice": {
+    "text": "C හි රසදිය කේශික නළය දෙසට ඉහළ යයි! දැන් M පහළ කරන්න, නැතහොත් එය කේශික නළයට ඇතුළු වේ.",
+    "_review": true
+  },
+  "level.refused.offMark": {
+    "text": "තවම නැත: පළමුව C හි රසදිය හරියටම P හි තුඩට ගෙන එන්න.",
+    "_review": true
+  },
+  "level.refused.gasLag": {
+    "text": "තවම නැත: බල්බයේ වාතය ජලයේ උෂ්ණත්වයට පැමිණ නැත. මන්ථනය කරමින් රැඳී සිටින්න.",
+    "_review": true
+  },
+  "level.refused.changing": {
+    "text": "තවම නැත: උෂ්ණත්වය තවමත් වෙනස් වෙමින් පවතී. දැල්ල 'Hold' කර රැඳී සිටින්න.",
+    "_review": true
+  },
+  "wait.mark": {
+    "text": "C හි රසදිය P හි තුඩට ගෙන එන්න",
+    "_review": true
+  },
+  "wait.level": {
+    "text": "M හි මට්ටම සහ θ කියවන්න",
+    "_review": true
+  },
+  "zoomC.aria": {
+    "text": "C නළය සහ P දර්ශකයේ තුඩ, විශාලනය කර",
+    "_review": true
+  },
+  "zoomC.caption": {
+    "text": "C සහ P",
+    "_review": true
+  },
+  "zoomM.aria": {
+    "text": "මීටර් කෝදුවට එරෙහිව M හි රසදිය, විශාලනය කර",
+    "_review": true
+  },
+  "zoomM.caption": {
+    "text": "M",
+    "_review": true
+  },
+  "trial.note": {
+    "text": "ලක්ෂ්‍යය {{n}}/{{total}}",
+    "_review": true
+  },
+  "trial.done": {
+    "text": "{{n}} වන පාඨාංකය සටහන් කළා",
+    "_review": true
+  },
+  "trial.h": {
+    "text": "h = M − P = {{h}} mm",
+    "_review": true
+  },
+  "trial.stopAsk": {
+    "text": "ඔබට පාඨාංක {{n}}ක් ඇත: ඉහළ යන සියල්ල සහ පහළ යන තුනක්. {{rest}} °C හි පහළ යන පාඨාංක මධ්‍යන්‍ය වඩා නිවැරදි කරයි, නමුත් කාලය ගතවේ. ඒවා ද ගන්නද?",
+    "_review": true
+  },
+  "trial.doRest": {
+    "text": "ඒවා ද ගන්න",
+    "_review": true
+  },
+  "trial.stop": {
+    "text": "වගුවට යන්න",
+    "_review": true
+  },
+  "trial.heatTo": {
+    "text": "ඊළඟට: ජලය {{t}} °C දක්වා රත් කරන්න",
+    "_review": true
+  },
+  "trial.overTop": {
+    "text": "ඉහළ යන පාඨාංක සියල්ල අවසන්! දැන් {{t}} °C ට මඳක් ඉහළට ගොස් පහළට යන අතරතුර පහළ යන පාඨාංක ගන්න",
+    "_review": true
+  },
+  "trial.coolTo": {
+    "text": "ඊළඟට: {{t}} °C දක්වා සිසිල් වීමට ඉඩ දී, සිසිල් වන අතර M පහළ කරන්න",
+    "_review": true
+  },
+  "stage.table.title": {
+    "text": "වගුව",
+    "_review": true
+  },
+  "stage.table.instr": {
+    "text": "පාඨාංක දෙකම ඇති පළමු උෂ්ණත්වය සඳහා: ඉහළ යන විට h = M − P, පහළ යන විට h′ = M′ − P, සහ ඒවායේ මධ්‍යන්‍යය hθ = (h + h′)/2. සටහන් පොත අනෙක් තීරු එලෙසම පුරවයි.",
+    "_review": true
+  },
+  "stage.table.hint": {
+    "text": "උදාහරණය: P = 300 mm, M = 412 mm සහ M′ = 414 mm නම් h = 112 mm, h′ = 114 mm සහ hθ = 113.0 mm.",
+    "_review": true
+  },
+  "table.title": {
+    "text": "පාඨාංක",
+    "_review": true
+  },
+  "table.atm": {
+    "text": "බැරෝමීටරය:",
+    "_review": true
+  },
+  "table.h": {
+    "text": "h = M − P (ඉහළ යන විට)",
+    "_review": true
+  },
+  "table.hDash": {
+    "text": "h′ = M′ − P (පහළ යන විට)",
+    "_review": true
+  },
+  "table.hTheta": {
+    "text": "hθ = (h + h′)/2",
+    "_review": true
+  },
+  "table.wrong.h": {
+    "text": "h පරීක්ෂා කරන්න: ඉහළ යන විට M හි මට්ටමෙන් P සලකුණ අඩු කරන්න.",
+    "_review": true
+  },
+  "table.wrong.hDash": {
+    "text": "h′ පරීක්ෂා කරන්න: පහළ යන විට M′ න් P සලකුණ අඩු කරන්න.",
+    "_review": true
+  },
+  "table.wrong.hTheta": {
+    "text": "hθ පරීක්ෂා කරන්න: මධ්‍යන්‍යය (h + h′)/2.",
+    "_review": true
+  },
+  "table.right": {
+    "text": "නිවැරදියි! සටහන් පොත අනෙක් තීරු පුරවයි.",
+    "_review": true
+  },
+  "table.rightLate": {
+    "text": "නිවැරදියි! සටහන් පොත අනෙක් තීරු පුරවයි. (ලකුණු ගණන් කරන්නේ ඔබේ පළමු පරීක්ෂාවයි.)",
+    "_review": true
+  },
+  "table.moreFigures": {
+    "text": "ආසන්නයි: {{v}} යනු නිවැරදි අගය වැඩිපුර වටයූ අගයයි. 0.1 mm දක්වා දෙන්න.",
+    "_review": true
+  },
+  "table.filled": {
+    "text": "අනෙක් තීරු එම ආකාරයටම ගණනය කර ඇත.",
+    "_review": true
+  },
+  "table.firstRow": {
+    "text": "{{t}} °C හි තීරුව ගණනය කරන්න; ඉතිරිය සටහන් පොත කරයි.",
+    "_review": true
+  },
+  "wait.table": {
+    "text": "පළමු තීරුව පුරවා {{check}} ඔබන්න",
+    "_review": true
+  },
+  "stage.graph.title": {
+    "text": "ප්‍රස්තාරය",
+    "_review": true
+  },
+  "stage.graph.instr": {
+    "text": "θ ට එරෙහිව hθ හි ඔබේ ලක්ෂ්‍ය ප්‍රස්තාරගත කර ඇත. P₁ සහ P₂ හසුරු දෙක ඇදගෙන ගොස් ඒවා හරහා හොඳම සරල රේඛාව අඳින්න. අන්තඃඛණ්ඩය C = h₀ කියවිය හැකි වන සේ θ අක්ෂය 0 °C න් ආරම්භ වේ.",
+    "_review": true
+  },
+  "stage.graph.hint": {
+    "text": "හොඳම රේඛාවකට ඉහළින් සහ පහළින් ලක්ෂ්‍ය ආසන්න වශයෙන් සමාන ගණනක් ඇත. C කෙලින්ම කියවීමට P₁, θ = 0 හි තබා P₂ එයින් ඈතින් තබන්න.",
+    "_review": true
+  },
+  "graph.dragHelp": {
+    "text": "ඔබේ රේඛාව චලනය කිරීමට ◇ හසුරුවක් අදින්න.",
+    "_review": true
+  },
+  "graph.confirmSteep": {
+    "text": "ඔබේ රේඛාව ලක්ෂ්‍යවලට වඩා බෑවුම් වැඩියි. කෙසේ වුවත් තබා ගන්නද?",
+    "_review": true
+  },
+  "graph.confirmFlat": {
+    "text": "ඔබේ රේඛාව ලක්ෂ්‍යවලට වඩා බෑවුම් අඩුයි. කෙසේ වුවත් තබා ගන්නද?",
+    "_review": true
+  },
+  "graph.aria": {
+    "text": "ඔබේ රේඛාව සමඟ θ ට එරෙහිව hθ ප්‍රස්තාරය",
+    "_review": true
+  },
+  "wait.graph": {
+    "text": "ඔබේ රේඛාව ඇඳීමට P₁ සහ P₂ අදින්න",
+    "_review": true
+  },
+  "stage.calc.instr": {
+    "text": "ඔබේ රේඛාවෙන්: අනුක්‍රමණය G සහ අන්තඃඛණ්ඩය C, ඉන්පසු බැරෝමීටරයේ h යොදා γV = G/(h + C), සහ ΔγV.",
+    "_review": true
+  },
+  "stage.calc.hint": {
+    "text": "P₁ සහ P₂ යොදා G = (y₂ − y₁)/(x₂ − x₁). C = y₁ − G x₁. ඉන්පසු γV = G ÷ (h + C): G = 2.90, h = 760 සහ C = 20 නම් γV = 2.90 ÷ 780 = 0.00372.",
+    "_review": true
+  },
+  "calc.G": {
+    "text": "ඔබේ රේඛාවේ අනුක්‍රමණය G",
+    "_review": true
+  },
+  "calc.C": {
+    "text": "අන්තඃඛණ්ඩය C (θ = 0 දී hθ, එනම් h₀)",
+    "_review": true
+  },
+  "calc.gamma": {
+    "text": "γV = G/(h + C)",
+    "_review": true
+  },
+  "calc.dGamma": {
+    "text": "ΔγV = γV(ΔG/G + Δh/(h + C) + ΔC/(h + C))",
+    "_review": true
+  },
+  "calc.wrong.G": {
+    "text": "පියවර {{n}}: P₁ සහ P₂ හි ඛණ්ඩාංක යොදා G = (y₂ − y₁)/(x₂ − x₁).",
+    "_review": true
+  },
+  "calc.wrong.C": {
+    "text": "පියවර {{n}}: C = y₁ − G x₁ (ඔබේ රේඛාව θ = 0 හමු වන තැන hθ; එය සෘණ විය හැක).",
+    "_review": true
+  },
+  "calc.wrong.gamma": {
+    "text": "පියවර {{n}}: h ලෙස බැරෝමීටර පාඨාංකය යොදා γV = G ÷ (h + C).",
+    "_review": true
+  },
+  "calc.wrong.dGamma": {
+    "text": "පියවර {{n}}: Δh = 0.1 mm යොදා ΔγV = γV × (ΔG/G + Δh/(h + C) + ΔC/(h + C)).",
+    "_review": true
+  },
+  "calc.lineTitle": {
+    "text": "ඔබේ රේඛාව",
+    "_review": true
+  },
+  "calc.dGNote": {
+    "text": "ΔG සහ ΔC ගණනය කර ඇත්තේ ඔබේ ලක්ෂ්‍ය හොඳම රේඛාවෙන් කොපමණ දුරින් පිහිටියේද යන්නෙනි (අවම වශයෙන් කෝදුවේ 1 mm සහ උෂ්ණත්වමානයේ 0.5 °C ඉඩ දෙන තරම).",
+    "_review": true
+  },
+  "stage.viva.instr": {
+    "text": "පරීක්ෂණය පිළිබඳ ප්‍රශ්නවලට පිළිතුරු දෙන්න.",
+    "_review": true
+  },
+  "stage.viva.hint": {
+    "text": "බල්බයේ වාතය ගැන සිතන්න: එය සැබවින්ම ජලයේ උෂ්ණත්වයේ වන්නේ කවදාද, එහි පරිමාව සැබවින්ම නියත ද?",
+    "_review": true
+  },
+  "results.ideal": {
+    "text": "පරිපූර්ණ වායුවක් සඳහා γV = 1/273.15 = {{g}} °C⁻¹.",
+    "_review": true
+  },
+  "results.diff": {
+    "text": "ඔබේ γV පරිපූර්ණ වායුවේ අගයෙන් {{p}} % කින් වෙනස් වේ",
+    "_review": true
+  },
+  "results.apparatus": {
+    "text": "මෙම උපකරණය පරිපූර්ණව කියවූ විට γV = {{g}} × 10⁻³ °C⁻¹ ලබා දෙයි.",
+    "_review": true
+  },
+  "results.whyLow": {
+    "text": "එය පරිපූර්ණ අගයට මඳක් අඩුය: රත් කරන විට වීදුරු බල්බය ප්‍රසාරණය වේ, සහ කේශික නළයේ වාතය පරිසර උෂ්ණත්වය ආසන්නයේම පවතී. මේ දෙකම පීඩනය මඳක් අඩුවෙන් ඉහළ යාමට හේතු වේ.",
+    "_review": true
+  },
+  "results.points": {
+    "text": "ඔබේම ලක්ෂ්‍ය හරහා හොඳම රේඛාවක් γV = {{g}} × 10⁻³ °C⁻¹ ලබා දෙයි.",
+    "_review": true
+  },
+  "results.badgeWhy": {
+    "text": "මෙම උපකරණයේ γV ඔබේ γV ± ΔγV තුළ ඇත",
+    "_review": true
+  },
+  "results.noBadge": {
+    "text": "මෙම උපකරණයේ γV ඔබේ γV ± ΔγV න් පිටත ඇත. සෑම උෂ්ණත්වයක්ම ප්‍රමාණවත් කාලයක් නියතව තැබුවාද, සෑම විටම රසදිය හරියටම P ට සැකසුවාද?",
+    "_review": true
+  },
+  "results.againNote": {
+    "text": "සෑම උත්සාහයකටම නව බල්බයක් සහ නව දිනක වායුගෝලීය පීඩනයක් ඇත.",
+    "_review": true
+  },
+  "mistake.wrong_placement.title": {
+    "text": "බල්බය ජලයේ ගැඹුරට ගිල්වා නොතිබුණි",
+    "_review": true
+  },
+  "mistake.wrong_placement.why": {
+    "text": "සියලු වාතය ජලයේ උෂ්ණත්වයේ තිබිය යුතුය: බල්බය සහ කේශික නළය ජලයේ ගිල්විය යුතුය.",
+    "_review": true
+  },
+  "mistake.poor_stirring.title": {
+    "text": "මන්ථනය නොකර ජලය රත් කළා",
+    "_review": true
+  },
+  "mistake.poor_stirring.why": {
+    "text": "මන්ථනය නොකළ ජලය ස්තර වේ: එවිට උෂ්ණත්වමානය සහ බල්බය එකම උෂ්ණත්වයේ නොවේ.",
+    "_review": true
+  },
+  "mistake.mercury_in_capillary.title": {
+    "text": "රසදිය කේශික නළයට ඉහළ ගියා",
+    "_review": true
+  },
+  "mistake.mercury_in_capillary.why": {
+    "text": "ජලය සිසිල් වන විට වායු පීඩනය අඩු වේ; රසදිය කේශික නළයට පහළින් තබා ගැනීමට කලට වේලාවට M පහළ කරන්න.",
+    "_review": true
+  },
+  "mistake.gas_lagging.title": {
+    "text": "වාතය උෂ්ණත්වයට පැමිණීමට පෙර h කියවූවා",
+    "_review": true
+  },
+  "mistake.gas_lagging.why": {
+    "text": "උෂ්ණත්වය නියතව තබා ටික වේලාවක් මන්ථනය කරන්න: වීදුරු බල්බයේ වාතයේ උෂ්ණත්වය උෂ්ණත්වමානයට වඩා සෙමින් වෙනස් වේ.",
+    "_review": true
+  },
+  "mistake.temp_changing.title": {
+    "text": "ජලයේ උෂ්ණත්වය වෙනස් වෙමින් තිබියදී ගත් පාඨාංකයක්",
+    "_review": true
+  },
+  "mistake.temp_changing.why": {
+    "text": "පළමුව දැල්ල 'Hold' කරන්න: θ සහ h එකම උෂ්ණත්වයකට අයත් විය යුතුය.",
+    "_review": true
+  },
+  "mistake.off_mark.title": {
+    "text": "රසදිය P සලකුණෙන් බැහැරව තිබියදී h කියවූවා",
+    "_review": true
+  },
+  "mistake.off_mark.why": {
+    "text": "වායුවේ පරිමාව නියත වන්නේ C හි රසදිය P ස්පර්ශ කරන විට පමණි: සෑම විටම එය එතැනට සකසන්න.",
+    "_review": true
+  },
+  "mistake.graph_line_off.title": {
+    "text": "රේඛාව ලක්ෂ්‍ය අනුගමනය නොකරයි",
+    "_review": true
+  },
+  "mistake.graph_line_off.why": {
+    "text": "ලක්ෂ්‍ය ඉහළින් සහ පහළින් ආසන්න වශයෙන් සමාන වන තෙක් රේඛාව කරකවන්න.",
+    "_review": true
+  },
+  "viva.hold.q": {
+    "text": "h කියවීමට පෙර ටික වේලාවක් උෂ්ණත්වය නියතව තබන්නේ ඇයි?",
+    "_review": true
+  },
+  "viva.hold.o0": {
+    "text": "උෂ්ණත්වමානය 0.5 °C දක්වා කියවීමට හැකි වීමට",
+    "_review": true
+  },
+  "viva.hold.o1": {
+    "text": "බල්බයේ වාතය ජලයේ උෂ්ණත්වයට පැමිණීමට",
+    "_review": true
+  },
+  "viva.hold.o2": {
+    "text": "බැරෝමීටර පාඨාංකය ස්ථාවර වීමට කාලය ලැබීමට",
+    "_review": true
+  },
+  "viva.hold.o3": {
+    "text": "ජලය අඩුවෙන් වාෂ්ප වීමට",
+    "_review": true
+  },
+  "viva.hold.why": {
+    "text": "තාපය වීදුරුව හරහා වාතයට සෙමින් ගලයි. ඉක්මනින් කියවූවොත් වාතය θ ට වඩා සිසිල් (ඉහළ යන විට) හෝ උණුසුම් (පහළ යන විට) වේ.",
+    "_review": true
+  },
+  "viva.mean.q": {
+    "text": "h (උෂ්ණත්වය ඉහළ යන විට) සහ h′ (පහළ යන විට) හි මධ්‍යන්‍යය ගන්නේ ඇයි?",
+    "_review": true
+  },
+  "viva.mean.o0": {
+    "text": "රත් කළ විට මැනෝමීටරයේ රසදිය ප්‍රසාරණය වන නිසා",
+    "_review": true
+  },
+  "viva.mean.o1": {
+    "text": "පරීක්ෂණය අතරතුර බැරෝමීටර පාඨාංකය වෙනස් වන නිසා",
+    "_review": true
+  },
+  "viva.mean.o2": {
+    "text": "පහළ යන විට බල්බයේ වාතය අඩු නිසා",
+    "_review": true
+  },
+  "viva.mean.o3": {
+    "text": "වාතය රත් වන විට සහ සිසිල් වන විට ප්‍රතිවිරුද්ධව පසුබසී",
+    "_review": true
+  },
+  "viva.mean.why": {
+    "text": "ඉහළ යන විට වාතය θ ට මඳක් පසුපසින් ඇති නිසා h අඩුය; පහළ යන විට අනෙක් අතට පසුපසින් ඇති නිසා h′ වැඩිය. මධ්‍යන්‍යය මෙම පසුබෑම බොහෝ දුරට ඉවත් කරයි.",
+    "_review": true
+  },
+  "viva.mark.q": {
+    "text": "සෑම පාඨාංකයකටම පෙර C හි රසදිය නැවත P හි තුඩට ගෙන එන්නේ ඇයි?",
+    "_review": true
+  },
+  "viva.mark.o0": {
+    "text": "වායුවේ පරිමාව නියතව තබා ගැනීමට",
+    "_review": true
+  },
+  "viva.mark.o1": {
+    "text": "වායුවේ පීඩනය නියතව තබා ගැනීමට",
+    "_review": true
+  },
+  "viva.mark.o2": {
+    "text": "කෝදුවෙන් h කියවීම පහසු කිරීමට",
+    "_review": true
+  },
+  "viva.mark.o3": {
+    "text": "රසදිය රබර් නළය තුළ රඳවා ගැනීමට",
+    "_review": true
+  },
+  "viva.mark.why": {
+    "text": "මෙය නියත පරිමා පරීක්ෂණයයි: රසදිය P හි ඇති විට වායුව සැමවිටම එකම ඉඩ පුරවයි, එබැවින් වෙනස් වන්නේ එහි පීඩනය පමණි.",
+    "_review": true
+  },
+  "viva.dead.q": {
+    "text": "කේශික නළය කෙටි සහ ඉතා කුඩා විෂ්කම්භයකින් යුත් විය යුත්තේ ඇයි?",
+    "_review": true
+  },
+  "viva.dead.o0": {
+    "text": "C හි රසදිය වේගයෙන් චලනය වීමට",
+    "_review": true
+  },
+  "viva.dead.o1": {
+    "text": "බල්බයට වැඩි වාතයක් රඳවා ගැනීමට",
+    "_review": true
+  },
+  "viva.dead.o2": {
+    "text": "එහි ඇති වාතය ජල බඳුනේ උෂ්ණත්වයේ නොවේ",
+    "_review": true
+  },
+  "viva.dead.o3": {
+    "text": "තාපය ඉක්මනින් මැනෝමීටරයට ළඟා වීමට",
+    "_review": true
+  },
+  "viva.dead.why": {
+    "text": "කේශික නළයේ සහ P ට ඉහළ ඇති වාතය පරිසර උෂ්ණත්වය ආසන්නයේම පවතී. එම ඉඩ කුඩාව තබා ගැනීමෙන් එහි දෝෂය කුඩා වේ.",
+    "_review": true
+  },
+  "viva.vertical.q": {
+    "text": "පරීක්ෂණය පුරාම මැනෝමීටරය සිරස්ව තිබිය යුත්තේ ඇයි?",
+    "_review": true
+  },
+  "viva.vertical.o0": {
+    "text": "M න් රසදිය පිටතට නොහැලීමට",
+    "_review": true
+  },
+  "viva.vertical.o1": {
+    "text": "පීඩනය වන්නේ රසදිය කඳේ සිරස් උසයි",
+    "_review": true
+  },
+  "viva.vertical.o2": {
+    "text": "P කෝදුවේ එකම සලකුණේ රැඳී සිටීමට",
+    "_review": true
+  },
+  "viva.vertical.o3": {
+    "text": "ඉදිරියෙන් කෝදුව කියවිය හැකි වීමට",
+    "_review": true
+  },
+  "viva.vertical.why": {
+    "text": "කඳක පීඩනය රඳා පවතින්නේ එහි සිරස් උස මතය. ඇල වූ කෝදුවක් මනින්නේ ඇල දිගකි, එය වඩා දිගය.",
+    "_review": true
+  },
+  "viva.lower.q": {
+    "text": "ජලය සිසිල් වන විට M පහළ කළ යුත්තේ ඇයි?",
+    "_review": true
+  },
+  "viva.lower.o0": {
+    "text": "h′, h ට වඩා කුඩා වීමට",
+    "_review": true
+  },
+  "viva.lower.o1": {
+    "text": "බැරෝමීටර පාඨාංකය නියතව තබා ගැනීමට",
+    "_review": true
+  },
+  "viva.lower.o2": {
+    "text": "ජලය වේගයෙන් සිසිල් වීමට",
+    "_review": true
+  },
+  "viva.lower.o3": {
+    "text": "පීඩනය අඩු වී C හි රසදිය ඉහළ යයි",
+    "_review": true
+  },
+  "viva.lower.why": {
+    "text": "සිසිල් වායුවක් අඩුවෙන් තල්ලු කරයි, එබැවින් රසදිය C හි කේශික නළය දෙසට ඉහළ යයි. M පහළ කිරීමෙන් එය P හි රඳවා තබයි.",
+    "_review": true
+  },
+  "viva.intercept.q": {
+    "text": "θ ට එරෙහිව hθ ප්‍රස්තාරයේ අන්තඃඛණ්ඩය C ලබා දෙන්නේ කුමක්ද?",
+    "_review": true
+  },
+  "viva.intercept.o0": {
+    "text": "h₀, 0 °C දී මට්ටම් අතර උස වෙනස",
+    "_review": true
+  },
+  "viva.intercept.o1": {
+    "text": "h, වායුගෝලීය පීඩනය",
+    "_review": true
+  },
+  "viva.intercept.o2": {
+    "text": "θR, පරිසර උෂ්ණත්වය",
+    "_review": true
+  },
+  "viva.intercept.o3": {
+    "text": "100 °C දී බල්බයේ වායුවේ පීඩනය",
+    "_review": true
+  },
+  "viva.intercept.why": {
+    "text": "θ = 0 දී රේඛාව h₀ ලබා දෙයි, එබැවින් 0 °C දී පීඩනය P₀ = h + C.",
+    "_review": true
+  },
+  "viva.glass.q": {
+    "text": "රත් කරන විට වීදුරු බල්බය මඳක් ප්‍රසාරණය වේ. එය ඔබ සොයන γV වෙනස් කරන්නේ කෙසේද?",
+    "_review": true
+  },
+  "viva.glass.o0": {
+    "text": "γV මඳක් විශාල වේ",
+    "_review": true
+  },
+  "viva.glass.o1": {
+    "text": "γV කිසිසේත් වෙනස් නොවේ",
+    "_review": true
+  },
+  "viva.glass.o2": {
+    "text": "γV මඳක් කුඩා වේ",
+    "_review": true
+  },
+  "viva.glass.o3": {
+    "text": "ΔγV පමණක් වෙනස් වේ, γV නොවේ",
+    "_review": true
+  },
+  "viva.glass.why": {
+    "text": "විශාල වූ බල්බයක් වායුවට වැඩි ඉඩක් දෙයි, එබැවින් සැබෑ නියත පරිමාවකට වඩා එහි පීඩනය මඳක් අඩුවෙන් ඉහළ යයි.",
+    "_review": true
+  },
+  "viva.absolute.q": {
+    "text": "පරිපූර්ණ වායුවක් සඳහා γV ආසන්න වශයෙන් °C එකකට 1/273 කි. එයින් අපට කියවෙන්නේ කුමක්ද?",
+    "_review": true
+  },
+  "viva.absolute.o0": {
+    "text": "0 °C සහ 100 °C අතර පීඩනය දෙගුණ වේ",
+    "_review": true
+  },
+  "viva.absolute.o1": {
+    "text": "ආසන්න වශයෙන් −273 °C දී පීඩනය ශුන්‍ය වේ",
+    "_review": true
+  },
+  "viva.absolute.o2": {
+    "text": "0 °C දී වායුව ද්‍රවයක් බවට පත් වේ",
+    "_review": true
+  },
+  "viva.absolute.o3": {
+    "text": "273 °C දී පරිමාව ශුන්‍ය වේ",
+    "_review": true
+  },
+  "viva.absolute.why": {
+    "text": "Pθ = P₀(1 + γV θ) ශුන්‍ය වන්නේ θ = −1/γV ≈ −273 °C දීය: එය නිරපේක්ෂ ශුන්‍යයයි, P = KT ආරම්භ වන්නේ එතැනිනි.",
+    "_review": true
+  }
+}

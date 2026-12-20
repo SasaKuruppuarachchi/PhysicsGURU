@@ -269,6 +269,74 @@ export interface Exp33Attempt extends AttemptBase {
 }
 
 /** One balance of sheet 34, at a temperature on the way up or down. */
+export interface Exp25Mark {
+  value: number;
+  truth: number;
+}
+
+export interface Exp25Trial {
+  /** the temperature aimed at, °C (null: θR, the room) and the way the bath was going */
+  target: number | null;
+  dir: 'up' | 'down';
+  /** M's level as read on the rule, mm (C set back to P first) */
+  m: Exp25Mark | null;
+  /** the thermometer as read, °C */
+  theta: Exp25Mark | null;
+  /** at the reading: the mercury in C above P, mm, and the gas behind the thermometer, °C */
+  offMark: number | null;
+  gasLag: number | null;
+}
+
+export interface Exp25Attempt extends AttemptBase {
+  experimentId: 'exp25';
+  hidden: {
+    room: number;
+    /** the barometer, mmHg */
+    atmosphere: number;
+    bulbCm3: number;
+    deadCm3: number;
+    /** what this apparatus gives read perfectly (below 1/273.15: the glass and dead space) */
+    apparatusGamma: number;
+    /** γV from a least-squares line through the student's own points (null if too few) */
+    gammaFromPoints: number | null;
+  };
+  readings: {
+    /** the barometer h and the pointer P's mark on the rule, mm */
+    atmosphere: Exp25Mark | null;
+    pointer: Exp25Mark | null;
+    trials: Exp25Trial[];
+  };
+  procedure: {
+    trials: number;
+    trialsChoice: 'all' | 'stop' | null;
+    /** taps of the stirrer */
+    stirs: number;
+  };
+  /** the first column worked by hand: hθ = (h + h′)/2 */
+  table: { entered: Record<string, number>; checks: number; firstOk: boolean | null };
+  graph: {
+    /** the two handles of the student's line (x = θ in °C, y = hθ in mm) */
+    p1: { x: number; y: number } | null;
+    p2: { x: number; y: number } | null;
+    G: number | null;
+    C: number | null;
+    bestG: number | null;
+    bestC: number | null;
+    dG: number | null;
+    dC: number | null;
+    gradientError: number | null;
+  };
+  calc: {
+    entered: Record<string, number>;
+    firstWrong: number;
+    firstCorrect: number;
+    checks: number;
+    gamma: number | null;
+    dGamma: number | null;
+  };
+  viva: { ids: string[]; answers: number[]; correct: number };
+}
+
 export interface Exp34Trial {
   /** the temperature aimed at, °C (null: θR, the room) and the way the bath was going */
   target: number | null;
@@ -656,6 +724,7 @@ export type AttemptRecord =
   | Exp30Attempt
   | Exp32Attempt
   | Exp33Attempt
+  | Exp25Attempt
   | Exp34Attempt
   | Exp35Attempt
   | Exp37Attempt

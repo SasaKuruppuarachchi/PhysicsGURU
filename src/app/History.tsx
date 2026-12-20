@@ -65,6 +65,18 @@ export function History() {
                       })}
                     </span>
                   </div>
+                  {r.experimentId === 'exp25' &&
+                    r.calc.gamma !== null &&
+                    r.calc.dGamma !== null && (
+                      <p className="history-s">
+                        γ<sub>V</sub> = ({(r.calc.gamma * 1000).toFixed(2)} ±{' '}
+                        {(r.calc.dGamma * 1000).toFixed(2)}) × 10⁻³ °C⁻¹{' '}
+                        <span className="muted">
+                          ({t('history.true', { v: (r.hidden.apparatusGamma * 1000).toFixed(2) })})
+                        </span>
+                        {r.precisionBadge && ' 🎯'}
+                      </p>
+                    )}
                   {r.experimentId === 'exp26' && r.calc.S !== null && r.calc.dS !== null && (
                     <p className="history-s">
                       S = {fmtSig(r.calc.S)} ± {fmtSig(r.calc.dS)} J kg⁻¹ K⁻¹{' '}

@@ -30,6 +30,14 @@ export interface PlannedExperiment {
 
 export const EXPERIMENTS: readonly ExperimentEntry[] = [
   {
+    id: 'exp25',
+    version: '0.1.0',
+    section: 'heat',
+    numberKey: 'home.exp25.number',
+    titleKey: 'home.exp25.title',
+    load: () => import('../experiments/exp25/Exp25'),
+  },
+  {
     id: 'exp26',
     version: '0.1.0',
     section: 'heat',
@@ -122,7 +130,6 @@ export const EXPERIMENTS: readonly ExperimentEntry[] = [
 export const PLANNED: readonly PlannedExperiment[] = [
   { number: '21(i)', section: 'light', titleKey: 'plan.21i' },
   { number: '21(ii)', section: 'light', titleKey: 'plan.21ii' },
-  { number: '25', section: 'heat', titleKey: 'plan.25' },
   { number: '29', section: 'heat', titleKey: 'plan.29' },
   { number: '31', section: 'heat', titleKey: 'plan.31' },
 ];

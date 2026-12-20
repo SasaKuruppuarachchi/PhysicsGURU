@@ -1,0 +1,98 @@
+/* Sheet 25 only. Shared circuit and bath controls are in src/ui/lab.css and exp34.css. */
+.gap-choice {
+  margin-top: 8px;
+}
+.gap-buttons {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.big-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0 0 4px;
+  font-variant-numeric: tabular-nums;
+}
+.balance-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.temp-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.temp-target {
+  font-weight: 600;
+  margin: 0;
+}
+.bath-readout {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.flame-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.flame-row .btn[aria-pressed='true'] {
+  outline: 3px solid currentColor;
+  outline-offset: -3px;
+  font-weight: 700;
+}
+.bath-mini {
+  padding: 6px 10px;
+}
+/* the two zoomed tubes side by side over the scene */
+.zoom-pair {
+  display: flex;
+  gap: 6px;
+}
+.zoom-pair figure {
+  margin: 0;
+  background: #fff;
+  border-radius: 8px;
+  padding: 4px 4px 2px;
+  text-align: center;
+}
+.zoom-pair figcaption {
+  font-size: 16px;
+  font-weight: 600;
+}
+.tube-zoom {
+  display: block;
+  width: 96px;
+  height: auto;
+}
+.limb-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.limb-row .btn {
+  min-width: 56px;
+  font-variant-numeric: tabular-nums;
+}
+.limb-name {
+  font-weight: 700;
+  font-size: 1.2rem;
+  min-width: 1.2em;
+}
+.hold-bar {
+  height: 10px;
+  border-radius: 5px;
+  background: #e3e8ee;
+  overflow: hidden;
+  border: 1px solid #9aa6b2;
+}
+.hold-bar > div {
+  height: 100%;
+  background: #1f7a6e;
+}
+.nb-scroll {
+  overflow-x: auto;
+}

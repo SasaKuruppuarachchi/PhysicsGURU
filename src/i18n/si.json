@@ -16,6 +16,15 @@
     "text": "පරීක්ෂණ",
     "_review": true
   },
+  "home.exp25.number": {
+    "text": "පරීක්ෂණ අංකය 25",
+    "_review": true
+  },
+  "home.exp25.title": {
+    "text": "නියත පරිමාවේ දී පීඩන ප්‍රසාරණතාවය (γV) සෙවීම",
+    "_review": true,
+    "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied. The sheet has three aims; this is the second."
+  },
   "home.exp26.number": {
     "text": "පරීක්ෂණ අංකය 26",
     "_review": true
@@ -478,11 +487,6 @@
     "text": "අවතල කාචයක ප්‍රතිබිම්බවල පිහිටීම සමපාත ක්‍රමයෙන් සොයා ගැනීම සහ එමගින් කාචයේ නාභීය දුර සෙවීම",
     "_review": true,
     "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied."
-  },
-  "plan.25": {
-    "text": "නියත පරිමාවේ දී පීඩන ප්‍රසාරණතාවය (γv) සෙවීම",
-    "_review": true,
-    "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied. The sheet has three aims; this is the second."
   },
   "plan.29": {
     "text": "මිශ්‍රණ ක්‍රමයෙන් ජලයේ වාෂ්පීකරණයේ විශිෂ්ට ගුප්ත තාපය සෙවීම",

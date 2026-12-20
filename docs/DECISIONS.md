@@ -1075,3 +1075,33 @@ figure). The rest:
 - **Not done:** the balance's « » coarse steps are not labelled (shared with sheets 26–30); the
   ≈ value beside the thermometer stays (shared `look.approx`); the two eye buttons share one
   aria-label (shared `EyeReadingOverlay`).
+
+## D53 — 2026-12-20 — Sheet 25 as built (the pressure law at constant volume, γV)
+
+- **Shared water bath:** the bath of sheet 34 (flame, stirring, layering, the thermometer's lag)
+  is now `src/sim/waterBath.ts`; sheet 34's `AlphaLab` and sheet 25's `GasLab` both use it.
+  Sheet 34's ideal run is bit-identical after the move (same md5 of `runIdeal`, seed 3).
+- **The model:** a fixed mass of air in a glass bulb (55–70 cm³) whose temperature follows the
+  water (τ 40 s stirred, 200 s still), a dead space of 0.35–0.6 cm³ at room temperature (the
+  capillary and C above P), the bulb's glass expanding (soda glass, 2.7 × 10⁻⁵ K⁻¹), and the
+  mercury levels in C and M solved each frame from the pressure balance. All [estimated] values
+  are in `src/sim/gasParams.ts` with their labels.
+- **Why the result is low:** the glass (≈ −0.9 %) and the dead space (≈ −0.8 %) make a perfect
+  run give γV about 1.9 % below 1/273.15 (20 seeds: mean −1.9 %, worst −2.3 %). The precision
+  badge is judged against what this apparatus gives read perfectly (`GasLab.apparatusGamma`, a
+  line through hθ at 30 and 80 °C), and the results page shows both values and says why they
+  differ. Against 1/273.15 the badge would almost never be won (ΔγV ≈ 0.8 %).
+- **Procedure:** θR, then 30 … 80 °C rising and 80 … 30 °C falling (13 readings; the sheet's six
+  columns). The bath must be held 2 minutes (lab time) at each temperature before the reading
+  (sheet note 1); practice refuses M while the mercury in C is more than 1 mm off P, the air lags
+  the thermometer by more than 0.5 °C, or the bath moves faster than 1 °C/min; the exam records
+  `off_mark`, `gas_lagging` and `temp_changing`. A warning comes when the mercury in C climbs
+  12 mm above P (the capillary is at 25 mm: `mercury_in_capillary`). After 10 readings the
+  student may stop the falling ones.
+- **Readings:** the barometer and P's mark once (mm), then M on the rule (1 mm) and θ (0.5 °C);
+  h = M − P. The table asks for h, h′ and hθ of the first column with both readings.
+- **Set-up choices:** the bulb fully under the water (a half-immersed bulb is refused with
+  `wrong_placement`) and a set-square check that the manometer is vertical (sheet note 4). The
+  sheet's asbestos screen is a plain "heat screen" (තාප වැට) in the app.
+- **Symbols:** the sheet's h is both the barometer and a level difference; the app keeps the
+  sheet's letters and labels the barometer's h wherever it is used (Q29 item 2).

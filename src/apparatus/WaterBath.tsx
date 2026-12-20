@@ -18,9 +18,15 @@ export interface WaterBathView {
 /**
  * A beaker of water on the gauze with a coil of insulated wire on a wooden frame in it and a
  * ring stirrer that bobs while stirring. Origin = centre of the beaker's floor. Parts:
- * bath_beaker, bath_water, bath_coil, bath_stirrer. (Sheet 34; sheet 25 reuses the beaker.)
+ * bath_beaker, bath_water, bath_coil, bath_stirrer. (Sheet 34; sheet 25 reuses it without the coil.)
  */
-export function WaterBath({ view }: { view: WaterBathView }) {
+export function WaterBath({
+  view,
+  coil: withCoil = true,
+}: {
+  view: WaterBathView;
+  coil?: boolean;
+}) {
   const stirrer = useRef<THREE.Group>(null);
   const coil = useMemo(() => {
     const turns = new THREE.CylinderGeometry(0.016, 0.016, 0.045, 18, 1, true);
@@ -79,7 +85,14 @@ export function WaterBath({ view }: { view: WaterBathView }) {
       >
         <cylinderGeometry args={[BATH_R * 0.97, BATH_R * 0.97, BATH_WATER_H, 24]} />
       </mesh>
-      <mesh name="bath_coil" geometry={coil} material={vertexColored()} position={[-0.008, 0, 0]} />
+      {withCoil && (
+        <mesh
+          name="bath_coil"
+          geometry={coil}
+          material={vertexColored()}
+          position={[-0.008, 0, 0]}
+        />
+      )}
       <group ref={stirrer} name="bath_stirrer">
         <mesh geometry={ring} material={vertexColored()} />
       </group>

@@ -3,6 +3,8 @@
   "app.subject": "A/L Physics",
   "app.labs": "Virtual Labs",
   "home.experiments": "Experiments",
+  "home.exp25.number": "Experiment 25",
+  "home.exp25.title": "Pressure coefficient of a gas at constant volume (γV)",
   "home.exp26.number": "Experiment 26",
   "home.exp26.title": "Specific heat capacity of a solid by the method of mixtures",
   "home.exp27.number": "Experiment 27",
@@ -121,7 +123,6 @@
   "home.exp22i.title": "Convex lens: images by no parallax, focal length",
   "home.exp22ii.number": "Experiment 22(ii)",
   "home.exp22ii.title": "Concave lens: images by no parallax, focal length",
-  "plan.25": "Pressure coefficient of a gas at constant volume (γv)",
   "plan.29": "Specific latent heat of vaporisation of water by the method of mixtures",
   "plan.31": "Thermal conductivity of a metal by Searle's method (k)"
 }

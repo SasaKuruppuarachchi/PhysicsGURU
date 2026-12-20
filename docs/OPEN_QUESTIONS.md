@@ -326,3 +326,23 @@ Each choice is in `src/experiments/exp27/content.ts` `CONFIG` or `src/sim/coolPa
 7. **Sinhala terms:** සිසිලන ක්‍රමය, සිසිලන වක්‍රය, ස්පර්ශකය, විදුලි පංකාව, පියන, පරිවාරක අවිතන්‍ය
    තන්තු, කෘත සංවහනය (glossary). Are these the words schools use? A tester's textbook has
    බලාත්කාර සංවහනය for forced convection.
+
+## Q29 — Sheet 25 as built (2026-12-20): choices the sheet does not settle
+
+Each choice is in `src/experiments/exp25/content.ts` `CONFIG` or `src/sim/gasParams.ts`:
+
+1. **Title:** the sheet says "Charles's first law"; this is the pressure law (some books call it
+   Charles's second law). The app's title gives only the γV aim. Which name do schools use?
+2. **The symbol h:** the barometer's pressure and the level difference are both h on the sheet.
+   The app keeps that and labels the barometer's h wherever it appears. Would H for the
+   barometer be clearer, or must it match the sheet?
+3. **Δh = 0.1 mm:** finer than a metre rule. The app uses it for the barometer (a vernier) and
+   1 mm for the rule. Right?
+4. **Temperatures:** six columns, 30 … 80 °C every 10 °C, then the same falling. The procedure
+   says up to 100 °C. Is 80 °C enough?
+5. **The intercept:** the app seals the bulb a little above atmospheric pressure, so C is near
+   0 mm (−12 to +22 mm) and can be negative. Is that what school apparatus gives?
+6. **Dead space and glass:** they make γV about 2 % low. Should the viva or the results say
+   more about it, or less?
+7. **Sinhala terms:** නියත පරිමා බල්බය, කේශික නළය, මැනෝමීටරය, බැරෝමීටරය, අචල සලකුණු දර්ශකය,
+   විහිත චතුරස්‍රය, තාප වැට, පරිපූර්ණ වායුව (glossary). Are these the words schools use?
