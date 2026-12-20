@@ -42,7 +42,7 @@ export const STEAM_PARAMS = {
   calorimeterMass: [0.04, 0.055] as const,
   /** its inner diameter and height, m [estimated: so that water 1–1.5 cm below the rim takes
    * the sheet's 1 g – 2 g of steam for 10 °C] */
-  innerDiameter: 0.05,
+  innerDiameter: 0.0496,
   innerHeight: 0.06,
   /** the sheet's level: 1 cm – 1.5 cm below the rim, m [sheet step 3] */
   fillGap: [0.01, 0.015] as const,
