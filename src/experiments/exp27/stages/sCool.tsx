@@ -13,7 +13,13 @@ import { addMistake, patchRun, useGame } from '../game';
 import { CONFIG, type RunKind } from '../content';
 import { useExpT } from '../i18n';
 import { advanceToMark } from '../driver';
-import { nextReadingT, openThermoReading, runDone, submitReading } from '../readings';
+import {
+  acceptPartner,
+  nextReadingT,
+  openThermoReading,
+  runDone,
+  submitReading,
+} from '../readings';
 import { trueReading } from '../truth';
 import { ThermoLook, ThermoReadingButton } from '../ui/ReadingPad';
 
@@ -200,7 +206,7 @@ function PartnerOffer({ kind }: { kind: RunKind }) {
         <button
           className="btn primary"
           data-testid="partner-yes"
-          onClick={() => useRun.setState({ partner: true, partnerAsked: true, speed: 30 })}
+          onClick={() => acceptPartner(kind)}
         >
           {et('cool.partnerYes')}
         </button>
@@ -230,7 +236,6 @@ function Panel({ kind }: { kind: RunKind }) {
     <div className="stack cool-panel">
       {!started && <Fill kind={kind} />}
       <Controls kind={kind} />
-      <ThermoLook />
       {!started ? (
         <button
           className="btn primary big"
@@ -241,6 +246,8 @@ function Panel({ kind }: { kind: RunKind }) {
         </button>
       ) : (
         <>
+          {/* the offer comes first, so it is seen without scrolling */}
+          {!done && <PartnerOffer kind={kind} />}
           {done ? (
             <p className="done-line" data-testid="cool-done">
               ✓ {et('cool.done', { n: readings.length })}
@@ -265,13 +272,13 @@ function Panel({ kind }: { kind: RunKind }) {
               />
             </>
           )}
-          {!done && <PartnerOffer kind={kind} />}
         </>
       )}
+      <ThermoLook />
       {readings.length > 0 && (
         <ReadingsList
           rows={readings.map((r) => [(r.t / 60).toFixed(1), r.value.toFixed(1)])}
-          headers={[et('readings.time'), et('readings.temp')]}
+          headers={[et('readings.timeMin'), et('readings.temp')]}
         />
       )}
     </div>
@@ -303,10 +310,19 @@ export function makeCoolStage(kind: RunKind): StageModule {
       }
     },
     useWaitingFor: () => {
-      const started = useRun((s) => s.stopwatchStart !== null);
+      // before the start: the next thing still to do (a string, so the selector is stable)
+      const todo = useRun((s) => {
+        if (s.stopwatchStart !== null || s.hudTick < 0) return null;
+        const st = s.lab.state;
+        if (st.contents === 'none' || !atMarkLevel()) return 'wait.pour';
+        if (!st.lid) return 'wait.lid';
+        if (!st.stirring) return 'wait.stir';
+        if (st.fan === 0) return 'wait.fan';
+        return 'wait.start';
+      });
       const n = useGame((g) => g.readings[kind].readings.length);
       const done = useGame((g) => runDone(kind, g));
-      if (!started) return 'wait.start';
+      if (todo) return todo;
       return done ? null : { key: 'wait.cool', vars: { n } };
     },
     beforeNext: async () => {

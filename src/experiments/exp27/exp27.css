@@ -116,7 +116,8 @@
   position: absolute;
   z-index: 4;
   left: 8px;
-  top: calc(60px + env(safe-area-inset-top));
+  /* below the notices, which appear at the top */
+  top: calc(132px + env(safe-area-inset-top));
   width: min(44vw, 220px);
   aspect-ratio: 360 / 250;
   border-radius: 12px;

@@ -60,6 +60,8 @@ export function WeighControls({ which }: { which: MassWhich }) {
 export function ReadingPad({ task }: { task: ReadingTask }) {
   const et = useExpT();
   const t = useT();
+  // a half-minute reading cannot be skipped: the clock waits for it (no cancel)
+  const timed = task.kind === 'thermo' && (task.purpose === 'water' || task.purpose === 'liquid');
   const close = () => {
     useGame.setState({ reading: null });
     useRun.setState({ zoom: false });
@@ -71,11 +73,11 @@ export function ReadingPad({ task }: { task: ReadingTask }) {
       feedback:
         r.ok && useGame.getState().mode === 'practice' ? { key: 'reading.ok', tone: 'ok' } : null,
     });
-    close();
+    // between half-minute readings the zoom stays open: the student watches the mercury fall
+    if (timed) useGame.setState({ reading: null });
+    else close();
     return null;
   };
-  // a half-minute reading cannot be skipped: the clock waits for it (no cancel)
-  const timed = task.kind === 'thermo' && (task.purpose === 'water' || task.purpose === 'liquid');
   return (
     <ReadingEntry
       label={task.kind === 'mass' ? MASS_NAMES[task.which] : et('reading.prompt')}

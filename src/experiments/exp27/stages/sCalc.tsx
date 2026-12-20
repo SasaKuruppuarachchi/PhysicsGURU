@@ -98,7 +98,7 @@ function Notebook() {
       <table className="nb-table">
         <thead>
           <tr>
-            <th>θ′ (°C)</th>
+            <th>θ (°C)</th>
             <th>t_w (min)</th>
             <th>t_l (min)</th>
             <th>s_l (J kg⁻¹ K⁻¹)</th>

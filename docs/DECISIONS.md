@@ -1056,3 +1056,22 @@ figure). The rest:
 - **Not done:** Δf stays the least-squares error (Q27 item 4: the true f may lie just outside it;
   the results already say why). The 22(ii) mirror readings still offer a stop after 4. The notice
   at the start of the mirror stage still covers the eye view for its few seconds.
+
+## D52 — 2026-12-20 — Teen tester, round 9 (sheet 27): what changed
+
+- **Freeze:** "yes" to the lab partner while the clock waited at a mark did nothing, and the run
+  stopped for good. The partner now reads the waiting mark at once and the clock goes on (T41).
+- **Clock:** `formatClock` rounds to the tenth before splitting minutes and seconds: 179.96 s is
+  03:00.0, never 02:60.0 (all experiments).
+- **Next action:** before the stopwatch starts, the waiting line names the next thing to do
+  (pour to the mark, lid, stir, fan, start) and the start button comes right after the controls.
+  The partner's offer is at the top of the panel (T42). The zoomed thermometer stays open
+  between timed readings.
+- **Symbols and units:** the readings table says t (min); the tangents are at θ (θ′ and θ″ stay
+  the room's) (T43). The room step's button says "read the room temperature".
+- **Tangents:** ↺/↻ turn 3 % a tap (was 1 %); in practice "tangent set" says when it touches
+  the curve well (within the full-marks band).
+- **Text:** "කටට" (rim; was a typo). The live curve sits below the notices.
+- **Not done:** the balance's « » coarse steps are not labelled (shared with sheets 26–30); the
+  ≈ value beside the thermometer stays (shared `look.approx`); the two eye buttons share one
+  aria-label (shared `EyeReadingOverlay`).

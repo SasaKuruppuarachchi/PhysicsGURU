@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { nextStage, skipTo, startAttempt } from '../../src/experiments/exp27/flow';
-import { advanceToMark } from '../../src/experiments/exp27/driver';
-import { runDone, submitReading } from '../../src/experiments/exp27/readings';
+import { advanceSim, advanceToMark } from '../../src/experiments/exp27/driver';
+import { acceptPartner, runDone, submitReading } from '../../src/experiments/exp27/readings';
+import { formatClock } from '../../src/ui/controls';
 import { trueReading } from '../../src/experiments/exp27/truth';
 import { useGame } from '../../src/experiments/exp27/game';
 import { useRun } from '../../src/experiments/exp27/run';
@@ -122,5 +123,39 @@ describe('exp27 locales', () => {
     const t = exp27Translator('sien');
     expect(t('stage.water.instr')).toBe(exp27Translator('si')('stage.water.instr'));
     expect(t('cool.on')).toBe('On');
+  });
+});
+
+describe('exp27 teen tester round 9', () => {
+  it('a "yes" to the partner while the clock waits at a mark reads it and goes on', async () => {
+    useSettings.setState({ mode: 'practice' });
+    startAttempt(7);
+    await skipTo('water');
+    const lab = useRun.getState().lab;
+    lab.pour('water', lab.hidden.markDepth);
+    lab.setLid(true);
+    lab.setStirring(true);
+    lab.setFan(CONFIG.fanSpeed);
+    expect(startStopwatch('water')).toBe(true);
+    for (let i = 0; i < CONFIG.handReadings; i++) {
+      expect(advanceToMark(60)).toBe(true);
+      submitReading({ kind: 'thermo', purpose: 'water' }, trueReading(lab, true));
+    }
+    // the next mark comes before the student answers the offer
+    expect(advanceToMark(60)).toBe(true);
+    expect(useRun.getState().atMark).toBe(true);
+    acceptPartner('water');
+    const g = useGame.getState().readings.water;
+    expect(g.readings).toHaveLength(CONFIG.handReadings + 1);
+    expect(g.partnerFrom).toBe(CONFIG.handReadings);
+    expect(useRun.getState()).toMatchObject({ atMark: false, running: true, partner: true });
+    // and the run carries on to the end on its own
+    advanceSim(3600);
+    expect(runDone('water')).toBe(true);
+  });
+
+  it('the stopwatch never shows 60 seconds', () => {
+    expect(formatClock(179.96)).toBe('03:00.0');
+    expect(formatClock(179.94)).toBe('02:59.9');
   });
 });

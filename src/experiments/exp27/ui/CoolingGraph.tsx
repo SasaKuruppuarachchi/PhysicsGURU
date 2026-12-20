@@ -110,7 +110,7 @@ export function CoolingGraph(props: {
               y2={y(v)}
             />
             <text className="guide-label" x={x(tMax) - 2} y={y(v) - 3} textAnchor="end">
-              {['θ₁', 'θ′', 'θ₂'][i]} = {v}
+              {['θ₁', 'θ', 'θ₂'][i]} = {v}
             </text>
           </g>
         ))}

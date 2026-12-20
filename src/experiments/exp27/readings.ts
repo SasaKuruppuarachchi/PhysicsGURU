@@ -86,6 +86,17 @@ export function submitReading(task: ReadingTask, value: number): SubmitResult {
   return { ok, retry: false };
 }
 
+/** The student hands the rest of the run to the lab partner; a mark that is waiting is read at
+ *  once and the clock goes on (teen tester round 9: a late "yes" froze the run). */
+export function acceptPartner(kind: RunKind): void {
+  const waiting = useRun.getState().atMark;
+  useRun.setState({ partner: true, partnerAsked: true, speed: 30 });
+  if (waiting && !runDone(kind)) {
+    partnerReading(kind);
+    useRun.setState({ atMark: false, running: true });
+  }
+}
+
 /** The lab partner reads the thermometer carefully at a mark (after the student's own readings). */
 export function partnerReading(kind: RunKind): void {
   const lab = useRun.getState().lab;

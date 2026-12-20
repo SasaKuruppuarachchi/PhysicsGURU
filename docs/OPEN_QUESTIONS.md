@@ -324,4 +324,5 @@ Each choice is in `src/experiments/exp27/content.ts` `CONFIG` or `src/sim/coolPa
 5. **Readings by hand:** 6 per run, then the lab partner may take over. Is that enough practice?
 6. **Δs_l:** the mean deviation of the four values (as sheet 28). Or another method?
 7. **Sinhala terms:** සිසිලන ක්‍රමය, සිසිලන වක්‍රය, ස්පර්ශකය, විදුලි පංකාව, පියන, පරිවාරක අවිතන්‍ය
-   තන්තු, කෘත සංවහනය (glossary). Are these the words schools use?
+   තන්තු, කෘත සංවහනය (glossary). Are these the words schools use? A tester's textbook has
+   බලාත්කාර සංවහනය for forced convection.

@@ -68,7 +68,8 @@ export function setTangent(s: Slot, slope: number): boolean {
   useGame.setState({
     graph: { tangents, gradientError: gradientError(tangents) },
     feedback: {
-      key: 'graph.set',
+      // say how good it was: within the full-marks band, or a little off
+      key: Math.abs(err) <= CONFIG.graph.fullWithin ? 'graph.setGood' : 'graph.set',
       tone: 'ok',
       vars: { t: (tangentMinutes(slope) ?? 0).toFixed(2) },
     },
@@ -107,7 +108,7 @@ function TangentControls({ s }: { s: Slot }) {
           className="btn"
           testId="turn-shallower"
           label={et('graph.turnShallower')}
-          onStep={() => set(draft / 1.01)}
+          onStep={() => set(draft / 1.03)}
         >
           ↺
         </RepeatButton>
@@ -125,7 +126,7 @@ function TangentControls({ s }: { s: Slot }) {
           className="btn"
           testId="turn-steeper"
           label={et('graph.turnSteeper')}
-          onStep={() => set(draft * 1.01)}
+          onStep={() => set(draft * 1.03)}
         >
           ↻
         </RepeatButton>
@@ -151,7 +152,7 @@ function Summary() {
     <table className="tangent-table" data-testid="tangent-table">
       <thead>
         <tr>
-          <th>θ′ (°C)</th>
+          <th>θ (°C)</th>
           <th>t_w (min)</th>
           <th>t_l (min)</th>
         </tr>

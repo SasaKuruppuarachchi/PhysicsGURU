@@ -70,7 +70,8 @@ export function HoldButton(props: {
 }
 
 export function formatClock(seconds: number): string {
-  const s = Math.max(0, seconds);
+  // round to the tenth first, so 179.96 s reads 03:00.0 and never 02:60.0
+  const s = Math.round(Math.max(0, seconds) * 10) / 10;
   const m = Math.floor(s / 60);
   const r = s - m * 60;
   return `${String(m).padStart(2, '0')}:${r.toFixed(1).padStart(4, '0')}`;
