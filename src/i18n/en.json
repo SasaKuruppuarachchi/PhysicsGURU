@@ -15,6 +15,8 @@
   "home.exp29.title": "Specific latent heat of vaporisation of water by the method of mixtures",
   "home.exp30.number": "Experiment 30",
   "home.exp30.title": "Dew point and relative humidity with a polished calorimeter",
+  "home.exp31.number": "Experiment 31",
+  "home.exp31.title": "Thermal conductivity of a metal by Searle's method",
   "home.exp32.number": "Experiment 32",
   "home.exp32.title": "Internal resistance and emf of a dry cell",
   "home.exp33.number": "Experiment 33",
@@ -124,6 +126,5 @@
   "home.exp22i.number": "Experiment 22(i)",
   "home.exp22i.title": "Convex lens: images by no parallax, focal length",
   "home.exp22ii.number": "Experiment 22(ii)",
-  "home.exp22ii.title": "Concave lens: images by no parallax, focal length",
-  "plan.31": "Thermal conductivity of a metal by Searle's method (k)"
+  "home.exp22ii.title": "Concave lens: images by no parallax, focal length"
 }

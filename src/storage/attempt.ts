@@ -218,6 +218,64 @@ export interface Exp29Attempt extends AttemptBase {
   mistakes: { tag: MistakeTag; stage: string; detail?: number }[];
 }
 
+/** A length read with the vernier callipers or the metre rule, mm. */
+export interface LengthReading {
+  value: number;
+  /** the true length rounded to the instrument, mm */
+  truth: number;
+}
+
+/** One occasion (a head of the constant-level tank) of sheet 31. */
+export interface Exp31Trial {
+  /** the tank's level above the inlet, m */
+  head: number | null;
+  theta1: TimedReading | null;
+  theta2: TimedReading | null;
+  theta3: TimedReading | null;
+  theta4: TimedReading | null;
+  /** stopwatch time entered, s, and its truth */
+  t: { value: number; truth: number } | null;
+  m2: MassReading | null;
+  /** worst thermometer trend when the readings were taken, °C per minute */
+  driftAtRead: number | null;
+  /** k from the true values at the reading */
+  trueK: number | null;
+}
+
+/** Sheet 31: thermal conductivity of a metal by Searle's method. */
+export interface Exp31Attempt extends AttemptBase {
+  experimentId: 'exp31';
+  hidden: {
+    trueK: number;
+    roomTemp: number;
+    diameterMm: number;
+    holeSpacingMm: number;
+  };
+  readings: {
+    D: (LengthReading | null)[];
+    d: (LengthReading & { by: 'vernier' | 'rule' }) | null;
+    m1: MassReading | null;
+    trials: Exp31Trial[];
+  };
+  procedure: {
+    trials: number;
+    trialsChoice: 'all' | 'stop' | null;
+    mercury: boolean;
+  };
+  calc: {
+    errorMethod: 'meanDeviation' | 'sheet';
+    entered: Record<string, number>;
+    firstWrong: number;
+    firstCorrect: number;
+    checks: number;
+    ks: number[];
+    k: number | null;
+    dk: number | null;
+  };
+  viva: { ids: string[]; answers: number[]; correct: number };
+  mistakes: { tag: MistakeTag; stage: string; detail?: number }[];
+}
+
 /** Any experiment's record (one branch per experiment, by `experimentId`). */
 /** One cooling–warming trial of sheet 30. */
 export interface Exp30Trial {
@@ -773,6 +831,7 @@ export type AttemptRecord =
   | Exp26Attempt
   | Exp28Attempt
   | Exp29Attempt
+  | Exp31Attempt
   | Exp30Attempt
   | Exp32Attempt
   | Exp33Attempt

@@ -1,0 +1,110 @@
+/* Sheet 31 only. Shared styles: src/ui/lab.css (balance rows come from the shared controls). */
+
+/* notebook: one row per trial */
+.nb-table {
+  width: 100%;
+  margin-top: 6px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.nb-table th,
+.nb-table td {
+  padding: 2px 6px;
+  border-bottom: 1px solid #d8dee4;
+  text-align: right;
+}
+.nb-table th:first-child,
+.nb-table td:first-child {
+  text-align: left;
+}
+
+.gap-choice {
+  margin-top: 8px;
+}
+.gap-buttons {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.flame-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.flame-row .btn[aria-pressed='true'] {
+  outline: 3px solid currentColor;
+  outline-offset: -3px;
+  font-weight: 700;
+}
+.steam-status p {
+  margin: 0;
+}
+
+/* the four thermometers over the scene: one row, small enough to leave the rod in view */
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: 4px;
+  max-width: calc(100vw - 16px);
+}
+.gauge,
+.length-zoom {
+  pointer-events: auto;
+  background: #fff;
+  border-radius: 8px;
+  padding: 4px 6px 6px;
+}
+.gauge {
+  width: 94px;
+  padding: 3px 4px 4px;
+}
+.gauge-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  column-gap: 4px;
+  font-size: 16px;
+}
+/* the steady one is also marked in bold (never by colour alone) */
+.gauge .trend.steady {
+  font-weight: 700;
+  color: var(--ok, #1b7a3a);
+}
+.gauge .btn {
+  width: 100%;
+  margin-top: 4px;
+  padding-inline: 2px;
+  white-space: normal;
+}
+.gauge-done {
+  margin: 4px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+.length-zoom {
+  max-width: min(420px, calc(100vw - 16px));
+}
+.length-zoom p {
+  margin: 0 0 4px;
+}
+.head-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+.head-row .row {
+  gap: 8px;
+}
+.collect-row {
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* notices sit below the thermometers, so "read them now" never hides the read buttons */
+body:has(.dashboard) .toast.notice,
+body:has(.dashboard) .view-hint {
+  top: calc(310px + env(safe-area-inset-top));
+}

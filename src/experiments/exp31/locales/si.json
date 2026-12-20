@@ -1,0 +1,730 @@
+{
+  "title": {
+    "text": "පරීක්ෂණ අංකය 31",
+    "_review": true
+  },
+  "stage.setup.title": {
+    "text": "සර්ල් උපකරණය ඇටවීම",
+    "_review": true
+  },
+  "stage.setup.instr": {
+    "text": "ජල සංසරණ නළය තුළින් ජලය ගලන සේ නියත මට්ටම් උපකරණය සම්බන්ධ කරන්න, පිටවන නළයට යටින් බීකරය තබන්න, දණ්ඩේ සිදුරු දෙකට රසදිය දමා උෂ්ණත්වමාන සවි කරන්න. ඉන්පසු හුමාල ජනකය යට බන්සන් දාහකය දල්වන්න.",
+    "_review": true
+  },
+  "stage.setup.hint": {
+    "text": "1 සහ 2 උෂ්ණත්වමාන දැමීමට පෙර සිදුරුවලට රසදිය දැමිය යුතුය: රසදිය නැතිනම් බල්බය දණ්ඩට ස්පර්ශ වන්නේ ලක්ෂ්‍ය කිහිපයකින් පමණක් නිසා පාඨාංක අඩු වේ.",
+    "_review": true
+  },
+  "item.tank": {
+    "text": "නියත මට්ටම් උපකරණය, ජලය ගලමින්",
+    "_review": true
+  },
+  "item.beaker": {
+    "text": "පිටවන නළයට යටින් බීකරය",
+    "_review": true
+  },
+  "item.mercury": {
+    "text": "දණ්ඩේ සිදුරුවල රසදිය",
+    "_review": true
+  },
+  "item.thermo12": {
+    "text": "දණ්ඩේ 1 සහ 2 උෂ්ණත්වමාන",
+    "_review": true
+  },
+  "item.thermo34": {
+    "text": "ජලයේ 3 සහ 4 උෂ්ණත්වමාන",
+    "_review": true
+  },
+  "setup.needMercury": {
+    "text": "පළමුව සිදුරුවලට රසදිය දමන්න; එවිට උෂ්ණත්වමාන බල්බ දණ්ඩේ උෂ්ණත්වයම ලබා ගනී.",
+    "_review": true
+  },
+  "setup.tooLate": {
+    "text": "ප්‍රමාදයි: උෂ්ණත්වමාන දැනටමත් සවි කර ඇත",
+    "_review": true
+  },
+  "setup.light": {
+    "text": "දාහකය දල්වන්න (මෘදු දැල්ල)",
+    "_review": true
+  },
+  "setup.burnerLit": {
+    "text": "දාහකය දැල්වී ඇත. ඔබ දණ්ඩ මනින අතරතුර එය සෙමින් රත් වේ.",
+    "_review": true
+  },
+  "wait.setup": {
+    "text": "ටැංකිය, බීකරය සහ උෂ්ණත්වමාන හතර සකසන්න",
+    "_review": true
+  },
+  "wait.burner": {
+    "text": "දාහකය දල්වන්න",
+    "_review": true
+  },
+  "stage.D.title": {
+    "text": "දණ්ඩේ විෂ්කම්භය (D)",
+    "_review": true
+  },
+  "stage.D.instr": {
+    "text": "වර්නියර් කැලිපරයෙන් දණ්ඩ දිගේ ස්ථාන හතරකදී විෂ්කම්භය මනින්න. වර්නියර් ශුන්‍යයට වම් පසින් ඇති ප්‍රධාන පරිමාණ පාඨාංකය කියවා, ප්‍රධාන පරිමාණයේ රේඛාවකට සමපාත වන වර්නියර් රේඛාව සොයන්න.",
+    "_review": true
+  },
+  "stage.D.hint": {
+    "text": "එක් වර්නියර් කොටසක් 0.05 mm කි. උදාහරණය: ප්‍රධාන පරිමාණය 35 mm, 7 වන රේඛාව සමපාත වේ → 35 + 7 × 0.05 = 35.35 mm.",
+    "_review": true
+  },
+  "D.place": {
+    "text": "දණ්ඩ දිගේ {{n}} වන ස්ථානය",
+    "_review": true
+  },
+  "D.measure": {
+    "text": "{{n}} මනින්න",
+    "_review": true
+  },
+  "wait.D": {
+    "text": "තවත් ස්ථාන {{n}} කදී විෂ්කම්භය මනින්න",
+    "_review": true
+  },
+  "vernier.help": {
+    "text": "පරිමාණ දිගේ අනුචලනය කරන්න. ප්‍රධාන පරිමාණය mm වලින් (ඉහළින් cm ඉලක්කම්); පහළින් වර්නියරය, 0 සිට 10 දක්වා.",
+    "_review": true
+  },
+  "vernier.aria": {
+    "text": "විශාලනය කළ වර්නියර් කැලිපර පරිමාණ",
+    "_review": true
+  },
+  "stage.d.title": {
+    "text": "උෂ්ණත්වමාන අතර දුර (d)",
+    "_review": true
+  },
+  "stage.d.instr": {
+    "text": "දණ්ඩේ සිදුරු දෙකේ කේන්ද්‍ර අතර දුර d මනින්න. මිනුම් උපකරණය තෝරන්න.",
+    "_review": true
+  },
+  "stage.d.hint": {
+    "text": "මීටර් කෝදුව 1 mm දක්වා ද, වර්නියර් කැලිපරය 0.05 mm දක්වා ද කියවයි. d ආසන්න වශයෙන් 10 cm කි: කුඩා දෝෂයක් Δd/d දෙන්නේ කුමක්ද?",
+    "_review": true
+  },
+  "d.ask": {
+    "text": "d මනින්නේ:",
+    "_review": true
+  },
+  "d.vernier": {
+    "text": "වර්නියර් කැලිපරය",
+    "_review": true
+  },
+  "d.rule": {
+    "text": "මීටර් කෝදුව",
+    "_review": true
+  },
+  "d.byVernier": {
+    "text": "වර්නියර් කැලිපරයෙන්",
+    "_review": true
+  },
+  "d.byRule": {
+    "text": "මීටර් කෝදුවෙන්",
+    "_review": true
+  },
+  "d.ruleHelp": {
+    "text": "කෝදුවේ ශුන්‍යය පළමු සිදුරේ කේන්ද්‍රයේ ඇත; දෙවන සිදුරේ කේන්ද්‍රයේදී කියවන්න.",
+    "_review": true
+  },
+  "d.ruleAria": {
+    "text": "දෙවන සිදුර අසල මීටර් කෝදුව, විශාලනය කර",
+    "_review": true
+  },
+  "wait.d": {
+    "text": "d මනින්න",
+    "_review": true
+  },
+  "stage.m1.title": {
+    "text": "හිස් බීකරයේ ස්කන්ධය (m₁)",
+    "_review": true
+  },
+  "stage.m1.instr": {
+    "text": "හිස් බීකරය සිව්දඬු තුලාවේ ඇත. දර්ශකය ශුන්‍යයට එන තුරු සර්පණ බර චලනය කර m₁ ඇතුළත් කරන්න. ඉන්පසු එය නැවත පිටවන නළයට යටින් තබයි.",
+    "_review": true
+  },
+  "stage.m1.hint": {
+    "text": "දර්ශකය ඉහළට නම් පාත්‍රය බර වැඩියි: සර්පණ බර දකුණට ගෙන යන්න. විශාලතම දණ්ඩෙන් පටන්ගෙන කුඩාම දණ්ඩට යන්න.",
+    "_review": true
+  },
+  "stage.m2.title": {
+    "text": "ජලය සහිත බීකරය (m₂)",
+    "_review": true
+  },
+  "stage.m2.instr": {
+    "text": "ඔබ එකතු කළ ජලය සහිත බීකරය කිරන්න (m₂).",
+    "_review": true
+  },
+  "stage.m2.hint": {
+    "text": "m₂ − m₁ යනු t කාලය තුළ ජල සංසරණ නළය හරහා ගලා ගිය ජල ස්කන්ධයයි.",
+    "_review": true
+  },
+  "stage.steam.title": {
+    "text": "හුමාල කුටීරය හරහා හුමාලය",
+    "_review": true
+  },
+  "stage.steam.instr": {
+    "text": "හුමාල කුටීරයේ පිටවුම් නළයෙන් හුමාලය පිට වන තුරු රැඳී සිටින්න: එවිට දණ්ඩේ උණු කෙළවර 100 °C හි ඇත. බලා සිටීමට කාල වේගය භාවිත කරන්න.",
+    "_review": true
+  },
+  "stage.steam.hint": {
+    "text": "මෘදු දැල්ලක් ප්‍රමාණවත්ය. ප්‍රබල දැල්ලකින් හුමාලය නාස්ති වන අතර ජනකය උතුරා යාමටද ඉඩ ඇත.",
+    "_review": true
+  },
+  "chamber.heating": {
+    "text": "හුමාල කුටීරය රත් වෙමින් පවතී",
+    "_review": true
+  },
+  "chamber.venting": {
+    "text": "හුමාලය කුටීරයෙන් පිට වේ",
+    "_review": true
+  },
+  "steam.ventNotice": {
+    "text": "හුමාලය කුටීරයෙන් පිට වේ: දැන් දණ්ඩේ එම කෙළවර 100 °C හි ඇත.",
+    "_review": true
+  },
+  "wait.vent": {
+    "text": "හුමාලය කුටීරයෙන් පිට වන තුරු රැඳී සිටින්න",
+    "_review": true
+  },
+  "flame.label": {
+    "text": "බන්සන් දාහකය",
+    "_review": true
+  },
+  "flame.off": {
+    "text": "නිවා ඇත",
+    "_review": true
+  },
+  "flame.low": {
+    "text": "අඩු",
+    "_review": true
+  },
+  "flame.gentle": {
+    "text": "මෘදු",
+    "_review": true
+  },
+  "flame.high": {
+    "text": "ප්‍රබල",
+    "_review": true
+  },
+  "gen.boilingOver": {
+    "text": "උතුරා යයි! දැල්ල අඩු කරන්න.",
+    "_review": true
+  },
+  "gen.boilOverNotice": {
+    "text": "දැල්ල වැඩියි! හුමාල ජනකය උතුරා යයි: දැල්ල අඩු කරන්න.",
+    "_review": true
+  },
+  "stage.steady.title": {
+    "text": "අනවරත අවස්ථාව තෙක් රැඳී සිටීම",
+    "_review": true
+  },
+  "stage.steady.instr": {
+    "text": "ජල මට්ටම ඇතුළුවන නළයට 2 cm – 3 cm ඉහළින් තබා, උෂ්ණත්වමාන හතරම අනවරත උෂ්ණත්වයකට එන තුරු රැඳී සිටින්න. එයට බොහෝ වේලාවක් ගත විය හැක: කාලය වේගවත් කරන්න.",
+    "_review": true
+  },
+  "stage.steady.hint": {
+    "text": "උෂ්ණත්වමානයක් තවම ඉහළ යන තාක්, තාපයෙන් කොටසක් තවමත් දණ්ඩ රත් කිරීමට යයි. අනවරත අවස්ථාවේදී පමණක් දණ්ඩ හරහා ගලන මුළු තාපයම ජලයට ලැබේ.",
+    "_review": true
+  },
+  "steady.notice": {
+    "text": "උෂ්ණත්වමාන හතරම අනවරතයි. දැන් ඒවා කියවන්න!",
+    "_review": true
+  },
+  "wait.steady": {
+    "text": "උෂ්ණත්වමාන හතරම අනවරත වන තුරු රැඳී සිටින්න",
+    "_review": true
+  },
+  "head.label": {
+    "text": "ඇතුළුවන නළයට ඉහළින් ජල මට්ටම",
+    "_review": true
+  },
+  "head.inRange": {
+    "text": "2 – 3 cm",
+    "_review": true
+  },
+  "head.outRange": {
+    "text": "2 – 3 cm අතර තබන්න",
+    "_review": true
+  },
+  "head.lower": {
+    "text": "පහත් කරන්න",
+    "_review": true
+  },
+  "head.raise": {
+    "text": "ඔසවන්න",
+    "_review": true
+  },
+  "trend.up": {
+    "text": "ඉහළ යයි",
+    "_review": true
+  },
+  "trend.down": {
+    "text": "පහළ යයි",
+    "_review": true
+  },
+  "trend.steady": {
+    "text": "අනවරතයි",
+    "_review": true
+  },
+  "thermo.aria": {
+    "text": "{{n}}: ද්‍රව කඳ අසල උෂ්ණත්වමාන පරිමාණය, විශාලනය කර",
+    "_review": true
+  },
+  "stage.read.title": {
+    "text": "θ₁, θ₂, θ₃ සහ θ₄ කියවීම",
+    "_review": true
+  },
+  "stage.read.instr": {
+    "text": "උෂ්ණත්වමාන හතර කියවන්න: දණ්ඩේ θ₁ සහ θ₂, ජලය ජල සංසරණ නළයෙන් පිට වන තැන θ₃ සහ ඇතුළු වන තැන θ₄.",
+    "_review": true
+  },
+  "stage.read.hint": {
+    "text": "එක් කුඩා කොටසක් 0.5 °C කි. දණ්ඩ දිගේ θ₁ > θ₂ වන අතර ජලයේ θ₃ > θ₄ වේ.",
+    "_review": true
+  },
+  "read.theta": {
+    "text": "{{n}} කියවන්න",
+    "_review": true
+  },
+  "read.note": {
+    "text": "එක් එක් පරිමාණය ද්‍රව කඳ අවසන් වන තැනින් කියවන්න.",
+    "_review": true
+  },
+  "wait.read": {
+    "text": "තවත් උෂ්ණත්වමාන {{n}} ක් කියවිය යුතුය",
+    "_review": true
+  },
+  "stage.collect.title": {
+    "text": "t කාලයක් ජලය එකතු කිරීම",
+    "_review": true
+  },
+  "stage.collect.instr": {
+    "text": "පිටවන නළය බීකරය වෙත හරවන විටම විරාම ඔරලෝසුව ආරම්භ කරන්න. මිනිත්තු දෙකක් පමණ ජලය එකතු කර, දෙකම එකවර නවත්වා t ඇතුළත් කරන්න.",
+    "_review": true
+  },
+  "stage.collect.hint": {
+    "text": "කාලය වැඩි වන විට වැඩි ජල ප්‍රමාණයක් එකතු වේ: Δm/(m₂ − m₁) සහ Δt/t දෝෂ කුඩා වේ. මුළු කාලය පුරාම ජල මට්ටම නියතව තබන්න.",
+    "_review": true
+  },
+  "collect.start": {
+    "text": "එකතු කිරීම අරඹන්න",
+    "_review": true
+  },
+  "collect.stop": {
+    "text": "නවත්වන්න",
+    "_review": true
+  },
+  "collect.enterT": {
+    "text": "t ඇතුළත් කරන්න",
+    "_review": true
+  },
+  "collect.aim": {
+    "text": "තත්පර {{s}} ක් පමණ ඉලක්ක කරන්න.",
+    "_review": true
+  },
+  "collect.timeUp": {
+    "text": "තත්පර {{s}}: දැන් එකතු කිරීම නැවැත්විය හැක.",
+    "_review": true
+  },
+  "collect.shortAsk": {
+    "text": "දැනටමත් නවත්වනවාද? කෙටි කාලයකින් Δt/t දෝෂය විශාල වන අතර හොඳින් කිරා ගැනීමට ජලය මදි වේ.",
+    "_review": true
+  },
+  "collect.levelFalling": {
+    "text": "ටැංකියේ ජල මට්ටම පහළ බසී: ගලන ශීඝ්‍රතාව අඩු වේ. සැපයුම් කරාමය නැවත විවෘත කරන්න.",
+    "_review": true
+  },
+  "supply.on": {
+    "text": "සැපයුම් කරාමය: විවෘතයි",
+    "_review": true
+  },
+  "supply.off": {
+    "text": "සැපයුම් කරාමය: වසා ඇත",
+    "_review": true
+  },
+  "stopwatch.aria": {
+    "text": "විරාම ඔරලෝසුව",
+    "_review": true
+  },
+  "wait.collectStart": {
+    "text": "ජලය එකතු කිරීම අරඹන්න",
+    "_review": true
+  },
+  "wait.collectStop": {
+    "text": "මිනිත්තු දෙකකට පමණ පසු නවත්වන්න",
+    "_review": true
+  },
+  "wait.t": {
+    "text": "විරාම ඔරලෝසුවෙන් t කාලය ඇතුළත් කරන්න",
+    "_review": true
+  },
+  "stage.calc.hint": {
+    "text": "අනවරත අවස්ථාවේදී තත්පරයකදී දණ්ඩ හරහා ගලන තාපය, ජලය රැගෙන යන තාපයට සමානය: k·A·(θ₁ − θ₂)/d = (m/t)·Sw·(θ₃ − θ₄). දිග මීටර්වලින්, ස්කන්ධ kg වලින්.",
+    "_review": true
+  },
+  "calc.D": {
+    "text": "මධ්‍යන්‍ය විෂ්කම්භය D",
+    "_review": true
+  },
+  "calc.area": {
+    "text": "හරස්කඩ වර්ගඵලය A = πD²/4",
+    "_review": true
+  },
+  "calc.flow": {
+    "text": "ගලන ශීඝ්‍රතාව, අවස්ථාව 1: (m₂ − m₁)/t",
+    "_review": true
+  },
+  "calc.ki": {
+    "text": "k, අවස්ථාව {{i}}",
+    "_review": true
+  },
+  "calc.meanK": {
+    "text": "k හි මධ්‍යන්‍යය",
+    "_review": true
+  },
+  "calc.dk": {
+    "text": "දෝෂය Δk",
+    "_review": true
+  },
+  "calc.trial": {
+    "text": "අවස්ථාව",
+    "_review": true
+  },
+  "calc.tempUnit": {
+    "text": "θ₁ … θ₄ °C වලින්",
+    "_review": true
+  },
+  "calc.wrong.D": {
+    "text": "පියවර 1 වැරදියි: D යනු විෂ්කම්භ හතරේ මධ්‍යන්‍යයයි.",
+    "_review": true
+  },
+  "calc.wrong.area": {
+    "text": "පියවර 2 වැරදියි: A = π × D² ÷ 4, මෙහි mm² වලින්.",
+    "_review": true
+  },
+  "calc.wrong.flow": {
+    "text": "පියවර 3 වැරදියි: එකතු වූ ජලය (m₂ − m₁) t කාලයෙන් බෙදන්න, g s⁻¹ වලින්.",
+    "_review": true
+  },
+  "calc.wrong.ki": {
+    "text": "පියවර {{n}} වැරදියි: සටහන් පොතේ සමීකරණයෙන් අවස්ථාව {{i}} සඳහා k නැවත ගණනය කරන්න (D සහ d මීටර්වලින්, ස්කන්ධය kg වලින්).",
+    "_review": true
+  },
+  "calc.wrong.meanK": {
+    "text": "පියවර {{n}} වැරදියි: මධ්‍යන්‍යය යනු k අගයන්ගේ එකතුව අවස්ථා ගණනින් බෙදීමයි.",
+    "_review": true
+  },
+  "calc.wrong.dk": {
+    "text": "පියවර {{n}} වැරදියි: එක් එක් |k̄ − kᵢ| ලකුණ නොසලකා ගෙන ඒවායේ මධ්‍යන්‍යය ගන්න.",
+    "_review": true
+  },
+  "trial.note": {
+    "text": "අවස්ථාව {{n}}/{{total}}",
+    "_review": true
+  },
+  "trial.done": {
+    "text": "අවස්ථාව {{n}} අවසන්",
+    "_review": true
+  },
+  "trial.starting": {
+    "text": "අවස්ථාව {{n}} ආරම්භය: ටැංකිය නව මට්ටමකට ගෙන ගොස් ඇත",
+    "_review": true
+  },
+  "trial.toCalc": {
+    "text": "අවස්ථා {{n}} ක පාඨාංක සමග ගණනය කිරීමට",
+    "_review": true
+  },
+  "trial.stopAsk": {
+    "text": "අවස්ථාව {{n}} අවසන්. අවස්ථා {{from}}–{{to}} යනු වෙනත් ජල මට්ටම්වලදී එම පියවරම නැවත කිරීමයි. ඒවාද කරනවාද, නැතහොත් අවස්ථා {{n}} ක පාඨාංක සමග ගණනය කිරීමට යනවාද? අවස්ථා වැඩි වන තරමට මධ්‍යන්‍යය සහ එහි දෝෂය Δk වඩාත් විශ්වාසදායක වේ.",
+    "_review": true
+  },
+  "trial.doRest": {
+    "text": "අවස්ථා {{from}}–{{to}} කරන්න",
+    "_review": true
+  },
+  "trial.stop": {
+    "text": "ගණනය කිරීමට යන්න",
+    "_review": true
+  },
+  "stage.viva.instr": {
+    "text": "සැලකිය යුතුයි කොටසේ කරුණු හා දෝෂ ප්‍රභව ගැන ප්‍රශ්න පහකට පිළිතුරු දෙන්න.",
+    "_review": true
+  },
+  "stage.viva.hint": {
+    "text": "තාපය යන්නේ කොතැනටද, විශාලතම දෝෂය ඇත්තේ කුමන මිනුමේද යන්න ගැන සිතන්න.",
+    "_review": true
+  },
+  "results.trueK": {
+    "text": "සත්‍ය අගය: k = {{k}} W m⁻¹ K⁻¹",
+    "_review": true
+  },
+  "results.diff": {
+    "text": "ඔබේ අගය එයින් {{p}} % කින් වෙනස් වේ.",
+    "_review": true
+  },
+  "results.whyMercury": {
+    "text": "සිදුරුවල රසදිය නොමැති නිසා 1 සහ 2 උෂ්ණත්වමාන දණ්ඩේ උෂ්ණත්වයට වඩා අඩුවෙන් පෙන්වූ අතර, θ₁ − θ₂ කුඩා වී k වැඩි විය.",
+    "_review": true
+  },
+  "results.badgeWhy": {
+    "text": "සත්‍ය අගය ඔබේ k ± Δk තුළ පිහිටයි!",
+    "_review": true
+  },
+  "results.noBadge": {
+    "text": "සත්‍ය අගය ඔබේ k ± Δk ට පිටතින් ඇත.",
+    "_review": true
+  },
+  "results.againNote": {
+    "text": "නව දිනයක්, නව දණ්ඩක්",
+    "_review": true
+  },
+  "mistake.wrong_placement.title": {
+    "text": "මුලින් උපකරණ වැරදි පිළිවෙළට සකස් කළා",
+    "_review": true
+  },
+  "mistake.wrong_placement.why": {
+    "text": "1 සහ 2 උෂ්ණත්වමාන දැමීමට පෙර සිදුරුවලට රසදිය දැමිය යුතුය.",
+    "_review": true
+  },
+  "mistake.no_mercury.title": {
+    "text": "සිදුරුවල රසදිය නැත",
+    "_review": true
+  },
+  "mistake.no_mercury.why": {
+    "text": "බල්බ දණ්ඩට ස්පර්ශ වූයේ ලක්ෂ්‍ය කිහිපයකින් පමණක් නිසා θ₁ සහ θ₂ අඩුවෙන් පෙන්වීය; θ₁ − θ₂ කුඩා වී k වැඩි විය.",
+    "_review": true
+  },
+  "mistake.not_steady.title": {
+    "text": "අනවරත අවස්ථාවට පෙර කියවූවා",
+    "_review": true
+  },
+  "mistake.not_steady.why": {
+    "text": "උෂ්ණත්වමාන තවමත් වෙනස් වෙමින් තිබුණි: තාපයෙන් කොටසක් තවම දණ්ඩ සහ ජලය රත් කිරීමට ගිය නිසා සමීකරණය තවම වලංගු නොවීය.",
+    "_review": true
+  },
+  "mistake.level_falling.title": {
+    "text": "ජලය එකතු කරන අතරතුර මට්ටම පහළ බැස්සා",
+    "_review": true
+  },
+  "mistake.level_falling.why": {
+    "text": "සැපයුම නැවැත්වූ විට ජල මට්ටම සහ ගලන ශීඝ්‍රතාව අඩු විය: එකතු වූ ජලය කියවූ θ₃ සහ θ₄ ට තවදුරටත් නොගැළපුණි.",
+    "_review": true
+  },
+  "mistake.head_out_of_range.title": {
+    "text": "ජල මට්ටම 2 cm – 3 cm ට පිටතින්",
+    "_review": true
+  },
+  "mistake.head_out_of_range.why": {
+    "text": "ගලන ශීඝ්‍රතාව වැඩි නම් θ₃ − θ₄ ඉතා කුඩා වී කියවීමට අපහසුය; අඩු නම් ජලය උණු වී මඟදී තාපය හානි වේ.",
+    "_review": true
+  },
+  "mistake.d_metre_rule.title": {
+    "text": "d මීටර් කෝදුවෙන් මැන්නා",
+    "_review": true
+  },
+  "mistake.d_metre_rule.why": {
+    "text": "වර්නියර් කැලිපරය d 1 mm වෙනුවට 0.05 mm දක්වා කියවයි: Δd/d දෝෂය විසි ගුණයකින් කුඩා වේ.",
+    "_review": true
+  },
+  "mistake.boil_over.title": {
+    "text": "හුමාල ජනකය උතුරා ගියා",
+    "_review": true
+  },
+  "mistake.boil_over.why": {
+    "text": "ප්‍රබල දැල්ලකින් හුමාලය නාස්ති වීම පමණි: කෙසේ වුවත් කුටීරය 100 °C හි පවතී.",
+    "_review": true
+  },
+  "viva.mercury.q": {
+    "text": "දණ්ඩේ සිදුරුවල ඇති රසදියට 1 සහ 2 උෂ්ණත්වමාන දමන්නේ ඇයි?",
+    "_review": true
+  },
+  "viva.mercury.o0": {
+    "text": "උෂ්ණත්වමාන කෙළින් සිටින සේ, වැටී නොයන සේ තැබීමට",
+    "_review": true
+  },
+  "viva.mercury.o1": {
+    "text": "රසදිය නිසා දණ්ඩ ඉක්මනින් රත් වන බැවින්",
+    "_review": true
+  },
+  "viva.mercury.o2": {
+    "text": "හොඳ තාප ස්පර්ශයට: බල්බය දණ්ඩේ උෂ්ණත්වය ගනී",
+    "_review": true
+  },
+  "viva.mercury.o3": {
+    "text": "විවෘත සිදුරු හරහා දණ්ඩෙන් පිට වන තාපය අඩු කිරීමට",
+    "_review": true
+  },
+  "viva.mercury.why": {
+    "text": "රසදිය බල්බය සහ දණ්ඩ අතර හිඩැස පුරවයි. එය නැතිනම් බල්බය අඩුවෙන් පෙන්වයි.",
+    "_review": true
+  },
+  "viva.steady.q": {
+    "text": "උෂ්ණත්වමාන හතරම අනවරත වන තුරු රැඳී සිටිය යුත්තේ ඇයි?",
+    "_review": true
+  },
+  "viva.steady.o0": {
+    "text": "එවිට දණ්ඩ හරහා ගලන තාපය ජලය ගන්නා තාපයට සමානය",
+    "_review": true
+  },
+  "viva.steady.o1": {
+    "text": "එවිට මුළු දණ්ඩම 100 °C දක්වා රත් වී ඇති බැවින්",
+    "_review": true
+  },
+  "viva.steady.o2": {
+    "text": "ද්‍රව කඳ නැවතුණු පසු පමණක් උෂ්ණත්වමාන කියවිය හැකි බැවින්",
+    "_review": true
+  },
+  "viva.steady.o3": {
+    "text": "එවිට හුමාල කුටීරයෙන් වාතයට තාපය හානි වීම නවතින බැවින්",
+    "_review": true
+  },
+  "viva.steady.why": {
+    "text": "උෂ්ණත්වය ඉහළ යන තාක් තාපයෙන් කොටසක් දණ්ඩ රත් කරයි; සමීකරණයට අනවරත අවස්ථාව අවශ්‍යයි.",
+    "_review": true
+  },
+  "viva.lagging.q": {
+    "text": "දණ්ඩ ඝන පරිවාරක ආවරණයකින් (ෆෙල්ට්) ඔතා ඇත්තේ ඇයි?",
+    "_review": true
+  },
+  "viva.lagging.o0": {
+    "text": "රත් වන විට දණ්ඩ නැමීම වැළැක්වීමට",
+    "_review": true
+  },
+  "viva.lagging.o1": {
+    "text": "දණ්ඩ ඉතා ඉක්මනින් අනවරත අවස්ථාවට පත් කිරීමට",
+    "_review": true
+  },
+  "viva.lagging.o2": {
+    "text": "ශිෂ්‍යයාට රත් වූ දණ්ඩ ආරක්ෂිතව ස්පර්ශ කිරීමට",
+    "_review": true
+  },
+  "viva.lagging.o3": {
+    "text": "පැතිවලින් තාපය පිට නොවී එකම තාපය සෑම හරස්කඩකම ගලයි",
+    "_review": true
+  },
+  "viva.lagging.why": {
+    "text": "පැතිවලින් තාපය හානි නොවන විට සිදුරු අතර ගලන තාපය ජලයට ලැබෙන තාපයමය.",
+    "_review": true
+  },
+  "viva.thick.q": {
+    "text": "සර්ල් උපකරණයේ දණ්ඩ ඝන ඇයි?",
+    "_review": true
+  },
+  "viva.thick.o0": {
+    "text": "රත් වන අතරතුර වැඩි තාපයක් රඳවා ගැනීමට",
+    "_review": true
+  },
+  "viva.thick.o1": {
+    "text": "ජලය මැනිය හැකි ලෙස රත් කිරීමට ප්‍රමාණවත් තාපයක් ගැලීමට",
+    "_review": true
+  },
+  "viva.thick.o2": {
+    "text": "උෂ්ණත්වමාන සිදුරු එහි විදීමට හැකි වන සේ",
+    "_review": true
+  },
+  "viva.thick.o3": {
+    "text": "එහි විෂ්කම්භය මීටර් කෝදුවෙන් මැනිය හැකි වන සේ",
+    "_review": true
+  },
+  "viva.thick.why": {
+    "text": "තාප ගැලීම ∝ A: හොඳ සන්නායකයක ඝන දණ්ඩක් පැහැදිලි θ₃ − θ₄ ක් දෙයි.",
+    "_review": true
+  },
+  "viva.vernier.q": {
+    "text": "D විෂ්කම්භය වර්නියර් කැලිපරයෙන් මනින්නේ ඇයි?",
+    "_review": true
+  },
+  "viva.vernier.o0": {
+    "text": "මීටර් කෝදුවකට දණ්ඩ වටා ළඟා විය නොහැකි බැවින්",
+    "_review": true
+  },
+  "viva.vernier.o1": {
+    "text": "වර්නියරය දණ්ඩ රත් වීමද නිවැරදි කරන බැවින්",
+    "_review": true
+  },
+  "viva.vernier.o2": {
+    "text": "D කුඩා අතර k හි වර්ග වී ඇත: එහි දෝෂය දෙගුණ වේ",
+    "_review": true
+  },
+  "viva.vernier.o3": {
+    "text": "පත්‍රිකාව D දශම ස්ථාන දෙකකට cm වලින් ඉල්ලන බැවින්",
+    "_review": true
+  },
+  "viva.vernier.why": {
+    "text": "35 mm මත 1 mm කින් 2ΔD/D 6 % කි; 0.05 mm කින් 0.3 % කි.",
+    "_review": true
+  },
+  "viva.level.q": {
+    "text": "නියත මට්ටම් උපකරණය කුමකටද?",
+    "_review": true
+  },
+  "viva.level.o0": {
+    "text": "ගලන ශීඝ්‍රතාව, එමගින් θ₃ සහ θ₄ නියතව තබා ගැනීමට",
+    "_review": true
+  },
+  "viva.level.o1": {
+    "text": "ජලය සෑම විටම කාමර උෂ්ණත්වයේ තබා ගැනීමට",
+    "_review": true
+  },
+  "viva.level.o2": {
+    "text": "ජල සංසරණ නළයට වායු බුබුළු ඇතුළු වීම වැළැක්වීමට",
+    "_review": true
+  },
+  "viva.level.o3": {
+    "text": "තුලාවකින් තොරව ජල ස්කන්ධය මැනීමට",
+    "_review": true
+  },
+  "viva.level.why": {
+    "text": "නියත ජල මට්ටමක් නියත ගැලීමක් දෙන නිසා ජලයේ උෂ්ණත්ව අනවරතව පවතී.",
+    "_review": true
+  },
+  "viva.diameters.q": {
+    "text": "දණ්ඩ දිගේ ස්ථාන හතරකදී D මනින්නේ ඇයි?",
+    "_review": true
+  },
+  "viva.diameters.o0": {
+    "text": "දණ්ඩ දිගේ වැඩිම උෂ්ණත්වය ඇති තැන සොයා ගැනීමට",
+    "_review": true
+  },
+  "viva.diameters.o1": {
+    "text": "කැලිපරය දණ්ඩේ උෂ්ණත්වයට රත් වීමට ඉඩ දීමට",
+    "_review": true
+  },
+  "viva.diameters.o2": {
+    "text": "පත්‍රිකාවේ වගුවේ හිස් තීරු හතරක් ඇති බැවින්",
+    "_review": true
+  },
+  "viva.diameters.o3": {
+    "text": "එය ඒකාකාර නොවිය හැක: මධ්‍යන්‍යය A වඩා හොඳින් දෙයි",
+    "_review": true
+  },
+  "viva.diameters.why": {
+    "text": "සැබෑ දණ්ඩක් මඳක් වෙනස් වේ; පාඨාංක කිහිපයක මධ්‍යන්‍යය වඩා විශ්වාසදායකය.",
+    "_review": true
+  },
+  "viva.time.q": {
+    "text": "මිනිත්තු දෙකක් හෝ වැඩි කාලයක් ජලය එකතු කරන්නේ ඇයි?",
+    "_review": true
+  },
+  "viva.time.o0": {
+    "text": "ජලයට θ₄ දක්වා සිසිල් වීමට කාලය දීමට",
+    "_review": true
+  },
+  "viva.time.o1": {
+    "text": "වැඩි ජලය හා කාලය නිසා Δm සහ Δt සාපේක්ෂව කුඩාය",
+    "_review": true
+  },
+  "viva.time.o2": {
+    "text": "බීකරය එහි සලකුණු කළ රේඛාව දක්වා පිරීමට",
+    "_review": true
+  },
+  "viva.time.o3": {
+    "text": "විරාම ඔරලෝසුව මිනිත්තුවකට පසු පමණක් නිවැරදි බැවින්",
+    "_review": true
+  },
+  "viva.time.why": {
+    "text": "t සහ m₂ − m₁ වැඩි වන විට Δt/t සහ 2Δm/(m₂ − m₁) දෙකම කුඩා වේ.",
+    "_review": true
+  }
+}

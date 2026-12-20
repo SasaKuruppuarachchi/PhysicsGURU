@@ -84,6 +84,10 @@ export interface SearleState {
   water: boolean;
   /** the tank's level above the inlet, m */
   head: number;
+  /** where the tank was set (its level falls below that without the supply), m */
+  headSet: number;
+  /** when the head was last changed (or the occasion began), s */
+  changedAt: number;
   /** flow through the coil, kg/s */
   flow: number;
   /** this occasion's tap water, °C */
@@ -172,6 +176,8 @@ export class SearleLab {
       supply: true,
       water: false,
       head: 0.025,
+      headSet: 0.025,
+      changedAt: 0,
       flow: 0,
       tapTemp: room,
       stillWater: room,
@@ -244,7 +250,9 @@ export class SearleLab {
   /** All four thermometers still, with the water flowing and steam leaving the chamber (a cold
    * rod that has not started to warm is still too). */
   get steady(): boolean {
-    return this.state.water && this.state.flow > 0 && this.venting && this.drift < P.steadyRate;
+    const s = this.state;
+    const settled = s.t - s.changedAt >= P.settleS;
+    return s.water && s.flow > 0 && this.venting && settled && this.drift < P.steadyRate;
   }
 
   /** Steam leaves the chamber's outlet: the chamber is at 100 °C. */
@@ -280,8 +288,11 @@ export class SearleLab {
   setWater(on: boolean): void {
     this.state.water = on;
   }
+  /** Raise or lower the tank: its level is then this far above the inlet. */
   setHead(h: number): void {
     this.state.head = Math.max(P.headMin, Math.min(P.headMax, h));
+    this.state.headSet = this.state.head;
+    this.state.changedAt = this.state.t;
   }
 
   /** Swing the outlet over the beaker and start the stopwatch together (sheet step 5). */

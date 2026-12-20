@@ -74,6 +74,9 @@ export const SEARLE_PARAMS = {
   trendTau: 20,
   /** "steady": every thermometer moves less than this, K/s (0.1 °C a minute) [estimated] */
   steadyRate: 0.1 / 60,
+  /** after a change of head or a new occasion the thermometers need this long to show it, s
+   * [estimated: three trend time constants] */
+  settleS: 60,
   /** empty beaker, kg [estimated] */
   beakerMass: [0.09, 0.12] as const,
 

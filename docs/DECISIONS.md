@@ -1182,3 +1182,33 @@ Fixes from the play-test of sheet 29 (amends D55 where it names a behaviour, and
 - **Kept:** balancing still takes taps (a reset now helps); the screen still waits standing in the
   tray (every placeable item waits there); the sheet still opens at its own size on each step
   (round 7).
+
+## D57 — 2026-12-20 — Sheet 31 as built (thermal conductivity of a metal, Searle's method)
+
+- **The model** (`src/sim/searleLab.ts`, values labelled in `searleParams.ts`): a copper rod
+  (Ø 35–40 mm, four diameters a little different, 0.2 m) as a 41-node finite-difference line, its
+  hot end in a steam chamber fed by the shared generator (D55); lagging with a small side loss;
+  the last 5 cm in a water coil fed from the constant-level tank (flow ∝ √head). The chamber
+  sits at 100 °C and vents the spare steam. The thermometers lag (mercury in the holes, or dry
+  and slow and reading low). A careful run gives k 0–4 % low (the lagging loss between the holes
+  and the coil).
+- **Flow:** about 2 g/s at a 2–3 cm head, so θ₃ − θ₄ ≈ 5 °C is readable on 0.5 °C thermometers.
+  The plan's 5–15 g/s (EXPERIMENTS_PLAN) would give about 1 °C; this replaces it.
+- **Steady state:** all four trends under 0.1 °C/min with the steam venting, and at least 60 s
+  since the head was last changed (`settleS`: a fresh head change is not "steady" before the
+  thermometers can show it). About 40 min of sim time the first time, so the waiting steps run
+  at up to ×60, and the notice brings time back to ×1.
+- **Procedure:** set-up (tank and flow, beaker under the outlet, mercury, then thermometers 1–2
+  and 3–4, then the burner) → D at four places (vernier, 0.05 mm) → d (vernier or metre rule) →
+  m₁ → steam venting → steady (head 2–3 cm) → θ₁ … θ₄ → collect for about 2 min with the
+  stopwatch → m₂ → calculation → viva. Four occasions of steady … m₂, each at a new head
+  (2, 2.5, 3, 2.25 cm); after two the student may stop.
+- **Phone:** the four thermometers are a row of scale strips over the scene (trend in words and
+  an arrow), not four 3D zooms; the vernier is a scrolling HTML strip (`src/ui/VernierZoom.tsx`).
+  Instruments over the scene go in the lab's `overlays`: a stage's `Overlay` is the opaque
+  notebook layer.
+- **Mistakes:** `wrong_placement` (thermometers before mercury, refused in practice), `no_mercury`
+  (exam: k high), `not_steady`, `level_falling` (the supply tap off while collecting),
+  `head_out_of_range`, `d_metre_rule`, `boil_over`.
+- **Calculation:** mean D (mm), A (mm²), the first flow (g/s), k₁ … k₄, mean k and its mean
+  deviation; the sheet's propagation formula is shown in the notebook.

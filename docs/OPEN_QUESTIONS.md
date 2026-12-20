@@ -369,3 +369,18 @@ Each choice is in `src/experiments/exp29/content.ts` `CONFIG` or `src/sim/steamP
 7. **Sinhala terms:** හුමාල ජනකය, හුමාල හබකය, හුමාල විදිනය, පීඩන පාලක නළය, හුමාල සංසරණ නළය,
    කංචුකය, පරිවාර වැට, කුඤ්ඤාකාර ලී ආධාරක, අයිස් අඩංගු බඳුන, තෙත මාත්තු කිරීම (glossary). Are
    these the words schools use?
+
+## Q31 — Sheet 31 as built (2026-12-20): choices the sheet does not settle
+
+Each choice is in `src/experiments/exp31/content.ts` `CONFIG` or `src/sim/searleParams.ts`:
+
+1. **Four occasions:** the app changes the tank's head for each (2, 2.5, 3, 2.25 cm) and waits
+   for a new steady state. Is that what "four occasions" means, or four collections at one head?
+2. **d:** the error section uses Δd = 1 mm (a metre rule), but the vernier is on the apparatus
+   list. The app offers both and notes the rule as a small mistake. Which do teachers expect?
+3. **Order:** note 7 and the procedure differ on when m₁ is weighed and when the water starts.
+   The app starts the water before the steam and weighs m₁ while the rod heats.
+4. **T₃ and T₄:** their places are taken from the drawing (at the coil's outlet and inlet tees).
+5. **The fifth thermometer** on the list is not used (probably the steam chamber's).
+6. **Sinhala terms:** සර්ල් උපකරණය (the scan prints ස'ල්), නියත මට්ටම් උපකරණය, වර්නියර් කැලිපරය,
+   ජල සංසරණ නළය, හුමාල කුටීරය, පරිවාරක ආවරණය (glossary). Are these the words schools use?

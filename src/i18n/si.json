@@ -69,6 +69,15 @@
     "_review": true,
     "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied. Shortened: 'at that moment' left out."
   },
+  "home.exp31.number": {
+    "text": "පරීක්ෂණ අංකය 31",
+    "_review": true
+  },
+  "home.exp31.title": {
+    "text": "සර්ල් ක්‍රමය මගින් ලෝහයක තාප සන්නායකතාව සෙවීම",
+    "_review": true,
+    "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied. The scan prints the name as ස'ල්; check the spelling."
+  },
   "home.exp32.number": {
     "text": "පරීක්ෂණ අංකය 32",
     "_review": true
@@ -496,10 +505,5 @@
     "text": "අවතල කාචයක ප්‍රතිබිම්බවල පිහිටීම සමපාත ක්‍රමයෙන් සොයා ගැනීම සහ එමගින් කාචයේ නාභීය දුර සෙවීම",
     "_review": true,
     "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied."
-  },
-  "plan.31": {
-    "text": "සර්ල් ක්‍රමය මගින් ලෝහයක තාප සන්නායකතාව (k) සෙවීම",
-    "_review": true,
-    "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied. The scan prints the name as ස'ල්; check the spelling."
   }
 }

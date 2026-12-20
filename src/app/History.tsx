@@ -105,6 +105,15 @@ export function History() {
                       {r.precisionBadge && ' 🎯'}
                     </p>
                   )}
+                  {r.experimentId === 'exp31' && r.calc.k !== null && r.calc.dk !== null && (
+                    <p className="history-s">
+                      k = ({r.calc.k.toFixed(0)} ± {Math.max(1, r.calc.dk).toFixed(0)}) W m⁻¹ K⁻¹{' '}
+                      <span className="muted">
+                        ({t('history.true', { v: r.hidden.trueK.toFixed(0) })})
+                      </span>
+                      {r.precisionBadge && ' 🎯'}
+                    </p>
+                  )}
                   {r.experimentId === 'exp29' && r.calc.L !== null && r.calc.dL !== null && (
                     <p className="history-s">
                       L = ({fmt6(r.calc.L)} ± {fmt6(r.calc.dL)}) × 10⁶ J kg⁻¹{' '}
