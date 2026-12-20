@@ -24,6 +24,15 @@
     "text": "මිශ්‍රණ ක්‍රමයෙන් ඝන ද්‍රව්‍යයක විශිෂ්ට තාප ධාරිතාව සෙවීම",
     "_review": true
   },
+  "home.exp27.number": {
+    "text": "පරීක්ෂණ අංකය 27",
+    "_review": true
+  },
+  "home.exp27.title": {
+    "text": "සිසිලන ක්‍රමයෙන් ද්‍රවයක විශිෂ්ට තාප ධාරිතාව සෙවීම",
+    "_review": true,
+    "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied."
+  },
   "home.exp28.number": {
     "text": "පරීක්ෂණ අංකය 28",
     "_review": true
@@ -474,11 +483,6 @@
     "text": "නියත පරිමාවේ දී පීඩන ප්‍රසාරණතාවය (γv) සෙවීම",
     "_review": true,
     "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied. The sheet has three aims; this is the second."
-  },
-  "plan.27": {
-    "text": "සිසිලන ක්‍රමයෙන් ද්‍රවයක විශිෂ්ට තාප ධාරිතාව සෙවීම",
-    "_review": true,
-    "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied."
   },
   "plan.29": {
     "text": "මිශ්‍රණ ක්‍රමයෙන් ජලයේ වාෂ්පීකරණයේ විශිෂ්ට ගුප්ත තාපය සෙවීම",

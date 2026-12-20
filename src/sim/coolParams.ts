@@ -8,6 +8,8 @@
  *  [estimated] chosen to give realistic classroom behaviour; tune with the teacher (Q28)
  */
 
+import { PARAMS } from './params';
+
 export const COOL_PARAMS = {
   /** room temperature mean and spread, °C [brief: 29 °C with small variation] */
   roomTemp: { mean: 29, spread: 1.0 },
@@ -18,9 +20,10 @@ export const COOL_PARAMS = {
   calorimeterMass: [0.058, 0.072] as const,
   /** specific heat capacity of copper, J kg⁻¹ K⁻¹ [textbook] */
   calorimeterS: 385,
-  /** inner radius and height of the calorimeter, m [estimated: 5.2 cm across, 7.5 cm deep] */
-  radius: 0.026,
-  height: 0.075,
+  /** inner radius and height of the calorimeter, m [estimated: the shared school calorimeter,
+   * 6.2 cm across and 7.5 cm deep, as drawn] */
+  radius: PARAMS.calorimeterInnerDiameter / 2,
+  height: PARAMS.calorimeterInnerHeight,
   /** the fill mark is this far below the rim, m [sheet: 1–1.5 cm below the rim] */
   markBelowRim: [0.01, 0.015] as const,
 
@@ -33,9 +36,9 @@ export const COOL_PARAMS = {
   pourTemp: [78, 82] as const,
 
   /** forced-convection coefficient by fan speed (0 = off), W m⁻² K⁻¹ [estimated: free convection
-   * ≈ 10; a desk fan 30 cm away 40–100]. Fan speed 2 cools the water from 75 to 35 °C in about
+   * ≈ 10; a desk fan close by 60–140]. Fan speed 2 cools the water from 75 to 35 °C in about
    * 17 min and the liquid in about 8 min. */
-  fanH: [11, 45, 70, 95] as const,
+  fanH: [12, 65, 100, 135] as const,
   /** the dry wall above the liquid runs cooler than the wetted wall: its share of the loss
    * [estimated: copper conducts well, so it is not far below the liquid] */
   dryWallShare: 0.6,
@@ -48,10 +51,10 @@ export const COOL_PARAMS = {
    * [estimated] */
   benchConductance: 0.25,
 
-  /** evaporation from hot water, W per K above room, lid on / lid off [estimated: ≈ 3 W from an
+  /** evaporation from hot water, W per K above room, lid on / lid off [estimated: ≈ 4 W from an
    * open cup at 60 °C, a tenth with the lid on]. The liquid evaporates this share of it. */
-  evapLidOn: 0.008,
-  evapLidOff: 0.09,
+  evapLidOn: 0.01,
+  evapLidOff: 0.12,
   liquidEvapShare: 0.02,
   /** specific latent heat of vaporisation of water, J/kg [textbook, at 50–60 °C] */
   latentVap: 2.38e6,

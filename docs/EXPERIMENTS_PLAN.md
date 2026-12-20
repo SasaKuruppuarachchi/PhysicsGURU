@@ -131,7 +131,7 @@ the easiest experiment first.
 | M4   | **Exp 32** V–I: built 2026-12-20, open in Q23; **Exp 34** α: built 2026-12-20, Q24   | ammeter and voltmeter; joins the heat and circuit families         |
 | M5   | potentiometer + **Exp 35**: built 2026-12-20, Q25; **Exp 37**: built 2026-12-20, Q26 | one rig, two experiments                                           |
 | M6   | optical bench (3.8) + **Exp 22(i)**, **22(ii)**: built 2026-12-20, open in Q27       | new family, one rig                                                |
-| M7   | **Exp 27** cooling                                                                   | needs the tangent tool and auto-timed readings                     |
+| M7   | **Exp 27** cooling: built 2026-12-20, open in Q28                                    | needs the tangent tool and auto-timed readings                     |
 | M8   | **Exp 25** constant-volume gas                                                       | reuses the water bath and linear graph; new manometer              |
 | M9   | **Exp 29** steam, **Exp 31** Searle                                                  | share the steam generator; the heaviest scenes                     |
 | M10  | spectrometer (3.7) + **Exp 21(i)**, **21(ii)**                                       | the most precise interaction; built last                           |

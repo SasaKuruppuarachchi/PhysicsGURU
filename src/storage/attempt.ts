@@ -538,6 +538,70 @@ export interface Exp22Trial {
   eyeBack: number | null;
 }
 
+/** One cooling run of sheet 27 (water, then the liquid). */
+export interface Exp27Run {
+  /** fill depth as a share of the calorimeter's height */
+  fill: number | null;
+  /** fan speed when the stopwatch started (0 = off) */
+  fan: number | null;
+  /** readings every half minute from the stopwatch's start (t in s) */
+  readings: TimedReading[];
+  /** readings the lab partner recorded (the last ones) */
+  partnerFrom: number | null;
+  /** mass with this content after cooling (m₁ or m₂) */
+  mass: MassReading | null;
+}
+
+/** The tangents at one temperature θ′ (gradients in °C/min, negative; null = not drawn). */
+export interface Exp27Tangent {
+  theta: number;
+  w: number | null;
+  l: number | null;
+  /** the gradients of the student's own curves there (local fit), °C/min */
+  wTrue: number | null;
+  lTrue: number | null;
+}
+
+export interface Exp27Attempt extends AttemptBase {
+  experimentId: 'exp27';
+  hidden: {
+    liquidS: number;
+    calorimeterMassG: number;
+    roomTemp: number;
+  };
+  readings: {
+    m: MassReading | null;
+    /** room temperature at the start θ′ and the end θ″ */
+    room1: TimedReading | null;
+    room2: TimedReading | null;
+    water: Exp27Run;
+    liquid: Exp27Run;
+  };
+  procedure: {
+    /** readings read by hand before the partner may take over */
+    handReadings: number;
+    /** the half range of each tangent, θ₁ = θ′ + h, θ₂ = θ′ − h, °C */
+    halfRange: number;
+  };
+  graph: {
+    tangents: Exp27Tangent[];
+    /** mean |error| of the student's gradients against the curves' */
+    gradientError: number | null;
+  };
+  calc: {
+    entered: Record<string, number>;
+    firstWrong: number;
+    firstCorrect: number;
+    checks: number;
+    /** s_l at each temperature from the student's tangents, their mean and ΔS */
+    Ss: number[];
+    S: number | null;
+    dS: number | null;
+  };
+  viva: { ids: string[]; answers: number[]; correct: number };
+  mistakes: { tag: MistakeTag; stage: string; detail?: number }[];
+}
+
 export interface Exp22Attempt extends AttemptBase {
   experimentId: 'exp22i' | 'exp22ii';
   hidden: {
@@ -595,7 +659,8 @@ export type AttemptRecord =
   | Exp34Attempt
   | Exp35Attempt
   | Exp37Attempt
-  | Exp22Attempt;
+  | Exp22Attempt
+  | Exp27Attempt;
 
 /** Light structural check for records read back from storage or imported. */
 export function isAttemptRecord(x: unknown): x is AttemptRecord {

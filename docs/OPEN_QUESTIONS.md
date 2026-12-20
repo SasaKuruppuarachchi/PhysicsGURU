@@ -309,3 +309,19 @@ Each choice is in `src/experiments/exp22/content.ts` `CONFIG` or `src/sim/lensPa
    never smaller than the reading error of 1 mm allows, and Δf = |f|·ΔC/|C|. The student reads
    ΔC from the notebook. Is a by-hand method (the lab book, pp. 11–14) expected instead?
 5. **Lens focal lengths:** 13–17 cm [estimated] for both lenses. Do school kits use other values?
+
+## Q28 — Sheet 27 as built (2026-12-20): choices the sheet does not settle
+
+Each choice is in `src/experiments/exp27/content.ts` `CONFIG` or `src/sim/coolParams.ts`:
+
+1. **The liquid:** coconut oil (s 1950–2100 J kg⁻¹ K⁻¹ [estimated]). Do schools use it, or
+   paraffin oil / glycerine?
+2. **The tangents:** at 65, 58, 51 and 44 °C, with t measured over θ′ ± 3 °C. Are those the
+   temperatures and the range teachers use?
+3. **Axis unit:** the sheet's graph is in seconds, its tables in minutes. The app uses minutes
+   throughout. Right?
+4. **The misprint "m₁ = m₂ − m" for the liquid's mass:** the app uses m₂ − m. Agreed?
+5. **Readings by hand:** 6 per run, then the lab partner may take over. Is that enough practice?
+6. **Δs_l:** the mean deviation of the four values (as sheet 28). Or another method?
+7. **Sinhala terms:** සිසිලන ක්‍රමය, සිසිලන වක්‍රය, ස්පර්ශකය, විදුලි පංකාව, පියන, පරිවාරක අවිතන්‍ය
+   තන්තු, කෘත සංවහනය (glossary). Are these the words schools use?

@@ -74,6 +74,15 @@ export function History() {
                       {r.precisionBadge && ' 🎯'}
                     </p>
                   )}
+                  {r.experimentId === 'exp27' && r.calc.S !== null && r.calc.dS !== null && (
+                    <p className="history-s">
+                      s<sub>l</sub> = {fmtSig(r.calc.S)} ± {fmtSig(r.calc.dS)} J kg⁻¹ K⁻¹{' '}
+                      <span className="muted">
+                        ({t('history.true', { v: fmtSig(r.hidden.liquidS) })})
+                      </span>
+                      {r.precisionBadge && ' 🎯'}
+                    </p>
+                  )}
                   {r.experimentId === 'exp28' && r.calc.L !== null && r.calc.dL !== null && (
                     <p className="history-s">
                       L = ({fmt5(r.calc.L)} ± {fmt5(r.calc.dL)}) × 10⁵ J kg⁻¹{' '}

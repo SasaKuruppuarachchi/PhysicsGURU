@@ -6,7 +6,7 @@
 import { PARAMS } from './params';
 
 export interface ThermometerSpec {
-  id: 'steam' | 'calorimeter';
+  id: 'steam' | 'calorimeter' | 'cooling';
   min: number;
   max: number;
   /** smallest scale division, °C */
@@ -32,6 +32,16 @@ export const CALORIMETER_THERMOMETER: ThermometerSpec = {
   max: 50,
   division: 0.1,
   mmPerDegree: 6,
+  scaleGapMm: 1.5,
+};
+
+/** [sheet 27] −10–110 °C with 0.2 °C divisions. Geometry [estimated: a 30 cm thermometer]. */
+export const COOLING_THERMOMETER: ThermometerSpec = {
+  id: 'cooling',
+  min: -10,
+  max: 110,
+  division: 0.2,
+  mmPerDegree: 2.4,
   scaleGapMm: 1.5,
 };
 

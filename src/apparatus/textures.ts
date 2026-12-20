@@ -47,9 +47,12 @@ export interface ScaleStyle {
 }
 
 export function scaleStyleFor(spec: ThermometerSpec): ScaleStyle {
-  return spec.division <= 0.1
-    ? { pxPerDiv: 20, divsPerTile: 100, labelEvery: 10, midEvery: 5, width: 256 }
-    : { pxPerDiv: 36, divsPerTile: 40, labelEvery: 10, midEvery: 2, width: 256 };
+  if (spec.division <= 0.1)
+    return { pxPerDiv: 20, divsPerTile: 100, labelEvery: 10, midEvery: 5, width: 256 };
+  // 0.2 °C: 600 divisions, so smaller tiles keep the textures ≈ 7 MB; a label every 2 °C
+  if (spec.division <= 0.2)
+    return { pxPerDiv: 16, divsPerTile: 120, labelEvery: 10, midEvery: 5, width: 192 };
+  return { pxPerDiv: 36, divsPerTile: 40, labelEvery: 10, midEvery: 2, width: 256 };
 }
 
 const scaleCache = new Map<string, ScaleTile[]>();

@@ -46,8 +46,11 @@ export function Calorimeter({
   polished = false,
   lid: withLid = true,
   stirrer: withStirrer = true,
+  tint,
 }: {
   view: CalorimeterView;
+  /** colour of the contents now, read every frame (sheet 27: water, then coconut oil) */
+  tint?: () => string;
   /** a shiny polished wall (sheet 30: the dew film shows as a dull patch on it) */
   polished?: boolean;
   /** draw the lid / the stirrer (sheet 30's reference calorimeter has neither, and no lid is used) */
@@ -121,6 +124,7 @@ export function Calorimeter({
 
   useFrame((_, delta) => {
     applyCut(cut, view.cutaway, [bodyMat, mats.water, mats.rim, mats.lid, mats.dew]);
+    if (tint) mats.water.color.set(tint());
     // dew: a misty film on the outer wall (the panel also says so in words)
     // a thin film first only dulls the shine; the misty frost shows once the film is heavy
     const d = Math.min(1, Math.max(0, view.dew));

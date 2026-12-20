@@ -12,7 +12,22 @@ const fillGeom = new THREE.CylinderGeometry(R * 0.94, R * 0.94, 1, 20).translate
  * Water beaker that tilts about its lip to pour. Origin = lip (pivot), so the stream starts here.
  * Parts: beaker_body, beaker_water, beaker_stream.
  */
-export function Beaker({ view, streamLength }: { view: BeakerView; streamLength: number }) {
+export function Beaker({
+  view,
+  streamLength,
+  tint,
+}: {
+  view: BeakerView;
+  streamLength: number;
+  /** colour of the liquid (sheet 27: coconut oil); water when not given */
+  tint?: string;
+}) {
+  const liquid = useMemo(() => {
+    if (!tint) return water();
+    const m = water().clone();
+    m.color.set(tint);
+    return m;
+  }, [tint]);
   const tilt = useRef<THREE.Group>(null);
   const fill = useRef<THREE.Mesh>(null);
   const stream = useRef<THREE.Mesh>(null);
@@ -43,7 +58,7 @@ export function Beaker({ view, streamLength }: { view: BeakerView; streamLength:
             name="beaker_water"
             ref={fill}
             geometry={fillGeom}
-            material={water()}
+            material={liquid}
             position={[0, 0.002, 0]}
           />
         </group>
@@ -52,7 +67,7 @@ export function Beaker({ view, streamLength }: { view: BeakerView; streamLength:
         name="beaker_stream"
         ref={stream}
         geometry={streamGeom}
-        material={water()}
+        material={liquid}
         visible={false}
       />
     </group>

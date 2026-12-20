@@ -21,7 +21,7 @@ export interface FlowConfig<S extends string, Snap> {
   /** on each stage entry, before the stage's own `enter` (camera, transient UI) */
   onEnter?: (mod: StageModule) => void;
   /** after a stage's `beforeNext` passed, before moving on (mistake checks) */
-  afterStage?: () => void;
+  afterStage?: (stage: S) => void;
   /**
    * The stage after `stage`, when it is not simply the next in `ids` (repeated trials: back to
    * the first stage of the trial). Return undefined for the usual order.
@@ -70,7 +70,7 @@ export function createFlow<S extends string, Snap>(cfg: FlowConfig<S, Snap>): Fl
     const stage = get().stage;
     const mod = stages[stage];
     if (mod.beforeNext && !(await mod.beforeNext(confirmIfPractice))) return;
-    cfg.afterStage?.();
+    cfg.afterStage?.(stage);
     const next = cfg.next?.(stage) ?? ids[ids.indexOf(stage) + 1];
     if (next) enterStage(next);
   };

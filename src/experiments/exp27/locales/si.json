@@ -1,0 +1,714 @@
+{
+  "title": {
+    "text": "පරීක්ෂණ අංකය 27",
+    "_review": true
+  },
+  "stage.setup.title": {
+    "text": "උපකරණ ඇටවීම",
+    "_review": true
+  },
+  "stage.setup.instr": {
+    "text": "පරිවාරක අවිතන්‍ය තන්තු සහිත ආධාරක දෙක, පියන සහ මන්ථය සහිත කැලරිමීටරය සහ විදුලි පංකාව තබන්න. ලැයිස්තුවේ හෝ මේසය මත ඇති උපකරණයක් තට්ටු කළ විට එය නියමිත ස්ථානයට යයි (ඇදගෙන ගොස් තැබීමටද හැක).",
+    "_review": true
+  },
+  "stage.setup.hint": {
+    "text": "කැලරිමීටරය පරිවාරක අවිතන්‍ය තන්තුවලින් එල්ලා ඇති නිසා එයට තාපය හානි වන්නේ වටා ඇති වාතයට පමණි; මේසය හරහා තාපය ගලා නොයයි.",
+    "_review": true
+  },
+  "item.stands": {
+    "text": "තන්තු සහිත ආධාරක",
+    "_review": true
+  },
+  "item.calorimeter": {
+    "text": "පියන සහ මන්ථය සහිත කැලරිමීටරය",
+    "_review": true
+  },
+  "item.fan": {
+    "text": "විදුලි පංකාව",
+    "_review": true
+  },
+  "setup.needStands": {
+    "text": "පළමුව කැලරිමීටරය ආධාරකවල තන්තුවලින් එල්ලන්න; එය මේසය ස්පර්ශ නොකළ යුතුය.",
+    "_review": true
+  },
+  "stage.m.title": {
+    "text": "හිස් කැලරිමීටරයේ ස්කන්ධය (m)",
+    "_review": true
+  },
+  "stage.m.instr": {
+    "text": "පිරිසිදු, වියළි කැලරිමීටරය මන්ථය සමඟ සිව්දඬු තුලාවෙන් කිරන්න.",
+    "_review": true
+  },
+  "stage.m.hint": {
+    "text": "දණ්ඩ තිරස් වන තුරු ධාවක චලනය කර, දඬු හතරේම පාඨාංක එකතු කරන්න.",
+    "_review": true
+  },
+  "stage.m1.title": {
+    "text": "ජලය සමඟ ස්කන්ධය (m₁)",
+    "_review": true
+  },
+  "stage.m1.instr": {
+    "text": "ජලය 35 °C දක්වා සිසිල් වී ඇත. ජලය සහිත කැලරිමීටරය කිරා, පසුව ජලය ඉවත් කර කැලරිමීටරය වියළන්න.",
+    "_review": true
+  },
+  "stage.m1.hint": {
+    "text": "ජලයේ ස්කන්ධය m₁ − m වේ. ද්‍රවය දැමීමට පෙර කැලරිමීටරය වියළි විය යුතුය.",
+    "_review": true
+  },
+  "stage.m2.title": {
+    "text": "ද්‍රවය සමඟ ස්කන්ධය (m₂)",
+    "_review": true
+  },
+  "stage.m2.instr": {
+    "text": "ද්‍රවය සහිත කැලරිමීටරය කිරන්න.",
+    "_review": true
+  },
+  "stage.m2.hint": {
+    "text": "ද්‍රවයේ ස්කන්ධය m₂ − m වේ.",
+    "_review": true
+  },
+  "stage.room1.title": {
+    "text": "ආරම්භයේ පරිසර උෂ්ණත්වය (θ′)",
+    "_review": true
+  },
+  "stage.room1.instr": {
+    "text": "උෂ්ණත්වමානය කැලරිමීටරය අසල වාතයේ ඇත. පරිසර උෂ්ණත්වය θ′ කියවන්න.",
+    "_review": true
+  },
+  "stage.room1.hint": {
+    "text": "ඔබේ ඇස රසදිය කඳේ මුදුනට සමතලව තබන්න; නැතිනම් දෘෂ්ටි වෙනස නිසා පාඨාංකය වැරදේ.",
+    "_review": true
+  },
+  "stage.room2.title": {
+    "text": "අවසානයේ පරිසර උෂ්ණත්වය (θ″)",
+    "_review": true
+  },
+  "stage.room2.instr": {
+    "text": "පරිසර උෂ්ණත්වය θ″ නැවත කියවන්න. θ′ සහ θ″ හි මධ්‍යන්‍යය පරිසර උෂ්ණත්වය θ_R වේ.",
+    "_review": true
+  },
+  "stage.room2.hint": {
+    "text": "පරීක්ෂණය අතරතුර කාමරය මදක් උණුසුම් වේ; පාඨාංක දෙකේ මධ්‍යන්‍යය භාවිත කරයි.",
+    "_review": true
+  },
+  "stage.water.title": {
+    "text": "ජලයේ සිසිලන වක්‍රය",
+    "_review": true
+  },
+  "stage.water.instr": {
+    "text": "කට්ටට 1–1.5 cm පහළින් ඇති ලකුණ දක්වා උණු ජලය වත් කරන්න. පියන වසා, මන්ථනය ආරම්භ කර, විදුලි පංකාව ක්‍රියාත්මක කර, විරාම ඔරලෝසුව ආරම්භ කරන්න. 35 °C දක්වා සෑම මිනිත්තු භාගයකටම උෂ්ණත්වය කියවන්න.",
+    "_review": true
+  },
+  "stage.water.hint": {
+    "text": "විදුලි පංකාව ඒකාකාරව හමන නිසා තාපය හානි වන්නේ කෘත සංවහනයෙනි; එහි ශීඝ්‍රතාව පංකාවෙන් තීරණය වේ. මුළු ජලයම එකම උෂ්ණත්වයක තබා ගැනීමට දිගටම මන්ථනය කරන්න.",
+    "_review": true
+  },
+  "stage.liquid.title": {
+    "text": "ද්‍රවයේ සිසිලන වක්‍රය",
+    "_review": true
+  },
+  "stage.liquid.instr": {
+    "text": "උණු ද්‍රවය (පොල්තෙල්) එම ලකුණ දක්වාම වත් කරන්න. පියන වසා, මන්ථනය කර, ජලයට භාවිත කළ වේගයෙන්ම විදුලි පංකාව ක්‍රියාත්මක කර, විරාම ඔරලෝසුව ආරම්භ කර 35 °C දක්වා සෑම මිනිත්තු භාගයකටම කියවන්න.",
+    "_review": true
+  },
+  "stage.liquid.hint": {
+    "text": "එකම පරිමාව, එකම කැලරිමීටරය, එකම පංකා වේගය නම් දී ඇති උෂ්ණත්වයකදී තාපය හානිවීමේ ශීඝ්‍රතාව දෙකටම සමාන වේ; වෙනස් වන්නේ තාප ධාරිතා පමණි.",
+    "_review": true
+  },
+  "stage.graph.title": {
+    "text": "සිසිලන වක්‍ර සහ ස්පර්ශක",
+    "_review": true
+  },
+  "stage.graph.instr": {
+    "text": "සිසිලන වක්‍ර දෙකම ඇඳ ඇත. උෂ්ණත්ව හතරෙන් එක් එක් උෂ්ණත්වයේදී රේඛාව වක්‍රය ස්පර්ශ කරන තෙක් කරකවා ස්පර්ශකය සකසන්න: මුළු ස්පර්ශක 8 කි.",
+    "_review": true
+  },
+  "stage.graph.hint": {
+    "text": "ස්පර්ශකය වක්‍රය එක් ලක්ෂ්‍යයකදී ස්පර්ශ කරයි, එය හරහා නොයයි. θ₁ සිට θ₂ දක්වා පහත වැටීමට ගන්නා කාලය t මගින් අනුක්‍රමණය ලැබේ: tan β = (θ₁ − θ₂)/t.",
+    "_review": true
+  },
+  "stage.calc.hint": {
+    "text": "එකම උෂ්ණත්වයේදී තාපය හානිවීමේ ශීඝ්‍රතා සමාන නිසා (තාප ධාරිතාව) ÷ t ජලයට සහ ද්‍රවයට සමාන වේ. ස්කන්ධ kg වලින් භාවිත කරන්න.",
+    "_review": true
+  },
+  "stage.viva.instr": {
+    "text": "පත්‍රිකාවේ සටහන් ඇසුරින් ප්‍රශ්න. වඩාත් සුදුසු පිළිතුර තෝරන්න.",
+    "_review": true
+  },
+  "stage.viva.hint": {
+    "text": "ධාවන දෙකෙහිම සමාන විය යුත්තේ කුමක්ද, ඇයි, යන්න සිතන්න.",
+    "_review": true
+  },
+  "room.read": {
+    "text": "θ කියවන්න",
+    "_review": true
+  },
+  "wait.setup": {
+    "text": "සියලු උපකරණ තබන්න",
+    "_review": true
+  },
+  "wait.room": {
+    "text": "පරිසර උෂ්ණත්වය කියවන්න",
+    "_review": true
+  },
+  "wait.start": {
+    "text": "වත් කර, පියන වසා, මන්ථනය කර, පංකාව ක්‍රියාත්මක කර විරාම ඔරලෝසුව ආරම්භ කරන්න",
+    "_review": true
+  },
+  "wait.cool": {
+    "text": "35 °C දක්වා දිගටම කියවන්න (මෙතෙක් {{n}})",
+    "_review": true
+  },
+  "wait.graph": {
+    "text": "තව ස්පර්ශක {{n}}",
+    "_review": true
+  },
+  "cool.lid": {
+    "text": "පියන",
+    "_review": true
+  },
+  "cool.stir": {
+    "text": "මන්ථනය",
+    "_review": true
+  },
+  "cool.on": {
+    "text": "සක්‍රියයි",
+    "_review": true
+  },
+  "cool.off": {
+    "text": "අක්‍රියයි",
+    "_review": true
+  },
+  "cool.fan": {
+    "text": "පංකා වේගය",
+    "_review": true
+  },
+  "cool.waterFan": {
+    "text": "ජල ධාවනයේදී පංකා වේගය {{n}} භාවිත කළේය.",
+    "_review": true
+  },
+  "cool.level": {
+    "text": "මට්ටම උසෙන් {{p}}% (ලකුණ {{mark}}%)",
+    "_review": true
+  },
+  "cool.pour.water": {
+    "text": "උණු ජලය වත් කිරීමට ඔබාගෙන සිටින්න",
+    "_review": true
+  },
+  "cool.pour.liquid": {
+    "text": "උණු තෙල් වත් කිරීමට ඔබාගෙන සිටින්න",
+    "_review": true
+  },
+  "cool.pourOut": {
+    "text": "ටිකක් ඉවත් කරන්න",
+    "_review": true
+  },
+  "cool.start": {
+    "text": "විරාම ඔරලෝසුව ආරම්භ කරන්න",
+    "_review": true
+  },
+  "cool.clock": {
+    "text": "විරාම ඔරලෝසුව",
+    "_review": true
+  },
+  "cool.done": {
+    "text": "35 °C දක්වා: පාඨාංක {{n}}",
+    "_review": true
+  },
+  "cool.readAt": {
+    "text": "{{t}} දී θ කියවන්න",
+    "_review": true
+  },
+  "cool.waitNext": {
+    "text": "ඊළඟ පාඨාංකය {{t}} දී",
+    "_review": true
+  },
+  "cool.partnerReads": {
+    "text": "ඔබේ සහකරු {{t}} දී කියවයි",
+    "_review": true
+  },
+  "cool.partnerOffer": {
+    "text": "පාඨාංක {{n}} ක් ඔබම ගත්තා. ඉතිරි ඒවා ඔබේ සහකරු කියවද්දී ඔබ වක්‍රය බලාගෙන සිටිනවාද?",
+    "_review": true
+  },
+  "cool.partnerYes": {
+    "text": "ඔව්, සහකරු කියවයි",
+    "_review": true
+  },
+  "cool.partnerNo": {
+    "text": "නැහැ, මම කියවමි",
+    "_review": true
+  },
+  "cool.pourFirst": {
+    "text": "පළමුව උණු ජලය හෝ ද්‍රවය වත් කරන්න.",
+    "_review": true
+  },
+  "cool.toMark": {
+    "text": "පළමුව ලකුණ දක්වා පුරවන්න: ධාවන දෙකෙහිම එකම පරිමාව අවශ්‍යයි.",
+    "_review": true
+  },
+  "cool.lidFirst": {
+    "text": "පළමුව පියන වසන්න; නැතිනම් වාෂ්පීකරණය තාප හානියට එකතු වේ.",
+    "_review": true
+  },
+  "cool.stirFirst": {
+    "text": "පළමුව මන්ථනය ආරම්භ කරන්න; එවිට උෂ්ණත්වමානය මුළු අන්තර්ගතයේම උෂ්ණත්වය දක්වයි.",
+    "_review": true
+  },
+  "cool.fanFirst": {
+    "text": "පළමුව විදුලි පංකාව ක්‍රියාත්මක කරන්න: එයින් තාප හානිය ඒකාකාර වන අතර ධාවන දෙකෙහිම සමාන වේ.",
+    "_review": true
+  },
+  "cool.sameFan": {
+    "text": "ජලයට මෙන්ම පංකා වේගය {{n}} භාවිත කරන්න.",
+    "_review": true
+  },
+  "cool.tooCool": {
+    "text": "එය දැනටමත් වැඩියෙන් සිසිල් වී ඇත. පළමු ස්පර්ශකය වක්‍රයට ගැළපීමට {{t}} °C ට ඉහළින් ආරම්භ කරන්න.",
+    "_review": true
+  },
+  "cool.fanChanged": {
+    "text": "ධාවනයක් අතරතුර පංකා වේගය වෙනස් නොකරන්න: එවිට තාපය හානිවීමේ ශීඝ්‍රතාවද වෙනස් වේ.",
+    "_review": true
+  },
+  "notice.cooled.water": {
+    "text": "ජලය 35 °C දක්වා: පාඨාංක {{n}}",
+    "_review": true
+  },
+  "notice.cooled.liquid": {
+    "text": "ද්‍රවය 35 °C දක්වා: පාඨාංක {{n}}",
+    "_review": true
+  },
+  "note.water": {
+    "text": "ධාවනය 1: ජලය",
+    "_review": true
+  },
+  "note.liquid": {
+    "text": "ධාවනය 2: ද්‍රවය",
+    "_review": true
+  },
+  "graph.x": {
+    "text": "කාලය t (min)",
+    "_review": true
+  },
+  "graph.xShort": {
+    "text": "t (min)",
+    "_review": true
+  },
+  "graph.y": {
+    "text": "උෂ්ණත්වය θ (°C)",
+    "_review": true
+  },
+  "graph.water": {
+    "text": "ජලය",
+    "_review": true
+  },
+  "graph.liquid": {
+    "text": "ද්‍රවය",
+    "_review": true
+  },
+  "graph.which": {
+    "text": "ස්පර්ශකය {{n}}/{{total}}: {{theta}} °C දී {{kind}}",
+    "_review": true
+  },
+  "graph.turn": {
+    "text": "ස්පර්ශකය කරකවන්න",
+    "_review": true
+  },
+  "graph.turnShallower": {
+    "text": "බෑවුම අඩු කරන්න",
+    "_review": true
+  },
+  "graph.turnSteeper": {
+    "text": "බෑවුම වැඩි කරන්න",
+    "_review": true
+  },
+  "graph.setTangent": {
+    "text": "මෙම ස්පර්ශකය සකසන්න",
+    "_review": true
+  },
+  "graph.tableNote": {
+    "text": "t යනු ස්පර්ශකය දිගේ {{h}} °C පහත වැටීමට ගන්නා කාලයයි.",
+    "_review": true
+  },
+  "graph.noCurve": {
+    "text": "ඇඳීමට තවම වක්‍රයක් නැත.",
+    "_review": true
+  },
+  "graph.steeper": {
+    "text": "මෙහිදී වක්‍රය වඩා බෑවුම්ය: රේඛාව ස්පර්ශ වන තෙක් බෑවුම වැඩි කරන්න.",
+    "_review": true
+  },
+  "graph.shallower": {
+    "text": "මෙහිදී වක්‍රයේ බෑවුම අඩුය: රේඛාව ස්පර්ශ වන තෙක් බෑවුම අඩු කරන්න.",
+    "_review": true
+  },
+  "graph.set": {
+    "text": "ස්පර්ශකය සැකසුණි: t = {{t}} min",
+    "_review": true
+  },
+  "calc.mw": {
+    "text": "ජලයේ ස්කන්ධය m₁ − m",
+    "_review": true
+  },
+  "calc.ml": {
+    "text": "ද්‍රවයේ ස්කන්ධය m₂ − m",
+    "_review": true
+  },
+  "calc.ratio": {
+    "text": "පළමු θ දී: t_l ÷ t_w",
+    "_review": true
+  },
+  "calc.s1": {
+    "text": "පළමු θ දී s_l",
+    "_review": true
+  },
+  "calc.mean": {
+    "text": "හතරේ මධ්‍යන්‍යය s̄_l",
+    "_review": true
+  },
+  "calc.dS": {
+    "text": "දෝෂය Δs_l",
+    "_review": true
+  },
+  "calc.othersNote": {
+    "text": "t යනු එක් එක් ස්පර්ශකය දිගේ {{h}} °C පහත වැටීමට ගන්නා කාලයයි. අනෙක් උෂ්ණත්ව තුනේ s_l එලෙසම යෙදුම ගණනය කරයි; {{first}} °C හි අගය ඔබ ගණනය කරන්න.",
+    "_review": true
+  },
+  "calc.wrong.mw": {
+    "text": "පියවර {{n}}: ජලයේ ස්කන්ධය m₁ − m වේ.",
+    "_review": true
+  },
+  "calc.wrong.ml": {
+    "text": "පියවර {{n}}: ද්‍රවයේ ස්කන්ධය m₂ − m වේ.",
+    "_review": true
+  },
+  "calc.wrong.ratio": {
+    "text": "පියවර {{n}}: පළමු θ දී ද්‍රවයේ කාලය ජලයේ කාලයෙන් බෙදන්න.",
+    "_review": true
+  },
+  "calc.wrong.s1": {
+    "text": "පියවර {{n}}: s_l = {[m·s_c + (m₁ − m)·s_w]·t_l/t_w − m·s_c}/(m₂ − m); ස්කන්ධ kg වලින්.",
+    "_review": true
+  },
+  "calc.wrong.mean": {
+    "text": "පියවර {{n}}: s_l අගය හතර එකතු කර 4 න් බෙදන්න.",
+    "_review": true
+  },
+  "calc.wrong.dS": {
+    "text": "පියවර {{n}}: Δs_l යනු අගය හතරේ |s̄ − sᵢ| හි මධ්‍යන්‍යයයි.",
+    "_review": true
+  },
+  "results.trueS": {
+    "text": "මෙම ද්‍රවයේ සත්‍ය විශිෂ්ට තාප ධාරිතාව: {{s}} J kg⁻¹ K⁻¹",
+    "_review": true
+  },
+  "results.diff": {
+    "text": "ඔබේ ප්‍රතිඵලය එයින් {{p}} % කින් වෙනස් වේ.",
+    "_review": true
+  },
+  "results.badgeWhy": {
+    "text": "සත්‍ය අගය s̄_l ± Δs_l තුළ පිහිටයි.",
+    "_review": true
+  },
+  "results.close": {
+    "text": "සත්‍ය අගයෙන් 2 % ක් ඇතුළත: ඉතා හොඳ ස්පර්ශක!",
+    "_review": true
+  },
+  "results.noBadge": {
+    "text": "සත්‍ය අගය s̄_l ± Δs_l න් පිටත පිහිටයි. ස්පර්ශක සහ ධාවන දෙකටම එකම පරිමාව සහ පංකා වේගය භාවිත කළාද යන්න පරීක්ෂා කරන්න.",
+    "_review": true
+  },
+  "results.againNote": {
+    "text": "සෑම උත්සාහයකදීම ද්‍රව සාම්පලය සහ කාමරය වෙනස් වේ.",
+    "_review": true
+  },
+  "mistake.wrong_placement.title": {
+    "text": "කැලරිමීටරය එල්ලා නැත",
+    "_review": true
+  },
+  "mistake.wrong_placement.why": {
+    "text": "මේසය මත තිබුණහොත් සන්නයනයෙන්ද තාපය හානි වන අතර එය එක් එක් ධාවනයට වෙනස් වේ.",
+    "_review": true
+  },
+  "mistake.not_hanging.title": {
+    "text": "සිසිල් වන අතර කැලරිමීටරය මේසය මත",
+    "_review": true
+  },
+  "mistake.not_hanging.why": {
+    "text": "තාපය මේසයට ගලා යන නිසා වක්‍රයෙන් වාතයට වන හානිය පමණක් නොපෙන්වයි.",
+    "_review": true
+  },
+  "mistake.lid_off.title": {
+    "text": "පියන වසා නැත",
+    "_review": true
+  },
+  "mistake.lid_off.why": {
+    "text": "විවෘත පෘෂ්ඨයෙන් වාෂ්පීකරණය අමතර තාපයක් ගෙන යයි; එය තෙල්වලට වඩා ජලයෙන් වැඩි නිසා ශීඝ්‍රතා දෙක සැසඳිය නොහැක.",
+    "_review": true
+  },
+  "mistake.poor_stirring.title": {
+    "text": "නොකඩවා මන්ථනය කළේ නැත",
+    "_review": true
+  },
+  "mistake.poor_stirring.why": {
+    "text": "මන්ථනය නොකළහොත් ඉහළ කොටස මැදට වඩා සිසිල් නිසා උෂ්ණත්වමානය මධ්‍යන්‍ය උෂ්ණත්වය නොදක්වයි.",
+    "_review": true
+  },
+  "mistake.unequal_volume.title": {
+    "text": "ජලයේ සහ ද්‍රවයේ පරිමා වෙනස්",
+    "_review": true
+  },
+  "mistake.unequal_volume.why": {
+    "text": "තාපය හානිවීමේ ශීඝ්‍රතාව තෙත් වූ පෘෂ්ඨය මත රඳා පවතී; එය දෙකටම සමාන වන්නේ පරිමා සමාන නම් පමණි.",
+    "_review": true
+  },
+  "mistake.fan_changed.title": {
+    "text": "පංකා වේගය වෙනස් කළා",
+    "_review": true
+  },
+  "mistake.fan_changed.why": {
+    "text": "තාපය හානිවීමේ ශීඝ්‍රතාව පංකාවෙන් තීරණය වේ. ධාවන දෙකේ වේගය වෙනස් නම් ක්‍රමය වලංගු නොවේ.",
+    "_review": true
+  },
+  "mistake.fan_off.title": {
+    "text": "පංකාව භාවිත කළේ නැත",
+    "_review": true
+  },
+  "mistake.fan_off.why": {
+    "text": "පංකාව නොමැතිව කැලරිමීටරය වටා වාතය නිශ්චල නිසා තාප හානිය සෙමින් සහ අක්‍රමවත්ව සිදු වේ.",
+    "_review": true
+  },
+  "mistake.late_stopwatch.title": {
+    "text": "විරාම ඔරලෝසුව ප්‍රමාද වී ආරම්භ කළා",
+    "_review": true
+  },
+  "mistake.late_stopwatch.why": {
+    "text": "වක්‍රය ආරම්භ වන්නේ පළමු ස්පර්ශකයේ උෂ්ණත්ව පරාසයට පහළිනි.",
+    "_review": true
+  },
+  "mistake.tangent_off.title": {
+    "text": "ස්පර්ශකයක් වක්‍රය ස්පර්ශ නොකරයි",
+    "_review": true
+  },
+  "mistake.tangent_off.why": {
+    "text": "t ලැබෙන්නේ ස්පර්ශකයේ අනුක්‍රමණයෙනි; වැඩියෙන් බෑවුම් හෝ පැතලි රේඛාවකින් වැරදි t ලැබේ.",
+    "_review": true
+  },
+  "viva.volume.q": {
+    "text": "ජලය සහ ද්‍රවය කැලරිමීටරයේ එකම ලකුණ දක්වා පිරවිය යුත්තේ ඇයි?",
+    "_review": true
+  },
+  "viva.volume.o0": {
+    "text": "කැලරිමීටරයේ ස්කන්ධ දෙක සමාන වීමට",
+    "_review": true
+  },
+  "viva.volume.o1": {
+    "text": "තාපය හානි වන පෘෂ්ඨය සමාන වීමට",
+    "_review": true
+  },
+  "viva.volume.o2": {
+    "text": "දෙකම එකම වේලාවේ 35 °C ට පැමිණීමට",
+    "_review": true
+  },
+  "viva.volume.o3": {
+    "text": "මන්ථය එකම ගැඹුරකින් වැසී තිබීමට",
+    "_review": true
+  },
+  "viva.volume.why": {
+    "text": "දී ඇති උෂ්ණත්වයකදී තාපය හානිවීමේ ශීඝ්‍රතාව පෘෂ්ඨය සහ පරිසරය මත රඳා පවතී. එකම පරිමාව නම් එකම පෘෂ්ඨය, එකම ශීඝ්‍රතාව.",
+    "_review": true
+  },
+  "viva.range.q": {
+    "text": "ජලයේ සහ ද්‍රවයේ ස්පර්ශක එකම උෂ්ණත්වයේදී ගන්නේ ඇයි?",
+    "_review": true
+  },
+  "viva.range.o0": {
+    "text": "සිසිලන වක්‍ර දෙක එහිදී ඡේදනය වන නිසා",
+    "_review": true
+  },
+  "viva.range.o1": {
+    "text": "විරාම ඔරලෝසුව එම ලක්ෂ්‍යයේදී ආරම්භ කළ නිසා",
+    "_review": true
+  },
+  "viva.range.o2": {
+    "text": "එහිදී උෂ්ණත්වමානය වඩාත් නිවැරදි නිසා",
+    "_review": true
+  },
+  "viva.range.o3": {
+    "text": "තාප හානිය පරිසරයට වඩා ඇති අතිරික්තය මත රඳා පවතී",
+    "_review": true
+  },
+  "viva.range.why": {
+    "text": "තාප හානිය θ − θ_R මත රඳා පවතී. එකම θ දී පමණක් දෙකටම තාපය හානිවීමේ ශීඝ්‍රතාව සමාන වේ.",
+    "_review": true
+  },
+  "viva.polish.q": {
+    "text": "කැලරිමීටරයේ පිටත ඔප දමා ඇත්තේ ඇයි?",
+    "_review": true
+  },
+  "viva.polish.o0": {
+    "text": "විකිරණයෙන් වන තාප හානිය අඩු කිරීමට",
+    "_review": true
+  },
+  "viva.polish.o1": {
+    "text": "කැලරිමීටරය සැහැල්ලු කිරීමට",
+    "_review": true
+  },
+  "viva.polish.o2": {
+    "text": "ද්‍රවය බිත්තියේ ඇලීම වැළැක්වීමට",
+    "_review": true
+  },
+  "viva.polish.o3": {
+    "text": "ඇතුළත ද්‍රව මට්ටම දැකීමට",
+    "_review": true
+  },
+  "viva.polish.why": {
+    "text": "දිලිසෙන පෘෂ්ඨයක් දුර්වල විකිරකයකි; එබැවින් හානියේ වැඩි කොටස පංකාවෙන් පාලනය වන සංවහනයෙන් සිදු වේ.",
+    "_review": true
+  },
+  "viva.room.q": {
+    "text": "පරිසර උෂ්ණත්වය ආරම්භයේ සහ අවසානයේ නැවත කියවන්නේ ඇයි?",
+    "_review": true
+  },
+  "viva.room.o0": {
+    "text": "උෂ්ණත්වමානය තවම ක්‍රියා කරන බව බැලීමට",
+    "_review": true
+  },
+  "viva.room.o1": {
+    "text": "ධාවනය නැවැත්විය යුත්තේ කවදාදැයි දැනීමට",
+    "_review": true
+  },
+  "viva.room.o2": {
+    "text": "එය වෙනස් වේ; දෙකේ මධ්‍යන්‍යය θ_R වේ",
+    "_review": true
+  },
+  "viva.room.o3": {
+    "text": "කැලරිමීටරය වටා ඇති වාතයේ ස්කන්ධය සෙවීමට",
+    "_review": true
+  },
+  "viva.room.why": {
+    "text": "තාප හානිය පරිසර උෂ්ණත්වය මත රඳා පවතින අතර එය පරීක්ෂණය අතරතුර සෙමින් වෙනස් වේ.",
+    "_review": true
+  },
+  "viva.stir.q": {
+    "text": "ජලය හෝ ද්‍රවය නොකඩවා මන්ථනය කරන්නේ ඇයි?",
+    "_review": true
+  },
+  "viva.stir.o0": {
+    "text": "එය ඉක්මනින් 35 °C දක්වා සිසිල් කිරීමට",
+    "_review": true
+  },
+  "viva.stir.o1": {
+    "text": "සියල්ලම උෂ්ණත්වමානයේ උෂ්ණත්වයේ තිබීමට",
+    "_review": true
+  },
+  "viva.stir.o2": {
+    "text": "පෘෂ්ඨයෙන් වාෂ්පීකරණය නැවැත්වීමට",
+    "_review": true
+  },
+  "viva.stir.o3": {
+    "text": "පංකාවේ වායු ප්‍රවාහය ඒකාකාරව තබා ගැනීමට",
+    "_review": true
+  },
+  "viva.stir.why": {
+    "text": "මන්ථනය නොකළහොත් ස්ථර සෑදේ: ඉහළ කොටස පළමුව සිසිල් වන අතර පාඨාංකය මධ්‍යන්‍ය උෂ්ණත්වය නොවේ.",
+    "_review": true
+  },
+  "viva.fan.q": {
+    "text": "ධාවන දෙකටම විදුලි පංකාව එකම වේගයෙන් තබන්නේ ඇයි?",
+    "_review": true
+  },
+  "viva.fan.o0": {
+    "text": "එක් θ දී තාපය හානිවීමේ ශීඝ්‍රතාව සමාන වීමට",
+    "_review": true
+  },
+  "viva.fan.o1": {
+    "text": "ධාවන දෙකටම හරියටම එකම කාලයක් ගත වීමට",
+    "_review": true
+  },
+  "viva.fan.o2": {
+    "text": "උෂ්ණත්වමානයම සිසිල් නොවීමට",
+    "_review": true
+  },
+  "viva.fan.o3": {
+    "text": "උණු ද්‍රවය පිටාර නොයාමට",
+    "_review": true
+  },
+  "viva.fan.why": {
+    "text": "පංකාවෙන් ඇති වන කෘත සංවහනය තාප හානිය තීරණය කරයි. ක්‍රමය රඳා පවතින්නේ එකම θ දී එම හානිය සමාන වීම මතය.",
+    "_review": true
+  },
+  "viva.upward.q": {
+    "text": "පංකාව සුළං රැළි ලෙස නොව පැත්තකින් ඒකාකාරව හැමිය යුත්තේ ඇයි?",
+    "_review": true
+  },
+  "viva.upward.o0": {
+    "text": "රැළි නිසා මුළු කාමරයම ඉක්මනින් සිසිල් වේ",
+    "_review": true
+  },
+  "viva.upward.o1": {
+    "text": "රැළි නිසා කැලරිමීටරයේ පියන ඉවත් විය හැක",
+    "_review": true
+  },
+  "viva.upward.o2": {
+    "text": "රැළි නිසා මන්ථය තනිවම කැරකේ",
+    "_review": true
+  },
+  "viva.upward.o3": {
+    "text": "ඒකාකාර ප්‍රවාහයක් ස්ථාවර තාප හානියක් දෙයි",
+    "_review": true
+  },
+  "viva.upward.why": {
+    "text": "තාප හානිය ධාවන දෙකෙහිම සමාන විය යුතු නිසා කැලරිමීටරය වටා වායු ප්‍රවාහය ඒකාකාර සහ සමාන විය යුතුය.",
+    "_review": true
+  },
+  "viva.react.q": {
+    "text": "භාවිත කරන ද්‍රවය සම්බන්ධයෙන් සත්‍ය විය යුත්තේ කුමක්ද?",
+    "_review": true
+  },
+  "viva.react.o0": {
+    "text": "එය 80 °C දී ජලයට වඩා ඝනත්වයෙන් වැඩි විය යුතුය",
+    "_review": true
+  },
+  "viva.react.o1": {
+    "text": "එය 80 °C ට අඩු උෂ්ණත්වයකදී නැටිය යුතුය",
+    "_review": true
+  },
+  "viva.react.o2": {
+    "text": "ප්‍රතික්‍රියා හෝ වැඩිපුර වාෂ්ප නොවිය යුතුය",
+    "_review": true
+  },
+  "viva.react.o3": {
+    "text": "මන්ථය පෙනෙන ලෙස එය පැහැදිලි විය යුතුය",
+    "_review": true
+  },
+  "viva.react.why": {
+    "text": "ප්‍රතික්‍රියාවක් හෝ දැඩි වාෂ්පීකරණයක් සමීකරණයට ඇතුළත් නොවන තාපයක් එකතු කරයි හෝ ඉවත් කරයි.",
+    "_review": true
+  },
+  "viva.sameTemp.q": {
+    "text": "ද්‍රවයේ වක්‍රය ජලයේ වක්‍රයට වඩා වේගයෙන් පහළ යයි. එයින් පෙනෙන්නේ කුමක්ද?",
+    "_review": true
+  },
+  "viva.sameTemp.o0": {
+    "text": "ද්‍රවයේ තාප ධාරිතාව අඩුය",
+    "_review": true
+  },
+  "viva.sameTemp.o1": {
+    "text": "ද්‍රවය වැඩි ශීඝ්‍රතාවයකින් තාපය හානි කරයි",
+    "_review": true
+  },
+  "viva.sameTemp.o2": {
+    "text": "ද්‍රවයට පංකාව වේගයෙන් ක්‍රියා කළේය",
+    "_review": true
+  },
+  "viva.sameTemp.o3": {
+    "text": "මුලදී ද්‍රවය ජලයට වඩා උණුසුම් විය",
+    "_review": true
+  },
+  "viva.sameTemp.why": {
+    "text": "එකම θ දී තාපය හානිවීමේ ශීඝ්‍රතාව සමාන නිසා වේගවත් පහළ යාමක් යනු එක් අංශකයකට ගබඩා වන තාපය අඩු බවයි.",
+    "_review": true
+  }
+}

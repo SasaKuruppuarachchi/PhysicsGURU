@@ -10,11 +10,18 @@ import { COLORS, glass, lambert } from './palette';
 
 export const FAN = { height: 0.2, radius: 0.07 };
 
-export function DeskFan({ isOn }: { isOn: () => boolean }) {
+export function DeskFan({
+  isOn,
+  level,
+}: {
+  isOn: () => boolean;
+  /** blade speed as a share of full speed (sheet 27's speed switch); full when not given */
+  level?: () => number;
+}) {
   const blades = useRef<THREE.Group>(null);
   const speed = useRef(0);
   useFrame((_, delta) => {
-    const target = isOn() ? 18 : 0;
+    const target = isOn() ? 18 * (level ? level() : 1) : 0;
     speed.current += (target - speed.current) * Math.min(1, delta * 1.5);
     if (blades.current) blades.current.rotation.x += speed.current * delta;
   });

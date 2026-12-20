@@ -1,0 +1,14 @@
+/** Camera presets per stage (distance computed so `fit` fits any aspect). */
+import type { CameraPreset } from '../../../apparatus/cameraPresets';
+
+export const CAMERA_PRESETS = {
+  overview: { target: [0.02, 0.15, 0.04], dir: [0, 0.4, 1], fit: { w: 0.9, h: 0.42 } },
+  setup: { target: [-0.05, 0.05, 0.14], dir: [0, 0.9, 1], fit: { w: 0.74, h: 0.42 } },
+  thermo: { target: [0.013, 0.3, 0], dir: [0.1, 0.25, 1], fit: { w: 0.22, h: 0.3 } },
+  balance: { target: [0.36, 0.1, 0.06], dir: [0, 0.3, 1], fit: { w: 0.4, h: 0.2 } },
+  calorimeter: { target: [-0.08, 0.16, 0], dir: [0.15, 0.3, 1], fit: { w: 0.5, h: 0.3 } },
+} satisfies Record<string, CameraPreset>;
+
+export type CameraPresetId = keyof typeof CAMERA_PRESETS;
+
+export const FOV = 40;

@@ -129,7 +129,10 @@ describe('cooling lab (sheet 27)', () => {
     let sum = 0;
     for (let seed = 1; seed <= 20; seed++) {
       const r = experiment(seed);
-      expect(r.s.every((x) => x !== null), `seed ${seed}`).toBe(true);
+      expect(
+        r.s.every((x) => x !== null),
+        `seed ${seed}`,
+      ).toBe(true);
       expect(Math.abs(r.err), `seed ${seed}`).toBeLessThan(0.03);
       expect(compareRuns(r.w.log, r.l.log)).toEqual([]);
       expect(r.lab.mistakesOf(r.w.log)).toEqual([]);

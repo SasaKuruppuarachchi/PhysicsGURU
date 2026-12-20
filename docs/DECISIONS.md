@@ -980,3 +980,54 @@ figure). The rest:
   R ≥ 5 Ω gate gives its reason in the waiting line.
 - **Not done:** exp35's results (two ratios) keep the old text; the "Drag to look around" hint
   still covers part of the bench for its first seconds.
+
+## D50 — 2026-12-20 — Sheet 27 (specific heat capacity of a liquid by cooling) as built
+
+- **Model** (`src/sim/coolLab.ts`, `coolParams.ts`, tests `tests/unit/cool.sim.test.ts`):
+  - a lumped body: calorimeter + contents at one mean θ;
+  - losses: forced convection over the wetted and dry walls, radiation (polished, ε = 0.05), a
+    small conduction to the threads, and evaporation;
+  - the fan's speed sets h (4 levels, `fanH`);
+  - the room drifts slowly (−0.3 to +0.8 °C/h);
+  - an unstirred run forms layers, so the wall and the bulb differ from the mean.
+  - The calorimeter is the exp26 one (6.2 cm × 7.5 cm, the shared `PARAMS`). The liquid is
+    coconut oil [estimated: s 1950–2100 J kg⁻¹ K⁻¹, ρ 920 kg m⁻³], poured at 78–82 °C.
+- **Stages:** set-up (two retort stands with threads, the calorimeter hangs; the fan) → m →
+  θ′ → water run → m₁ → liquid run → m₂ → θ″ → graph → calc → viva → results.
+- **Readings:**
+  - The first 6 readings of each run are the student's own, zoomed and typed, every 30 s.
+  - After that, a lab partner may take over and record the true reading at each mark. The
+    student watches the curve at up to 60×.
+  - Practice refuses to start the stopwatch before the fill is at the mark, the lid is on, the
+    stirring is on and the fan is on (at the water's speed in the liquid run).
+  - The pour slows over the last 10 % below the mark, so the ±3 % window lasts about 1.4 s
+    (found while checking the screens).
+- **Graph:** a tangent tool.
+  - At each θ′ (65, 58, 51, 44 °C) the student turns a line through the curve's point until it
+    just touches, with a slider and ↺/↻ buttons.
+  - The line starts clearly off, at 0.45–0.65× or 1.5–1.9× the curve's gradient.
+  - t is the time to fall from θ′ + 3 to θ′ − 3 °C along the tangent.
+  - The curve's own gradient comes from a fit of ln(θ − θ_R) against t over 9 readings around
+    θ′. The fit is exact for an exponential; a quadratic in θ was 0.6 % off.
+  - Practice refuses a tangent more than 12 % off and says which way to turn; an exam records
+    `tangent_off`.
+- **Calculation:** the student works the first θ′: m_w, m_l, t_l/t_w, then s_l, the mean of
+  four and Δs_l (the mean deviation, as sheet 28). The app does the other three temperatures.
+- **Mistakes:** `not_hanging`, `unequal_volume`, `fan_changed`, `fan_off`, `tangent_off`
+  (new), plus `lid_off`, `poor_stirring`, `late_stopwatch` and the reading mistakes.
+- **Engineering check** (`tests/unit/exp27.flow.test.ts`). Pass rules, written first: no
+  mistakes, full marks; s_l within 4 % worst and 2 % mean over 20 seeds.
+  - Result: worst 2.12 %, mean 1.05 %. Every seed is high, by +0.2 to +2.1 %.
+  - The bias is found and kept: evaporation under the lid (+0.7 %) and the room warming
+    between the runs (+0.3 %).
+    - With both switched off, the mean is −0.02 % (spread ±0.6 %).
+    - These are real systematic errors of the method, not model faults.
+  - The true value lies inside s̄ ± Δs in 4/20 runs. As with sheet 22 (D48), this is reported,
+    not required: Δs from the scatter does not cover a systematic error.
+  - Readings: water 34–40 (17–20 min), liquid 16–19.
+- **Engine:** `afterStage` now receives the stage id (used to check each run as it ends).
+- **Found by the checks:**
+  - the review-rule layout test caught the stands overlapping the calorimeter and fan in the
+    tray (spread out);
+  - a zustand selector that built a new object each call looped for ever on the graph step
+    (now selects an index).

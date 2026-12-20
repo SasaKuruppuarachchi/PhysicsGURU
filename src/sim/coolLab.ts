@@ -190,31 +190,54 @@ export class CoolLab {
 
   // ---------- actions ----------
 
-  /** Pour hot water or hot liquid in, to a depth (m) from the bottom. Starts a new run log. */
+  /** Pour hot water or hot liquid in, to a depth (m) from the bottom (see `pourIn`). */
   pour(kind: Exclude<Contents, 'none'>, depth: number): void {
     const d = Math.max(0, Math.min(P.height, depth));
-    this.state.contents = kind;
-    this.state.mass = this.densityOf(kind) * this.area.end * d;
-    // the copper takes the contents' temperature at once (a thin wall)
-    const pour = this.hidden.pourTemp[kind];
-    const cc = this.hidden.calorimeterMass * P.calorimeterS;
-    const cx = this.state.mass * this.specificHeatOf(kind);
-    this.state.temp = (cc * this.state.temp + cx * pour) / (cc + cx);
-    this.state.strata = 0;
-    this.state.stillFor = this.state.stirring ? 0 : this.state.stillFor;
-    this.state.log = {
-      kind,
-      fill: this.fill,
-      pourTemp: pour,
-      fanMin: this.state.fan,
-      fanMax: this.state.fan,
-      lidOffS: 0,
-      longestStill: 0,
-      stillS: 0,
-      standingS: 0,
-      energy: { convection: 0, radiation: 0, bench: 0, evaporation: 0 },
-      evaporated: 0,
-    };
+    const want = this.densityOf(kind) * this.area.end * d;
+    this.pourIn(kind, want - (this.state.contents === kind ? this.state.mass : 0));
+  }
+
+  /** Pour this mass (kg) of hot water or hot liquid in, at its pour temperature. The first pour
+   * into the empty calorimeter starts a new run log. */
+  pourIn(kind: Exclude<Contents, 'none'>, mass: number): void {
+    const s = this.state;
+    if (s.contents !== 'none' && s.contents !== kind) return;
+    const cap = this.densityOf(kind) * this.area.end * P.height;
+    const add = Math.max(0, Math.min(mass, cap - (s.contents === kind ? s.mass : 0)));
+    if (add <= 0) return;
+    const pourT = this.hidden.pourTemp[kind];
+    if (s.contents === 'none') {
+      s.contents = kind;
+      s.mass = 0;
+      s.strata = 0;
+      s.log = {
+        kind,
+        fill: 0,
+        pourTemp: pourT,
+        fanMin: s.fan,
+        fanMax: s.fan,
+        lidOffS: 0,
+        longestStill: 0,
+        stillS: 0,
+        standingS: 0,
+        energy: { convection: 0, radiation: 0, bench: 0, evaporation: 0 },
+        evaporated: 0,
+      };
+    }
+    // the copper and what is already in take the new liquid's heat at once (a thin wall)
+    const before = this.heatCapacity;
+    const cx = add * this.specificHeatOf(kind);
+    s.temp = (before * s.temp + cx * pourT) / (before + cx);
+    s.mass += add;
+    if (s.log) s.log.fill = this.fill;
+  }
+
+  /** Pour a little out (kg): too much was poured in. */
+  pourOut(mass: number): void {
+    const s = this.state;
+    if (s.contents === 'none') return;
+    s.mass = Math.max(0, s.mass - Math.max(0, mass));
+    if (s.log) s.log.fill = this.fill;
   }
 
   /** Pour the contents away; the calorimeter is dried and comes back to room temperature. */
@@ -273,7 +296,8 @@ export class CoolLab {
     const ar = 2 * Math.PI * P.radius * P.height + 2 * Math.PI * P.radius * P.radius;
     const rad = P.emissivity * SIGMA * ar * ((wall + K0) ** 4 - (room + K0) ** 4);
     const bench = s.hanging ? 0 : P.benchConductance * excess;
-    const e = (s.lid ? P.evapLidOn : P.evapLidOff) * (s.contents === 'water' ? 1 : P.liquidEvapShare);
+    const e =
+      (s.lid ? P.evapLidOn : P.evapLidOff) * (s.contents === 'water' ? 1 : P.liquidEvapShare);
     const evap = Math.max(0, e * excess);
     const loss = conv + rad + bench + evap;
     s.temp -= (loss * dt) / this.heatCapacity;
