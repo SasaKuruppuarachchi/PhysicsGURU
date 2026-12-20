@@ -365,6 +365,12 @@
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
+.numpad-display .numpad-sign {
+  min-width: 56px;
+  min-height: 44px;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
 .numpad-keys {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -536,6 +542,10 @@ body:has(.exp) .toast {
   .stage-overlay {
     right: 0;
     bottom: 40%;
+  }
+  /* above the sheet pulled half way (62 %) */
+  .stage-overlay.over-mid {
+    bottom: 62%;
   }
 }
 @media (orientation: landscape) and (min-aspect-ratio: 115/100) {

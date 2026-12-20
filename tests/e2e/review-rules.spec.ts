@@ -63,7 +63,8 @@ async function uiRules(page: Page) {
       .filter(shown)
       .filter((e) => {
         const r = e.getBoundingClientRect();
-        return r.width < 44 || r.height < 44;
+        // 0.05 px slack: layout rounding can give 43.99 for a 44 px box
+        return r.width < 43.95 || r.height < 43.95;
       })
       // with the measured size, so that a failure says what shrank
       .map((e) => {

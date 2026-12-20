@@ -11,6 +11,7 @@
   "reading.checkAgain": "That reading looks wrong. Check again and re-enter it.",
   "reading.ok": "Good!",
   "numpad.del": "Delete",
+  "numpad.sign": "Change the sign (+ / −)",
   "numpad.clear": "Clear",
   "readings.title": "Readings",
   "readings.time": "t (s)",

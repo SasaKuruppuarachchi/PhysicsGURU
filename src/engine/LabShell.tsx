@@ -58,6 +58,7 @@ function Shell({ binding, Scene, fov, overlays, DebugExtra }: LabShellProps) {
   const setSettings = useSettings((s) => s.set);
   const suggestLite = useLabView((s) => s.suggestLite);
   const viewChanged = useLabView((s) => s.viewChanged);
+  const sheet = useLabView((s) => s.sheet);
   const stage = useStore(binding.session, (s) => s.stage);
   const mode = useStore(binding.session, (s) => s.mode);
   const first = binding.ids[0];
@@ -155,7 +156,7 @@ function Shell({ binding, Scene, fov, overlays, DebugExtra }: LabShellProps) {
         <>
           {overlays}
           {mod.Overlay && (
-            <div className="stage-overlay">
+            <div className={'stage-overlay' + (sheet === 'mid' ? ' over-mid' : '')}>
               <mod.Overlay />
             </div>
           )}

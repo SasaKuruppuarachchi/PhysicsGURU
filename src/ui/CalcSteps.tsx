@@ -9,6 +9,8 @@ export interface CalcStepSpec {
   /** translated label */
   label: string;
   unit: string;
+  /** the value may be negative (the pad gets a ± key) */
+  signed?: boolean;
 }
 
 /**
@@ -52,6 +54,7 @@ export function CalcSteps({
           unit={active.unit}
           value={value}
           maxLength={9}
+          signed={active.signed}
           onChange={(nv) => {
             if (fresh) {
               setFresh(false);
@@ -64,6 +67,7 @@ export function CalcSteps({
           }}
           submitLabel={et('reading.confirm')}
           deleteLabel={et('numpad.del')}
+          signLabel={et('numpad.sign')}
           onSubmit={() => {
             const v = Number(value);
             if (!value || !Number.isFinite(v)) return;
@@ -100,7 +104,7 @@ export function CalcSteps({
                   setActive(s);
                 }}
               >
-                {v === undefined ? '—' : String(v)} <small>{s.unit}</small>
+                {v === undefined ? '—' : String(v).replace('-', '−')} <small>{s.unit}</small>
               </button>
               {mark && (
                 <span

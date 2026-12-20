@@ -19,18 +19,24 @@ export function NumPad(props: {
   /** optional ✕ in the display row */
   onCancel?: () => void;
   cancelLabel?: string;
+  /** a ± key in the display row (a value that may be negative: an intercept, 1/v) */
+  signed?: boolean;
+  signLabel?: string;
 }) {
   const { value, onChange, onSubmit } = props;
   const max = props.maxLength ?? 7;
   const press = (k: string) => {
+    if (k === '±') return onChange(value.startsWith('-') ? value.slice(1) : '-' + value);
     if (k === '⌫') return onChange(value.slice(0, -1));
     if (k === '.' && value.includes('.')) return;
     if (value.length >= max) return;
-    onChange(value === '0' && k !== '.' ? k : value + k);
+    const neg = value.startsWith('-') ? '-' : '';
+    onChange(value.slice(neg.length) === '0' && k !== '.' ? neg + k : value + k);
   };
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (/^[0-9.]$/.test(e.key)) press(e.key);
+      else if (e.key === '-' && props.signed) press('±');
       else if (e.key === 'Backspace') press('⌫');
       else if (e.key === 'Enter') onSubmit();
       else return;
@@ -44,9 +50,20 @@ export function NumPad(props: {
       <div className="numpad-display" aria-live="polite">
         <span className="numpad-label">{props.label}</span>
         <output data-testid="numpad-value">
-          {value || ' '}
+          {value ? value.replace('-', '−') : ' '}
           <small> {props.unit}</small>
         </output>
+        {props.signed && (
+          <button
+            className="btn small numpad-sign"
+            data-testid="numpad-sign"
+            onClick={() => press('±')}
+            aria-label={props.signLabel ?? '±'}
+            title={props.signLabel}
+          >
+            ±
+          </button>
+        )}
         {props.onCancel && (
           <button
             className="btn small icon numpad-cancel"
@@ -74,7 +91,7 @@ export function NumPad(props: {
         className="btn primary big"
         data-testid="numpad-ok"
         onClick={onSubmit}
-        disabled={!value}
+        disabled={!value || value === '-' || value === '-.'}
       >
         {props.submitLabel}
       </button>
