@@ -697,3 +697,31 @@ liked the needle, the wiring board and the graph handles. What it found and what
   - The 0.3 cm difference between the coarse (k₁ open) and fine zero. This is the needle's
     small swing with the protective resistor in, not a different balance point; the model has
     one balance point.
+
+## D41 — 2026-12-20 — Sheet 32 (internal resistance and emf of a dry cell) as built
+
+- **Circuit:** the cell, the tap key k, the milliammeter, R₁ = 10 Ω and the rheostat in one
+  loop; the millivoltmeter across the rheostat (A to the slider C), as in figure 32.1. Wired by
+  taps on the shared board (`src/ui/circuit.tsx`). Every equivalent circuit is accepted: any
+  order round the loop, either end of the rheostat with its slider, and the meters the right
+  way round (`exp32/wiring.ts`). A meter wired backwards stops at the pin and is a mistake.
+- **Meters:** analogue, with two ranges each (ammeter 0–50 / 0–200 mA, voltmeter 0–500 /
+  0–2000 mV). The needle has a little inertia (period 0.8 s), so the student waits for it. Both
+  dials and a zoomed strip sit in view while reading (frozen "as seen" while the pad is open).
+  Readings are judged to half a division; more than 3 divisions off gives one more look.
+- **The cell is not ideal:** with the key held down the emf drops (polarisation) and r rises
+  (heating), and both recover with the key up (`sim/viParams.ts`, [estimated]). Holding the key
+  for more than 8 s is the mistake `key_held`, and the notice comes at 5 s. This is why the sheet
+  says to press the key only to read.
+- **Δr:** the exact ΔG/G², not the sheet's r·ΔG/G, which is smaller by r/(r + R₁), about 17
+  times for r ≈ 0.6 Ω (`CONFIG.drFormula`, Q23).
+- **ΔG and ΔC:** the least-squares errors, with a floor from the reading resolution (half a
+  division on each meter, the V part carried through the gradient). Six readings to half a
+  division can lie exactly on a line (seed 17), which made Δr = 0 before the floor.
+- **Steps:** the sheet's 25 mA steps do not always fit (I can only reach E/(r + R₁), about
+  130–150 mA). A step under 12 mA or over 40 mA is `uneven_steps`; a first reading above
+  60 mA is `start_low_R` (the sheet starts with a small current).
+- **Engine:** `skipTo` now compares the entry snapshot, so a trial loop of one stage (`read`
+  repeated six times) is not taken as a stage that refuses to finish.
+- **Checks:** 20 seeds by the auto run: worst |Δr| 0.167 Ω (rule 0.2 Ω), worst E 0.58 % (rule
+  1 %); the sim alone, with ideal readings, 0.081 Ω and 0.31 %.

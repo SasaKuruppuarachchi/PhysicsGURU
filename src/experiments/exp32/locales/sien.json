@@ -1,0 +1,12 @@
+{
+  "trial.note": "Point {{n}}/{{total}}",
+  "trial.done": "Point {{n}} on your graph",
+  "trial.doRest": "Take points {{from}}–{{to}}",
+  "trial.stop": "Go to the graph",
+  "wire.check": "Check circuit",
+  "wire.remove": "Remove wire",
+  "wire.count": "Wires: {{n}}",
+  "read.read": "Read V and I",
+  "read.keyHold": "hold to press",
+  "read.keyDown": "down {{s}} s"
+}

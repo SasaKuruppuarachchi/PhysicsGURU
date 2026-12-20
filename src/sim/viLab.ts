@@ -14,6 +14,7 @@ import { createRng } from './rng';
 import { solveCircuit, type CircuitElement } from './circuit';
 import { netsOf, type Wire } from './wiring';
 import { VI_DT, VI_PARAMS as P, VI_TERMINALS } from './viParams';
+import type { MistakeTag } from './mistakes';
 
 export type Meter = 'amm' | 'volt';
 
@@ -263,7 +264,23 @@ export class ViLab {
     for (let i = 0; i < n; i++) this.step();
   }
 
+  /** Procedure mistakes the log shows. */
+  mistakes(): MistakeTag[] {
+    const log = this.state.log;
+    const tags: MistakeTag[] = [];
+    if (log.longestKeyOn > P.tags.keyHeldS) tags.push('key_held');
+    if (log.reversed > 0) tags.push('meter_reversed');
+    if (log.overloads > 0) tags.push('meter_overload');
+    return tags;
+  }
+
   snapshot(): ViSnapshot {
     return JSON.parse(JSON.stringify({ hidden: this.hidden, state: this.state })) as ViSnapshot;
+  }
+
+  restore(s: ViSnapshot): void {
+    const c = JSON.parse(JSON.stringify(s)) as ViSnapshot;
+    this.hidden = c.hidden;
+    this.state = c.state;
   }
 }

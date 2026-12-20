@@ -19,6 +19,8 @@ export interface LineGraphProps {
   ariaLabel: string;
   /** names of the handles, e.g. P₁, P₂ (symbols) */
   handleNames?: readonly [string, string];
+  /** the axes reach at least this far (e.g. so a falling line meets both axes) */
+  extent?: XY;
 }
 
 const C = {
@@ -39,10 +41,10 @@ export function niceStep(range: number, target: number): number {
   return 10 * p;
 }
 
-/** Axis ends and steps for these points (from the origin). */
-export function axesFor(points: readonly XY[]) {
-  const xMax = Math.max(1e-9, ...points.map((p) => p.x)) * 1.12;
-  const yMax = Math.max(1e-9, ...points.map((p) => p.y)) * 1.12;
+/** Axis ends and steps for these points (from the origin), reaching at least `extent`. */
+export function axesFor(points: readonly XY[], extent?: XY) {
+  const xMax = Math.max(1e-9, extent?.x ?? 0, ...points.map((p) => p.x)) * 1.12;
+  const yMax = Math.max(1e-9, extent?.y ?? 0, ...points.map((p) => p.y)) * 1.12;
   const xStep = niceStep(xMax, 5);
   const yStep = niceStep(yMax, 6);
   return {
@@ -78,7 +80,7 @@ export function LineGraph(props: LineGraphProps) {
   }, []);
 
   const { points, handles, best } = props;
-  const ax = axesFor(points);
+  const ax = axesFor(points, props.extent);
   const W = size.w - M.l - M.r;
   const H = size.h - M.t - M.b;
   const sx = (x: number) => M.l + (x / ax.xEnd) * W;

@@ -55,6 +55,12 @@ export const MISTAKES = {
   off_balance: { category: 'readings', effect: 'varies' },
   graph_line_off: { category: 'graph', effect: 'varies' },
   graph_misread: { category: 'graph', effect: 'varies' },
+  // dry cell V–I (sheet 32)
+  key_held: { category: 'procedure', effect: 'high' },
+  meter_reversed: { category: 'procedure', effect: 'none' },
+  meter_overload: { category: 'procedure', effect: 'none' },
+  start_low_R: { category: 'procedure', effect: 'low' },
+  uneven_steps: { category: 'readings', effect: 'varies' },
 } as const satisfies Record<
   string,
   { category: Category; effect: 'high' | 'low' | 'varies' | 'none' }

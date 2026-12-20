@@ -90,3 +90,20 @@ export function lineQuality(
     extraMiss: (rmsResidual(points, student) - rmsResidual(points, best)) / spread,
   };
 }
+
+/**
+ * The standard errors of G and C that the reading uncertainty alone gives: least squares with a
+ * known uncertainty σ_y of each y value (x taken as exact) [textbook]. A floor for ΔG and ΔC when
+ * the points happen to lie on a line to the reading resolution (the scatter is then 0).
+ */
+export function resolutionErrors(
+  points: readonly XY[],
+  sigmaY: number,
+): { dG: number; dC: number } | null {
+  const n = points.length;
+  if (n < 2) return null;
+  const mx = points.reduce((a, p) => a + p.x, 0) / n;
+  const sxx = points.reduce((a, p) => a + (p.x - mx) ** 2, 0);
+  if (!(sxx > 0)) return null;
+  return { dG: sigmaY / Math.sqrt(sxx), dC: sigmaY * Math.sqrt(1 / n + (mx * mx) / sxx) };
+}

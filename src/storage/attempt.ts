@@ -268,7 +268,70 @@ export interface Exp33Attempt extends AttemptBase {
   viva: { ids: string[]; answers: number[]; correct: number };
 }
 
-export type AttemptRecord = Exp26Attempt | Exp28Attempt | Exp30Attempt | Exp33Attempt;
+/** A meter reading of sheet 32: as entered, what the needle showed, and the range, mA or mV. */
+export interface Exp32Meter {
+  value: number;
+  truth: number;
+  range: number;
+}
+
+/** One point of sheet 32: the rheostat setting and the two meter readings. */
+export interface Exp32Trial {
+  /** rheostat slider, 0 at end A to 1 at end B */
+  slider: number;
+  V: Exp32Meter | null;
+  I: Exp32Meter | null;
+  /** seconds the key was held down for this reading (the longest press) */
+  keyS: number;
+}
+
+export interface Exp32Attempt extends AttemptBase {
+  experimentId: 'exp32';
+  hidden: {
+    /** the cell's emf, V, and internal resistance, Ω, at the start */
+    E: number;
+    r: number;
+    /** what an ideal line through the student's own points would give (null if too few) */
+    rFromPoints: number | null;
+    EFromPoints: number | null;
+  };
+  readings: { trials: Exp32Trial[] };
+  procedure: {
+    trials: number;
+    trialsChoice: 'all' | 'stop' | null;
+    wiringChecks: number;
+    wires: number;
+    /** times a meter's leads were swapped after it read backwards */
+    leadSwaps: number;
+  };
+  graph: {
+    /** the two handles of the student's line (x = V in mV, y = I in mA) */
+    p1: { x: number; y: number } | null;
+    p2: { x: number; y: number } | null;
+    G: number | null;
+    C: number | null;
+    bestG: number | null;
+    bestC: number | null;
+    dG: number | null;
+    dC: number | null;
+    gradientError: number | null;
+  };
+  calc: {
+    entered: Record<string, number>;
+    firstWrong: number;
+    firstCorrect: number;
+    checks: number;
+    /** from the student's own line: r, Ω; E, V; and their errors */
+    r: number | null;
+    dr: number | null;
+    E: number | null;
+    dE: number | null;
+  };
+  viva: { ids: string[]; answers: number[]; correct: number };
+}
+
+export type AttemptRecord =
+  Exp26Attempt | Exp28Attempt | Exp30Attempt | Exp32Attempt | Exp33Attempt;
 
 /** Light structural check for records read back from storage or imported. */
 export function isAttemptRecord(x: unknown): x is AttemptRecord {

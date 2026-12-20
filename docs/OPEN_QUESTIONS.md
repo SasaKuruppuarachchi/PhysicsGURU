@@ -226,3 +226,25 @@ Each choice is in `src/experiments/exp33/content.ts` `CONFIG` unless noted:
 8. **First row by hand:** the student works out 1/R′ and 1/l for the first row only (3
    significant figures); the notebook does the other rows. Practice mode moves on after two
    wrong checks.
+
+## Q23 — Sheet 32 as built (2026-12-20): choices the sheet does not settle
+
+Each choice is in `src/experiments/exp32/content.ts` `CONFIG` or `src/sim/viParams.ts`:
+
+1. **Δr:** the sheet writes Δr = r·ΔG/G. From r = 1/G − R₁ the error is ΔG/G², which is about
+   17 times larger here. The app uses ΔG/G² (`drFormula: 'exact'`; `'sheet'` switches back).
+   Which does the teacher want?
+2. **ΔG and ΔC:** least squares with a reading-resolution floor until pages 11–14 give the
+   sheet's method (Q15).
+3. **Step size:** the sheet asks for steps of 25 mA, but six readings at 25 mA do not fit when
+   the largest current is about 130 mA. The app accepts 12–40 mA steps. Is that fair?
+4. **First reading:** step 1 says to start with a small p.d. across the rheostat, which means a
+   large current (slider near A). The app asks for a small current first, the slider at the top
+   (a first current above 60 mA is `start_low_R`), to spare the cell. Which is meant?
+5. **Polarity:** the text says "cell + to ammeter +"; the arrows in figure 32.1 should be checked
+   against it. A reversed meter is a mistake (the needle sits on its stop). Correct?
+6. **R₁ is taken as exactly 10 Ω.** Its tolerance would add to Δr. Should it?
+7. **Ranges:** the meter ranges (50/200 mA, 500/2000 mV) are not on the sheet [estimated].
+8. **Units:** E is entered in V; G in Ω⁻¹ from the graph in mA and mV.
+9. **The model's cell:** E 1.5–1.6 V [textbook], r 0.5–1.5 Ω [estimated], with polarisation and
+   heating while the key is down [estimated].

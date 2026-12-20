@@ -128,7 +128,7 @@ the easiest experiment first.
 | M1   | trials (3.3) + **Exp 28** ice: built 2026-12-19, open choices in Q20           | almost all exp26: proves the extraction and trials with little new |
 | M2   | **Exp 30** dew point: built 2026-12-20, open choices in Q21                    | reuses 28's ice; one new effect (dew film)                         |
 | M3   | circuit platform + linear graph + **Exp 33**: built 2026-12-20, open in Q22    | the simplest circuit opens five experiments                        |
-| M4   | **Exp 32** V–I, **Exp 34** α (bridge + water bath)                             | ammeter and voltmeter; joins the heat and circuit families         |
+| M4   | **Exp 32** V–I: built 2026-12-20, open in Q23; **Exp 34** α (bridge + bath)    | ammeter and voltmeter; joins the heat and circuit families         |
 | M5   | potentiometer + **Exp 35**, **Exp 37**                                         | one rig, two experiments                                           |
 | M6   | optical bench (3.8) + **Exp 22(i)**, **22(ii)**                                | new family, one rig                                                |
 | M7   | **Exp 27** cooling                                                             | needs the tangent tool and auto-timed readings                     |
@@ -386,6 +386,8 @@ They are recorded here so nobody "fixes" the app to match a sheet slip without t
   temperature.
 - **30** mixes a 0.1 °C table step with a 0.5 °C thermometer error.
 - **31** lists five thermometers but uses four (the fifth is probably in the steam can).
+- **32** gives Δr = r·ΔG/G, but r = 1/G − R₁ gives ΔG/G², about 17 times larger here (Q23).
+  Its 25 mA steps do not fit six readings when the largest current is about 130 mA.
 - **33** lists an ohmmeter that the procedure never uses.
 - **34** has 9 temperature columns in its readings table but 6 in its calculation table.
 - **37** names five R values in the procedure but six in the table. Whether the minimum R is

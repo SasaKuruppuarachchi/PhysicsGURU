@@ -56,5 +56,16 @@
   "bridge wire": "සේතු කම්බිය",
   "graph": "ප්‍රස්තාරය",
   "gradient": "අනුක්‍රමණය",
-  "intercept": "අන්තඃඛණ්ඩය"
+  "intercept": "අන්තඃඛණ්ඩය",
+  "dry cell": "වියළි කෝෂය",
+  "internal resistance": "අභ්‍යන්තර ප්‍රතිරෝධය",
+  "electromotive force": "විද්‍යුත් ගාමක බලය",
+  "rheostat": "ධාරා නියාමකය",
+  "tap key": "ටකන යතුර",
+  "ammeter": "ඇමීටරය",
+  "milliammeter": "මිලිඇමීටරය",
+  "voltmeter": "වෝල්ට්මීටරය",
+  "millivoltmeter": "මිලිවෝල්ට්මීටරය",
+  "potential difference": "විභව අන්තරය",
+  "current": "ධාරාව"
 }

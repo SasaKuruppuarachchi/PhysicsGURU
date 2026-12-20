@@ -126,9 +126,12 @@ export function createFlow<S extends string, Snap>(cfg: FlowConfig<S, Snap>): Fl
     for (;;) {
       const stage = get().stage;
       if (stage === target) return;
+      const entry = get().snapshot;
       stages[stage].autoFill?.();
       await nextStage();
-      if (get().stage === stage) return; // blocked (e.g. a confirmation)
+      // blocked (e.g. a confirmation); a trial loop of one stage enters it again, with a new
+      // entry snapshot
+      if (get().stage === stage && get().snapshot === entry) return;
     }
   };
 

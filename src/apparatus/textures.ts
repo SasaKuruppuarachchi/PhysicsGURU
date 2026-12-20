@@ -381,3 +381,34 @@ export function galvoDialTexture(): THREE.CanvasTexture {
   galvoDial = toTexture(c);
   return galvoDial;
 }
+
+let meterDial: THREE.CanvasTexture | null = null;
+/**
+ * Dial of an analogue meter (sheet 32): 100 divisions over ±45° from the left, ticks only (the
+ * range and the numbers are read in the zoomed dial in HTML, which follows the range switch).
+ */
+export function meterDialTexture(): THREE.CanvasTexture {
+  if (meterDial) return meterDial;
+  const W = 512;
+  const H = 288;
+  const [c, ctx] = canvas(W, H);
+  ctx.fillStyle = '#fbfbf7';
+  ctx.fillRect(0, 0, W, H);
+  const cx = W / 2;
+  const cy = H - 24;
+  const R = 230;
+  ctx.strokeStyle = '#1e2a3a';
+  for (let d = 0; d <= 100; d++) {
+    const a = ((d - 50) / 50) * (Math.PI / 4) - Math.PI / 2;
+    const long = d % 10 === 0;
+    const mid = d % 5 === 0;
+    const r0 = R - (long ? 34 : mid ? 24 : 14);
+    ctx.lineWidth = long ? 4 : mid ? 2.5 : 1.2;
+    ctx.beginPath();
+    ctx.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0);
+    ctx.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R);
+    ctx.stroke();
+  }
+  meterDial = toTexture(c);
+  return meterDial;
+}

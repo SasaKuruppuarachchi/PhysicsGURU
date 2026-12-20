@@ -1,0 +1,686 @@
+{
+  "title": {
+    "text": "පරීක්ෂණ අංකය 32",
+    "_review": true
+  },
+  "stage.setup.title": {
+    "text": "බංකුව සකසන්න",
+    "_review": true
+  },
+  "stage.setup.instr": {
+    "text": "වියළි කෝෂය, ටකන යතුර k, මිලිඇමීටරය, 10 Ω ප්‍රතිරෝධය R₁, ධාරා නියාමකය සහ මිලිවෝල්ට්මීටරය තබන්න. අයිතමයක් තට්ටු කර එය තැනට දමන්න (ඇදගෙනද යා හැක).",
+    "_review": true
+  },
+  "stage.setup.hint": {
+    "text": "කෝෂය, යතුර, ඇමීටරය, R₁ සහ ධාරා නියාමකය එක් පරිපථ වළල්ලක යයි. වෝල්ට්මීටරය ධාරා නියාමකය අසල තබන්න: එය සම්බන්ධ වන්නේ ධාරා නියාමකය හරහාය, වළල්ල තුළ නොවේ.",
+    "_review": true
+  },
+  "stage.wire.title": {
+    "text": "පරිපථය සම්බන්ධ කිරීම",
+    "_review": true
+  },
+  "stage.wire.instr": {
+    "text": "32.1 රූපයේ පරිදි අග්‍ර සම්බන්ධ කරන්න: එක් අග්‍රයක් තට්ටු කර පසුව තවත් එකක් තට්ටු කර කම්බියකින් යා කරන්න. ඉන්පසු පරිපථය පරීක්ෂා කරන්න.",
+    "_review": true
+  },
+  "stage.wire.hint": {
+    "text": "එක් වළල්ලක්: කෝෂයේ + ඇමීටරයේ + ට, ඇමීටරයේ − R₁ ට, R₁ ධාරා නියාමකයේ එක් අගකට, එහි සර්පකය C යතුර k හරහා නැවත කෝෂයේ − ට. වෝල්ට්මීටරය ධාරා නියාමකය හරහා (එම අග සහ C), ධාරාව ඇතුළු වන තැනට +.",
+    "_review": true
+  },
+  "stage.read.title": {
+    "text": "V සහ I කියවන්න",
+    "_review": true
+  },
+  "stage.read.instr": {
+    "text": "ධාරා නියාමකය සකසා, දර්ශක නිසල වන තෙක් පමණක් යතුර k තද කර අල්ලාගෙන, වෝල්ට්මීටරයේ V (mV) සහ ඇමීටරයේ I (mA) කියවන්න. වැඩිම ප්‍රතිරෝධයෙන් පටන් ගෙන, වරකට I mA 25 ක් පමණ වැඩි කරන්න.",
+    "_review": true
+  },
+  "stage.read.hint": {
+    "text": "k තද කරන්නේ මොහොතකට පමණි: ධාරාව ගලන අතරතුර කෝෂය විසර්ජනය වී රත් වන නිසා ප්‍රස්තාරය වක්‍ර වේ. කියවීම කුඩා පරාසයට ගැළපේ නම් එය තෝරන්න: එවිට වඩා සියුම්ව කියවිය හැක.",
+    "_review": true
+  },
+  "stage.graph.title": {
+    "text": "V ට එදිරිව I ප්‍රස්තාරය අඳින්න",
+    "_review": true
+  },
+  "stage.graph.instr": {
+    "text": "V ට එදිරිව I ලක්ෂ්‍ය ලකුණු කර ඇත. P₁ සහ P₂ හසුරු දෙක ඇද ඒවා හරහා හොඳම සරල රේඛාව අඳින්න.",
+    "_review": true
+  },
+  "stage.graph.hint": {
+    "text": "හොඳම රේඛාවට ඉහළින් සහ පහළින් ලක්ෂ්‍ය ආසන්න වශයෙන් සමාන ගණනක් තිබේ. P₁ සහ P₂ රේඛාව මත ඈතින් තබන්න, උදාහරණයක් ලෙස එය අක්ෂ දෙක හමුවන තැන.",
+    "_review": true
+  },
+  "stage.calc.instr": {
+    "text": "ඔබේ රේඛාවෙන්: අනුක්‍රමණයේ විශාලත්වය G සහ I අක්ෂයේ අන්තඃඛණ්ඩය C, ඉන්පසු r = 1/G − R₁, E = C/G සහ ඒවායේ දෝෂ.",
+    "_review": true
+  },
+  "stage.calc.hint": {
+    "text": "G = (y₁ − y₂)/(x₂ − x₁) mV එකකට mA වලින් වේ, එය Ω⁻¹ වේ. C/G ලැබෙන්නේ mV වලින්: E වෝල්ට් වලින් ලබා ගැනීමට 1000 න් බෙදන්න.",
+    "_review": true
+  },
+  "stage.viva.instr": {
+    "text": "පරීක්ෂණය පිළිබඳ ප්‍රශ්නවලට පිළිතුරු දෙන්න.",
+    "_review": true
+  },
+  "stage.viva.hint": {
+    "text": "පරිපථයේ එක් එක් කොටසේ කාර්යය ගැන සිතන්න.",
+    "_review": true
+  },
+  "item.cell": {
+    "text": "වියළි කෝෂය",
+    "_review": true
+  },
+  "item.key": {
+    "text": "ටකන යතුර k",
+    "_review": true
+  },
+  "item.amm": {
+    "text": "මිලිඇමීටරය",
+    "_review": true
+  },
+  "item.r1": {
+    "text": "ප්‍රතිරෝධය R₁ = 10 Ω",
+    "_review": true
+  },
+  "item.rheostat": {
+    "text": "ධාරා නියාමකය (0–100 Ω)",
+    "_review": true
+  },
+  "item.volt": {
+    "text": "මිලිවෝල්ට්මීටරය",
+    "_review": true
+  },
+  "term.cell.+": {
+    "text": "කෝෂය +",
+    "_review": true
+  },
+  "term.cell.-": {
+    "text": "කෝෂය −",
+    "_review": true
+  },
+  "term.key.a": {
+    "text": "යතුර k, වම",
+    "_review": true
+  },
+  "term.key.b": {
+    "text": "යතුර k, දකුණ",
+    "_review": true
+  },
+  "term.amm.+": {
+    "text": "ඇමීටරය +",
+    "_review": true
+  },
+  "term.amm.-": {
+    "text": "ඇමීටරය −",
+    "_review": true
+  },
+  "term.r1.a": {
+    "text": "R₁, වම",
+    "_review": true
+  },
+  "term.r1.b": {
+    "text": "R₁, දකුණ",
+    "_review": true
+  },
+  "term.rh.A": {
+    "text": "ධාරා නියාමකයේ A අග",
+    "_review": true
+  },
+  "term.rh.B": {
+    "text": "ධාරා නියාමකයේ B අග",
+    "_review": true
+  },
+  "term.rh.C": {
+    "text": "ධාරා නියාමකයේ සර්පකය C",
+    "_review": true
+  },
+  "term.volt.+": {
+    "text": "වෝල්ට්මීටරය +",
+    "_review": true
+  },
+  "term.volt.-": {
+    "text": "වෝල්ට්මීටරය −",
+    "_review": true
+  },
+  "term.ammeter": {
+    "text": "ඇමීටරය",
+    "_review": true
+  },
+  "term.voltmeter": {
+    "text": "වෝල්ට්මීටරය",
+    "_review": true
+  },
+  "wire.boardLabel": {
+    "text": "පරිපථ පුවරුව: යා කිරීමට අග්‍ර දෙකක් තට්ටු කරන්න",
+    "_review": true
+  },
+  "wire.from": {
+    "text": "{{a}} සිට: දැන් අනෙක් කෙළවර තට්ටු කරන්න",
+    "_review": true
+  },
+  "wire.count": {
+    "text": "කම්බි: {{n}}",
+    "_review": true
+  },
+  "wire.remove": {
+    "text": "කම්බිය ඉවත් කරන්න",
+    "_review": true
+  },
+  "wire.check": {
+    "text": "පරිපථය පරීක්ෂා කරන්න",
+    "_review": true
+  },
+  "wire.ok": {
+    "text": "පරිපථය නිවැරදියි. ✓",
+    "_review": true
+  },
+  "wire.short": {
+    "text": "මෙය කෝෂයේ අග්‍ර දෙක යා කරයි: ලුහුවත් පරිපථයකි! කම්බියක් ඉවත් කරන්න.",
+    "_review": true
+  },
+  "wire.missing": {
+    "text": "{{a}}, {{b}} ට යා කළ යුතුයි.",
+    "_review": true
+  },
+  "wire.extra": {
+    "text": "{{a}} සහ {{b}} යා වී ඇත, නමුත් පත්‍රිකාවේ පරිපථයේ ඒවා යා නොවේ. කම්බියක් ඉවත් කරන්න.",
+    "_review": true
+  },
+  "wait.setup": {
+    "text": "සියලු අයිතම බංකුව මත තබන්න",
+    "_review": true
+  },
+  "wait.wire": {
+    "text": "පරිපථය සම්බන්ධ කර {{check}} ඔබන්න",
+    "_review": true
+  },
+  "wait.read": {
+    "text": "k අල්ලාගෙන, පසුව V සහ I කියවන්න",
+    "_review": true
+  },
+  "wait.graph": {
+    "text": "ඔබේ රේඛාව ඇඳීමට P₁ සහ P₂ අදින්න",
+    "_review": true
+  },
+  "read.firstTip": {
+    "text": "ධාරා නියාමකය වැඩිම ප්‍රතිරෝධයක් දෙන තැන සර්පකය තබා පටන් ගන්න: එවිට ධාරාව කුඩාම වේ.",
+    "_review": true
+  },
+  "read.rheostat": {
+    "text": "ධාරා නියාමකයේ සර්පකය",
+    "_review": true
+  },
+  "read.towardA": {
+    "text": "සර්පකය A දෙසට",
+    "_review": true
+  },
+  "read.towardB": {
+    "text": "සර්පකය B දෙසට",
+    "_review": true
+  },
+  "read.sliderAt": {
+    "text": "A සිට B දක්වා {{p}} % ක්",
+    "_review": true
+  },
+  "read.keyHold": {
+    "text": "තද කර අල්ලාගන්න",
+    "_review": true
+  },
+  "read.keyDown": {
+    "text": "තද කර ඇත, තත්. {{s}}",
+    "_review": true
+  },
+  "read.read": {
+    "text": "V සහ I කියවන්න",
+    "_review": true
+  },
+  "read.swap": {
+    "text": "{{m}} හි සම්බන්ධක කම්බි මාරු කරන්න",
+    "_review": true
+  },
+  "read.tableNote": {
+    "text": "මෙතෙක් ඔබේ පාඨාංක",
+    "_review": true
+  },
+  "read.onStop": {
+    "text": "දර්ශකයක් පරිමාණයේ කෙළවරේ ඇති නිසා කියවිය නොහැක. පළමුව පරාසය හෝ සම්බන්ධක කම්බි වෙනස් කරන්න.",
+    "_review": true
+  },
+  "read.reversedNotice": {
+    "text": "{{m}} ආපසු කියවයි! ධාරාව එහි + අග්‍රයෙන් ඇතුළු විය යුතුය: එහි සම්බන්ධක කම්බි මාරු කරන්න.",
+    "_review": true
+  },
+  "read.overloadNotice": {
+    "text": "දර්ශකය පරිමාණයේ කෙළවරේ වැදුණා! එම මීටරය විශාල පරාසයට මාරු කරන්න.",
+    "_review": true
+  },
+  "read.keyNotice": {
+    "text": "k අතහරින්න! ධාරාව ගලන අතරතුර කෝෂය විසර්ජනය වී රත් වේ.",
+    "_review": true
+  },
+  "read.uneven": {
+    "text": "සටහන් විය. පත්‍රිකාව ධාරාව mA 25 ක් පමණ බැගින් වෙනස් කරයි: ලක්ෂ්‍ය රේඛාව දිගේ සමව පැතිරීමට ඊළඟ වර එය ඉලක්ක කරන්න.",
+    "_review": true
+  },
+  "read.misread": {
+    "text": "සටහන් විය, නමුත් දර්ශක නැවත බලන්න: එක් එක් මීටරය අර්ධ කොටසකට කියවන්න.",
+    "_review": true
+  },
+  "reading.vPrompt": {
+    "text": "වෝල්ට්මීටර පාඨාංකය V",
+    "_review": true
+  },
+  "reading.iPrompt": {
+    "text": "V = {{v}} mV. දැන් ඇමීටර පාඨාංකය I",
+    "_review": true
+  },
+  "reading.ok": {
+    "text": "පාඨාංක සටහන් විය.",
+    "_review": true
+  },
+  "reading.checkAgain": {
+    "text": "එය දර්ශකයෙන් බොහෝ දුරයි. විශාලනය කළ පරිමාණය නැවත බලන්න.",
+    "_review": true
+  },
+  "meter.aria": {
+    "text": "{{m}} මුහුණත",
+    "_review": true
+  },
+  "meter.zoomAria": {
+    "text": "{{m}} පරිමාණය, දර්ශකය වටා විශාලනය කර",
+    "_review": true
+  },
+  "meter.asSeen": {
+    "text": "ඔබ දුටු පරිදි",
+    "_review": true
+  },
+  "trial.note": {
+    "text": "ලක්ෂ්‍යය {{n}}/{{total}}",
+    "_review": true
+  },
+  "trial.done": {
+    "text": "ඔබේ ප්‍රස්තාරයේ ලක්ෂ්‍යය {{n}}",
+    "_review": true
+  },
+  "trial.aim": {
+    "text": "I mA {{i}} විය: ඊළඟට mA {{next}} ක් පමණ ඉලක්ක කරන්න",
+    "_review": true
+  },
+  "trial.stopAsk": {
+    "text": "ඔබට ලක්ෂ්‍ය {{n}}ක් ඇත. පත්‍රිකාව හයක් ගනී; ලක්ෂ්‍ය වැඩි වූ විට රේඛාව වඩා හොඳයි. {{from}}–{{to}} ලක්ෂ්‍ය ද ගන්නද?",
+    "_review": true
+  },
+  "trial.doRest": {
+    "text": "{{from}}–{{to}} ලක්ෂ්‍ය ගන්න",
+    "_review": true
+  },
+  "trial.stop": {
+    "text": "ප්‍රස්තාරයට යන්න",
+    "_review": true
+  },
+  "graph.aria": {
+    "text": "ඔබේ රේඛාව සහිත V ට එදිරිව I ප්‍රස්තාරය",
+    "_review": true
+  },
+  "graph.dragHelp": {
+    "text": "ඔබේ රේඛාව චලනය කිරීමට ◇ හසුරුවක් අදින්න.",
+    "_review": true
+  },
+  "graph.confirmSteep": {
+    "text": "ඔබේ රේඛාව ලක්ෂ්‍යවලට වඩා බෑවුම් වැඩියි. කෙසේ වුවත් තබා ගන්නද?",
+    "_review": true
+  },
+  "graph.confirmFlat": {
+    "text": "ඔබේ රේඛාව ලක්ෂ්‍යවලට වඩා බෑවුම් අඩුයි. කෙසේ වුවත් තබා ගන්නද?",
+    "_review": true
+  },
+  "calc.G": {
+    "text": "අනුක්‍රමණය G (එහි විශාලත්වය)",
+    "_review": true
+  },
+  "calc.C": {
+    "text": "I අක්ෂයේ අන්තඃඛණ්ඩය C",
+    "_review": true
+  },
+  "calc.r": {
+    "text": "r = 1/G − R₁",
+    "_review": true
+  },
+  "calc.E": {
+    "text": "E = C/G (V වලින්)",
+    "_review": true
+  },
+  "calc.dr": {
+    "text": "Δr = ΔG/G²",
+    "_review": true
+  },
+  "calc.drSheet": {
+    "text": "Δr = r·ΔG/G",
+    "_review": true
+  },
+  "calc.dE": {
+    "text": "ΔE = (ΔC/C + ΔG/G)·E",
+    "_review": true
+  },
+  "calc.lineTitle": {
+    "text": "ඔබේ රේඛාව",
+    "_review": true
+  },
+  "calc.dGNote": {
+    "text": "ΔG සහ ΔC ගණනය කරන්නේ ඔබේ ලක්ෂ්‍ය හොඳම රේඛාවෙන් කොපමණ දුරින් ඇත්දැයි බලාය.",
+    "_review": true
+  },
+  "calc.wrong.G": {
+    "text": "පියවර {{n}}: P₁ සහ P₂ හි ඛණ්ඩාංක සමඟ G = (y₁ − y₂)/(x₂ − x₁).",
+    "_review": true
+  },
+  "calc.wrong.C": {
+    "text": "පියවර {{n}}: C = y₁ + G x₁ (ඔබේ රේඛාව I අක්ෂය හමුවන තැන).",
+    "_review": true
+  },
+  "calc.wrong.r": {
+    "text": "පියවර {{n}}: R₁ = 10 Ω සමඟ r = 1/G − R₁.",
+    "_review": true
+  },
+  "calc.wrong.E": {
+    "text": "පියවර {{n}}: E = C/G mV ලබා දෙයි; වෝල්ට් සඳහා 1000 න් බෙදන්න.",
+    "_review": true
+  },
+  "calc.wrong.dr": {
+    "text": "පියවර {{n}}: Δr = ΔG ÷ G² (r = 1/G − R₁ නිසා එහි දෝෂය 1/G න් පැමිණේ).",
+    "_review": true
+  },
+  "calc.wrong.dE": {
+    "text": "පියවර {{n}}: ΔE = (ΔC ÷ C + ΔG ÷ G) × E.",
+    "_review": true
+  },
+  "results.truth": {
+    "text": "සත්‍ය කෝෂය: r = {{r}} Ω, E = {{E}} V",
+    "_review": true
+  },
+  "results.points": {
+    "text": "ඔබේම ලක්ෂ්‍ය හරහා හොඳම රේඛාව r = {{r}} Ω සහ E = {{E}} V ලබා දෙයි.",
+    "_review": true
+  },
+  "results.badgeWhy": {
+    "text": "සත්‍ය r ඔබේ r ± Δr තුළ ඇත",
+    "_review": true
+  },
+  "results.rOutside": {
+    "text": "ඔබේ E එහි දෝෂය තුළ නිවැරදිය. සත්‍ය r ඔබේ r ± Δr ට පිටතින් ඇත: r කුඩා වෙනසක් (1/G − 10 Ω) නිසා ඔබේ රේඛාවේ බෑවුමේ සුළු වෙනසක් පවා එය බොහෝ සෙයින් වෙනස් කරයි.",
+    "_review": true
+  },
+  "results.noBadge": {
+    "text": "සත්‍ය අගයන් ඔබේ දෝෂ සීමාවලට පිටතින් ඇත. ඔබේ රේඛාව ඔබේ ලක්ෂ්‍ය හරහා හොඳම රේඛාව (ඉහත) සමඟ සසඳන්න: බෑවුමේ සුළු වැරදි r වඩාත්ම වෙනස් කරයි.",
+    "_review": true
+  },
+  "results.againNote": {
+    "text": "සෑම උත්සාහයකටම අලුත් කෝෂයක් ලැබේ.",
+    "_review": true
+  },
+  "mistake.wrong_placement.title": {
+    "text": "අයිතමයක් වැරදි තැනක තැබිණි",
+    "_review": true
+  },
+  "mistake.wrong_placement.why": {
+    "text": "රූපයේ පරිදි සෑම කොටසකටම බංකුවේ තමන්ගේ තැනක් ඇත.",
+    "_review": true
+  },
+  "mistake.wiring_error.title": {
+    "text": "පළමුව පරිපථය වැරදියට සම්බන්ධ කෙරිණි",
+    "_review": true
+  },
+  "mistake.wiring_error.why": {
+    "text": "32.1 රූපය අනුගමනය කරන්න: කෝෂය, k, ඇමීටරය, R₁ සහ ධාරා නියාමකය හරහා එක් වළල්ලක්; වෝල්ට්මීටරය ධාරා නියාමකය හරහා.",
+    "_review": true
+  },
+  "mistake.key_held.title": {
+    "text": "යතුර වැඩි වේලාවක් තද කර තැබිණි",
+    "_review": true
+  },
+  "mistake.key_held.why": {
+    "text": "ධාරාව ගලන අතරතුර කෝෂය ධ්‍රැවණය වී රත් වේ: E අඩු වී r වැඩි වන නිසා ප්‍රස්තාරය වක්‍ර වේ. k තද කරන්නේ කියවීමට පමණි.",
+    "_review": true
+  },
+  "mistake.meter_reversed.title": {
+    "text": "මීටරයක් වැරදි අතට සම්බන්ධ කර තිබිණි",
+    "_review": true
+  },
+  "mistake.meter_reversed.why": {
+    "text": "ධාරාව ඇමීටරයේ + අග්‍රයෙන් ඇතුළු විය යුතුය; වෝල්ට්මීටරයේ + යන්නේ ධාරාව ධාරා නියාමකයට ඇතුළු වන තැනටය.",
+    "_review": true
+  },
+  "mistake.meter_overload.title": {
+    "text": "දර්ශකයක් පූර්ණ පරිමාණය ඉක්මවා ගියේය",
+    "_review": true
+  },
+  "mistake.meter_overload.why": {
+    "text": "විශාල පරාසයෙන් පටන් ගන්න; කියවීම කුඩා පරාසයට ගැළපෙන විට පමණක් එයට මාරු වන්න.",
+    "_review": true
+  },
+  "mistake.start_low_R.title": {
+    "text": "පළමු කියවීම ධාරා නියාමකයේ උපරිමයෙන් නොවීය",
+    "_review": true
+  },
+  "mistake.start_low_R.why": {
+    "text": "වැඩිම ප්‍රතිරෝධයෙන් (කුඩාම ධාරාවෙන්) පටන් ගෙන, පියවරෙන් පියවර එය අඩු කරන්න.",
+    "_review": true
+  },
+  "mistake.uneven_steps.title": {
+    "text": "ධාරාව mA 25 ක් පමණ බැගින් වෙනස් නොවීය",
+    "_review": true
+  },
+  "mistake.uneven_steps.why": {
+    "text": "mA 25 ක් පමණ සම පියවර ලක්ෂ්‍ය මුළු රේඛාව දිගේ පතුරුවයි.",
+    "_review": true
+  },
+  "mistake.reading_error.title": {
+    "text": "මීටරයක් වැරදියට කියවිණි",
+    "_review": true
+  },
+  "mistake.reading_error.why": {
+    "text": "එක් එක් දර්ශකය විශාලනය කළ පරිමාණයෙන් අර්ධ කොටසකට කියවන්න.",
+    "_review": true
+  },
+  "mistake.graph_line_off.title": {
+    "text": "රේඛාව ලක්ෂ්‍ය අනුගමනය නොකළේය",
+    "_review": true
+  },
+  "mistake.graph_line_off.why": {
+    "text": "හොඳම රේඛාවට ඉහළින් සහ පහළින් ලක්ෂ්‍ය ආසන්න වශයෙන් සමාන ගණනක් තිබේ.",
+    "_review": true
+  },
+  "viva.keyBrief.q": {
+    "text": "යතුර k තද කරන්නේ මොහොතකට පමණක් ඇයි?",
+    "_review": true
+  },
+  "viva.keyBrief.o0": {
+    "text": "ඇමීටර දර්ශකය කෙළවර පසු කර නොයාමට",
+    "_review": true
+  },
+  "viva.keyBrief.o1": {
+    "text": "ධාරාව ගලන විට කෝෂය විසර්ජනය වී රත් වන නිසා E සහ r වෙනස් වේ",
+    "_review": true
+  },
+  "viva.keyBrief.o2": {
+    "text": "වෝල්ට්මීටරය කෝෂයෙන් කිසිදු ධාරාවක් නොගන්නා ලෙස",
+    "_review": true
+  },
+  "viva.keyBrief.o3": {
+    "text": "ධාරාව දිගු වේලාවක් ගලන්නේ නම් ධාරා නියාමකය පිළිස්සී යන නිසා",
+    "_review": true
+  },
+  "viva.keyBrief.why": {
+    "text": "දිගු වේලාවක් ධාරාව සපයන කෝෂයක් ධ්‍රැවණය වී රත් වේ: E අඩු වී r වැඩි වන අතර ප්‍රස්තාරය තවදුරටත් සරල රේඛාවක් නොවේ.",
+    "_review": true
+  },
+  "viva.steps.q": {
+    "text": "ධාරා නියාමකය එහි උපරිමයේ සිට mA 25 ක් පමණ පියවරෙන් අඩු කරන්නේ ඇයි?",
+    "_review": true
+  },
+  "viva.steps.o0": {
+    "text": "වෝල්ට්මීටර පාඨාංකය සැමවිටම පූර්ණ සංඛ්‍යාවක් වීමට",
+    "_review": true
+  },
+  "viva.steps.o1": {
+    "text": "ඇමීටරයට mA 25 පියවර පමණක් පෙන්විය හැකි නිසා",
+    "_review": true
+  },
+  "viva.steps.o2": {
+    "text": "කෝෂය එහි විද්‍යුත් ගාමක බලය දෙන්නේ එම ධාරාවේදී පමණක් නිසා",
+    "_review": true
+  },
+  "viva.steps.o3": {
+    "text": "ධාරාව කුඩාවෙන් පටන් ගෙන ලක්ෂ්‍ය සමව පැතිරේ",
+    "_review": true
+  },
+  "viva.steps.why": {
+    "text": "විශාලම ප්‍රතිරෝධයෙන් පටන් ගැනීම මුලින් ධාරාව කුඩාව තබයි; සම පියවර ලක්ෂ්‍ය හය මුළු රේඛාව දිගේ පතුරුවයි.",
+    "_review": true
+  },
+  "viva.gradient.q": {
+    "text": "I–V රේඛාවේ අනුක්‍රමණය G හි විශාලත්වය ලබා දෙන්නේ කුමක්ද?",
+    "_review": true
+  },
+  "viva.gradient.o0": {
+    "text": "1/(r + R₁)",
+    "_review": true
+  },
+  "viva.gradient.o1": {
+    "text": "කෝෂයේ විද්‍යුත් ගාමක බලය E",
+    "_review": true
+  },
+  "viva.gradient.o2": {
+    "text": "r + R₁ ම",
+    "_review": true
+  },
+  "viva.gradient.o3": {
+    "text": "ධාරා නියාමකය ශුන්‍යයේ ඇති විට ධාරාව",
+    "_review": true
+  },
+  "viva.gradient.why": {
+    "text": "E = I r + I R₁ + V නිසා I = −V/(r + R₁) + E/(r + R₁); එබැවින් G = 1/(r + R₁) සහ r = 1/G − R₁.",
+    "_review": true
+  },
+  "viva.intercept.q": {
+    "text": "I අක්ෂයේ අන්තඃඛණ්ඩය C කුමක්ද?",
+    "_review": true
+  },
+  "viva.intercept.o0": {
+    "text": "අභ්‍යන්තර ප්‍රතිරෝධය r",
+    "_review": true
+  },
+  "viva.intercept.o1": {
+    "text": "1/(r + R₁)",
+    "_review": true
+  },
+  "viva.intercept.o2": {
+    "text": "E/(r + R₁): V = 0 විට ධාරාව",
+    "_review": true
+  },
+  "viva.intercept.o3": {
+    "text": "කෝෂයේ විද්‍යුත් ගාමක බලය E, මිලිවෝල්ට් වලින්",
+    "_review": true
+  },
+  "viva.intercept.why": {
+    "text": "V = 0 (ධාරා නියාමකය ශුන්‍යයේ) විට I = E/(r + R₁) = C, එබැවින් E = C/G.",
+    "_review": true
+  },
+  "viva.R1.q": {
+    "text": "10 Ω ප්‍රතිරෝධය R₁ පරිපථයේ ඇත්තේ ඇයි?",
+    "_review": true
+  },
+  "viva.R1.o0": {
+    "text": "එය වෝල්ට්මීටරය වඩා සංවේදී කරයි",
+    "_review": true
+  },
+  "viva.R1.o1": {
+    "text": "ධාරා නියාමකය ශුන්‍යයේ ඇති විට ධාරාව කුඩාව තබයි",
+    "_review": true
+  },
+  "viva.R1.o2": {
+    "text": "එය කෝෂයේ අභ්‍යන්තර ප්‍රතිරෝධයයි",
+    "_review": true
+  },
+  "viva.R1.o3": {
+    "text": "එය වෝල්ට්මීටරය ප්‍රතිලෝම ධාරාවකින් ආරක්ෂා කරයි",
+    "_review": true
+  },
+  "viva.R1.why": {
+    "text": "R₁ නොමැතිව ධාරා නියාමකය ශුන්‍යයේ ඇති විට කෝෂය කෙටි පරිපථ වේ: විශාල ධාරාවක් එය වහාම විසර්ජනය කරයි.",
+    "_review": true
+  },
+  "viva.voltmeter.q": {
+    "text": "වෝල්ට්මීටරය සම්බන්ධ කරන්නේ කෙසේද?",
+    "_review": true
+  },
+  "viva.voltmeter.o0": {
+    "text": "කෝෂය, යතුර සහ ඇමීටරය සමඟ ශ්‍රේණිගතව",
+    "_review": true
+  },
+  "viva.voltmeter.o1": {
+    "text": "කෝෂය හරහා, + කෝෂයේ − අග්‍රයට",
+    "_review": true
+  },
+  "viva.voltmeter.o2": {
+    "text": "R₁ හරහා, + ඇමීටරයට",
+    "_review": true
+  },
+  "viva.voltmeter.o3": {
+    "text": "ධාරා නියාමකය හරහා, ධාරාව ඇතුළු වන තැනට +",
+    "_review": true
+  },
+  "viva.voltmeter.why": {
+    "text": "V යනු ධාරා නියාමකය හරහා විභව අන්තරයයි, එබැවින් E = I r + I R₁ + V; + තිබිය යුත්තේ ධාරාව ඇතුළු වන තැනය.",
+    "_review": true
+  },
+  "viva.Vzero.q": {
+    "text": "රේඛාව V අක්ෂය (I = 0) හමුවන්නේ කොතැනද?",
+    "_review": true
+  },
+  "viva.Vzero.o0": {
+    "text": "V = E දී: ධාරාවක් නැති නිසා r හෝ R₁ හි බැස්මක් නැත",
+    "_review": true
+  },
+  "viva.Vzero.o1": {
+    "text": "V = r දී, කෝෂයේ අභ්‍යන්තර ප්‍රතිරෝධය",
+    "_review": true
+  },
+  "viva.Vzero.o2": {
+    "text": "V = 0 දී, එය පටන් ගන්නා තැන",
+    "_review": true
+  },
+  "viva.Vzero.o3": {
+    "text": "V = 1/G දී, අනුක්‍රමණයේ ප්‍රතිලෝමය",
+    "_review": true
+  },
+  "viva.Vzero.why": {
+    "text": "I = 0 විට සම්පූර්ණ විද්‍යුත් ගාමක බලය ධාරා නියාමකය හරහා පෙනේ: V₀ = E, එය C/G ද වේ.",
+    "_review": true
+  },
+  "viva.meters.q": {
+    "text": "මෙහිදී මිලිඇමීටරයක් සහ මිලිවෝල්ට්මීටරයක් වඩා යෝග්‍ය ඇයි?",
+    "_review": true
+  },
+  "viva.meters.o0": {
+    "text": "ඒවා කෝෂයෙන් කිසිම ධාරාවක් නොගනී",
+    "_review": true
+  },
+  "viva.meters.o1": {
+    "text": "ඒවා පාඨාංක අතර කෝෂය වැඩි කලක් පවත්වයි",
+    "_review": true
+  },
+  "viva.meters.o2": {
+    "text": "ඒවා කුඩා අගයන් සියුම්ව, ශුන්‍ය දෝෂ නිවැරදි කර කියවයි",
+    "_review": true
+  },
+  "viva.meters.o3": {
+    "text": "කියවන අතරතුර යතුර වසා තැබීමට ඒවා ඉඩ දෙයි",
+    "_review": true
+  },
+  "viva.meters.why": {
+    "text": "පාඨාංක කුඩාය (mA දස ගණන්, mV සිය ගණන්): ශුන්‍ය නිවැරදි කළ සංවේදී මීටර ඒවා වඩාත් නිවැරදිව කියවයි.",
+    "_review": true
+  }
+}

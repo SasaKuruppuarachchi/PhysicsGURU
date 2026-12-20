@@ -94,6 +94,19 @@ export function History() {
                       {r.precisionBadge && ' 🎯'}
                     </p>
                   )}
+                  {r.experimentId === 'exp32' && r.calc.r !== null && r.calc.E !== null && (
+                    <p className="history-s">
+                      r = {r.calc.r.toFixed(2)} Ω · E = {r.calc.E.toFixed(3)} V{' '}
+                      <span className="muted">
+                        (
+                        {t('history.true', {
+                          v: `${r.hidden.r.toFixed(2)} Ω, ${r.hidden.E.toFixed(3)} V`,
+                        })}
+                        )
+                      </span>
+                      {r.precisionBadge && ' 🎯'}
+                    </p>
+                  )}
                   {r.experimentId === 'exp33' && r.calc.R !== null && r.calc.dR !== null && (
                     <p className="history-s">
                       R = {r.calc.R.toPrecision(4)} ± {r.calc.dR.toPrecision(1)} Ω{' '}

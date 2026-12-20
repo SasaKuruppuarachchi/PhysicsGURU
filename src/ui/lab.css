@@ -1224,3 +1224,52 @@ body:has(.instruments) .view-hint {
   z-index: 1;
   box-shadow: 0 -6px 10px rgb(255 255 255 / 0.9);
 }
+
+/* analogue meters (sheet 32) */
+.meter-dial {
+  width: 150px;
+  height: 100px;
+  display: block;
+}
+.meter-unit {
+  font-size: 12px;
+  font-weight: 700;
+  fill: #33414f;
+}
+
+/* circuit sheets (32–37): instruments over the scene, the wiring board and its wire list */
+.instruments {
+  position: absolute;
+  left: 8px;
+  top: calc(60px + env(safe-area-inset-top));
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: flex-start;
+  pointer-events: none;
+}
+.instruments > * {
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.15);
+}
+.schematic-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+.wire-list {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+}
+.wire-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.wire-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}

@@ -416,3 +416,157 @@ export function WiringBoard(props: {
     </svg>
   );
 }
+
+// ---------------- analogue meters (sheet 32) ----------------
+
+/**
+ * A moving-coil meter's whole dial: 0 at the left, full scale at the right over 90°, numbers at
+ * 0, half and full scale of the range in use. `needle()` is a share of full scale, read every
+ * animation frame (or fixed, for the needle "as seen").
+ */
+export function MeterDial({
+  needle,
+  fullScale,
+  unit,
+  label,
+}: {
+  needle: () => number;
+  fullScale: number;
+  unit: string;
+  label: string;
+}) {
+  const hand = useRef<SVGLineElement>(null);
+  useEffect(() => {
+    let raf = 0;
+    const tick = () => {
+      const n = Math.max(-0.05, Math.min(1.05, needle()));
+      hand.current?.setAttribute('transform', `rotate(${(n - 0.5) * 90} 75 88)`);
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [needle]);
+  const ticks = [];
+  for (let d = 0; d <= 20; d++) {
+    const a = ((d / 20 - 0.5) * 90 - 90) * (Math.PI / 180);
+    const long = d % 10 === 0;
+    const r0 = long ? 56 : d % 2 === 0 ? 62 : 66;
+    ticks.push(
+      <line
+        key={d}
+        x1={75 + Math.cos(a) * r0}
+        y1={88 + Math.sin(a) * r0}
+        x2={75 + Math.cos(a) * 70}
+        y2={88 + Math.sin(a) * 70}
+        stroke="#1e2a3a"
+        strokeWidth={long ? 2.2 : 1}
+      />,
+    );
+    if (long)
+      ticks.push(
+        <text
+          key={'t' + d}
+          x={75 + Math.cos(a) * 44}
+          y={88 + Math.sin(a) * 44 + 4}
+          textAnchor="middle"
+          className="galvo-digit"
+        >
+          {(fullScale * d) / 20}
+        </text>,
+      );
+  }
+  return (
+    <svg className="meter-dial" viewBox="0 0 150 100" role="img" aria-label={label}>
+      <rect x="1" y="1" width="148" height="98" rx="8" fill="#fbfbf7" stroke="#33414f" />
+      {ticks}
+      <text x="75" y="70" textAnchor="middle" className="meter-unit">
+        {unit}
+      </text>
+      <line ref={hand} x1="75" y1="88" x2="75" y2="20" stroke="#d8362f" strokeWidth="2" />
+      <circle cx="75" cy="88" r="4" fill="#33414f" />
+    </svg>
+  );
+}
+
+/**
+ * The meter's scale magnified around the needle (straightened): a mark for every division,
+ * numbers every five divisions, the needle in the middle. Reading to half a division is what
+ * the sheet asks of an analogue meter.
+ */
+export function MeterZoom({
+  value,
+  fullScale,
+  divisions,
+  unit,
+  label,
+  half = 8,
+  width = 300,
+}: {
+  /** the strip's width in px (a narrow one shows fewer divisions at the same size) */
+  width?: number;
+  /** what the needle shows, in the meter's unit */
+  value: number;
+  fullScale: number;
+  divisions: number;
+  unit: string;
+  label: string;
+  /** divisions shown each side of the needle */
+  half?: number;
+}) {
+  const W = width;
+  const H = 54;
+  const div = fullScale / divisions;
+  const at = value / div;
+  const px = (d: number) => W / 2 + ((d - at) / (2 * half)) * W;
+  const marks = [];
+  for (let d = Math.ceil(at - half); d <= Math.floor(at + half); d++) {
+    if (d < 0 || d > divisions) continue;
+    const five = d % 5 === 0;
+    marks.push(
+      <line
+        key={d}
+        x1={px(d)}
+        x2={px(d)}
+        y1={0}
+        y2={five ? 24 : 13}
+        stroke="#1e2a3a"
+        strokeWidth={five ? 2 : 1}
+      />,
+    );
+    if (five) {
+      // a number at an edge is anchored inside the strip, so it is never cut
+      const x = px(d);
+      const anchor = x < 16 ? 'start' : x > W - 16 ? 'end' : 'middle';
+      marks.push(
+        <text
+          key={'t' + d}
+          x={anchor === 'start' ? Math.max(x, 3) : anchor === 'end' ? Math.min(x, W - 3) : x}
+          y={44}
+          textAnchor={anchor}
+          className="scale-digit"
+        >
+          {Number((d * div).toPrecision(4))}
+        </text>,
+      );
+    }
+  }
+  return (
+    <svg
+      className="meter-zoom"
+      viewBox={`0 0 ${W} ${H}`}
+      width={W}
+      height={H}
+      role="img"
+      aria-label={label}
+    >
+      <rect x="0" y="0" width={W} height={H} fill="#f6f1e2" stroke="#9aa6b2" />
+      {marks}
+      <rect x={W - 34} y={1} width={33} height={17} fill="#f6f1e2" />
+      <text x={W - 5} y={14} textAnchor="end" className="meter-unit">
+        {unit}
+      </text>
+      <path d={`M ${W / 2} 30 l -6 -12 l 12 0 z`} fill="#d8362f" />
+      <line x1={W / 2} x2={W / 2} y1={0} y2={30} stroke="#d8362f" strokeWidth={1.5} />
+    </svg>
+  );
+}

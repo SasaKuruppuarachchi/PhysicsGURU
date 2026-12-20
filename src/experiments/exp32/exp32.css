@@ -1,0 +1,44 @@
+/* Sheet 32 only. Shared circuit controls are in src/ui/lab.css. */
+.meter-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+}
+.seen-tag {
+  margin: 0;
+  align-self: center;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.9);
+  font-weight: 700;
+}
+.range-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.range-name {
+  min-width: 7em;
+}
+.rheostat-ctl input[type='range'] {
+  width: 100%;
+  min-height: 44px;
+}
+.nudge-row {
+  justify-content: space-between;
+  align-items: center;
+}
+.tap-key {
+  min-height: 64px;
+  font-size: 1.1rem;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.tap-key.closed {
+  background: #1f6f43;
+  color: #fff;
+  border-color: #1f6f43;
+}
