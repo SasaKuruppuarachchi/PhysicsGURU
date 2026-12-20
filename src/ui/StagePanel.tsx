@@ -42,21 +42,19 @@ export function StagePanel() {
   // The instruction can be folded away (short landscape screens); it opens again on each new stage.
   const [foldedFor, setFoldedFor] = useState<string | null>(null);
   const instrOpen = foldedFor !== stage;
-  // Portrait: the sheet can be pulled up to half or all of the screen; it keeps its size from
-  // stage to stage (a trial loop would otherwise need it pulled up again every time)
-  // except all the way up: that comes down on a new stage, so its scene or graph is not hidden
+  // Portrait: the sheet can be pulled up to half or all of the screen. A new stage opens at its
+  // own size (half way for a stage with many controls), so a size chosen for one step never hides
+  // the next step's scene or graph (teen tester round 7)
   const [sheet, setSheet] = useState<{ size: SheetSize; stage: string }>({ size: 'low', stage });
-  // a stage with many controls opens the sheet half way unless the student chose a size there
-  const size: SheetSize =
-    sheet.stage !== stage && sheet.size === 'full'
-      ? 'low'
-      : sheet.stage !== stage && sheet.size === 'low' && mod.sheet === 'mid'
-        ? 'mid'
-        : sheet.size;
+  const chosen: SheetSize = sheet.stage !== stage ? (mod.sheet ?? 'low') : sheet.size;
+  // an open number pad needs the sheet at least half way up
+  const padOpen = useLabView((s) => s.padOpen);
+  const size: SheetSize = padOpen && chosen === 'low' ? 'mid' : chosen;
   const setSize = (v: SheetSize) => setSheet({ size: v, stage });
+  const [instrFullFor, setInstrFull] = useState<string | null>(null);
+  const instrFull = instrFullFor === stage;
   // the camera frames the bench above the sheet
   useEffect(() => useLabView.setState({ sheet: size }), [size]);
-  const expanded = size !== 'low';
   // each new stage starts at the top of its part
   const scrollRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -144,12 +142,16 @@ export function StagePanel() {
           {/* the stage's own part scrolls above the footer, never under it */}
           <div className="stage-scroll" data-testid="stage-scroll" ref={scrollRef}>
             {instrOpen && (
-              // low sheet: clamped to 3 lines; a tap pulls the sheet up to show all of it
+              // low sheet: clamped to 3 lines; a tap pulls the sheet up to show all of it. A
+              // half-way stage (many controls) clamps it too until tapped, so the controls fit
               <p
-                className="instr"
+                className={
+                  'instr' + (size === 'mid' && mod.sheet === 'mid' && !instrFull ? ' clamp' : '')
+                }
                 id="stage-instr"
                 onClick={() => {
-                  if (!expanded) setSize('mid');
+                  if (size === 'low') setSize('mid');
+                  else setInstrFull(stage);
                 }}
               >
                 {et(mod.instrKey)}

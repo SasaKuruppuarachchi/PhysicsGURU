@@ -323,5 +323,13 @@
   "mistake.error_calc_error.why": {
     "text": "එක් එක් සාපේක්ෂ දෝෂය වෙන වෙනම ගණනය කර එකතු කරන්න.",
     "_review": true
+  },
+  "mistake.table_error.title": {
+    "text": "වගුවේ අගයක් වැරදියි",
+    "_review": true
+  },
+  "mistake.table_error.why": {
+    "text": "තීරු ශීර්ෂයේ දී ඇති ඒකකයෙන්, ඔබේම පාඨාංක භාවිතා කර තීරුව නැවත ගණනය කරන්න.",
+    "_review": true
   }
 }

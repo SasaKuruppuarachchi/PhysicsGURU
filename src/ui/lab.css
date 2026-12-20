@@ -132,7 +132,8 @@
   .stage-panel.expanded {
     height: calc(100% - 60px - env(safe-area-inset-top));
   }
-  .stage-panel:not(.expanded):not(.mid) .instr {
+  .stage-panel:not(.expanded):not(.mid) .instr,
+  .stage-panel.mid .instr.clamp {
     display: -webkit-box;
     -webkit-line-clamp: 3;
     line-clamp: 3;
@@ -470,6 +471,10 @@
 body:has(.exp) .toast {
   bottom: auto;
   top: calc(64px + env(safe-area-inset-top));
+}
+/* the app's "ready offline" note gives way to a lab notice in the same place */
+body:has(.exp .toast) .toast[data-testid='offline-ready'] {
+  display: none;
 }
 .stage-foot {
   flex-wrap: wrap;
@@ -1272,6 +1277,11 @@ body:has(.instruments) .view-hint {
 }
 .instruments > * {
   box-shadow: 0 2px 8px rgb(0 0 0 / 0.15);
+}
+/* the keys' notes ("current flows in the wire") show once the sheet is all the way up: in the low
+   and half sheets the keys, the wire strip and Tap must fit together (teen tester round 7) */
+.stage-panel:not(.expanded) .balance-panel .key-notes {
+  display: none;
 }
 .schematic-wrap {
   flex: 1;

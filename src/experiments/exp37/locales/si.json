@@ -236,7 +236,7 @@
     "_review": true
   },
   "wait.setR": {
-    "text": "R අවම වශයෙන් {{min}} Ω ට සකසන්න",
+    "text": "R අවම වශයෙන් {{min}} Ω ට සකසන්න: කුඩා R කෝෂයෙන් විශාල ධාරාවක් ගන්නා නිසා කෝෂය රත් වී එහි r වෙනස් වේ",
     "_review": true
   },
   "wait.balance": {
@@ -345,6 +345,10 @@
   },
   "balance.loadTimeOver": {
     "text": "k₁ වසා තත්පර {{s}}: තත්පර {{max}} ඉක්මවා ඇත, විවෘත කරන්න!",
+    "_review": true
+  },
+  "balance.loadChip": {
+    "text": "k₁ වසා තත්පර {{s}}",
     "_review": true
   },
   "balance.loadWarn": {
@@ -557,6 +561,10 @@
   },
   "results.noBadge": {
     "text": "මෙවර සත්‍ය r ඔබේ දෝෂයෙන් පිටත ඇත.",
+    "_review": true
+  },
+  "results.close": {
+    "text": "සත්‍ය r ට 1 % ක් ඇතුළත: ඉතා හොඳ ප්‍රතිඵලයකි. ඔබේ Δr ට ඇතුළත් වන්නේ l කියවීමේ දෝෂය පමණි. ධාරාව ලබා දෙන අතරතුර කෝෂයේ r මඳක් වෙනස් වන නිසා සත්‍ය r, r ± Δr ට මඳක් පිටතින් තිබිය හැක.",
     "_review": true
   },
   "results.againNote": {

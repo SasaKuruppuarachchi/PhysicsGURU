@@ -958,3 +958,25 @@ clarity 7/10. What was done (sheet 37 shares most of it):
   a systematic error that Δf does not cover. ΔC is the least-squares error of the intercept,
   floored by the reading resolution (Δ(1/v) = Δv/v²). Hand check, seed 5: u = 27,
   v = −42.8 gives f = −16.56 cm (true −16.55).
+
+## D49 — 2026-12-20 — Teen tester, round 7 (sheet 37): what changed
+
+The tester played a build from before D47, so several findings were already fixed there (the
+wiring hint, the results text for a misread l, the half-way sheet, errors to 1 significant
+figure). The rest:
+
+- **Number pads:** while any `NumPad` is open, the sheet opens at least half way
+  (`useLabView.padOpen`), so all keys show (T31). The pad's label numbers the step by its id.
+- **Sheet size per step:** a new step opens at its own size (`StagePanel`). This replaces D47's
+  "the half-way size carries over": a step that needs room declares `sheet: 'mid'` (T32).
+- **Balance panel:** the k₁ timer is a chip beside the galvanometer on the overlay; the keys'
+  notes show only with the sheet all the way up; a half-way step clamps its instruction to 3
+  lines until tapped. The keys, three wire strips and the timer now fit together (T33).
+- **Results:** within 1 % of the true value but outside the error, sheets 37 and 22 say why
+  (the cell's r drifts with current; the lens centre's offset), instead of "outside your error"
+  (T34). The lite-mode offer never shows on Results. The app's "ready offline" toast gives way
+  to a lab notice in the same place.
+- **Mistakes:** a table slip is `table_error`, not `calc_error` (sheets 37 and 22) (T35). The
+  R ≥ 5 Ω gate gives its reason in the waiting line.
+- **Not done:** exp35's results (two ratios) keep the old text; the "Drag to look around" hint
+  still covers part of the bench for its first seconds.

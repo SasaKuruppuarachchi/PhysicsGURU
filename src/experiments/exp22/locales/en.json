@@ -114,6 +114,7 @@
   "results.rough": "Your rough f from the window: {{r}} cm.",
   "results.badgeWhy": "the true f lies inside your f ± Δf.",
   "results.noBadge": "The true f is outside your f ± Δf this time.",
+  "results.close": "Within 1 % of the true f: a very good result. Your Δf covers only the scatter of your points. The lens's optical centre is not exactly at the holder's mark, which shifts every u and v the same way, so the true f can lie just outside f ± Δf.",
   "results.againNote": "Each attempt uses a different lens.",
   "mistake.parallax_left.title": "Parallax left in a reading",
   "mistake.parallax_left.why": "The tips were still at different places (they moved apart as the eye moved), so u or v was off.",

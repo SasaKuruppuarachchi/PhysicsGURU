@@ -172,7 +172,7 @@ function Shell({ binding, Scene, fov, overlays, DebugExtra }: LabShellProps) {
 
       <NoticeToast binding={binding} />
 
-      {suggestLite && !lite && !liteSuggested && (
+      {suggestLite && !lite && !liteSuggested && stage !== 'results' && (
         <div className="toast" role="status">
           <span>{t('lite.suggest')}</span>
           <button

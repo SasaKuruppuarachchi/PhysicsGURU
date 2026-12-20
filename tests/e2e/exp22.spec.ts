@@ -35,6 +35,9 @@ test('exp22ii: a negative 1/v is typed with the ± key', async ({ page }) => {
   await skipTo(page, 'table');
   await expect(page.getByTestId('notebook')).toBeVisible();
   await page.getByTestId('calc-invV').click();
+  // the sheet opens half way for the pad: every key is on screen without scrolling (T33)
+  for (const k of ['7', '4', '1', '0'])
+    await expect(page.getByRole('button', { name: k, exact: true })).toBeInViewport({ ratio: 1 });
   for (const k of ['5', '.', '2']) await page.getByRole('button', { name: k, exact: true }).click();
   const sign = page.getByTestId('numpad-sign');
   expect((await sign.boundingBox())!.height).toBeGreaterThanOrEqual(44);

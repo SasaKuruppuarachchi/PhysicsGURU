@@ -24,6 +24,16 @@
   margin: 0;
   font-variant-numeric: tabular-nums;
 }
+.load-timer.load-chip {
+  max-width: 200px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 2px solid currentColor;
+}
+.load-chip .load-bar {
+  flex-basis: 100%;
+}
 .load-timer.warn {
   font-weight: 700;
 }

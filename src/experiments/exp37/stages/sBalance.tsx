@@ -30,8 +30,9 @@ export function openBalanceReading(): void {
   useGame.setState({ reading: { kind: 'balance' } });
 }
 
-/** How long k₁ has been closed, in words and a bar (not by colour alone). */
-function LoadTimer() {
+/** How long k₁ has been closed, in words and a bar (not by colour alone). The compact chip sits
+ * beside the galvanometer, in view while the student taps (teen tester round 7). */
+export function LoadTimer({ compact = false }: { compact?: boolean }) {
   const et = useExpT();
   useRun((s) => s.hudTick);
   const secs = useRun.getState().lab.state.log.loadRun;
@@ -40,9 +41,14 @@ function LoadTimer() {
   const over = secs > max;
   const warn = secs > CONFIG.loadWarnS;
   return (
-    <p className={'load-timer' + (warn ? ' warn' : '')} data-testid="load-timer">
+    <p
+      className={'load-timer' + (warn ? ' warn' : '') + (compact ? ' load-chip' : '')}
+      data-testid={compact ? 'load-chip' : 'load-timer'}
+    >
       <span aria-hidden>{over ? '🔥' : warn ? '⚠' : '⏱'}</span>{' '}
-      {et(over ? 'balance.loadTimeOver' : 'balance.loadTime', { s: Math.floor(secs), max })}
+      {compact && !over
+        ? et('balance.loadChip', { s: Math.floor(secs) })
+        : et(over ? 'balance.loadTimeOver' : 'balance.loadTime', { s: Math.floor(secs), max })}
       <span className="load-bar" aria-hidden>
         <span style={{ width: `${Math.min(100, (secs / max) * 100)}%` }} />
       </span>
@@ -93,7 +99,6 @@ function Panel() {
           notes={{ open: et('key.k2Off'), closed: et('key.k2On') }}
         />
       </div>
-      <LoadTimer />
       <JockeyStrip
         x={s.x}
         pressed={s.pressed}

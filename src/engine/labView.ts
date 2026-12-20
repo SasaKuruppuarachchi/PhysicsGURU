@@ -10,14 +10,17 @@ export interface LabViewState {
   suggestLite: boolean;
   /** how far the portrait stage sheet is pulled up: the camera frames the bench above it */
   sheet: 'low' | 'mid' | 'full';
+  /** a number pad is open inside the sheet: the sheet opens at least half way so every key shows */
+  padOpen: boolean;
 }
 
 export const useLabView = create<LabViewState>()(() => ({
   viewChanged: false,
   suggestLite: false,
   sheet: 'low',
+  padOpen: false,
 }));
 
 export function resetLabView(): void {
-  useLabView.setState({ viewChanged: false, suggestLite: false, sheet: 'low' });
+  useLabView.setState({ viewChanged: false, suggestLite: false, sheet: 'low', padOpen: false });
 }

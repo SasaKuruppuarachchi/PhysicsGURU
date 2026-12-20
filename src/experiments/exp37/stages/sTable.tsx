@@ -20,7 +20,7 @@ export function checkTableNow(): void {
   const ok = checkTable(g.table.entered);
   const all = ok.invR && ok.invL;
   const first = g.table.checks === 0;
-  if (first && !all) addMistake('calc_error');
+  if (first && !all) addMistake('table_error');
   const exp = tableExpected(g);
   const wrong = ok.invR ? 'invL' : 'invR';
   const v = g.table.entered[wrong];

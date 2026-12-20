@@ -39,6 +39,8 @@ function Results() {
             🎯 <b {...enLang(et('results.badgeName'))}>{et('results.badgeName')}</b> —{' '}
             {et('results.badgeWhy')}
           </p>
+        ) : off !== null && Math.abs(off) <= 1 ? (
+          <p data-testid="results-close">{et('results.close')}</p>
         ) : (
           <p className="muted">{et('results.noBadge')}</p>
         )}

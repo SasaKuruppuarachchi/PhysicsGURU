@@ -16,6 +16,7 @@ import { plannedTrials, useGame } from './game';
 import { STAGES } from './stages';
 import { STAGE_IDS } from './content';
 import { submitBalance } from './readings';
+import { LoadTimer } from './stages/sBalance';
 import './exp37.css';
 
 const Exp37Debug = DEBUG ? lazy(() => import('./debug')) : undefined;
@@ -106,6 +107,7 @@ function Instruments() {
   return (
     <div className="instruments" data-testid="instruments">
       <GalvoDial needle={needle} label={et('galvo.aria')} />
+      <LoadTimer compact />
       <ScaleZoom x={x} label={et('scale.aria')} max={lab.wireCm} reversed={potRowReversed(x)} />
     </div>
   );

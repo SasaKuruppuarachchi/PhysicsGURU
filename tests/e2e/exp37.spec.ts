@@ -33,13 +33,13 @@ test('exp37: set R on the box, then balance with k₁ and the timer', async ({ p
   await k1.click();
   await expect(k1).toHaveAttribute('aria-pressed', 'true');
   // the k₁ timer counts while the cell delivers current
-  await expect(page.getByTestId('load-timer')).toBeVisible({ timeout: 5_000 });
+  await expect(page.getByTestId('load-chip')).toBeVisible({ timeout: 5_000 });
   const row1 = (await page.getByTestId('jockey-strip-1').boundingBox())!;
   await page.mouse.click(row1.x + row1.width * 0.1, row1.y + row1.height / 2);
   await expect(page.getByTestId('galvo-dial')).toBeVisible();
   await expect(page.getByTestId('scale-zoom')).toBeVisible();
   await k1.click();
-  await expect(page.getByTestId('load-timer')).toHaveCount(0);
+  await expect(page.getByTestId('load-chip')).toHaveCount(0);
 });
 
 test('exp37: table, graph and results', async ({ page }) => {

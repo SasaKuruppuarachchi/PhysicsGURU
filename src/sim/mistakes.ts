@@ -27,6 +27,7 @@ export const MISTAKES = {
   no_cooling_correction: { category: 'graph', effect: 'low' },
   calc_error: { category: 'calculation', effect: 'varies' },
   error_calc_error: { category: 'calculation', effect: 'none' },
+  table_error: { category: 'calculation', effect: 'none' },
   // latent heat of fusion of ice (sheet 28)
   missing_supports: { category: 'procedure', effect: 'low' },
   wet_ice: { category: 'procedure', effect: 'high' },

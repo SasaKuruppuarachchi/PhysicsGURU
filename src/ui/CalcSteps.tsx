@@ -50,7 +50,7 @@ export function CalcSteps({
     return (
       <div ref={padRef} data-testid="calc-pad">
         <NumPad
-          label={`${steps.indexOf(active) + 1}. ${active.label}`}
+          label={`${steps.findIndex((s) => s.id === active.id) + 1}. ${active.label}`}
           unit={active.unit}
           value={value}
           maxLength={9}

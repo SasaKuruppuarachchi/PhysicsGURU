@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { useLabView } from '../engine/labView';
 
 // 4 × 3: short enough that the value, every key and Confirm fit in the bottom sheet at once.
 const KEYS = ['7', '8', '9', '⌫', '4', '5', '6', '.', '1', '2', '3', '0'] as const;
@@ -33,6 +34,11 @@ export function NumPad(props: {
     const neg = value.startsWith('-') ? '-' : '';
     onChange(value.slice(neg.length) === '0' && k !== '.' ? neg + k : value + k);
   };
+  // the stage sheet opens at least half way while a pad is open, so every key is in view
+  useEffect(() => {
+    useLabView.setState({ padOpen: true });
+    return () => useLabView.setState({ padOpen: false });
+  }, []);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (/^[0-9.]$/.test(e.key)) press(e.key);
