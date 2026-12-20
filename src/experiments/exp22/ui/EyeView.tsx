@@ -21,7 +21,7 @@ const H = 220;
 const CX = W / 2;
 const CY = H / 2;
 /** px per radian of the eye's view */
-const K = 2600;
+const K = 5200;
 
 /** A pin's shaft from its tip (at the axis), with its coloured tip end. */
 function Pin({ p, tip }: { p: PinView; tip: string }) {
@@ -46,7 +46,19 @@ export function EyeView() {
   const swung = useRun((s) => s.swung);
   const reading = useGame((s) => s.reading);
   const bench = useRun.getState().bench;
-  const v = eyeScene(bench);
+  const raw = eyeScene(bench);
+  // the eye keeps looking at the pin it matches (the search pin or B's image): the view turns
+  // with it, so only the parallax and the lens's rim move as the eye swings
+  const fx = raw.search?.x ?? raw.imageOfB?.x ?? raw.image?.x ?? 0;
+  const sh = <T extends { x: number }>(p: T | null): T | null => (p ? { ...p, x: p.x - fx } : null);
+  const v = {
+    ...raw,
+    lens: { ...raw.lens, x: raw.lens.x - fx },
+    image: sh(raw.image),
+    search: sh(raw.search),
+    imageOfB: sh(raw.imageOfB),
+    mirror: raw.mirror && { ...raw.mirror, x1: raw.mirror.x1 - fx, x2: raw.mirror.x2 - fx },
+  };
   const lens = { x: CX + K * v.lens.x, r: K * v.lens.r };
   const blur = Math.min(6, v.blurNear / 3);
   const mirror = v.mirror;
@@ -130,7 +142,11 @@ export function EyeView() {
         </span>
       </div>
       <div className="eye-controls">
-        <span>{et('eye.back', { d: bench.state.eyeBack })}</span>
+        <span>
+          {et(bench.state.mirror !== null ? 'eye.back.pinB' : 'eye.back.search', {
+            d: bench.state.eyeBack,
+          })}
+        </span>
         <RepeatButton
           className="icon"
           label={et('eye.nearer')}

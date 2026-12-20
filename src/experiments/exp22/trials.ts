@@ -3,6 +3,7 @@
  * after CONFIG.offerStopAfter readings of the main kind (real in 22(i), virtual in 22(ii)).
  */
 import { CONFIG, REAL_U, VIRTUAL_U_I, VIRTUAL_U_II, LENS_AT, MIRROR_X, variant } from './content';
+import { LENS_PARAMS as P } from '../../sim/lensParams';
 import { askChoice, doneOf, notify, patchProcedure, planned, useGame } from './game';
 import { useRun } from './run';
 import type { Exp22Trial } from '../../storage/attempt';
@@ -22,7 +23,9 @@ export function suggestedU(kind: Exp22Trial['kind'], g = useGame.getState()): nu
   const n = doneOf(kind, g).length;
   if (kind === 'virtual' && variant() === 'ii') return VIRTUAL_U_II[n % VIRTUAL_U_II.length]!;
   const f = roughF(g);
-  if (kind === 'real') return Math.round(REAL_U[n % REAL_U.length]! * f);
+  // kept on the rule (3 cm spare) even after a misread rough f
+  if (kind === 'real')
+    return Math.min(Math.round(REAL_U[n % REAL_U.length]! * f), P.ruleCm - LENS_AT - 3);
   // the virtual image is v = uf/(f − u) behind the lens; pin B stands y = x + v in front of the
   // mirror, at 50 − 2x − v on the rule, which must stay on it (3 cm spare): v ≤ v_max, so
   // u ≤ v_max·f/(v_max + f)

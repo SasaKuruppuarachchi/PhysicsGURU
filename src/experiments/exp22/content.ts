@@ -79,9 +79,9 @@ export const CONFIG = {
   /** a distance read to the rule's 1 mm */
   readTol: 0.1,
   /** the rough f: the card within this of the sharp image, cm */
-  sharpWithin: 1.0,
+  sharpWithin: 0.6,
   /** practice: tips further apart than this along the rule must be matched again, cm */
-  redoFromCm: 1,
+  redoFromCm: 0.5,
   /** 1/u and 1/v in the table: within this fraction */
   tableTol: 0.005,
   graph: { fullWithin: 0.04, noneFrom: 0.15, warnFrom: 0.08 },

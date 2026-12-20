@@ -43,6 +43,7 @@ function DistancePad() {
         const practice = useGame.getState().mode === 'practice';
         if (q === 'rough') {
           const ok = submitRough(v);
+          if (!ok && practice) return et('rough.misread');
           useGame.setState({
             feedback: practice
               ? { key: ok ? 'reading.ok' : 'image.misread', tone: ok ? 'ok' : 'warn' }

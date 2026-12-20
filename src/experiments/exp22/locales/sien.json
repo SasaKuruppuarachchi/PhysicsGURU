@@ -1,6 +1,5 @@
 {
   "trial.doRest": "Take them too",
-  "trial.stop.real": "Go to the mirror method",
   "trial.stop.virtual": "Go to the table",
   "trial.note.real": "Image {{n}}/{{total}}",
   "trial.note.virtual": "Mirror {{n}}/{{total}}",

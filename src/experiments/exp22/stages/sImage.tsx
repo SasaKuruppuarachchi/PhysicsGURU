@@ -5,6 +5,7 @@
  * mirror on the eye side of the lens, and pin B slid until its image in the mirror and the lens's
  * image stay together; then u, x and y (v = y − x).
  */
+import { LENS_PARAMS as P } from '../../../sim/lensParams';
 import type { StageModule } from '../../../engine/stages';
 import type { Exp22Trial } from '../../../storage/attempt';
 import { doneOf, planned, useGame } from '../game';
@@ -54,9 +55,17 @@ export function startReading(kind: Kind): void {
       useGame.setState({ feedback: { key: 'image.swingFirst', tone: 'warn' } });
       return;
     }
+    if (b.state.eyeBack < P.tags.eyeTooCloseCm) {
+      useGame.setState({ feedback: { key: 'image.eyeClose', tone: 'warn' } });
+      return;
+    }
     const m = b.matchPoint();
-    if (m === null || Math.abs(m - b.image().at) > CONFIG.redoFromCm) {
-      useGame.setState({ feedback: { key: 'image.notYet', tone: 'warn' } });
+    const at = b.image().at;
+    if (m === null || Math.abs(m - at) > CONFIG.redoFromCm) {
+      // the further of the two moves with the eye: say which way to slide the pin
+      const far = m !== null && at > m;
+      const key = m === null ? 'image.notYet' : `image.notYet.${far ? 'far' : 'near'}.${kind}`;
+      useGame.setState({ feedback: { key, tone: 'warn' } });
       return;
     }
   }

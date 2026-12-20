@@ -1031,3 +1031,28 @@ figure). The rest:
     tray (spread out);
   - a zustand selector that built a new object each call looped for ever on the graph step
     (now selects an index).
+
+## D51 — 2026-12-20 — Teen tester, round 8 (sheets 22(i), 22(ii)): what changed
+
+- **Rough f:** in practice a misread distance is not kept, and the pad says how to read it (the
+  lens's mark minus the card's) (T36). The card must be within 0.6 cm of the sharp image
+  (was 1.0). The suggested object for a real image stays on the rule even after a misread f.
+- **Parallax you can see:** the eye view keeps the matched pin (the search pin or B's image) in
+  the middle, so only the parallax and the lens's rim move. Its zoom is doubled (K 5200).
+  `eyeSideCm` drops from 3 to 2 cm: further out, the ray from the eye to a near real image
+  misses the lens, so the image is lost (physics, not a choice). A swing counts from 45 % of the
+  slider (was 60 %). A 3 cm error now moves the tips about ±35 units against each other (T39).
+- **Which way:** "still separating" now says which way to slide the pin (towards the lens / back
+  towards you; pin B away from / towards the mirror) (T37). The real-image hint said the wrong
+  way ("away from the lens"); fixed in both languages.
+- **Same limit in practice and scoring:** practice now refuses tips more than 0.5 cm apart (the
+  `parallax_left` limit; was 1 cm), and an eye nearer than 25 cm (the `eye_too_close` limit, was
+  20 cm, now matching the viva and the mistake text) (T38).
+- **Signs:** 22(ii)'s table and its sign hint say a virtual image's v is positive; 22(i)'s table
+  step says the convex lens's f will come out negative; the calc label is "f = 100/C (with its
+  sign)" (T40).
+- **Text:** the eye's distance names the pin (search pin, pin B). "Go to the mirror method" is
+  Sinhala in the mixed mode (it teaches).
+- **Not done:** Δf stays the least-squares error (Q27 item 4: the true f may lie just outside it;
+  the results already say why). The 22(ii) mirror readings still offer a stop after 4. The notice
+  at the start of the mirror stage still covers the eye view for its few seconds.

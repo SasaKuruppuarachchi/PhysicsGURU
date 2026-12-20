@@ -3,7 +3,15 @@ import { flowOf } from '../../src/experiments/exp22/flow';
 import { useRun } from '../../src/experiments/exp22/run';
 import { useGame } from '../../src/experiments/exp22/game';
 import { CONFIG, setVariant, type Variant } from '../../src/experiments/exp22/content';
-import { setEyeBack, setEyeSide, setObject, setSearch } from '../../src/experiments/exp22/actions';
+import {
+  setCard,
+  setEyeBack,
+  setEyeSide,
+  setObject,
+  setSearch,
+} from '../../src/experiments/exp22/actions';
+import { submitRough } from '../../src/experiments/exp22/stages/sRough';
+import { suggestedObjectAt } from '../../src/experiments/exp22/trials';
 import { startReading } from '../../src/experiments/exp22/stages/sImage';
 import { submitDistance, truthOf } from '../../src/experiments/exp22/readings';
 import { eyeScene } from '../../src/experiments/exp22/view';
@@ -79,9 +87,22 @@ describe('exp22 no-parallax rules', () => {
     setEyeSide(-1);
     setEyeSide(1);
     startReading('real');
-    expect(useGame.getState().feedback?.key).toBe('image.notYet');
+    // the image is further from the eye than the pin: the pin goes towards the lens
+    expect(useGame.getState().feedback?.key).toBe('image.notYet.far.real');
     expect(useGame.getState().reading).toBeNull();
+    setSearch(b.idealMatch()! + 2);
+    setEyeSide(-1);
+    setEyeSide(1);
+    startReading('real');
+    expect(useGame.getState().feedback?.key).toBe('image.notYet.near.real');
+    // an eye nearer than 25 cm cannot focus: refused first
     setSearch(b.idealMatch()!);
+    setEyeSide(-1);
+    setEyeSide(1);
+    setEyeBack(12);
+    startReading('real');
+    expect(useGame.getState().feedback?.key).toBe('image.eyeClose');
+    setEyeBack(28);
     setEyeSide(-1);
     setEyeSide(1);
     startReading('real');
@@ -133,5 +154,31 @@ describe('exp22 locales', () => {
       expect(ph((si as Record<string, { text: string }>)[k]!.text), k).toEqual(
         ph((en as Record<string, string>)[k]!),
       );
+  });
+});
+
+describe('exp22 rough focal length (teen tester round 8)', () => {
+  it('practice keeps the pad open for a ruler mark typed as the distance', async () => {
+    const flow = use('i');
+    flow.startAttempt(4);
+    useGame.setState({ mode: 'practice' });
+    await flow.skipTo('rough');
+    const b = useRun.getState().bench;
+    setCard(b.centre() - Math.abs(b.hidden.f));
+    const card = useRun.getState().card!;
+    expect(submitRough(card)).toBe(false);
+    expect(useGame.getState().rough).toBeNull();
+    expect(useGame.getState().mistakes).toEqual([]);
+    expect(submitRough(truthOf('rough')!)).toBe(true);
+    expect(useGame.getState().rough).not.toBeNull();
+  });
+
+  it('the suggested object stays on the rule after a misread rough f (exam)', async () => {
+    const flow = use('i');
+    flow.startAttempt(4);
+    useGame.setState({ mode: 'exam' });
+    await flow.skipTo('rough');
+    submitRough(35);
+    expect(suggestedObjectAt('real')).toBeLessThanOrEqual(97);
   });
 });

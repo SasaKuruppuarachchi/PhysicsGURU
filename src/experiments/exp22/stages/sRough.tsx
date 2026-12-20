@@ -33,6 +33,8 @@ export function submitRough(value: number): boolean {
   const truth = truthOf('rough');
   if (truth === null || run.card === null) return false;
   const ok = Math.abs(value - truth) <= CONFIG.readTol + 1e-9;
+  // practice: a misread distance is not kept; the pad stays open with how to read it
+  if (!ok && useGame.getState().mode === 'practice') return false;
   if (!ok) addMistake('reading_error', value - truth);
   useGame.setState({
     rough: {

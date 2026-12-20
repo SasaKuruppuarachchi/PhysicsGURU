@@ -11,7 +11,7 @@ import { useGame } from './game';
 const bench = () => useRun.getState().bench;
 
 /** the eye counts as having looked from a side past this share of the slider */
-const SIDE = 0.6;
+const SIDE = 0.45;
 
 function moved(): void {
   useRun.setState({ swung: { left: false, right: false } });
