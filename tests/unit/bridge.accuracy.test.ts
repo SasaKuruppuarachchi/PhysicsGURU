@@ -84,6 +84,40 @@ describe('metre bridge balance', () => {
   });
 });
 
+describe('lumped wire', () => {
+  it('gives the same currents as the 100-segment wire (worn, both gap layouts) to 1e-7', () => {
+    let worst = 0;
+    for (let seed = 1; seed <= 20; seed++)
+      for (const boxGap of ['left', 'right'] as const) {
+        const lab = new MetreBridgeLab({
+          seed,
+          boxGap,
+          ...(boxGap === 'right' && { unknownR: 95, coils: [1, 2, 2, 5, 10, 20, 20, 50, 100] }),
+        });
+        lab.setBoxTo(boxGap === 'left' ? 5 : 100);
+        lab.setK2(true);
+        lab.press(true);
+        lab.moveJockey(30);
+        lab.moveJockey(46.3); // drags: the wire is now worn there
+        for (const x of [0.3, 12.5, 46.31, 50, 77.7, 99.6])
+          for (const k1 of [false, true]) {
+            const full = solveCircuit(lab.netlist({ x, pressed: true, k1 }), 'B');
+            const lump = solveCircuit(lab.lumpedNetlist({ x, pressed: true, k1 }), 'B');
+            for (const id of ['galvo', 'cell']) {
+              const a = full.current.get(id)!;
+              const b = lump.current.get(id)!;
+              // relative, or against 1 µA where the current is about zero (at the balance)
+              const e = Math.abs(a - b) / Math.max(1e-6, Math.abs(a));
+              worst = Math.max(worst, e);
+            }
+          }
+      }
+    // not exactly equal: the solver's tiny leak to ground at every node (GMIN) sits at 100 more
+    // nodes in the full wire, which shifts the currents by about 1e-8 of themselves
+    expect(worst).toBeLessThan(1e-7);
+  });
+});
+
 describe('metre bridge ideal procedure', () => {
   it('readings within ±0.15 cm, no tags, R within ±4 % (±0.5 % end-corrected), 100 seeds', () => {
     let worstRead = 0;

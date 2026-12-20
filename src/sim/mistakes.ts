@@ -61,6 +61,9 @@ export const MISTAKES = {
   meter_overload: { category: 'procedure', effect: 'none' },
   start_low_R: { category: 'procedure', effect: 'low' },
   uneven_steps: { category: 'readings', effect: 'varies' },
+  // temperature coefficient α (sheet 34)
+  coil_lagging: { category: 'readings', effect: 'high' },
+  temp_changing: { category: 'readings', effect: 'varies' },
 } as const satisfies Record<
   string,
   { category: Category; effect: 'high' | 'low' | 'varies' | 'none' }

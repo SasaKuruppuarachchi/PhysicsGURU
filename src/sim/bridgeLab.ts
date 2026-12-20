@@ -64,6 +64,17 @@ export interface BridgeState {
   log: BridgeLog;
 }
 
+/** How a bridge is built: sheet 33 by default (the box in the left gap, R in the right). */
+export interface BridgeConfig {
+  seed: number;
+  /** the box's coils, Ω [default: sheet 33's box] */
+  coils?: readonly number[];
+  /** the gap the resistance box is in; the unknown is in the other [default 'left'] */
+  boxGap?: 'left' | 'right';
+  /** the unknown resistance at the start, Ω [default: drawn from the seed] */
+  unknownR?: number;
+}
+
 export interface BridgeSnapshot {
   hidden: BridgeHidden;
   state: BridgeState;
@@ -83,15 +94,19 @@ export class MetreBridgeLab {
   private cache: { key: string; ig: number; icell: number } | null = null;
   /** bumped whenever the wire wears, so the cache sees it without comparing 100 numbers */
   private wearVersion = 0;
+  readonly coils: readonly number[];
+  readonly boxGap: 'left' | 'right';
 
-  constructor(cfg: { seed: number }) {
+  constructor(cfg: BridgeConfig) {
+    this.coils = cfg.coils ?? P.boxCoils;
+    this.boxGap = cfg.boxGap ?? 'left';
     const r = createRng(cfg.seed).fork('bridge');
     const rhoPerCm = r.uniform(P.wireOhms[0], P.wireOhms[1]) / SEGMENTS;
     const endACm = r.uniform(P.endCm[0], P.endCm[1]);
     const endBCm = r.uniform(P.endCm[0], P.endCm[1]);
     const E0 = r.uniform(P.cellE[0], P.cellE[1]);
     this.hidden = {
-      R: Math.round(r.uniform(P.unknownR[0], P.unknownR[1]) * 100) / 100,
+      R: cfg.unknownR ?? Math.round(r.uniform(P.unknownR[0], P.unknownR[1]) * 100) / 100,
       rhoPerCm,
       endA: endACm * rhoPerCm,
       endB: endBCm * rhoPerCm,
@@ -107,7 +122,7 @@ export class MetreBridgeLab {
       k2: false,
       x: 50,
       pressed: false,
-      plugsOut: P.boxCoils.map(() => false),
+      plugsOut: this.coils.map(() => false),
       wear: Array.from({ length: SEGMENTS }, () => 1),
       needle: 0,
       needleV: 0,
@@ -121,7 +136,7 @@ export class MetreBridgeLab {
   boxR(plugsOut = this.state.plugsOut): number {
     let s = 0;
     plugsOut.forEach((out, i) => {
-      if (out) s += P.boxCoils[i]!;
+      if (out) s += this.coils[i]!;
     });
     return Math.round(s * 1000) / 1000;
   }
@@ -135,8 +150,7 @@ export class MetreBridgeLab {
     const k1 = o.k1 ?? s.k1;
     const els: CircuitElement[] = [
       { kind: 'cell', id: 'cell', a: 'A', b: 'N', E: o.E ?? 1, r: h.r },
-      { kind: 'resistor', id: 'box', a: 'A', b: 'O', R: Math.max(1e-4, this.boxR()) + P.stripOhms },
-      { kind: 'resistor', id: 'R', a: 'O', b: 'B', R: h.R + P.stripOhms },
+      ...this.gaps(),
       { kind: 'resistor', id: 'endA', a: 'A', b: 'w0', R: h.endA },
       { kind: 'resistor', id: 'endB', a: `w${SEGMENTS}`, b: 'B', R: h.endB },
     ];
@@ -164,12 +178,63 @@ export class MetreBridgeLab {
     return els;
   }
 
+  /** The two gaps: the box and the unknown, each with its copper strip. */
+  private gaps(): CircuitElement[] {
+    const box = Math.max(1e-4, this.boxR()) + P.stripOhms;
+    const R = this.hidden.R + P.stripOhms;
+    const [left, right] = this.boxGap === 'left' ? [box, R] : [R, box];
+    return [
+      { kind: 'resistor', id: this.boxGap === 'left' ? 'box' : 'R', a: 'A', b: 'O', R: left },
+      { kind: 'resistor', id: this.boxGap === 'left' ? 'R' : 'box', a: 'O', b: 'B', R: right },
+    ];
+  }
+
+  /**
+   * The same circuit with the wire lumped into its two pieces either side of the jockey (no other
+   * branch joins the wire between its ends, so this is exact): 6 nodes instead of 105.
+   */
+  lumpedNetlist(o: { x?: number; pressed?: boolean; k1?: boolean } = {}): CircuitElement[] {
+    const s = this.state;
+    const h = this.hidden;
+    const x = Math.min(SEGMENTS, Math.max(0, o.x ?? s.x));
+    const pressed = o.pressed ?? s.pressed;
+    const k1 = o.k1 ?? s.k1;
+    const k = Math.min(SEGMENTS - 1, Math.floor(x));
+    let before = 0;
+    for (let i = 0; i < k; i++) before += s.wear[i]!;
+    let after = 0;
+    for (let i = k + 1; i < SEGMENTS; i++) after += s.wear[i]!;
+    const f = x - k;
+    const Rk = h.rhoPerCm * s.wear[k]!;
+    const ra = h.endA + h.rhoPerCm * before + Rk * f;
+    const rb = Rk * (1 - f) + h.rhoPerCm * after + h.endB;
+    const els: CircuitElement[] = [
+      { kind: 'cell', id: 'cell', a: 'A', b: 'N', E: 1, r: h.r },
+      ...this.gaps(),
+    ];
+    if (s.k2) els.push({ kind: 'resistor', id: 'k2', a: 'N', b: 'B', R: P.keyOhms });
+    if (pressed) {
+      els.push({ kind: 'resistor', id: 'wa', a: 'A', b: 'J', R: Math.max(1e-6, ra) });
+      els.push({ kind: 'resistor', id: 'wb', a: 'J', b: 'B', R: Math.max(1e-6, rb) });
+      els.push({ kind: 'resistor', id: 'galvo', a: 'O', b: 'G', R: P.galvoOhms });
+      els.push({ kind: 'resistor', id: 'protect', a: 'G', b: 'J', R: P.protectOhms });
+      if (k1) els.push({ kind: 'switch', id: 'k1', a: 'G', b: 'J', closed: true });
+    } else els.push({ kind: 'resistor', id: 'wire', a: 'A', b: 'B', R: ra + rb });
+    return els;
+  }
+
+  /** Change the unknown resistance (a heated coil), Ω. */
+  setUnknown(R: number): void {
+    if (R === this.hidden.R) return;
+    this.hidden.R = R;
+  }
+
   /** Galvanometer current (O → jockey) and cell current, A, at E = 1 V (cached). */
   private unitCurrents(): { ig: number; icell: number } {
     const s = this.state;
-    const key = `${s.x.toFixed(4)}|${s.pressed}|${s.k1}|${s.k2}|${s.plugsOut.join()}|${this.wearVersion}`;
+    const key = `${s.x.toFixed(4)}|${s.pressed}|${s.k1}|${s.k2}|${s.plugsOut.join()}|${this.wearVersion}|${this.hidden.R}`;
     if (this.cache?.key === key) return this.cache;
-    const sol = solveCircuit(this.netlist(), 'B');
+    const sol = solveCircuit(this.lumpedNetlist(), 'B');
     const ig = s.pressed ? sol.current.get('galvo')! : 0;
     const icell = -sol.current.get('cell')!;
     this.cache = { key, ig, icell };
@@ -192,7 +257,7 @@ export class MetreBridgeLab {
    */
   balancePoint(): number | null {
     const g = (x: number) => {
-      const sol = solveCircuit(this.netlist({ x, pressed: true, k1: true, E: 1 }), 'B');
+      const sol = solveCircuit(this.lumpedNetlist({ x, pressed: true, k1: true }), 'B');
       return sol.current.get('galvo')!;
     };
     let lo = 0.01;
@@ -214,9 +279,11 @@ export class MetreBridgeLab {
    * end corrections): R′/R = (λ_A + ρl)/(λ_B + ρ(100 − l)). */
   formulaBalance(boxR = this.boxR()): number {
     const h = this.hidden;
-    const Rp = boxR + P.stripOhms;
+    const box = boxR + P.stripOhms;
     const R = h.R + P.stripOhms;
-    return (Rp * h.endB + 100 * h.rhoPerCm * Rp - R * h.endA) / (h.rhoPerCm * (R + Rp));
+    // left/right = (λ_A + ρl)/(λ_B + ρ(100 − l))
+    const [Rl, Rr] = this.boxGap === 'left' ? [box, R] : [R, box];
+    return (Rl * h.endB + 100 * h.rhoPerCm * Rl - Rr * h.endA) / (h.rhoPerCm * (Rl + Rr));
   }
 
   setPlug(i: number, out: boolean): void {
@@ -227,10 +294,10 @@ export class MetreBridgeLab {
 
   /** Pull out exactly the plugs that make R′ (greedy from the largest coil); false if not possible. */
   setBoxTo(ohms: number): boolean {
-    const out = P.boxCoils.map(() => false);
+    const out = this.coils.map(() => false);
     let left = Math.round(ohms * 1000);
-    for (let i = P.boxCoils.length - 1; i >= 0; i--) {
-      const c = Math.round(P.boxCoils[i]! * 1000);
+    for (let i = this.coils.length - 1; i >= 0; i--) {
+      const c = Math.round(this.coils[i]! * 1000);
       if (c <= left) {
         out[i] = true;
         left -= c;
