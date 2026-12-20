@@ -12,6 +12,7 @@ import { experimentById } from '../engine/registry';
 const numberOf = (id: string) => experimentById(id)?.numberKey;
 /** a latent heat in units of 10⁵ J kg⁻¹, as students write it: 3.39 */
 const fmt5 = (x: number) => (x / 1e5).toFixed(2);
+const fmt6 = (x: number) => (x / 1e6).toFixed(2);
 
 /** Attempt history (IndexedDB) and "Export my results (JSON)". Does not load three.js. */
 export function History() {
@@ -100,6 +101,15 @@ export function History() {
                       L = ({fmt5(r.calc.L)} ± {fmt5(r.calc.dL)}) × 10⁵ J kg⁻¹{' '}
                       <span className="muted">
                         ({t('history.true', { v: `${fmt5(r.hidden.trueL)} × 10⁵` })})
+                      </span>
+                      {r.precisionBadge && ' 🎯'}
+                    </p>
+                  )}
+                  {r.experimentId === 'exp29' && r.calc.L !== null && r.calc.dL !== null && (
+                    <p className="history-s">
+                      L = ({fmt6(r.calc.L)} ± {fmt6(r.calc.dL)}) × 10⁶ J kg⁻¹{' '}
+                      <span className="muted">
+                        ({t('history.true', { v: `${fmt6(r.hidden.trueL)} × 10⁶` })})
                       </span>
                       {r.precisionBadge && ' 🎯'}
                     </p>

@@ -1127,3 +1127,30 @@ Fixes from the play-test of sheet 25 (amends D53 where it names a value):
   manometer's tubing is red (the dark rubber read as mercury); the law reads "P = KT ; Pθ = …".
 - **Kept:** the step number stays at the furthest step reached when the temperature step comes
   round again (T23); "Point n/13" beside it counts the readings.
+
+## D55 — 2026-12-20 — Sheet 29 as built (latent heat of vaporisation of water, mixtures)
+
+- **Shared steam generator:** `src/sim/steamGenerator.ts` (heat-up, the steam rate set by the
+  flame, the tube and trap warming, wet steam until steady, the water in the pressure tube rising
+  as rate², boil-over on a strong flame). Sheet 31 will use it as it is. The 3D parts are
+  `src/apparatus/SteamGenerator.tsx` and `SteamTrap.tsx` (trap, jet, stand, jacket, ice box).
+- **The model** (`src/sim/steamLab.ts`, values labelled in `steamParams.ts`): the shared small
+  calorimeter scaled to 0.8 (inner Ø 49.6 mm, copper 40–55 g) with 90–100 g of water; each gram
+  of steam gives L + Sw(100 − θ); room exchange, evaporation and dew; a hot layer under the jet
+  that stirring mixes; the thermometer's lag. The jet's height decides where the steam goes:
+  far above (lost), high (part lost), just above the surface (all in), spraying (water thrown
+  out), under the water. A drop grows on the tip and falls in unless wiped. A careful run gives
+  L 1–2 % low (heat lost while the water mixes); the results page says why (T34).
+- **Procedure:** set-up (screen, jacket, wedge supports in the jacket, the pressure tube under the
+  water, the burner lit) → θ′ → m₁ → m₂ (1–1.5 cm below the rim) → cool in the ice container to
+  about θ′ − 5 °C, then onto the supports in the jacket and wait for steady steam → θ₁ → steam
+  (the jet lowered by hand, stirring, wiping) until about θ′ + 5 °C (a symmetric stop is the
+  default target) → θ₂, the highest temperature → m₃ → calculation → viva. Four trials of m₂ … m₃;
+  after two the student may stop (as sheet 28).
+- **Steaming runs at ×1:** wiping and stirring are by hand there; time compression only while
+  the generator heats and the water cools.
+- **Mistakes:** `wrong_placement` (supports before the jacket, a shallow pressure tube, both
+  refused), `missing_supports`, `missing_screen`, `wet_steam`, `jet_drops`, `splash`,
+  `boil_over`, `poor_stirring`, `unbalanced_range`, `dew_on_wall`, `theta2_early`, `theta2_late`.
+- **Calculation:** the sheet's L equation and the mean-deviation ΔL (the sheet's second method);
+  the sheet's error formula is shown in the notebook (Q30 item 3).

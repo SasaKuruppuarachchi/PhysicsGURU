@@ -1,0 +1,69 @@
+/* Sheet 29 only. Shared styles: src/ui/lab.css (balance rows come from the shared controls). */
+
+/* step 4: the level line, with a ⚠ word, when the water is too near the rim */
+.water-level.too-much {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+/* notebook: one row per trial */
+.nb-table {
+  width: 100%;
+  margin-top: 6px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.nb-table th,
+.nb-table td {
+  padding: 2px 6px;
+  border-bottom: 1px solid #d8dee4;
+  text-align: right;
+}
+.nb-table th:first-child,
+.nb-table td:first-child {
+  text-align: left;
+}
+
+.gap-choice {
+  margin-top: 8px;
+}
+.gap-buttons {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.flame-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.flame-row .btn[aria-pressed='true'] {
+  outline: 3px solid currentColor;
+  outline-offset: -3px;
+  font-weight: 700;
+}
+.limb-row {
+  gap: 6px;
+  align-items: center;
+}
+.limb-name {
+  font-weight: 700;
+  min-width: 1.4em;
+}
+.wipe-row {
+  gap: 10px;
+  align-items: center;
+}
+.steam-status p {
+  margin: 0;
+}
+.jet-zoom {
+  margin: 0;
+  background: #fff;
+  border-radius: 8px;
+  padding: 4px 4px 2px;
+  text-align: center;
+}
+.jet-zoom figcaption {
+  font-size: 12px;
+}

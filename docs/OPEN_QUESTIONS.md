@@ -346,3 +346,26 @@ Each choice is in `src/experiments/exp25/content.ts` `CONFIG` or `src/sim/gasPar
    more about it, or less?
 7. **Sinhala terms:** නියත පරිමා බල්බය, කේශික නළය, මැනෝමීටරය, බැරෝමීටරය, අචල සලකුණු දර්ශකය,
    විහිත චතුරස්‍රය, තාප වැට, පරිපූර්ණ වායුව (glossary). Are these the words schools use?
+
+## Q30 — Sheet 29 as built (2026-12-20): choices the sheet does not settle
+
+Each choice is in `src/experiments/exp29/content.ts` `CONFIG` or `src/sim/steamParams.ts`:
+
+1. **θ₂:** reading 6 says "the surroundings at the end"; the theory uses the final common
+   temperature of the mixture. The app takes θ₂ as the highest temperature of the water. Right?
+2. **Pressure:** notes 1 and 6 disagree on whether a higher pressure gives a higher or a lower L.
+   The app keeps the steam at 100 °C (the pressure tube under the water) and does not teach the
+   sign. Which note is right for the syllabus?
+3. **The error formula:** the factor 4 on Δm/(m₃ − m₂) and only Δm₁/m₁ for m₁Sc are not
+   explained, and there are two error methods. The app uses the mean deviation of four trials
+   and shows the formula. Which method do teachers mark?
+4. **m₃:** the sheet lets the calorimeter cool to room temperature before weighing; the app
+   weighs at once (the dew has dried at θ′ + 5 °C). Is waiting needed?
+5. **Containers:** the "constant-temperature enclosure", the jacket and the ice container may be
+   one vessel or two. The app has an ice container for cooling and a large beaker (the jacket)
+   with the wedge supports for steaming.
+6. **Important note 3** ("do not use a larger mass of water"): the reason is not given. The app
+   fills 1–1.5 cm below the rim and does not explain it.
+7. **Sinhala terms:** හුමාල ජනකය, හුමාල හබකය, හුමාල විදිනය, පීඩන පාලක නළය, හුමාල සංසරණ නළය,
+   කංචුකය, පරිවාර වැට, කුඤ්ඤාකාර ලී ආධාරක, අයිස් අඩංගු බඳුන, තෙත මාත්තු කිරීම (glossary). Are
+   these the words schools use?

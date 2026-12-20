@@ -167,6 +167,57 @@ export interface Exp28Attempt extends AttemptBase {
   mistakes: { tag: MistakeTag; stage: string; detail?: number }[];
 }
 
+/** One trial of sheet 29: cold water warmed by steam. */
+export interface Exp29Trial {
+  m2: MassReading | null;
+  theta1: TimedReading | null;
+  theta2: TimedReading | null;
+  m3: MassReading | null;
+  /** steam condensed in the water (true, g), drops from the jet tip that fell in, wipes */
+  steamG: number;
+  drops: number;
+  wipes: number;
+  /** true θ when the steam started, and the thermometer's true highest reading after it, °C */
+  trueTheta1: number | null;
+  trueTheta2: number | null;
+}
+
+/** Sheet 29: specific latent heat of vaporisation of water by the method of mixtures. */
+export interface Exp29Attempt extends AttemptBase {
+  experimentId: 'exp29';
+  hidden: {
+    trueL: number;
+    calorimeterMassG: number;
+    roomTemp: number;
+    dewPoint: number;
+  };
+  readings: {
+    m1: MassReading | null;
+    room: TimedReading | null;
+    trials: Exp29Trial[];
+  };
+  procedure: {
+    trials: number;
+    startBelow: number;
+    endAbove: number;
+    /** water below the rim, mm, per trial */
+    rimGapMm: number[];
+    trialsChoice: 'all' | 'stop' | null;
+  };
+  calc: {
+    errorMethod: 'meanDeviation' | 'sheet';
+    entered: Record<string, number>;
+    firstWrong: number;
+    firstCorrect: number;
+    checks: number;
+    Ls: number[];
+    L: number | null;
+    dL: number | null;
+  };
+  viva: { ids: string[]; answers: number[]; correct: number };
+  mistakes: { tag: MistakeTag; stage: string; detail?: number }[];
+}
+
 /** Any experiment's record (one branch per experiment, by `experimentId`). */
 /** One cooling–warming trial of sheet 30. */
 export interface Exp30Trial {
@@ -721,6 +772,7 @@ export interface Exp22Attempt extends AttemptBase {
 export type AttemptRecord =
   | Exp26Attempt
   | Exp28Attempt
+  | Exp29Attempt
   | Exp30Attempt
   | Exp32Attempt
   | Exp33Attempt

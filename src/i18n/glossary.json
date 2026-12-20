@@ -123,5 +123,19 @@
   "mercury": "රසදිය",
   "heat screen": "තාප වැට",
   "ideal gas": "පරිපූර්ණ වායුව",
-  "absolute zero": "නිරපේක්ෂ ශුන්‍යය"
+  "absolute zero": "නිරපේක්ෂ ශුන්‍යය",
+  "specific latent heat of vaporisation": "වාෂ්පීකරණයේ විශිෂ්ට ගුප්ත තාපය",
+  "steam": "හුමාලය",
+  "steam generator": "හුමාල ජනකය",
+  "steam trap": "හුමාල හබකය",
+  "steam jet": "හුමාල විදිනය",
+  "steam delivery tube": "හුමාල සංසරණ නළය",
+  "pressure tube": "පීඩන පාලක නළය",
+  "jacket": "කංචුකය",
+  "insulating screen": "පරිවාර වැට",
+  "wedge-shaped wooden supports": "කුඤ්ඤාකාර ලී ආධාරක",
+  "ice container": "අයිස් අඩංගු බඳුන",
+  "wipe dry (the jet's tip)": "තෙත මාත්තු කිරීම",
+  "condense": "ඝනීභවනය වීම",
+  "boil over": "උතුරා යාම"
 }

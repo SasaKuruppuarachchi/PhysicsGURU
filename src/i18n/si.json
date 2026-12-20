@@ -51,6 +51,15 @@
     "_review": true,
     "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied."
   },
+  "home.exp29.number": {
+    "text": "පරීක්ෂණ අංකය 29",
+    "_review": true
+  },
+  "home.exp29.title": {
+    "text": "මිශ්‍රණ ක්‍රමයෙන් ජලයේ වාෂ්පීකරණයේ විශිෂ්ට ගුප්ත තාපය සෙවීම",
+    "_review": true,
+    "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied."
+  },
   "home.exp30.number": {
     "text": "පරීක්ෂණ අංකය 30",
     "_review": true
@@ -485,11 +494,6 @@
   },
   "home.exp22ii.title": {
     "text": "අවතල කාචයක ප්‍රතිබිම්බවල පිහිටීම සමපාත ක්‍රමයෙන් සොයා ගැනීම සහ එමගින් කාචයේ නාභීය දුර සෙවීම",
-    "_review": true,
-    "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied."
-  },
-  "plan.29": {
-    "text": "මිශ්‍රණ ක්‍රමයෙන් ජලයේ වාෂ්පීකරණයේ විශිෂ්ට ගුප්ත තාපය සෙවීම",
     "_review": true,
     "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied."
   },

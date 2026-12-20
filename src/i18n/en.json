@@ -11,6 +11,8 @@
   "home.exp27.title": "Specific heat capacity of a liquid by the method of cooling",
   "home.exp28.number": "Experiment 28",
   "home.exp28.title": "Specific latent heat of fusion of ice by the method of mixtures",
+  "home.exp29.number": "Experiment 29",
+  "home.exp29.title": "Specific latent heat of vaporisation of water by the method of mixtures",
   "home.exp30.number": "Experiment 30",
   "home.exp30.title": "Dew point and relative humidity with a polished calorimeter",
   "home.exp32.number": "Experiment 32",
@@ -123,6 +125,5 @@
   "home.exp22i.title": "Convex lens: images by no parallax, focal length",
   "home.exp22ii.number": "Experiment 22(ii)",
   "home.exp22ii.title": "Concave lens: images by no parallax, focal length",
-  "plan.29": "Specific latent heat of vaporisation of water by the method of mixtures",
   "plan.31": "Thermal conductivity of a metal by Searle's method (k)"
 }

@@ -133,7 +133,7 @@ the easiest experiment first.
 | M6   | optical bench (3.8) + **Exp 22(i)**, **22(ii)**: built 2026-12-20, open in Q27       | new family, one rig                                                |
 | M7   | **Exp 27** cooling: built 2026-12-20, open in Q28                                    | needs the tangent tool and auto-timed readings                     |
 | M8   | **Exp 25** constant-volume gas: built 2026-12-20, open in Q29                        | reuses the water bath and linear graph; new manometer              |
-| M9   | **Exp 29** steam, **Exp 31** Searle                                                  | share the steam generator; the heaviest scenes                     |
+| M9   | **Exp 29** steam: built 2026-12-20, open in Q30; **Exp 31** Searle                   | share the steam generator; the heaviest scenes                     |
 | M10  | spectrometer (3.7) + **Exp 21(i)**, **21(ii)**                                       | the most precise interaction; built last                           |
 
 Each step ends like exp26 did:
