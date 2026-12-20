@@ -66,7 +66,7 @@ export function submitBalance(l: number, theta: number): Submitted {
     theta: {
       value: Math.round(theta * 100) / 100,
       truth: truthT,
-      coil: Math.round(lab.bath.coil * 100) / 100,
+      coil: Math.round(lab.bath.body * 100) / 100,
     },
   });
   const misread = [
@@ -74,7 +74,7 @@ export function submitBalance(l: number, theta: number): Submitted {
     ...(Math.abs(theta - truthT) > CONFIG.thetaTol + 1e-9 ? ['theta' as const] : []),
   ];
   if (misread.length > 0) addMistake('reading_error');
-  for (const t of tags) addMistake(t, lab.bath.thermo - lab.bath.coil);
+  for (const t of tags) addMistake(t, lab.bath.thermo - lab.bath.body);
   const nearEnd = balance < CONFIG.middle.from || balance > CONFIG.middle.to;
   if (nearEnd) addMistake('balance_near_end', balance);
   const offBalance = Math.abs(lab.state.x - balance) > BRIDGE_PARAMS.tags.offBalanceCm;

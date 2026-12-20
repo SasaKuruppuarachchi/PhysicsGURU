@@ -115,7 +115,7 @@ describe('alpha: rushed and unstirred', () => {
     lab.setFlame('high');
     lab.advance(120);
     expect(lab.mistakes()).toContain('poor_stirring');
-    expect(lab.bath.thermo - lab.bath.coil).toBeGreaterThan(1);
+    expect(lab.bath.thermo - lab.bath.body).toBeGreaterThan(1);
     expect(lab.readingTags()).toContain('coil_lagging');
   });
 });
@@ -166,12 +166,12 @@ describe('alpha: hand checks and times', () => {
       const lab = new AlphaLab({ seed });
       heatTo(lab, 50);
       wait(lab, HOLD_S);
-      const est = coilR(lab.coil, lab.bath.coil);
+      const est = coilR(lab.coil, lab.bath.body);
       lab.setBoxTo(Math.round(est));
       const l = balanceIdeal(lab)!;
       expect(Math.abs(l - lab.formulaBalance())).toBeLessThan(0.1);
       const R = rTheta(lab.boxR(), l);
-      expect(Math.abs(R / coilR(lab.coil, lab.bath.coil) - 1)).toBeLessThan(0.02);
+      expect(Math.abs(R / coilR(lab.coil, lab.bath.body) - 1)).toBeLessThan(0.02);
       // and readAt picks the box from the estimate
       expect(readAt(lab, est)!.R).toBe(Math.round(est));
     }

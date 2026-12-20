@@ -74,6 +74,10 @@ export const MISTAKES = {
   fan_changed: { category: 'procedure', effect: 'high' },
   fan_off: { category: 'procedure', effect: 'low' },
   tangent_off: { category: 'graph', effect: 'varies' },
+  // constant-volume gas (sheet 25)
+  gas_lagging: { category: 'readings', effect: 'high' },
+  off_mark: { category: 'readings', effect: 'varies' },
+  mercury_in_capillary: { category: 'procedure', effect: 'high' },
 } as const satisfies Record<
   string,
   { category: Category; effect: 'high' | 'low' | 'varies' | 'none' }

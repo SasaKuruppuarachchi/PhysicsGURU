@@ -14,7 +14,7 @@ export default function Exp34Debug() {
     <>
       <div>
         t={s.t.toFixed(1)}s coil={lab.coil.R0.toFixed(2)}Ω·α={(lab.coil.alpha * 1e3).toFixed(3)}e-3
-        water={lab.bath.water.toFixed(2)} coilθ={lab.bath.coil.toFixed(2)} thermo=
+        water={lab.bath.water.toFixed(2)} coilθ={lab.bath.body.toFixed(2)} thermo=
         {lab.bath.thermo.toFixed(2)} flame={lab.bath.flame} Rθ={h.R.toFixed(2)} R={lab.boxR()} x=
         {s.x.toFixed(2)} bal=
         {lab.balancePoint()?.toFixed(2) ?? '—'} needle={s.needle.toFixed(1)} E={s.E.toFixed(3)} k1=

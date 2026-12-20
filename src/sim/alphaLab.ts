@@ -15,8 +15,9 @@ import { createRng } from './rng';
 import { MetreBridgeLab, type BridgeSnapshot } from './bridgeLab';
 import { ALPHA_PARAMS as P } from './alphaParams';
 import type { MistakeTag } from './mistakes';
+import { WaterBath, type BathState, type Flame } from './waterBath';
 
-export type Flame = 'off' | 'hold' | 'high';
+export type { Flame } from './waterBath';
 
 export interface AlphaHidden {
   /** the coil at 0 °C, Ω, and its α, per °C */
@@ -24,31 +25,6 @@ export interface AlphaHidden {
   alpha: number;
   /** room temperature, °C */
   room: number;
-}
-
-export interface BathLog {
-  /** full flame and no stirring: this stretch and the longest, s */
-  stillHeatRun: number;
-  longestStillHeat: number;
-  /** taps of the stirrer */
-  stirs: number;
-}
-
-export interface BathState {
-  /** mean water temperature, °C */
-  water: number;
-  /** top minus middle of the water (layering), °C */
-  layer: number;
-  /** the coil and the thermometer's bulb, °C */
-  coil: number;
-  thermo: number;
-  flame: Flame;
-  /** stirring until this time, s */
-  stirUntil: number;
-  /** flame heat in and heat lost, J (for the energy check) */
-  heatIn: number;
-  heatLost: number;
-  log: BathLog;
 }
 
 export interface AlphaSnapshot extends BridgeSnapshot {
@@ -72,78 +48,49 @@ export function coilR(h: AlphaHidden, theta: number): number {
 
 export class AlphaLab extends MetreBridgeLab {
   coil: AlphaHidden;
-  bath: BathState;
+  /** the water bath (shared with sheet 25); `bath` is its state, the coil its immersed body */
+  water: WaterBath;
 
   constructor(cfg: { seed: number }) {
     const h = draw(cfg.seed);
     super({ seed: cfg.seed, coils: P.coils, boxGap: 'right', unknownR: coilR(h, h.room) });
     this.coil = h;
-    this.bath = {
-      water: h.room,
-      layer: 0,
-      coil: h.room,
-      thermo: h.room,
-      flame: 'off',
-      stirUntil: 0,
-      heatIn: 0,
-      heatLost: 0,
-      log: { stillHeatRun: 0, longestStillHeat: 0, stirs: 0 },
-    };
+    this.water = new WaterBath({ ...P, bodyTau: P.coilTau }, h.room);
+  }
+
+  get bath(): BathState {
+    return this.water.state;
   }
 
   get stirring(): boolean {
-    return this.state.t < this.bath.stirUntil;
+    return this.water.stirring(this.state.t);
   }
 
   setFlame(f: Flame): void {
-    this.bath.flame = f;
+    this.water.setFlame(f);
   }
 
   /** One tap of the stirrer: stirs for a few seconds. */
   stir(): void {
-    this.bath.stirUntil = Math.max(this.bath.stirUntil, this.state.t) + P.stirS;
-    this.bath.log.stirs++;
+    this.water.stir(this.state.t);
   }
 
-  /** Heat the flame gives now, W (the small flame matches the loss, so the bath holds). */
   flamePower(): number {
-    const b = this.bath;
-    if (b.flame === 'high') return P.flameW;
-    if (b.flame === 'hold') return Math.max(0, this.lossPower());
-    return 0;
+    return this.water.flamePower();
   }
 
   lossPower(): number {
-    return P.lossWPerK * (this.bath.water - this.coil.room);
+    return this.water.lossPower();
   }
 
   /** How fast the thermometer moves now, °C per minute. */
   thermoRate(): number {
-    const b = this.bath;
-    return ((b.water + b.layer / 2 - b.thermo) / P.thermoTau) * 60;
+    return this.water.thermoRate();
   }
 
   override step(): void {
-    const b = this.bath;
-    const dt = this.dt;
-    const stirred = this.stirring;
-    const pin = this.flamePower();
-    const pout = this.lossPower();
-    b.water += ((pin - pout) / P.bathJPerK) * dt;
-    b.heatIn += pin * dt;
-    b.heatLost += pout * dt;
-    const layerTau = stirred ? P.layerTau.stirred : P.layerTau.still;
-    b.layer += (P.layerPerJ * pin - b.layer / layerTau) * dt;
-    const top = b.water + b.layer / 2;
-    const middle = b.water - b.layer / 2;
-    const coilTau = stirred ? P.coilTau.stirred : P.coilTau.still;
-    b.coil += ((middle - b.coil) / coilTau) * dt;
-    b.thermo += ((top - b.thermo) / P.thermoTau) * dt;
-    if (b.flame === 'high' && !stirred) {
-      b.log.stillHeatRun += dt;
-      b.log.longestStillHeat = Math.max(b.log.longestStillHeat, b.log.stillHeatRun);
-    } else b.log.stillHeatRun = 0;
-    this.setUnknown(coilR(this.coil, b.coil));
+    this.water.step(this.dt, this.state.t);
+    this.setUnknown(coilR(this.coil, this.bath.body));
     super.step();
   }
 
@@ -151,7 +98,7 @@ export class AlphaLab extends MetreBridgeLab {
   readingTags(): MistakeTag[] {
     const b = this.bath;
     const tags: MistakeTag[] = [];
-    if (Math.abs(b.coil - b.thermo) > P.tags.coilLagC) tags.push('coil_lagging');
+    if (Math.abs(b.body - b.thermo) > P.tags.coilLagC) tags.push('coil_lagging');
     if (Math.abs(this.thermoRate()) > P.tags.changingCPerMin) tags.push('temp_changing');
     return tags;
   }
@@ -170,6 +117,8 @@ export class AlphaLab extends MetreBridgeLab {
     super.restore(s);
     const a = s as Partial<AlphaSnapshot>;
     if (a.coil) this.coil = { ...a.coil };
-    if (a.bath) this.bath = structuredClone(a.bath);
+    // the bath's losses go to the restored room
+    this.water = new WaterBath(this.water.P, this.coil.room);
+    if (a.bath) this.water.state = structuredClone(a.bath);
   }
 }
