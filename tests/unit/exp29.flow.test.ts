@@ -4,7 +4,9 @@ import { STAGES } from '../../src/experiments/exp29/stages';
 import { useRun, moveCalorimeter } from '../../src/experiments/exp29/run';
 import { advanceSim } from '../../src/experiments/exp29/driver';
 import { theta1Target } from '../../src/experiments/exp29/targets';
-import { thermoTemp } from '../../src/experiments/exp29/truth';
+import { SPEC, thermoTemp } from '../../src/experiments/exp29/truth';
+import { submitReading } from '../../src/experiments/exp29/readings';
+import { readThermometer } from '../../src/sim/instruments';
 import { useGame } from '../../src/experiments/exp29/game';
 import { CONFIG } from '../../src/experiments/exp29/content';
 import { chooseTube, placeItem } from '../../src/experiments/exp29/stages/s1Setup';
@@ -127,5 +129,42 @@ describe('exp29 cooling and steaming watches (playbook T3/T4)', () => {
     expect(useRun.getState().speed).toBe(1);
     const keys = useGame.getState().notice?.lines.map((l) => l.key) ?? [];
     expect(keys).toContain('gen.boilOverNotice');
+  });
+});
+
+describe('exp29 teen tester round 11', () => {
+  it('the calorimeter holds no more than its brim, and exam mode tags an overfilled can', async () => {
+    startAttempt(8);
+    useGame.setState({ mode: 'exam' });
+    await skipTo('m2');
+    const lab = useRun.getState().lab;
+    lab.pourWater(1); // a whole kilogram
+    expect(lab.state.waterMass).toBeCloseTo(lab.waterMassForGap(0), 9);
+    expect(lab.rimGap()).toBeCloseTo(0, 9);
+    STAGES.m2.autoFill?.(); // weighs without pouring more (the can is already above the gap)
+    await nextStage();
+    expect(useGame.getState().mistakes.map((m) => m.tag)).toContain('overfill');
+  });
+
+  it('a boil-over before the steam goes in still counts', async () => {
+    startAttempt(4);
+    await skipTo('cool');
+    const lab = useRun.getState().lab;
+    lab.setFlame('high');
+    for (let i = 0; i < 600 && !lab.boilingOver; i++) advanceSim(1);
+    advanceSim(2);
+    expect(lab.state.log.steamStartT).toBeNull();
+    expect(lab.mistakes()).toContain('boil_over');
+  });
+
+  it('practice: a wrong entry corrected at once is not listed as a mistake', async () => {
+    startAttempt(9);
+    useGame.setState({ mode: 'practice' });
+    await skipTo('room');
+    const truth = readThermometer(SPEC, useRun.getState().lab.state.thermo);
+    expect(submitReading({ kind: 'thermo', purpose: 'room' }, truth + 3).retry).toBe(true);
+    expect(submitReading({ kind: 'thermo', purpose: 'room' }, truth).ok).toBe(true);
+    await nextStage();
+    expect(useGame.getState().mistakes.map((m) => m.tag)).not.toContain('reading_error');
   });
 });

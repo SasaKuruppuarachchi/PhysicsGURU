@@ -1007,12 +1007,26 @@ body:has(.instruments) .view-hint {
   color: var(--ok);
 }
 .pointer-state .rider-total {
-  display: block;
+  display: inline-block;
+  margin-left: 0.6em;
   font-weight: 400;
   font-variant-numeric: tabular-nums;
 }
 .beam-row {
   display: contents;
+}
+/* in the low sheet the status scrolls with the rows: sticky, it covered the − / + buttons of a
+   92 px tall sheet on a phone (teen tester round 11) */
+.stage-panel:not(.mid):not(.expanded) .pointer-state {
+  position: static;
+}
+.balance-controls .coarse-note,
+.balance-controls .riders-reset {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.balance-controls .riders-reset {
+  justify-self: start;
 }
 .beam-label {
   grid-column: 1;
@@ -1313,4 +1327,16 @@ body:has(.instruments) .view-hint {
 .jockey-strip.multi .jstrip-tick {
   /* the review rule's floor for short labels */
   font-size: 12px;
+}
+
+/* vernier callipers' scales (src/ui/VernierZoom.tsx): a strip the student scrolls along */
+.vernier-zoom {
+  overflow-x: auto;
+  max-width: 100%;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
+  background: #fff;
+}
+.vernier-zoom svg {
+  display: block;
 }

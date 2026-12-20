@@ -31,11 +31,12 @@ export function StagePanel() {
   if (!mod) throw new Error(`unknown stage ${stage}`);
   // the last stage (results) is not counted as a step
   const total = lab.ids.length - 1;
-  // a loop back to an earlier stage (the next trial) does not count the steps down: the furthest
-  // step reached is shown (T23); a new attempt starts again at step 1
+  // a loop back to an earlier stage does not count the steps down: the furthest step reached is
+  // shown (T23); a new attempt starts again at step 1. Inside a trial loop ("Trial 2/4" beside
+  // it) the step is the stage's own, so the second trial runs 4/11 … 9/11 again (T48)
   const idx = lab.ids.indexOf(stage) + 1;
   const [furthest, setFurthest] = useState(idx);
-  const n = idx === 1 ? 1 : Math.max(furthest, idx);
+  const n = idx === 1 || note !== null ? idx : Math.max(furthest, idx);
   // state adjusted during render (React's pattern for state derived from a changing prop)
   if (n !== furthest) setFurthest(n);
   const practice = mode === 'practice';

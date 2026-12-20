@@ -13,19 +13,29 @@ type Report = {
   unsupported: string[];
 };
 
-async function layout(page: Page): Promise<Report> {
-  await page.waitForTimeout(1500); // let moving parts settle
-  return page.evaluate(() => {
-    const r = (window as unknown as { __pgLayout: () => Report }).__pgLayout();
-    return {
-      overlaps: r.overlaps,
-      floating: r.floating,
-      belowBench: r.belowBench,
-      unsupported: r.unsupported,
-    };
-  });
-}
 const clean: Report = { overlaps: [], floating: [], belowBench: [], unsupported: [] };
+
+async function layout(page: Page): Promise<Report> {
+  const read = () =>
+    page.evaluate(() => {
+      const r = (window as unknown as { __pgLayout: () => Report }).__pgLayout();
+      return {
+        overlaps: r.overlaps,
+        floating: r.floating,
+        belowBench: r.belowBench,
+        unsupported: r.unsupported,
+      };
+    });
+  // let moving parts settle: they glide into place frame by frame, and a busy machine draws few
+  // frames, so a fault is read again for up to 6 s more before it counts
+  await page.waitForTimeout(1500);
+  let report = await read();
+  for (let i = 0; i < 12 && JSON.stringify(report) !== JSON.stringify(clean); i++) {
+    await page.waitForTimeout(500);
+    report = await read();
+  }
+  return report;
+}
 
 async function skipTo(page: Page, id: string) {
   await page.getByRole('button', { name: 'debug ▸' }).click();

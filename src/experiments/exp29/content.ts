@@ -78,6 +78,7 @@ export const CONFIG = {
     poor_stirring: 0.1,
     unbalanced_range: 0.15,
     dew_on_wall: 0.1,
+    overfill: 0.1,
   } as Partial<Record<MistakeTag, number>>,
   hintPenalty: 0.02,
   hintPenaltyMax: 0.1,

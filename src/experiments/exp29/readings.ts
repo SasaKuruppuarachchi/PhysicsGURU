@@ -10,6 +10,8 @@ export interface SubmitResult {
   ok: boolean;
   /** practice mode lets the student fix a wrong reading */
   retry: boolean;
+  /** why it is wrong, when that can be said (a locale key) */
+  why?: 'theta2.belowNow';
 }
 
 /** The true mass on the pan, g (calorimeter + water + any dew on the wall). */
@@ -31,7 +33,9 @@ export function submitReading(task: ReadingTask, value: number): SubmitResult {
     const truth = massOnPan();
     const balanced = isBalanced(truth, riderSum(run.riders));
     const ok = massReadingOk(value, truth);
-    if (!ok) addMistake('balance_misread', value - truth);
+    // practice lets the student correct it: only what is still wrong after the stage is tagged
+    // (flow.ts checkReadings), so the stars and the mistakes list agree (teen tester round 11)
+    if (!ok && !practice) addMistake('balance_misread', value - truth);
     setMass(task.which, { value, truth, balanced });
     if (task.which === 'm3' && lab.wallWet) addMistake('dew_on_wall');
     return { ok, retry: practice && !ok };
@@ -40,7 +44,7 @@ export function submitReading(task: ReadingTask, value: number): SubmitResult {
   const eye = Math.round(eyeAngleDeg(run.eyeOffset) * 10) / 10;
   const ok = thermoReadingOk(value, truth);
   if (isParallaxAngle(eye)) addMistake('parallax', eye);
-  if (!ok) addMistake('reading_error', value - truth);
+  if (!ok && !practice) addMistake('reading_error', value - truth);
   const r = { t: Math.round(lab.state.t), value, truth, eye };
   if (task.purpose === 'room') {
     useGame.setState({ readings: { ...useGame.getState().readings, room: r } });
@@ -53,7 +57,9 @@ export function submitReading(task: ReadingTask, value: number): SubmitResult {
     else if (max !== null && readThermometer(SPEC, max) - truth > CONFIG.lateTheta2)
       addMistake('theta2_late');
   }
-  return { ok, retry: practice && !ok };
+  // below what the thermometer shows now: it is still rising, θ₂ is the highest
+  const why = task.purpose === 'theta2' && !ok && value < truth ? 'theta2.belowNow' : undefined;
+  return { ok, retry: practice && !ok, why };
 }
 
 /** Copy the trial's steam, drops and true θ₁, θ₂ from the lab log (end of a trial). */

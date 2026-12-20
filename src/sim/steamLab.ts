@@ -279,8 +279,10 @@ export class SteamLab {
   }
   /** Pour tap water, kg. */
   pourWater(mass: number): void {
-    if (mass <= 0) return;
     const s = this.state;
+    // at the brim the rest runs over the side: the can holds no more than it holds
+    mass = Math.min(mass, this.waterMassForGap(0) - s.waterMass);
+    if (mass <= 0) return;
     const C = this.heatCapacity;
     const total = s.waterMass + mass;
     s.waterTemp =
@@ -376,8 +378,9 @@ export class SteamLab {
       }
       const sinceStir = s.t - Math.max(s.lastStirT, log.steamStartT);
       log.longestStirGap = Math.max(log.longestStirGap, sinceStir);
-      if (isBoilingOver(s.gen)) log.boilOverS += dt;
     }
+    // the generator boiling over counts at any time of the trial, not only while steaming
+    if (isBoilingOver(s.gen)) log.boilOverS += dt;
 
     // ---- the drop on the jet tip ----
     if (wasRate > 0 || s.gen.rate > 0) {
@@ -455,13 +458,14 @@ export class SteamLab {
   mistakes(): MistakeTag[] {
     const log = this.state.log;
     const tags: MistakeTag[] = [];
+    // a boil-over counts whenever it happens, also before the steam goes in (round 11)
+    if (log.boilOverS > 0) tags.push('boil_over');
     if (log.steamStartT === null) return tags;
     if (!log.supportsAtSteam) tags.push('missing_supports');
     if (!log.screenAtSteam) tags.push('missing_screen');
     if (log.wetIn > P.wetTagShare * Math.max(log.steamIn, 0.5)) tags.push('wet_steam');
     if (log.dropWater > 0.02) tags.push('jet_drops');
     if (log.scatterS > P.scatterTagS) tags.push('splash');
-    if (log.boilOverS > 0) tags.push('boil_over');
     if (log.longestStirGap > P.poorStirringGap) tags.push('poor_stirring');
     if (log.tempAtSteam !== null && log.maxTemp !== null) {
       const room = this.hidden.roomTemp;

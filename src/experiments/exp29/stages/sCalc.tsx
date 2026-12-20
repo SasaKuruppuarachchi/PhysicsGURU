@@ -89,7 +89,7 @@ function Notebook() {
           <dd>{f(r.m1?.value)} g</dd>
         </div>
         <div className="nb-row">
-          <dt>θ</dt>
+          <dt>θ′</dt>
           <dd>{f(r.room?.value, 1)} °C</dd>
         </div>
       </dl>

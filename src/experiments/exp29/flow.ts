@@ -20,7 +20,7 @@ import { STAGE_IDS, TRIAL_FIRST, TRIAL_LAST, type StageId } from './content';
 import { STAGES } from './stages';
 import { useSettings } from '../../app/settings';
 import { isParallaxAngle } from '../../sim/instruments';
-import { thermoReadingOk } from './truth';
+import { massReadingOk, thermoReadingOk } from './truth';
 import { notifyNextTrial, setAutoRun } from './trials';
 import { resetAttemptWatch, resetTrialWatch } from './driver';
 
@@ -51,6 +51,8 @@ function checkReadings(): void {
   );
   if (temps.some((x) => !thermoReadingOk(x.value, x.truth))) addMistake('reading_error');
   if (temps.some((x) => isParallaxAngle(x.eye))) addMistake('parallax');
+  const masses = [r.m1, ...r.trials.flatMap((t) => [t.m2, t.m3])].filter((x) => x !== null);
+  if (masses.some((x) => !massReadingOk(x.value, x.truth))) addMistake('balance_misread');
 }
 
 const created = createFlow<StageId, StageSnapshot>({

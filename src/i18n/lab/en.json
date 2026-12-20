@@ -26,6 +26,7 @@
   "balance.notBalanced": "The balance is not balanced yet.",
   "balance.less": "Less",
   "balance.more": "More",
+  "balance.reset": "Reset riders",
   "weigh.button": "Put on the balance and weigh",
   "weigh.back": "Back to its place",
   "mix.stir": "Stir",

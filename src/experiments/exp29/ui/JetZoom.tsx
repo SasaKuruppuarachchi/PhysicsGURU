@@ -38,11 +38,13 @@ export function JetZoom() {
         />
         <rect x={W / 2 - 4} y={0} width={8} height={tip} fill="#dfeef6" stroke="#6c7884" />
         {r > 0 && <circle cx={W / 2} cy={tip + r * 0.8} r={r} fill="#5fb8e0" stroke="#2c7fb8" />}
-        <text x={6} y={14} fontSize={13} fill="#1d2b36">
-          {et('jet.mm', { mm: mm.toFixed(0).replace('-', '−') })}
-        </text>
       </svg>
-      <figcaption>{et('jet.caption')}</figcaption>
+      {/* the height and the band's meaning in HTML beside the drawing, never on the drop (round 11) */}
+      <figcaption>
+        {et('jet.caption')} ·{' '}
+        <strong>{et('jet.mm', { mm: mm.toFixed(0).replace('-', '−') })}</strong>
+        <span className="jet-band-note">▮ {et('jet.band')}</span>
+      </figcaption>
     </figure>
   );
 }

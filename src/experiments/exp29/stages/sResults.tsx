@@ -39,7 +39,7 @@ function Results() {
         {L !== null && dL !== null && (
           <p className="big-result" data-testid="results-L">
             L = ({(L / 1e6).toFixed(places(dL))} ± {(dL / 1e6).toFixed(places(dL))}) × 10⁶{' '}
-            <small>J kg⁻¹</small>
+            <small className="nowrap">J kg⁻¹</small>
           </p>
         )}
         {Ls.length > 1 && (

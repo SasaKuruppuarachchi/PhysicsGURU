@@ -57,6 +57,8 @@ function Shell({ binding, Scene, fov, overlays, DebugExtra }: LabShellProps) {
   const liteSuggested = useSettings((s) => s.liteSuggested);
   const setSettings = useSettings((s) => s.set);
   const suggestLite = useLabView((s) => s.suggestLite);
+  // never over an open number pad: the offer waits until the reading is entered (round 11)
+  const padOpen = useLabView((s) => s.padOpen);
   const viewChanged = useLabView((s) => s.viewChanged);
   const sheet = useLabView((s) => s.sheet);
   const stage = useStore(binding.session, (s) => s.stage);
@@ -172,7 +174,7 @@ function Shell({ binding, Scene, fov, overlays, DebugExtra }: LabShellProps) {
 
       <NoticeToast binding={binding} />
 
-      {suggestLite && !lite && !liteSuggested && stage !== 'results' && (
+      {suggestLite && !padOpen && !lite && !liteSuggested && stage !== 'results' && (
         <div className="toast" role="status">
           <span>{t('lite.suggest')}</span>
           <button

@@ -106,6 +106,12 @@ function Panel() {
   const stopped = started && !l.steaming;
   return (
     <div className="stack">
+      {/* first in the panel, so it is in view in the half-open sheet (teen tester round 11) */}
+      {past && (
+        <p className="bath-warn" data-testid="steam-past" role="status">
+          ⚠️ <strong>{et('steam.past')}</strong>
+        </p>
+      )}
       {practice && target !== null && (
         <p className="muted" data-testid="theta2-target">
           {et('steam.target', { t: target.toFixed(1) })}
@@ -128,11 +134,6 @@ function Panel() {
             </button>
           )}
         </>
-      )}
-      {past && (
-        <p className="bath-warn" data-testid="steam-past" role="status">
-          ⚠️ {et('steam.past')}
-        </p>
       )}
       <WipeRow />
       <div className="row">

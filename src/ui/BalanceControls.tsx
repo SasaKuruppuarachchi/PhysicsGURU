@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { RepeatButton } from './RepeatButton';
 import { FOUR_BEAM, balancePointer, riderSum, roundTo } from '../sim/instruments';
 import { useLab } from '../engine/lab';
@@ -83,17 +84,27 @@ export function BalanceControls({
           </div>
         );
         // the coarse steps say what they do (symbols and units only: teen tester round 9)
+        // a fragment, not a wrapper: every row stays in the one grid (teen tester round 11)
         return fine ? (
-          <div key={b}>
+          <Fragment key={b}>
             {row}
             <p className="muted small coarse-note" data-testid="coarse-note">
               « » = 0.1 g · − + = 0.01 g
             </p>
-          </div>
+          </Fragment>
         ) : (
           row
         );
       })}
+      {riders.some((r) => r > 0) && (
+        <button
+          className="btn small riders-reset"
+          data-testid="riders-reset"
+          onClick={() => onChange(riders.map(() => 0))}
+        >
+          ↺ {et('balance.reset')}
+        </button>
+      )}
     </div>
   );
 }

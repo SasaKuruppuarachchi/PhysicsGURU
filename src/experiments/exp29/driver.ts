@@ -44,6 +44,7 @@ function trackTrend(): void {
 /** once per trial: nearly θ₁, raise the jet, boiling over; once per attempt: steam steady */
 let nearDone = false;
 let stopDone = false;
+let pastDone = false;
 let overDone = false;
 let steadyDone = false;
 let dropsSeen = 0;
@@ -51,6 +52,7 @@ let dropsSeen = 0;
 export function resetTrialWatch(): void {
   nearDone = false;
   stopDone = false;
+  pastDone = false;
   overDone = false;
   dropsSeen = useRun.getState().lab.state.log.dropsIn;
 }
@@ -102,6 +104,14 @@ function watch(): void {
     if (target !== null && thermoTemp(lab) >= target - CONFIG.stopAhead) {
       stopDone = true;
       if (practice) notify({ icon: '🎯', cue: 'ok', lines: [{ key: 'steam.stopNotice' }] });
+    }
+  }
+  // and past it with the jet still in: say so again, with a sound (teen tester round 11)
+  if (!pastDone && g.stage === 'steam' && lab.steaming && !currentTrial(g).theta2) {
+    const target = theta2Target();
+    if (target !== null && thermoTemp(lab) > target + CONFIG.targetTol) {
+      pastDone = true;
+      if (practice) notify({ icon: '⚠️', cue: 'stage', lines: [{ key: 'steam.past' }] });
     }
   }
 }

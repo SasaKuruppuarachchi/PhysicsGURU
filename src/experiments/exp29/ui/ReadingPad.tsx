@@ -73,7 +73,7 @@ export function ReadingPad({ task }: { task: ReadingTask }) {
   };
   const submit = (v: number): string | null => {
     const r = submitReading(task, v);
-    if (r.retry) return et('reading.checkAgain');
+    if (r.retry) return et(r.why ?? 'reading.checkAgain');
     useGame.setState({
       feedback:
         r.ok && useGame.getState().mode === 'practice' ? { key: 'reading.ok', tone: 'ok' } : null,

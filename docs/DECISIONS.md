@@ -1154,3 +1154,31 @@ Fixes from the play-test of sheet 25 (amends D53 where it names a value):
   `boil_over`, `poor_stirring`, `unbalanced_range`, `dew_on_wall`, `theta2_early`, `theta2_late`.
 - **Calculation:** the sheet's L equation and the mean-deviation ΔL (the sheet's second method);
   the sheet's error formula is shown in the notebook (Q30 item 3).
+
+## D56 — 2026-12-20 — Sheet 29, teen tester round 11
+
+Fixes from the play-test of sheet 29 (amends D55 where it names a behaviour, and T23):
+
+- **Overfilling:** the calorimeter holds no more than its brim (`SteamLab.pourWater` caps the
+  water; the panel says the rest runs over). In practice Weigh is refused while the water is
+  under 1 cm from the rim ("remove a little first"); exam mode lets it happen and tags
+  `overfill` (penalty 0.1).
+- **Step counter (shared, amends T23):** inside a trial loop the step is the stage's own, so
+  trial 2 runs 4/11 … 9/11 again; the "furthest step" rule stays for loops without a trial note.
+- **Readings (shared rule T49):** practice no longer tags a wrong entry that the student puts
+  right at once; what is still wrong after the stage is tagged (masses too), so the stars and
+  the mistakes list agree. Done for sheets 29 and 31; the other sheets still tag at once.
+- **Boil-over** counts at any time of a trial (it was counted only while steaming).
+- **Steaming:** once θ passes the stop temperature, the warning is the first line of the panel
+  and a notice with a sound comes once.
+- **θ₂ entered below the thermometer's value:** "it is still rising; θ₂ is the highest".
+- **Balance (shared):** the 0.01 g beam's rows sit in the one grid (they were squeezed into a
+  column when the sheet was pulled up); the pointer state is one line and is not sticky in the
+  low sheet (it covered the − / + buttons on a phone); a "Reset riders" button.
+- **Lite-mode offer (shared)** waits while a number pad is open.
+- **Words and views:** the jet's height and the band's meaning ("aim the tip here") are in the
+  caption, not on the drawing; "J kg⁻¹" does not break; the notebook labels the room θ′; the
+  Sinhala "පූර්ණය" (cancel) is now "තුලනය".
+- **Kept:** balancing still takes taps (a reset now helps); the screen still waits standing in the
+  tray (every placeable item waits there); the sheet still opens at its own size on each step
+  (round 7).

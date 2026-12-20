@@ -1,6 +1,6 @@
 import type { StageModule } from '../../../engine/stages';
 import { moveCalorimeter, useRun } from '../run';
-import { useGame } from '../game';
+import { addMistake, useGame } from '../game';
 import { CONFIG } from '../content';
 import { useExpT } from '../i18n';
 import { HoldButton } from '../../../ui/controls';
@@ -41,6 +41,8 @@ function Panel() {
     );
   }
   const tooMuch = practice && hasWater && r.state === 'high';
+  // full to the brim: what is poured now runs over the side (teen tester round 11)
+  const brim = hasWater && r.cm < 0.05;
   const ok = practice && r.state === 'ok';
   return (
     <div className="stack">
@@ -54,6 +56,11 @@ function Panel() {
         {tooMuch && <strong> · ⚠ {et('pour.tooMuch')}</strong>}
         {ok && <strong> · ✓ {et('pour.gapOk')}</strong>}
       </p>
+      {brim && (
+        <p className="bath-warn" data-testid="pour-brim" role="status">
+          ⚠️ {et('pour.brim')}
+        </p>
+      )}
       <div className="row">
         <HoldButton
           className={'primary' + (pouring ? ' active' : '')}
@@ -71,10 +78,15 @@ function Panel() {
           {et('pour.back')}
         </button>
       </div>
+      {tooMuch && (
+        <p className="muted" data-testid="pour-remove-first">
+          {et('pour.removeFirst')}
+        </p>
+      )}
       <button
         className={ok ? 'btn primary' : 'btn'}
         data-testid="weigh"
-        disabled={!hasWater}
+        disabled={!hasWater || tooMuch}
         onClick={() => {
           moveCalorimeter('balance');
           useRun.setState({ camera: 'balance' });
@@ -111,6 +123,8 @@ export const waterStage: StageModule = {
   },
   beforeNext: async () => {
     recordGap();
+    // exam mode lets it happen: water near the rim spills while it is stirred
+    if (useRun.getState().lab.rimGap() < CONFIG.fillGap.min) addMistake('overfill');
     moveCalorimeter('bench');
     return true;
   },

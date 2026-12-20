@@ -67,3 +67,8 @@
 .jet-zoom figcaption {
   font-size: 12px;
 }
+
+.jet-zoom figcaption .jet-band-note {
+  display: block;
+  color: #13704f;
+}
