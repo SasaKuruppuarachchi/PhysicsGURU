@@ -194,8 +194,10 @@ export class PotentiometerLab {
     return Math.round(s * 1000) / 1000;
   }
 
-  private branchElements(): CircuitElement[] {
-    const b = this.state.branch;
+  private branchElements(loadOverride?: boolean): CircuitElement[] {
+    const b0 = this.state.branch;
+    const b =
+      b0.kind === 'internal' && loadOverride !== undefined ? { ...b0, load: loadOverride } : b0;
     const c = this.state.cells;
     const cell = (id: CellId, plus: string, minus: string, rev: boolean): CircuitElement => ({
       kind: 'cell',
@@ -225,7 +227,9 @@ export class PotentiometerLab {
    * The circuit with the wire lumped into its two pieces either side of the jockey (nothing else
    * joins the wire between its ends, so this is exact).
    */
-  netlist(o: { x?: number; pressed?: boolean; shortProtect?: boolean } = {}): CircuitElement[] {
+  netlist(
+    o: { x?: number; pressed?: boolean; shortProtect?: boolean; load?: boolean } = {},
+  ): CircuitElement[] {
     const s = this.state;
     const h = this.hidden;
     const x = Math.min(SEG, Math.max(0, o.x ?? s.x));
@@ -248,7 +252,7 @@ export class PotentiometerLab {
         els.push({ kind: 'resistor', id: 'R0', a: 'R0', b: 'A', R: s.seriesR });
       } else els.push({ kind: 'resistor', id: 'key', a: 'P', b: 'A', R: P.keyOhms });
     }
-    els.push(...this.branchElements());
+    els.push(...this.branchElements(o.load));
     if (pressed) {
       els.push({ kind: 'resistor', id: 'wa', a: 'A', b: 'J', R: Math.max(1e-6, ra) });
       els.push({ kind: 'resistor', id: 'wb', a: 'J', b: 'B', R: Math.max(1e-6, rb) });
@@ -259,7 +263,9 @@ export class PotentiometerLab {
     return els;
   }
 
-  private solve(o: { x?: number; pressed?: boolean; shortProtect?: boolean } = {}): Solved {
+  private solve(
+    o: { x?: number; pressed?: boolean; shortProtect?: boolean; load?: boolean } = {},
+  ): Solved {
     const sol = solveCircuit(this.netlist(o), 'B');
     const pressed = o.pressed ?? this.state.pressed;
     const icell = (id: CellId) => {
@@ -354,8 +360,8 @@ export class PotentiometerLab {
    * protective resistor shorted, by bisection on the circuit (wear counts). Null if it is off
    * the wire.
    */
-  balancePoint(): number | null {
-    const g = (x: number) => this.solve({ x, pressed: true, shortProtect: true }).ig;
+  balancePoint(o: { load?: boolean } = {}): number | null {
+    const g = (x: number) => this.solve({ x, pressed: true, shortProtect: true, load: o.load }).ig;
     let lo = 0.01;
     let hi = SEG - 0.01;
     let glo = g(lo);
