@@ -78,6 +78,10 @@ export const MISTAKES = {
   gas_lagging: { category: 'readings', effect: 'high' },
   off_mark: { category: 'readings', effect: 'varies' },
   mercury_in_capillary: { category: 'procedure', effect: 'high' },
+  // latent heat of vaporisation (sheet 29)
+  wet_steam: { category: 'procedure', effect: 'high' },
+  jet_drops: { category: 'procedure', effect: 'high' },
+  boil_over: { category: 'procedure', effect: 'high' },
 } as const satisfies Record<
   string,
   { category: Category; effect: 'high' | 'low' | 'varies' | 'none' }
