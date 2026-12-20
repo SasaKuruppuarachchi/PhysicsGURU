@@ -82,6 +82,12 @@ export const MISTAKES = {
   wet_steam: { category: 'procedure', effect: 'high' },
   jet_drops: { category: 'procedure', effect: 'high' },
   boil_over: { category: 'procedure', effect: 'high' },
+  // Searle's thermal conductivity (sheet 31)
+  no_mercury: { category: 'procedure', effect: 'high' },
+  not_steady: { category: 'readings', effect: 'varies' },
+  level_falling: { category: 'procedure', effect: 'varies' },
+  head_out_of_range: { category: 'procedure', effect: 'low' },
+  d_metre_rule: { category: 'readings', effect: 'low' },
 } as const satisfies Record<
   string,
   { category: Category; effect: 'high' | 'low' | 'varies' | 'none' }
