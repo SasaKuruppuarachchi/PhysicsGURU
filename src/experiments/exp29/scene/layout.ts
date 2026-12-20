@@ -16,8 +16,9 @@ export const LAYOUT = {
   screen: new THREE.Vector3(-0.17, 0, -0.06),
   jacket: new THREE.Vector3(0, 0, 0),
   trapStand: new THREE.Vector3(-0.05, 0, -0.13),
-  iceBox: new THREE.Vector3(0.145, 0, 0.03),
-  balance: new THREE.Vector3(0.38, 0, 0.04),
+  // the ice box clear of the balance pan (it reached 2.6 cm into it: D61)
+  iceBox: new THREE.Vector3(0.13, 0, 0.03),
+  balance: new THREE.Vector3(0.4, 0, 0.04),
   bench: new THREE.Vector3(0.1, 0, 0.18),
   // the beaker's origin is its lip (src/apparatus/Beaker.tsx)
   beakerRest: new THREE.Vector3(0.2, 0.092, 0.22),
@@ -93,6 +94,7 @@ export const LAYOUT_RULES: LayoutRules = {
     ['calorimeter', 'supports'], // the calorimeter rests on the wedges
     ['jacket', 'supports'], // the wedges stand on the jacket's floor
     ['jacket', 'calorimeter'], // the calorimeter stands inside the jacket
+    ['jacket', 'calThermo'], // its thermometer, in the calorimeter, is inside the jacket too
     ['calorimeter', 'trap'], // the jet's tip goes down into the calorimeter
     ['jacket', 'trap'], // the jet goes down into the jacket
     ['trapStand', 'trap'], // the clamp holds the trap

@@ -24,7 +24,7 @@ function Results() {
       <section className="card result-main">
         {r !== null && (
           <p className="big-result" data-testid="results-main">
-            {i ? `A = ${fmtDM(r)}` : `n = ${r.toFixed(4)}`}
+            {i ? `A = ${fmtDM(r, 1)}` : `n = ${r.toFixed(4)}`}
           </p>
         )}
         {i ? (

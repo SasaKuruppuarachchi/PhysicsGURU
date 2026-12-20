@@ -6,7 +6,8 @@
 import { RepeatButton } from '../../../ui/RepeatButton';
 import { SPECTRO_PARAMS as P } from '../../../sim/spectroParams';
 import { SCREWS, type ScrewId } from '../../../sim/spectrometer';
-import { act } from '../actions';
+import { act, pastMinMin } from '../actions';
+import { useGame } from '../game';
 import { useRun } from '../run';
 import { useExpT, type Exp21Key } from '../i18n';
 
@@ -19,9 +20,9 @@ const RANGE: Record<FocusId, readonly [number, number]> = {
   slit: P.slitMm,
 };
 const STEP: Record<FocusId, number> = {
-  eyepiece: 0.05,
-  objective: 0.1,
-  collimator: 0.1,
+  eyepiece: 0.1,
+  objective: 0.25,
+  collimator: 0.25,
   slit: 0.01,
 };
 
@@ -124,7 +125,7 @@ export function TelescopeControls() {
               className=""
               label={et('tel.leftBig')}
               testId="tel-left-big"
-              onStep={() => turn(2)}
+              onStep={() => turn(3)}
             >
               ◀◀
             </RepeatButton>
@@ -148,13 +149,14 @@ export function TelescopeControls() {
               className=""
               label={et('tel.rightBig')}
               testId="tel-right-big"
-              onStep={() => turn(-2)}
+              onStep={() => turn(-3)}
             >
               ▶▶
             </RepeatButton>
           </>
         )}
       </div>
+      {!clamped && <p className="muted small">{et('tel.holdNote')}</p>}
       <div className="row turn-row">
         <button
           className={'btn small' + (clamped ? ' primary' : '')}
@@ -225,7 +227,19 @@ export function TableControls() {
         className={'btn small' + (clamped ? ' primary' : '')}
         aria-pressed={clamped}
         data-testid="table-clamp"
-        onClick={() => act((b) => b.clampTable(!clamped))}
+        onClick={() => {
+          act((b) => b.clampTable(!clamped));
+          // practice: clamped before the image turned back (minimum deviation not reached)
+          const g = useGame.getState();
+          const past = pastMinMin();
+          if (!clamped && g.mode === 'practice' && g.stage === 'mindev' && past !== null)
+            useGame.setState({
+              feedback:
+                past > P.minDevTolMin
+                  ? { key: 'mindev.clampEarly', tone: 'warn' }
+                  : { key: 'mindev.clampOk', tone: 'ok' },
+            });
+        }}
       >
         {clamped ? '🔒 ' + et('table.clamped') : '🔓 ' + et('table.clamp')}
       </button>

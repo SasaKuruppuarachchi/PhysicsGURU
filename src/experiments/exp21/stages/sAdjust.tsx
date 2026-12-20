@@ -21,6 +21,7 @@ export const eyepieceStage: StageModule = {
   titleKey: 'stage.eyepiece.title',
   instrKey: 'stage.eyepiece.instr',
   hintKey: 'stage.eyepiece.hint',
+  sheet: 'mid',
   useWaitingFor: () => {
     const ok = useRun((s) => s.ver >= 0 && s.spectro.eyepieceOk());
     const isExam = useGame((s) => s.mode === 'exam');
@@ -46,6 +47,7 @@ export const telescopeStage: StageModule = {
   titleKey: 'stage.telescope.title',
   instrKey: 'stage.telescope.instr',
   hintKey: 'stage.telescope.hint',
+  sheet: 'mid',
   useWaitingFor: () => {
     const ok = useRun((s) => s.ver >= 0 && s.spectro.telescopeOk());
     const isExam = useGame((s) => s.mode === 'exam');

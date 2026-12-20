@@ -25,7 +25,8 @@ function TraceGraph() {
   const H = 110;
   const is = trace.map((p) => p.i);
   const ds = trace.map((p) => p.dev);
-  const i0 = Math.min(...is) - 0.5;
+  // room on the low side: the table lowers i, so the curve turning back up stays in view
+  const i0 = Math.min(...is) - 3;
   const i1 = Math.max(...is) + 0.5;
   const d0 = Math.min(...ds) - 0.05;
   const d1 = Math.max(...ds) + 0.05;
@@ -73,7 +74,7 @@ function Panel() {
         onClick={() => {
           act((b) => {
             b.placePrism('refract');
-            b.clampTable(true);
+            b.clampTable(false);
           });
         }}
       >

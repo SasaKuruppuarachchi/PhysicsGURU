@@ -5,7 +5,7 @@
 import type { StageModule } from '../../../engine/stages';
 import { CalcSteps } from '../../../ui/CalcSteps';
 import { fmtDM } from '../../../sim/spectroCalc';
-import { addMistake, useGame } from '../game';
+import { addMistake, askConfirm, useGame } from '../game';
 import { useExpT, type Exp21Key } from '../i18n';
 import { FORMULA, variant, type Position } from '../content';
 import { checkCalc, expectedCalc, resultOf, steps } from '../analysis';
@@ -73,6 +73,8 @@ const NAMES: Record<Position, [string, string]> = { Q: ['θ₁', 'θ₂'], P: ['
 function Notebook() {
   const et = useExpT();
   const r = useGame((s) => s.readings);
+  // practice only: the exam leaves the 360° to the student
+  const practice = useGame((s) => s.mode === 'practice');
   const givenA = useGame((s) => s.procedure.givenA);
   const v = variant();
   const cell = (min: number | undefined) => (min === undefined ? '—' : fmtDM(min));
@@ -104,12 +106,12 @@ function Notebook() {
           ))}
         </tbody>
       </table>
-      {crossed(r.P.v1?.value, r.Q.v1?.value) && (
+      {practice && crossed(r.P.v1?.value, r.Q.v1?.value) && (
         <p className="muted small" data-testid="nb-crossed">
           {et('calc.crossedV1')}
         </p>
       )}
-      {crossed(r.P.v2?.value, r.Q.v2?.value) && (
+      {practice && crossed(r.P.v2?.value, r.Q.v2?.value) && (
         <p className="muted small">{et('calc.crossedV2')}</p>
       )}
       {v === 'ii' && givenA !== null && (
@@ -139,6 +141,12 @@ export const calcStage: StageModule = {
   titleKey: 'stage.calc.title',
   instrKey: 'stage.calc.instr',
   hintKey: 'stage.calc.hint',
+  beforeNext: async () => {
+    const g = useGame.getState();
+    const exp = expectedCalc(g);
+    const wrong = exp !== null && checkCalc(g.calc.entered, exp).firstWrong >= 0;
+    return !wrong || g.mode !== 'practice' || askConfirm('calc.stillWrong');
+  },
   useWaitingFor: () => {
     const et = useExpT();
     const checked = useGame((s) => s.calc.checks > 0);

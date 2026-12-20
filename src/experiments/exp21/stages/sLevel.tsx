@@ -17,8 +17,11 @@ function Offsets() {
   useRun((s) => s.ver);
   const b = spectro();
   const practice = useGame((s) => s.mode === 'practice');
+  const found = useRun((s) => s.found);
   if (!practice || !b.state.prism) return null;
   const row = (face: 'AB' | 'AC', pos: 'P' | 'Q') => {
+    // only once its image has been found in the telescope
+    if (!found[face === 'AB' ? 'reflectAB' : 'reflectAC']) return null;
     const t = b.faceTilt(face)!;
     const ok = Math.abs(t * 60) <= 6;
     return (

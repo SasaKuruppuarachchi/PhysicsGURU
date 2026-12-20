@@ -1274,3 +1274,43 @@ entry component, `@ii` twins for the text that differs, two stage lists over the
 - **Layout check (shared):** a part may stand on an inner floor marked `userData.floor` (exp29's
   wooden supports stand on the jacket's floor, 4 mm up; the check only knew the jacket's top).
 - **Viva balance test:** now covers VIVA_I / VIVA_II and their `@ii` twins.
+
+## D60 — 2026-12-20 — Sheets 21(i) and 21(ii), teen tester round 13
+
+A teen tester played both sheets on a frozen build (seed 11, Pixel 5). Fun 6/10, clarity 6/10
+for each; A within 0.4′ and n within 0.0001, with the badge both times. The fixes, and the rules
+they became (playbook T63–T68):
+
+- **Slit:** the waiting lines for a wide and a closed slit had each other's advice (T63).
+- **Check ✗:** a least count still wrong is a mistake (`calc_error`); practice asks before Next
+  while the least count or a calculation step is ✗ (T64).
+- **Search:** the arrow points at the image the step wants (the one not yet found while
+  levelling; the refracted one at minimum deviation; P's or Q's while reading); ◀◀ ▶▶ turn 3° (under the 4° field, so no image is jumped over); a
+  line says that holding a button keeps turning (T65).
+- **Focus:** blur eases off far from focus instead of stopping at a cap, so every turn shows;
+  the − + steps are 0.25 mm (objective, collimator) and 0.1 mm (eyepiece) (T66).
+- **Free to move:** the telescope is unclamped on entering P; the table is free when the prism
+  is placed in 21(ii). Clamping the table before the image turns back says so at once (and at
+  minimum deviation it is cheered). A given in 21(ii) is "the angle of this prism", not "from
+  21(i)" (each sheet has its own prism) (T67).
+- **Results:** A is shown to 0.1′, the value compared with the true one (T68).
+- **Smaller:** every stage with controls opens half way; the levelling rows appear once their
+  image has been found; the trace graph leaves room past the minimum; the tree's inversion is
+  explained in the hint; the formulas carry symbols only; the notebook's "add 360°" note is
+  practice only; 21(ii)'s viva asks why minimum deviation is used (instead of repeating 21(i)'s
+  distant-object question).
+- **Not changed:** the scale digits on the near side read upside down from the student (they are
+  oriented for both verniers; the magnified vernier is what is read); the telescope view can
+  cover the collimator in some camera views; 21(ii) repeats the adjustments (the sheet asks for
+  them; a "set up already" shortcut is an idea for later); P and Q keep the sheets' labels.
+
+## D61 — 2026-12-20 — Sheet 29: two layout faults the review rules found
+
+- At m1 the ice box reached 2.6 cm into the balance pan (ice box at x 0.145 m, radius 5.6 cm;
+  pan from x 0.175 m). The ice box moves to x 0.13 m and the balance to x 0.40 m (9 mm clear);
+  the balance and ice cameras follow.
+- At θ₁ the calorimeter's thermometer is inside the jacket (the jacket's open wall counts as
+  its box): declared as touching, like the calorimeter and the jacket.
+- Both are the same on every seed and in a build of the commit before this change. Two earlier
+  review-rules runs passed at m1, and why is not explained (nothing in exp29 had changed).
+  Treat a pass of this test as one run, not proof; the layout probe per stage is the check.

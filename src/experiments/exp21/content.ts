@@ -114,7 +114,7 @@ export const VIVA_I: readonly VivaQuestion[] = [
   { id: 'narrow', options: 4, correct: 3 },
 ];
 export const VIVA_II: readonly VivaQuestion[] = [
-  { id: 'distant', options: 4, correct: 2 },
+  { id: 'whyMin', options: 4, correct: 2 },
   { id: 'twoVerniers', options: 4, correct: 3 },
   { id: 'turnBack', options: 4, correct: 1 },
   { id: 'clamp', options: 4, correct: 0 },
@@ -127,9 +127,9 @@ export const VIVA_II: readonly VivaQuestion[] = [
 /** Maths shown in the notebook (symbols only, not translated). */
 export const FORMULA = {
   lc: 'L.C. = 0.5° − (29 × 0.5°)/30 = 1′',
-  turned: 'θ′ = θ₁ − θ₃  (+ 360° if V₁ passed 0°)',
-  turned2: 'θ″ = θ₂ − θ₄',
+  turned: 'θ′ = θ₁ − θ₃  (+ 360°)',
+  turned2: 'θ″ = θ₂ − θ₄  (+ 360°)',
   A: '2A = (θ′ + θ″)/2   →   A = (θ′ + θ″)/4',
-  d: 'd₁ = θ₁ − θ₃ (+ 360°) · d₂ = θ₂ − θ₄ · d_m = (d₁ + d₂)/2',
+  d: 'd₁ = θ₁ − θ₃ (+ 360°) · d₂ = θ₂ − θ₄ (+ 360°) · d_m = (d₁ + d₂)/2',
   n: 'n = sin((A + d_m)/2) / sin(A/2)',
 };

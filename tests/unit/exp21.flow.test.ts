@@ -5,6 +5,7 @@ import { useGame } from '../../src/experiments/exp21/game';
 import { setVariant, type Variant } from '../../src/experiments/exp21/content';
 import { exp21Translator } from '../../src/experiments/exp21/i18n';
 import { submitDiv, submitMain, vernierNow } from '../../src/experiments/exp21/readings';
+import { checkCount, setCount } from '../../src/experiments/exp21/stages/sCount';
 import { pointAt } from '../../src/sim/spectroProcedure';
 import { refractiveIndex } from '../../src/sim/spectroCalc';
 import { isAttemptRecord } from '../../src/storage/attempt';
@@ -133,5 +134,35 @@ describe('exp21 locales', () => {
     const t = exp21Translator('sien');
     expect(t('tel.clamp')).toBe('Clamp the telescope');
     expect(t('stage.level.instr')).toBe(exp21Translator('si')('stage.level.instr'));
+  });
+});
+
+describe('exp21: teen tester round 13', () => {
+  it('the slit messages say what to do: wide → narrower, closed → open it', () => {
+    expect(en['wait.slitWide']).toMatch(/narrower/);
+    expect(en['wait.slitNarrow']).toMatch(/open/);
+  });
+
+  it('a wrong least count is a mistake; practice asks before moving on with it', async () => {
+    const flow = use('i');
+    flow.startAttempt(3);
+    useGame.setState({ mode: 'practice' });
+    await flow.skipTo('count');
+    setCount('lc', 2);
+    checkCount();
+    expect(tags()).toEqual(['calc_error']);
+    const next = flow.nextStage();
+    await Promise.resolve();
+    expect(useGame.getState().confirm?.key).toBe('calc.stillWrong');
+    useGame.getState().confirm!.resolve(false);
+    await next;
+    expect(useGame.getState().stage).toBe('count');
+  });
+
+  it('the telescope turns freely again at P', async () => {
+    const flow = use('i');
+    flow.startAttempt(3);
+    await flow.skipTo('readP');
+    expect(useRun.getState().spectro.state.telClamped).toBe(false);
   });
 });

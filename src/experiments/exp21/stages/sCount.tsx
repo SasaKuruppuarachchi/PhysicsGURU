@@ -4,7 +4,7 @@
  */
 import type { StageModule } from '../../../engine/stages';
 import { CalcSteps } from '../../../ui/CalcSteps';
-import { useGame } from '../game';
+import { addMistake, askConfirm, useGame } from '../game';
 import { useExpT, type Exp21Key } from '../i18n';
 import { CONFIG, COUNT_STEPS, type CountStep } from '../content';
 
@@ -45,6 +45,7 @@ export function checkCount(): void {
   const right = COUNT_STEPS.filter((s) => ok[s]).length;
   const first = g.count.checks === 0;
   const wrong = COUNT_STEPS.find((s) => !ok[s]);
+  if (first && wrong) addMistake('calc_error');
   useGame.setState({
     count: {
       ...g.count,
@@ -81,6 +82,7 @@ function Panel() {
 export const countStage: StageModule = {
   id: 'count',
   camera: 'overview',
+  sheet: 'mid',
   titleKey: 'stage.count.title',
   instrKey: 'stage.count.instr',
   hintKey: 'stage.count.hint',
@@ -88,6 +90,12 @@ export const countStage: StageModule = {
     const et = useExpT();
     const checked = useGame((s) => s.count.checks > 0);
     return checked ? null : { key: 'wait.calc', vars: { check: et('calc.check') } };
+  },
+  // practice: a step still marked wrong asks before moving on (the stage note: tester round 13)
+  beforeNext: async () => {
+    const g = useGame.getState();
+    const wrong = COUNT_STEPS.some((s) => !countOk(g.count.entered)[s]);
+    return !wrong || g.mode !== 'practice' || askConfirm('calc.stillWrong');
   },
   autoFill: () => {
     const w = CONFIG.count;

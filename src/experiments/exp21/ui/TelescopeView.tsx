@@ -7,6 +7,8 @@
  */
 import { SPECTRO_PARAMS as P } from '../../../sim/spectroParams';
 import { wrap180 } from '../../../sim/spectroCalc';
+import type { ImageKind } from '../../../sim/spectrometer';
+import { imageFor } from '../actions';
 import { useRun } from '../run';
 import { useGame } from '../game';
 import { useExpT } from '../i18n';
@@ -19,7 +21,7 @@ export type ViewMode = 'wall' | 'distant' | 'slit';
 function Blur({ id, px }: { id: string; px: number }) {
   return (
     <filter id={id} x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation={Math.min(9, px)} />
+      <feGaussianBlur stdDeviation={px} />
     </filter>
   );
 }
@@ -41,6 +43,31 @@ function DistantScene() {
   );
 }
 
+/** Blur that never stops changing: steep near focus, easing off far from it (no dead zone). */
+const soft = (perMm: number, mm: number, max = 9) => max * (1 - Math.exp((-perMm * mm) / max));
+
+/** The image the open step looks for (the hint arrow points at it, not at the nearest). */
+function wanted(): ImageKind[] {
+  const g = useGame.getState();
+  const found = useRun.getState().found;
+  switch (g.stage) {
+    case 'collimator':
+      return ['direct'];
+    case 'level': {
+      const left = (['reflectAB', 'reflectAC'] as const).filter((k) => !found[k]);
+      return left.length > 0 ? [...left] : ['reflectAB', 'reflectAC'];
+    }
+    case 'mindev':
+      return ['refracted'];
+    case 'readQ':
+      return [imageFor('Q')];
+    case 'readP':
+      return [imageFor('P')];
+    default:
+      return [];
+  }
+}
+
 export function TelescopeView({ mode }: { mode: ViewMode }) {
   const et = useExpT();
   useRun((s) => s.ver);
@@ -49,22 +76,24 @@ export function TelescopeView({ mode }: { mode: ViewMode }) {
   const practice = useGame((s) => s.mode === 'practice');
   const s = b.state;
   const scale = (R / P.fieldDeg) * (magnify && mode === 'slit' ? MAG : 1);
-  const wireBlur = b.crosswireBlur() * 4;
-  const imgBlur = (b.slitBlur() + b.crosswireBlur()) * 3.2;
-  const farBlur = (b.distantBlur() + b.crosswireBlur()) * 2.2;
+  const wireBlur = soft(4, b.crosswireBlur());
+  const imgBlur = soft(3.2, b.slitBlur() + b.crosswireBlur());
+  const farBlur = soft(2.2, b.distantBlur() + b.crosswireBlur());
   const seen = mode === 'slit' ? b.seen() : [];
   // the slit's angular width w/f, in px; brighter as it opens
   const wDeg = ((s.slit / P.collimatorFocalMm) * 180) / Math.PI;
   const wPx = Math.max(2.4, wDeg * scale);
   const glow = Math.min(1, 0.3 + s.slit * 3.5);
   const hPx = P.slitHalfHeightDeg * scale;
-  // practice, nothing in view: an arrow towards the nearest image
+  // practice, the wanted image not in view: an arrow towards the nearest of those wanted (the
+  // telescope cannot pass the collimator at 180°, so the way is the difference of the angles)
   let hint: 'left' | 'right' | null = null;
-  if (practice && mode === 'slit' && seen.length === 0 && !magnify) {
-    const ims = b.images();
+  const want = wanted();
+  if (practice && mode === 'slit' && !magnify && !seen.some((i) => want.includes(i.kind))) {
+    const ims = b.images().filter((i) => want.length === 0 || want.includes(i.kind));
     if (ims.length > 0) {
       const off = ims
-        .map((i) => wrap180(i.at - s.telescope))
+        .map((i) => wrap180(i.at) - wrap180(s.telescope))
         .sort((a, c) => Math.abs(a) - Math.abs(c))[0]!;
       hint = off > 0 ? 'left' : 'right';
     }

@@ -34,8 +34,12 @@ test('exp21(i): levelling shows both reflections and the three screws', async ({
   await openExp(page, 'exp21i');
   await skipTo(page, 'level');
   await page.getByTestId('place-prism').click();
+  // a face's row appears once its image has been found (P: face AB, to the left)
+  await expect(page.getByTestId('view-hint')).toBeVisible();
+  await expect(page.getByTestId('level-P')).toHaveCount(0);
+  for (let k = 0; k < 30 && !(await page.getByTestId('image-reflectAB').count()); k++)
+    await page.getByTestId('tel-left-big').click();
   await expect(page.getByTestId('level-P')).toBeVisible();
-  await expect(page.getByTestId('level-Q')).toBeVisible();
   for (const k of ['D', 'E', 'F']) await expect(page.getByTestId('screw-' + k)).toBeVisible();
 });
 
@@ -57,7 +61,7 @@ test('exp21(ii): turning the table draws the deviation trace', async ({ page }) 
   await skipTo(page, 'mindev');
   await page.getByTestId('place-prism').click();
   await expect(page.getByTestId('table-controls')).toBeVisible();
-  await page.getByTestId('table-clamp').click();
+  // free to turn at once (T67)
   for (let i = 0; i < 3; i++) await page.getByTestId('table-cw').click();
   await expect(page.getByTestId('trace')).toBeVisible();
 });

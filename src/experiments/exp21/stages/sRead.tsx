@@ -98,7 +98,11 @@ function readStage(pos: Position): StageModule {
     instrKey: `stage.${id}.instr`,
     hintKey: `stage.${id}.hint`,
     sheet: 'mid',
-    enter: () => useRun.setState({ magnify: false, vernier: 1 }),
+    enter: () => {
+      useRun.setState({ magnify: false, vernier: 1 });
+      // a new position: the telescope must turn freely to it (it was clamped at Q)
+      if (pos === 'P') act((b) => b.clampTelescope(false));
+    },
     useWaitingFor: () => {
       const done = useGame((s) => positionDone(pos, s));
       return done ? null : { key: 'wait.read', vars: { pos } };
