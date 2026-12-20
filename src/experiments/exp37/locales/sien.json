@@ -1,0 +1,22 @@
+{
+  "trial.doRest": "Take them too",
+  "wire.check": "Check the circuit",
+  "wire.remove": "Remove this wire",
+  "wire.count": "Wires: {{n}}",
+  "setR.out": "out",
+  "setR.in": "in",
+  "key.open": "open",
+  "key.closed": "closed",
+  "jockey.tap": "Tap",
+  "jockey.left": "1 cm towards A",
+  "jockey.right": "1 cm towards B",
+  "jockey.fineLeft": "1 mm towards A",
+  "jockey.fineRight": "1 mm towards B",
+  "balance.readL": "Read l",
+  "balance.readAgain": "Read l again",
+  "trial.note": "Reading {{n}}/{{total}}",
+  "trial.done": "Reading {{n}} done",
+  "trial.stop": "Go to the table",
+  "setR.tip": "Suggested: R = {{r}} Ω",
+  "setR.used": "used: {{list}} Ω"
+}

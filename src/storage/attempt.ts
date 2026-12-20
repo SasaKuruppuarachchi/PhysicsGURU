@@ -392,6 +392,65 @@ export interface Exp35Attempt extends AttemptBase {
   viva: { ids: string[]; answers: number[]; correct: number };
 }
 
+/** One balance of sheet 37: the box R across the cell and the balance length. */
+export interface Exp37Trial {
+  /** the box R, Ω */
+  R: number;
+  /** l as entered, cm; the scale under the jockey (to 0.1 cm); the true balance point, cm */
+  l: { value: number; truth: number; balance: number } | null;
+  /** k₁ was closed this long without a break by the time l was read, s */
+  loadS: number;
+}
+
+export interface Exp37Attempt extends AttemptBase {
+  experimentId: 'exp37';
+  hidden: {
+    /** the Leclanché cell's emf (V) and internal resistance (Ω) at the start */
+    E: number;
+    r: number;
+    wireOhms: number;
+    endACm: number;
+  };
+  readings: { trials: Exp37Trial[] };
+  procedure: {
+    /** readings planned (fewer if the student stopped early) */
+    planned: number;
+    trialsChoice: 'all' | 'stop' | null;
+    wiringChecks: number;
+    wires: number;
+    /** the longest time k₁ stayed closed, s */
+    longestLoadS: number;
+  };
+  /** one column of 1/R and 1/l (10⁻³ cm⁻¹) worked by hand */
+  table: {
+    entered: Record<string, number>;
+    checks: number;
+    firstOk: boolean | null;
+  };
+  graph: {
+    /** the two handles of the student's line (x = 1/R in Ω⁻¹, y = 1/l in 10⁻³ cm⁻¹) */
+    p1: { x: number; y: number } | null;
+    p2: { x: number; y: number } | null;
+    G: number | null;
+    C: number | null;
+    bestG: number | null;
+    bestC: number | null;
+    dG: number | null;
+    dC: number | null;
+    gradientError: number | null;
+  };
+  calc: {
+    entered: Record<string, number>;
+    firstWrong: number;
+    firstCorrect: number;
+    checks: number;
+    /** r from the student's own line, and its error, Ω */
+    r: number | null;
+    dr: number | null;
+  };
+  viva: { ids: string[]; answers: number[]; correct: number };
+}
+
 /** A meter reading of sheet 32: as entered, what the needle showed, and the range, mA or mV. */
 export interface Exp32Meter {
   value: number;
@@ -461,7 +520,8 @@ export type AttemptRecord =
   | Exp32Attempt
   | Exp33Attempt
   | Exp34Attempt
-  | Exp35Attempt;
+  | Exp35Attempt
+  | Exp37Attempt;
 
 /** Light structural check for records read back from storage or imported. */
 export function isAttemptRecord(x: unknown): x is AttemptRecord {

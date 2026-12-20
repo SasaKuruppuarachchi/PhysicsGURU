@@ -1,0 +1,41 @@
+/* Sheet 37 only. Shared circuit controls are in src/ui/lab.css. */
+.big-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0 0 4px;
+  font-variant-numeric: tabular-nums;
+}
+.balance-panel,
+.setr-panel,
+.box-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.balance-target {
+  font-weight: 600;
+  margin: 0;
+}
+.load-timer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.load-timer.warn {
+  font-weight: 700;
+}
+.load-bar {
+  flex: 1 1 80px;
+  height: 8px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.load-bar > span {
+  display: block;
+  height: 100%;
+  background: currentColor;
+}

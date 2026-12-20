@@ -17,6 +17,8 @@
   "home.exp34.title": "Temperature coefficient of resistance of a wire (α)",
   "home.exp35.number": "Experiment 35",
   "home.exp35.title": "Comparing the emfs of two cells with a potentiometer",
+  "home.exp37.number": "Experiment 37",
+  "home.exp37.title": "Internal resistance of a cell with a potentiometer",
   "home.start": "Start",
   "home.best": "Best: {{p}} %",
   "home.loading": "Loading…",
@@ -118,6 +120,5 @@
   "plan.25": "Pressure coefficient of a gas at constant volume (γv)",
   "plan.27": "Specific heat capacity of a liquid by the method of cooling",
   "plan.29": "Specific latent heat of vaporisation of water by the method of mixtures",
-  "plan.31": "Thermal conductivity of a metal by Searle's method (k)",
-  "plan.37": "Internal resistance of a cell with a potentiometer"
+  "plan.31": "Thermal conductivity of a metal by Searle's method (k)"
 }

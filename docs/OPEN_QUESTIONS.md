@@ -282,3 +282,16 @@ Each choice is in `src/experiments/exp35/content.ts` `CONFIG` or `src/sim/potPar
    have?
 5. **Uncertainty:** Δ(E₁/E₂) comes only from the reading error Δl = 0.5 mm. Should the end
    corrections or the cells' drift be counted too?
+
+## Q26 — Sheet 37 as built (2026-12-20): choices the sheet does not settle
+
+Each choice is in `src/experiments/exp37/content.ts` `CONFIG` or `src/sim/potParams.ts`:
+
+1. **R values:** the text says 10–30 Ω, the table has 35 Ω too. The app suggests all six and
+   lets the student stop after 4. Right?
+2. **How long k₁ may stay closed:** the app warns at 20 s and records a mistake at 30 s of
+   current without a break. Is that a fair limit for a student on a phone?
+3. **The cell:** r 1.5–3 Ω [estimated] so that l changes about 14 % over the R range (Q18).
+4. **1/l in 10⁻³ cm⁻¹:** do schools use that unit on the graph, or 1/l in cm⁻¹ with small
+   numbers?
+5. **Uncertainty:** Δr comes only from Δl = 0.5 mm. Should the cell's drift be counted too?

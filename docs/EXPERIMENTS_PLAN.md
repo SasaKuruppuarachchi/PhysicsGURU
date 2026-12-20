@@ -122,19 +122,19 @@ These come up in several experiments. Each goes in the shared folders (`src/sim`
 The order is chosen so that each step reuses the last one, and so that the extraction is proven on
 the easiest experiment first.
 
-| step | build                                                                              | why here                                                           |
-| ---- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| M0   | extraction (3.1), attempt envelope (3.2), home grouping (3.9): done 2026-12-18     | the playbook's rule: extract before the second experiment          |
-| M1   | trials (3.3) + **Exp 28** ice: built 2026-12-19, open choices in Q20               | almost all exp26: proves the extraction and trials with little new |
-| M2   | **Exp 30** dew point: built 2026-12-20, open choices in Q21                        | reuses 28's ice; one new effect (dew film)                         |
-| M3   | circuit platform + linear graph + **Exp 33**: built 2026-12-20, open in Q22        | the simplest circuit opens five experiments                        |
-| M4   | **Exp 32** V–I: built 2026-12-20, open in Q23; **Exp 34** α: built 2026-12-20, Q24 | ammeter and voltmeter; joins the heat and circuit families         |
-| M5   | potentiometer + **Exp 35**: built 2026-12-20, Q25; **Exp 37**                      | one rig, two experiments                                           |
-| M6   | optical bench (3.8) + **Exp 22(i)**, **22(ii)**                                    | new family, one rig                                                |
-| M7   | **Exp 27** cooling                                                                 | needs the tangent tool and auto-timed readings                     |
-| M8   | **Exp 25** constant-volume gas                                                     | reuses the water bath and linear graph; new manometer              |
-| M9   | **Exp 29** steam, **Exp 31** Searle                                                | share the steam generator; the heaviest scenes                     |
-| M10  | spectrometer (3.7) + **Exp 21(i)**, **21(ii)**                                     | the most precise interaction; built last                           |
+| step | build                                                                                | why here                                                           |
+| ---- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| M0   | extraction (3.1), attempt envelope (3.2), home grouping (3.9): done 2026-12-18       | the playbook's rule: extract before the second experiment          |
+| M1   | trials (3.3) + **Exp 28** ice: built 2026-12-19, open choices in Q20                 | almost all exp26: proves the extraction and trials with little new |
+| M2   | **Exp 30** dew point: built 2026-12-20, open choices in Q21                          | reuses 28's ice; one new effect (dew film)                         |
+| M3   | circuit platform + linear graph + **Exp 33**: built 2026-12-20, open in Q22          | the simplest circuit opens five experiments                        |
+| M4   | **Exp 32** V–I: built 2026-12-20, open in Q23; **Exp 34** α: built 2026-12-20, Q24   | ammeter and voltmeter; joins the heat and circuit families         |
+| M5   | potentiometer + **Exp 35**: built 2026-12-20, Q25; **Exp 37**: built 2026-12-20, Q26 | one rig, two experiments                                           |
+| M6   | optical bench (3.8) + **Exp 22(i)**, **22(ii)**                                      | new family, one rig                                                |
+| M7   | **Exp 27** cooling                                                                   | needs the tangent tool and auto-timed readings                     |
+| M8   | **Exp 25** constant-volume gas                                                       | reuses the water bath and linear graph; new manometer              |
+| M9   | **Exp 29** steam, **Exp 31** Searle                                                  | share the steam generator; the heaviest scenes                     |
+| M10  | spectrometer (3.7) + **Exp 21(i)**, **21(ii)**                                       | the most precise interaction; built last                           |
 
 Each step ends like exp26 did:
 

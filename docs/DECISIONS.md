@@ -857,3 +857,26 @@ clarity 6/10. It liked the balance hunt, the ×10 heating and the hold flame. Wh
 - **Shared code:** `JockeyStrip` takes `rows` for a zig-zag wire; `ScaleZoom` takes `max` and
   `reversed`; `Potentiometer.tsx` holds the board, accumulator, Daniell cell, two-way key and
   power pack.
+
+## D46 — 2026-12-20 — Sheet 37 (internal resistance of a cell) as built
+
+- **Rig:** the potentiometer of D45 (`PotentiometerLab`, kind `internal`). The Leclanché cell
+  (E 1.45–1.55 V, r 1.5–3 Ω [estimated], Q18) has + at A; the box R (coils 1, 2, 2, 5, 10, 10,
+  20 Ω: 0–50 Ω) and the load key k₁ in series across it; the driver key is k₃ as on the sheet.
+- **Route:** wire → set R → balance, six times (R = 10, 15, 20, 25, 30, 35 Ω, the sheet's
+  table; any distinct R ≥ 5 Ω is accepted), the offer to stop after 4 → table (one row of 1/R
+  and 1/l by hand) → graph → calc (G, C, r = G/C, Δr) → viva → results.
+- **1/l in 10⁻³ cm⁻¹:** 1/l is about 0.004 cm⁻¹, so the table and the graph give it as 1000/l.
+  G and C carry the same factor, which cancels in r. The graph's 1/R axis starts at 0 so C is
+  read there.
+- **k₁ only while balancing:** a k₁ timer shows how long the cell has delivered current. A
+  warning comes at 20 s; past 30 s `cell_left_on` is recorded (the sim's `loadOnS`). Next is
+  refused while k₁ is closed (practice). A balance whose last touch was with k₁ open is
+  refused, because it is the open-circuit balance. `balancePoint({ load: true })` gives the
+  true balance with k₁ closed without changing the sim state.
+- **Engineering check** (`tests/unit/exp37.flow.test.ts`, pass rules written first): over
+  20 seeds the auto run has no mistakes and r is within 1.19 % of the cell's true r at the start
+  (rule 5 %), mean 0.45 % (rule 2 %); the true r lies inside r ± Δr in 9/20 (reported, not
+  required: Δr comes from the reading error only). Hand check, seed 7: the line through
+  (0.029, 3.64) and (0.1, 4.09) gives G ≈ 6.3 and C ≈ 3.46, so r ≈ 1.82 Ω (shown: 1.815 Ω, true:
+  1.822 Ω).
