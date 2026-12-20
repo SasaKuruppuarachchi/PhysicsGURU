@@ -116,7 +116,9 @@ describe('exp31 occasions and watches (playbook T3/T4)', () => {
     expect(g.notice?.lines.map((l) => [l.key, l.vars?.n])).toEqual([
       ['trial.done', 1],
       ['trial.starting', 2],
+      ['trial.newHead', undefined],
     ]);
+    expect(g.notice?.lines[2]!.vars?.h).toBe((CONFIG.heads[1]! * 100).toFixed(1));
     expect(useRun.getState().beakerAt).toBe('outlet');
     expect(useRun.getState().lab.state.head).toBeCloseTo(CONFIG.heads[1]!, 6);
   }, 240_000);
@@ -147,5 +149,26 @@ describe('exp31 occasions and watches (playbook T3/T4)', () => {
     const l = lab.state.log;
     expect(l.headAtStart! - l.headMin!).toBeGreaterThan(SEARLE_PARAMS.levelFallTag);
     expect(lab.mistakes()).toContain('level_falling');
+  }, 240_000);
+});
+
+describe('Exp 31: teen tester round 12', () => {
+  it('a thermometer read a division off is wrong; a vernier slip says which part', async () => {
+    const { thermoReadingOk } = await import('../../src/experiments/exp31/truth');
+    const { vernierWhy } = await import('../../src/experiments/exp31/readings');
+    expect(thermoReadingOk(95.5, 95.5)).toBe(true);
+    expect(thermoReadingOk(96.0, 95.5)).toBe(false);
+    expect(vernierWhy(38.3, 39.3)).toBe('vernier.mainOff');
+    expect(vernierWhy(39.45, 39.3)).toBe('vernier.divOff');
+  });
+
+  it('the speed chosen for the steam carries into waiting for the steady state', async () => {
+    startAttempt(4);
+    await skipTo('steam');
+    STAGES.steam.autoFill?.();
+    useRun.setState({ speed: 60 });
+    await nextStage();
+    expect(useGame.getState().stage).toBe('steady');
+    expect(useRun.getState().speed).toBe(60);
   }, 240_000);
 });

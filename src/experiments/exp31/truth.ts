@@ -20,9 +20,10 @@ export function grams(kg: number): number {
   return roundTo(kg * 1000, 0.01);
 }
 
-/** Within one division of the careful reading. */
+/** The careful reading to the nearest division (0.5 °C): a division off is a misread (θ₁ − θ₂
+ * is only about 10 °C, so 0.5 °C is 5 % of k: teen tester round 12). */
 export function thermoReadingOk(value: number, truth: number): boolean {
-  return Math.abs(value - truth) <= SPEC.division + 1e-9;
+  return Math.abs(value - truth) <= SPEC.division / 2 + 1e-9;
 }
 
 export function massReadingOk(value: number, truth: number): boolean {

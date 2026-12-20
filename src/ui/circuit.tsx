@@ -583,7 +583,11 @@ export function MeterZoom({
   half = 8,
   width = 300,
   major = 5,
+  edgeLabels = true,
 }: {
+  /** numbers at the strip's ends too (anchored inside); off for narrow strips, where an end
+   * number would run into its neighbour */
+  edgeLabels?: boolean;
   /** divisions between labelled (long) ticks */
   major?: number;
   /** the strip's width in px (a narrow one shows fewer divisions at the same size) */
@@ -617,7 +621,7 @@ export function MeterZoom({
         strokeWidth={five ? 2 : 1}
       />,
     );
-    if (five) {
+    if (five && (edgeLabels || (px(d) >= 12 && px(d) <= W - 12))) {
       // a number at an edge is anchored inside the strip, so it is never cut
       const x = px(d);
       const anchor = x < 16 ? 'start' : x > W - 16 ? 'end' : 'middle';
@@ -645,10 +649,14 @@ export function MeterZoom({
     >
       <rect x="0" y="0" width={W} height={H} fill="#f6f1e2" stroke="#9aa6b2" />
       {marks}
-      <rect x={W - 34} y={1} width={33} height={17} fill="#f6f1e2" />
-      <text x={W - 5} y={14} textAnchor="end" className="meter-unit">
-        {unit}
-      </text>
+      {unit && (
+        <>
+          <rect x={W - 34} y={1} width={33} height={17} fill="#f6f1e2" />
+          <text x={W - 5} y={14} textAnchor="end" className="meter-unit">
+            {unit}
+          </text>
+        </>
+      )}
       <path d={`M ${W / 2} 30 l -6 -12 l 12 0 z`} fill="#d8362f" />
       <line x1={W / 2} x2={W / 2} y1={0} y2={30} stroke="#d8362f" strokeWidth={1.5} />
     </svg>

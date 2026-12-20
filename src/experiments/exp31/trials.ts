@@ -57,6 +57,11 @@ export function notifyNextTrial(done: number): void {
     lines: [
       { key: 'trial.done', vars: { n: done } },
       { key: 'trial.starting', vars: { n: done + 1 } },
+      // a new level gives a new flow and new temperatures: k must come out the same
+      {
+        key: 'trial.newHead',
+        vars: { h: (CONFIG.heads[done % CONFIG.heads.length]! * 100).toFixed(1) },
+      },
     ],
     progress: { done, total: plannedTrials() },
   });

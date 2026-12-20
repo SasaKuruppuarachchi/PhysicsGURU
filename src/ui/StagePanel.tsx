@@ -46,11 +46,16 @@ export function StagePanel() {
   // Portrait: the sheet can be pulled up to half or all of the screen. A new stage opens at its
   // own size (half way for a stage with many controls), so a size chosen for one step never hides
   // the next step's scene or graph (teen tester round 7)
-  const [sheet, setSheet] = useState<{ size: SheetSize; stage: string }>({ size: 'low', stage });
+  // (the first stage too: its own size, not the low sheet: teen tester round 12)
+  const [sheet, setSheet] = useState<{ size: SheetSize; stage: string }>(() => ({
+    size: lab.stages[stage]?.sheet ?? 'low',
+    stage,
+  }));
   const chosen: SheetSize = sheet.stage !== stage ? (mod.sheet ?? 'low') : sheet.size;
-  // an open number pad needs the sheet at least half way up
+  // an open number pad, or a question with its two buttons, needs the sheet at least half way
+  // up (a long question pushed its buttons below the low sheet: teen tester round 12)
   const padOpen = useLabView((s) => s.padOpen);
-  const size: SheetSize = padOpen && chosen === 'low' ? 'mid' : chosen;
+  const size: SheetSize = (padOpen || confirm !== null) && chosen === 'low' ? 'mid' : chosen;
   const setSize = (v: SheetSize) => setSheet({ size: v, stage });
   const [instrFullFor, setInstrFull] = useState<string | null>(null);
   const instrFull = instrFullFor === stage;
@@ -64,6 +69,10 @@ export function StagePanel() {
   // new feedback is brought into view: it sits above the controls, out of sight once the
   // student has scrolled down to the button that caused it
   const feedbackRef = useRef<HTMLParagraphElement>(null);
+  const confirmRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (confirm) confirmRef.current?.scrollIntoView?.({ block: 'end' });
+  }, [confirm]);
   useEffect(() => {
     if (feedback) feedbackRef.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
   }, [feedback]);
@@ -104,7 +113,13 @@ export function StagePanel() {
       </header>
 
       {confirm ? (
-        <div className="confirm" role="alertdialog" aria-live="assertive" data-testid="confirm">
+        <div
+          className="confirm"
+          ref={confirmRef}
+          role="alertdialog"
+          aria-live="assertive"
+          data-testid="confirm"
+        >
           <p>
             {confirm.choice ? '' : '⚠ '}
             {confirm.scope === 'common' ? t(confirm.key as never) : et(confirm.key, confirm.vars)}

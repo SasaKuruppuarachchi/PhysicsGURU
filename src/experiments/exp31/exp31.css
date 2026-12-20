@@ -108,3 +108,22 @@ body:has(.dashboard) .toast.notice,
 body:has(.dashboard) .view-hint {
   top: calc(310px + env(safe-area-inset-top));
 }
+
+/* one line under the four gauges: what one division is worth (teen tester round 12) */
+.dash-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  pointer-events: auto;
+  background: #fff;
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 1rem;
+}
+.supply-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.supply-row .bath-warn {
+  margin: 0;
+}

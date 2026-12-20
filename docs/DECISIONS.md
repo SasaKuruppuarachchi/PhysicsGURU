@@ -1212,3 +1212,31 @@ Fixes from the play-test of sheet 29 (amends D55 where it names a behaviour, and
   `head_out_of_range`, `d_metre_rule`, `boil_over`.
 - **Calculation:** mean D (mm), A (mm²), the first flow (g/s), k₁ … k₄, mean k and its mean
   deviation; the sheet's propagation formula is shown in the notebook.
+
+## D58 — 2026-12-20 — Sheet 31, teen tester round 12
+
+A teen tester played sheet 31 on a frozen build (seed 11, Pixel 5). Fun 7/10, clarity 7/10;
+k −4.0 %, with the badge. The fixes, and the rules they became (playbook T55–T62):
+
+- **Boil-over warning:** shown only while the generator boils over; afterwards a muted note
+  "it boiled over earlier" (T55). The mistake is still counted (T54).
+- **Thermometers:** a reading must be the nearest 0.5 °C division (it was within one division,
+  so 96.0 for 95.5 passed: θ₁ − θ₂ is only about 10 °C, so that is 5 % of k). Each gauge now has
+  numbers every 2 °C, the unit in its heading rather than on the ticks, and a line
+  "one division = 0.5 °C" under the row (T56). `MeterZoom` takes `edgeLabels` and an empty unit.
+- **Vernier:** the least count is in the caption; a wrong D or d says whether the whole
+  millimetres or the vernier division is off (T57). d by the metre rule is explained at once in
+  practice (T58).
+- **Supply tap:** a lasting warning beside the tap while it is off (T59).
+- **Panel (shared):** a question opens the sheet at least half way and scrolls its buttons into
+  view; the first stage opens at its own `sheet` size (it always opened low) (T60). Step 1 of
+  sheet 31 opens half way.
+- **Speed:** the steady-state step keeps the speed chosen during the steam step; each new
+  occasion's notice gives the new level and says k should come out the same (T61). The tank's
+  buttons move on a 2.5 mm grid.
+- **Beaker on the balance:** it stood 4 cm off the pan (the beaker's origin is its pouring lip);
+  it now stands on the pan's middle, the balance camera looks from higher, and every beaker
+  has a rim and a base ring (T62). The set-up camera shows the thermometers' tops.
+- **Not changed:** the formula in the calculation's labels (it helps here); the pale rectangle
+  over the scene in one screenshot (not reproduced; likely a software-GL frame); the burner flame
+  out of the default view.

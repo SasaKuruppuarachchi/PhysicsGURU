@@ -76,7 +76,9 @@ const created = createFlow<StageId, StageSnapshot>({
     useGame.setState({ reading: null });
     useRun.setState({
       camera: mod.camera as never,
-      speed: 1,
+      // waiting for the steady state goes on at the speed chosen while the steam came through
+      // (teen tester round 12); every other step starts at ×1
+      speed: mod.id === 'steady' ? useRun.getState().speed : 1,
       running: true,
     });
   },

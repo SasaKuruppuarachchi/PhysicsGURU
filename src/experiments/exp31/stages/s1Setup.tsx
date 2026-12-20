@@ -114,6 +114,8 @@ function Panel() {
 export const setupStage: StageModule = {
   id: 'setup',
   camera: 'setup',
+  // five items and the burner: half way up, so "Light the burner" is in view (round 12)
+  sheet: 'mid',
   titleKey: 'stage.setup.title',
   instrKey: 'stage.setup.instr',
   hintKey: 'stage.setup.hint',

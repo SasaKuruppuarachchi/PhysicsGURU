@@ -3,7 +3,7 @@ import { useRun, type Speed } from '../run';
 import { CONFIG } from '../content';
 import { useExpT } from '../i18n';
 import { SEARLE_PARAMS as P } from '../../../sim/searleParams';
-import type { GenFlame } from '../../../sim/steamGenerator';
+import { isBoilingOver, type GenFlame } from '../../../sim/steamGenerator';
 import { rearmSteady } from '../driver';
 
 /** Re-render with the simulation after an action that changed it. */
@@ -53,7 +53,9 @@ export function FlameControls() {
 
 /** Raise or lower the constant-level tank: the head of water over the coil's inlet. */
 export function setHead(h: number): void {
-  useRun.getState().lab.setHead(Math.round(h * 1000) / 1000);
+  // on the buttons' 2.5 mm grid, so every tap moves the level the same
+  const step = P.headStep / 2;
+  useRun.getState().lab.setHead(Math.round(Math.round(h / step) * step * 10000) / 10000);
   rearmSteady();
   bump();
 }
@@ -104,18 +106,26 @@ export function HeadControl() {
 export function SupplyToggle() {
   const et = useExpT();
   const on = useRun((s) => (s.hudTick >= 0 ? s.lab.state.supply : true));
+  const collecting = useRun((s) => (s.hudTick >= 0 ? s.lab.state.collecting : false));
   return (
-    <button
-      className={'btn small' + (on ? ' active' : '')}
-      data-testid="supply-toggle"
-      aria-pressed={on}
-      onClick={() => {
-        useRun.getState().lab.setSupply(!on);
-        bump();
-      }}
-    >
-      🚰 {et(on ? 'supply.on' : 'supply.off')}
-    </button>
+    <div className="supply-row">
+      <button
+        className={'btn small' + (on ? ' active' : '')}
+        data-testid="supply-toggle"
+        aria-pressed={on}
+        onClick={() => {
+          useRun.getState().lab.setSupply(!on);
+          bump();
+        }}
+      >
+        🚰 {et(on ? 'supply.on' : 'supply.off')}
+      </button>
+      {!on && (
+        <p className="bath-warn" role="status" data-testid="supply-off-warn">
+          ⚠️ {et(collecting ? 'supply.offCollecting' : 'supply.offWarn')}
+        </p>
+      )}
+    </div>
   );
 }
 
@@ -123,7 +133,9 @@ export function SupplyToggle() {
 export function ChamberStatus() {
   const et = useExpT();
   const venting = useRun((s) => (s.hudTick >= 0 ? s.lab.venting : false));
-  const over = useRun((s) => (s.hudTick >= 0 ? s.lab.state.gen.log.boilOverS > 0 : false));
+  // now (the flame still strong) or only earlier: a past boil-over is a note, not a warning
+  const over = useRun((s) => (s.hudTick >= 0 ? isBoilingOver(s.lab.state.gen) : false));
+  const was = useRun((s) => (s.hudTick >= 0 ? s.lab.state.gen.log.boilOverS > 0 : false));
   return (
     <div className="steam-status" data-testid="chamber-status" data-venting={venting || undefined}>
       <p>
@@ -138,10 +150,16 @@ export function ChamberStatus() {
           <>♨️ {et('chamber.heating')}</>
         )}
       </p>
-      {over && (
-        <p className="bath-warn" role="status">
+      {over ? (
+        <p className="bath-warn" role="status" data-testid="boiling-over">
           ⚠️ {et('gen.boilingOver')}
         </p>
+      ) : (
+        was && (
+          <p className="muted small" data-testid="boiled-over">
+            {et('gen.boiledOver')}
+          </p>
+        )
       )}
     </div>
   );

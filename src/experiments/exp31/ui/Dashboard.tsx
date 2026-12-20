@@ -26,7 +26,9 @@ function Gauge({ id, canRead }: { id: ThermoId; canRead: boolean }) {
   return (
     <div className="gauge" data-testid={`gauge-${id}`} data-trend={tr} data-value={t.toFixed(2)}>
       <div className="gauge-head">
-        <strong>{NAME[id]}</strong>
+        <strong>
+          {NAME[id]} <small>°C</small>
+        </strong>
         <span className={'trend ' + tr} data-testid={`trend-${id}`}>
           <span aria-hidden>{ARROW[tr]}</span> {et(`trend.${tr}`)}
         </span>
@@ -35,10 +37,11 @@ function Gauge({ id, canRead }: { id: ThermoId; canRead: boolean }) {
         value={t}
         fullScale={100}
         divisions={200}
-        unit="°C"
+        unit=""
         width={84}
         half={6}
-        major={10}
+        major={4}
+        edgeLabels={false}
         label={et('thermo.aria', { n: NAME[id] })}
       />
       {canRead &&
@@ -65,11 +68,15 @@ function Gauge({ id, canRead }: { id: ThermoId; canRead: boolean }) {
 
 /** The four thermometers; read buttons in the reading stage. */
 export function ThermoDashboard({ canRead }: { canRead: boolean }) {
+  const et = useExpT();
   return (
     <div className="instruments dashboard" data-testid="dashboard">
       {THERMO_IDS.map((id) => (
         <Gauge key={id} id={id} canRead={canRead} />
       ))}
+      <p className="dash-note" data-testid="thermo-division">
+        {et('thermo.division')}
+      </p>
     </div>
   );
 }
@@ -92,6 +99,9 @@ export function LengthZoom() {
   return (
     <div className="instruments length-zoom" data-testid="length-zoom">
       <p className="muted small">{et('vernier.help')}</p>
+      <p className="muted small">
+        <b>{et('vernier.lc')}</b>
+      </p>
       <VernierZoom valueMm={mm} label={et('vernier.aria')} />
     </div>
   );

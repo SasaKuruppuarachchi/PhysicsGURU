@@ -19,6 +19,17 @@ export interface SubmitResult {
   ok: boolean;
   /** practice mode lets the student fix a wrong reading */
   retry: boolean;
+  /** which part of the reading is off (a key), when it can be told */
+  why?: string;
+}
+
+/** A vernier reading: is the main-scale part (whole mm) off, or the vernier's division? */
+export function vernierWhy(value: number, truth: number): string {
+  const frac = (x: number) => ((x % 1) + 1) % 1;
+  const df = Math.abs(frac(value) - frac(truth));
+  if (Math.min(df, 1 - df) <= 0.03) return 'vernier.mainOff';
+  if (Math.floor(value + 1e-9) === Math.floor(truth + 1e-9)) return 'vernier.divOff';
+  return 'reading.checkAgain';
 }
 
 /** The true mass on the pan, g: the beaker and the water collected. */
@@ -36,6 +47,7 @@ export function submitReading(task: ReadingTask, value: number): SubmitResult {
   // practice lets the student correct a wrong entry: flow.ts tags what is still wrong after the
   // stage, so the stars and the mistakes list agree (T49)
   let ok: boolean;
+  let why: string | undefined;
   if (task.kind === 'mass') {
     const truth = massOnPan();
     const balanced = isBalanced(truth, riderSum(run.riders));
@@ -46,6 +58,7 @@ export function submitReading(task: ReadingTask, value: number): SubmitResult {
     const truth = trueReading(lab, task.which);
     ok = thermoReadingOk(value, truth);
     if (!ok && !practice) addMistake('reading_error', value - truth);
+    if (!ok) why = 'thermo.checkDivision';
     patchTrial({ [THETA[task.which]]: { t: Math.round(lab.state.t), value, truth, eye: 0 } });
     // the occasion's readings: how steady were the thermometers, and k from the true values
     lab.markRead();
@@ -62,19 +75,21 @@ export function submitReading(task: ReadingTask, value: number): SubmitResult {
     const D = g.readings.D.slice();
     D[task.i] = { value, truth };
     useGame.setState({ readings: { ...g.readings, D } });
+    if (!ok) why = vernierWhy(value, truth);
   } else if (task.kind === 'd') {
     const truth = spacingTruth(lab, task.by);
     ok = lengthReadingOk(value, truth, task.by);
     if (!ok && !practice) addMistake('reading_error', value - truth);
     if (task.by === 'rule') addMistake('d_metre_rule');
     useGame.setState({ readings: { ...g.readings, d: { value, truth, by: task.by } } });
+    if (!ok && task.by === 'vernier') why = vernierWhy(value, truth);
   } else {
     const truth = stopwatchTruth(lab);
     ok = timeReadingOk(value, truth);
     if (!ok && !practice) addMistake('reading_error', value - truth);
     patchTrial({ t: { value, truth } });
   }
-  return { ok, retry: practice && !ok };
+  return { ok, retry: practice && !ok, why };
 }
 
 /** The four thermometers of this occasion are all read. */

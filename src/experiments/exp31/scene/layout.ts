@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import type { LayoutRules } from '../../../apparatus/layoutCheck';
 import { BALANCE } from '../../../apparatus/Balance';
+import { BEAKER_R } from '../../../apparatus/Beaker';
 import { GEN } from '../../../apparatus/SteamGenerator';
 import { SEARLE, TANK } from '../../../apparatus/Searle';
 
@@ -36,7 +37,9 @@ export const HOSE_DRAIN = up(LAYOUT.searle, 0.0, 0.06, 0.13);
 export const BEAKER_ON_BALANCE = LAYOUT.balance
   .clone()
   .add(BALANCE.pan)
-  .add(new THREE.Vector3(0, 0.092 * BEAKER_SCALE + 0.003, 0));
+  // the origin is the pouring lip, one radius to the side of the beaker's middle (Beaker.tsx):
+  // the middle stands on the pan's middle (it stood 4 cm off: teen tester round 12)
+  .add(new THREE.Vector3(-BEAKER_R * BEAKER_SCALE, 0.092 * BEAKER_SCALE + 0.003, 0));
 
 /** the generator's steam outlet, and the glass tube over to the chamber's inlet */
 export const GEN_OUTLET = up(LAYOUT.generator, GEN.outletX, GEN.top + 0.012, 0);

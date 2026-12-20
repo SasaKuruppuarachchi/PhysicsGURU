@@ -4,7 +4,7 @@ import { useT } from '../../../i18n';
 import { useRun } from '../run';
 import { currentTrial, useGame, type ReadingTask } from '../game';
 import { massOnPan, submitReading } from '../readings';
-import { useExpT } from '../i18n';
+import { useExpT, type Exp31Key } from '../i18n';
 
 const NAMES = { m1: 'm₁', m2: 'm₂' } as const;
 const THETA = { t1: 'θ₁', t2: 'θ₂', t3: 'θ₃', t4: 'θ₄' } as const;
@@ -62,10 +62,17 @@ export function ReadingPad({ task }: { task: ReadingTask }) {
   const close = () => useGame.setState({ reading: null });
   const submit = (v: number): string | null => {
     const r = submitReading(task, v);
-    if (r.retry) return et('reading.checkAgain');
+    if (r.retry) return et((r.why ?? 'reading.checkAgain') as Exp31Key);
+    const practice = useGame.getState().mode === 'practice';
     useGame.setState({
-      feedback:
-        r.ok && useGame.getState().mode === 'practice' ? { key: 'reading.ok', tone: 'ok' } : null,
+      feedback: !practice
+        ? null
+        : task.kind === 'd' && task.by === 'rule'
+          ? // right, but the rule is the poorer instrument: say so at once (teen tester round 12)
+            { key: 'd.ruleNote', tone: 'warn' }
+          : r.ok
+            ? { key: 'reading.ok', tone: 'ok' }
+            : null,
     });
     close();
     return null;

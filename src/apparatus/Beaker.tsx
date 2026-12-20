@@ -2,10 +2,13 @@ import { useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { useFrame } from '@react-three/fiber';
 import type { BeakerView } from './views';
-import { glass, water } from './palette';
+import { COLORS, glass, lambert, water } from './palette';
 
 const R = 0.032;
 const H = 0.09;
+/** the beaker's radius, m: its middle is this far from the origin (the pouring lip) */
+export const BEAKER_R = R;
+const rimGeom = new THREE.TorusGeometry(R, 0.0012, 6, 28).rotateX(Math.PI / 2);
 const fillGeom = new THREE.CylinderGeometry(R * 0.94, R * 0.94, 1, 20).translate(0, 0.5, 0);
 
 /**
@@ -54,6 +57,19 @@ export function Beaker({
           <mesh name="beaker_body" position={[0, H / 2, 0]} material={glass()} renderOrder={2}>
             <cylinderGeometry args={[R, R, H, 20, 1, true]} />
           </mesh>
+          {/* the rim and the base: a clear glass beaker shows by its edges */}
+          <mesh
+            name="beaker_rim"
+            geometry={rimGeom}
+            material={lambert(COLORS.steel)}
+            position={[0, H, 0]}
+          />
+          <mesh
+            name="beaker_base"
+            geometry={rimGeom}
+            material={lambert(COLORS.steel)}
+            position={[0, 0.001, 0]}
+          />
           <mesh
             name="beaker_water"
             ref={fill}
