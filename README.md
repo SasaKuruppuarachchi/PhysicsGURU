@@ -87,11 +87,12 @@ The full guide, with the review checklist every experiment must pass, is
    `useWaitingFor` and an `autoFill`. `tests/e2e/review-rules.spec.ts` then checks it
    automatically; add its own flows in `tests/e2e/`.
 
-## Hosting (prepared, not deployed)
+## Hosting
 
-`wrangler.toml` and `public/_headers` are ready for Cloudflare Pages static hosting
-(`pnpm build && npx wrangler pages deploy dist`). Nothing is deployed yet; Phase 1 adds
-Workers + D1 for class codes and sync.
+Cloudflare Pages static hosting by direct upload (`pnpm build && npx wrangler pages deploy dist`),
+with `wrangler.toml` and `public/_headers`. Buying the domain, the first deploy, updates,
+rollback and how to share the app with testers: `docs/DEPLOY.md`. Phase 1 adds Workers + D1 for
+class codes and sync.
 
 ## Privacy
 

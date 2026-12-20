@@ -1,5 +1,6 @@
 # Cloudflare Pages headers (copied to dist/). The service worker and the shell must be revalidated
 # so updates arrive; hashed assets never change and can be cached for a year.
+# X-Robots-Tag noindex keeps the test build out of search engines: remove it at launch.
 /sw.js
   Cache-Control: no-cache
 /index.html
@@ -9,5 +10,6 @@
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 /*
+  X-Robots-Tag: noindex
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer

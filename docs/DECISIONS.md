@@ -1314,3 +1314,18 @@ they became (playbook T63–T68):
 - Both are the same on every seed and in a build of the commit before this change. Two earlier
   review-rules runs passed at m1, and why is not explained (nothing in exp29 had changed).
   Treat a pass of this test as one run, not proof; the layout probe per stage is the check.
+
+## D62 — 2026-12-20 — Hosting for the Phase 0 human tests
+
+- What: Cloudflare Pages (free plan) by direct upload with `npx wrangler pages deploy dist`, custom
+  domain `physicsguru.org` bought at Cloudflare Registrar; steps in `docs/DEPLOY.md`. The test
+  build sends `X-Robots-Tag: noindex` (remove at launch) and the Settings version line carries the
+  commit and build date, so a tester's report names its build. Wrangler stays out of
+  `package.json` (run through npx).
+- Why: direct upload means the owner chooses each build the testers get and a push never deploys
+  by itself; frozen rounds go to preview branches (`round1.physicsguru.pages.dev`). Cloudflare
+  now steers new projects to Workers static assets; Pages stays free and simpler for a static
+  PWA, and a Pages project cannot switch from direct upload to Git later, so Phase 1 (Workers +
+  D1) is the point to revisit this. Cloudflare Access was rejected: it needs email logins and its
+  expiring sessions break the installed app offline.
+- Source: Cloudflare Pages limits and direct-upload docs (checked 2026-12-20).
