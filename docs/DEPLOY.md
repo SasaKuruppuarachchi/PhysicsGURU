@@ -3,7 +3,7 @@
 The plan for Phase 0: host the built PWA on Cloudflare Pages (free plan) by direct upload from
 this machine and share its free address, `https://physicsguru.pages.dev`, with the testers. No
 domain is bought for Phase 0 and nothing costs money; the domain is chosen before the Phase 1
-pilot (section 10, D63).
+pilot (section 8, D63).
 
 Why direct upload and not Git integration: you choose exactly which build the testers get, and
 nothing goes live by accident on a push. A Pages project cannot switch between the two later, so
@@ -16,7 +16,7 @@ Free-plan limits that matter: 500 deploys a month, 20 000 files and 25 MiB per f
 ## 1. Cloudflare account
 
 1. Sign up at `dash.cloudflare.com` with an email you keep for the project. Turn on two-factor
-   login (My Profile → Authentication): the domain and the site hang on this account.
+   login (My Profile → Authentication): the site, and later the domain, hang on this account.
 2. No payment card is needed for Pages on the free plan.
 
 ## 2. Build and check
