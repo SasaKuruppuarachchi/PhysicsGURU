@@ -9,5 +9,5 @@ compatibility_date = "2026-12-01"
 [[d1_databases]]
 binding = "FEEDBACK_DB"
 database_name = "physicsguru-feedback"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "cecab5e5-0959-4014-8b36-adcc4bc915de"
 migrations_dir = "migrations"
