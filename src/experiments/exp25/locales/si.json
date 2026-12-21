@@ -870,5 +870,65 @@
   "viva.absolute.why": {
     "text": "Pθ = P₀(1 + γV θ) ශුන්‍ය වන්නේ θ = −1/γV ≈ −273 °C දීය: එය නිරපේක්ෂ ශුන්‍යයයි, P = KT ආරම්භ වන්නේ එතැනිනි.",
     "_review": true
+  },
+  "theory.strike": {
+    "text": "වායු අණු බල්බයේ බිත්තියේ වදියි",
+    "_review": true
+  },
+  "theory.scale": {
+    "text": "අණු ඇඳ ඇත්තේ පරිමාණයට නොවේ",
+    "_review": true
+  },
+  "theory.push": {
+    "text": "පීඩනය රසදියත් තල්ලු කරයි",
+    "_review": true
+  },
+  "theory.guess": {
+    "text": "වායුව රත් කළොත් C හි රසදිය?",
+    "_review": true
+  },
+  "theory.guessUp": {
+    "text": "ඉහළට",
+    "_review": true
+  },
+  "theory.guessSame": {
+    "text": "එතැනමයි",
+    "_review": true
+  },
+  "theory.guessDown": {
+    "text": "පහළට",
+    "_review": true
+  },
+  "theory.yours": {
+    "text": "ඔබේ අනුමානය: {{g}}",
+    "_review": true
+  },
+  "theory.faster": {
+    "text": "උණුසුම් අණු වේගයෙන්, තදින් වදියි",
+    "_review": true
+  },
+  "theory.raise": {
+    "text": "M ඔසවමු: රසදිය නැවත P ට",
+    "_review": true
+  },
+  "theory.volume": {
+    "text": "පරිමාව නියතයි",
+    "_review": true
+  },
+  "theory.even": {
+    "text": "සෑම 25 °C කටම සමාන පීඩන වැඩිවීමක්",
+    "_review": true
+  },
+  "theory.pTheta": {
+    "text": "θ °C දී පීඩනය",
+    "_review": true
+  },
+  "theory.unknown": {
+    "text": "අද සොයන්නේ γV: නියත පරිමාවේ දී පීඩන ප්‍රසාරණතාව",
+    "_review": true
+  },
+  "theory.yourTurn": {
+    "text": "දැන් ඔබේ වාරය!",
+    "_review": true
   }
 }

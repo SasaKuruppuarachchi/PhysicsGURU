@@ -1,5 +1,16 @@
 import { expect, test } from '@playwright/test';
 
+/** the film's handle (src/ui/TheoryPlayer.tsx) */
+interface Player {
+  __theory?: {
+    duration: number;
+    seek: (t: number) => void;
+    pause: () => void;
+    calls: () => number;
+    ready: () => boolean;
+  };
+}
+
 test('the theory intro plays once, asks for a guess, and becomes the practical (D72)', async ({
   page,
 }) => {
@@ -41,4 +52,49 @@ test('with reduced motion the intro is stills with a Next button', async ({ page
   await page.getByTestId('start-exp26').click();
   for (let i = 0; i < 7; i++) await page.getByTestId('theory-next').click();
   await expect(page.getByTestId('stage-panel')).toBeVisible({ timeout: 20_000 });
+});
+
+test('every practical has an intro that draws, runs and hands over to step 1 (D73)', async ({
+  page,
+}) => {
+  test.setTimeout(420_000);
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('/');
+  await page.getByTestId('open-lab').click();
+  await expect(page.locator('[data-testid^="start-"]')).toHaveCount(16);
+  const ids = await page
+    .locator('[data-testid^="start-"]')
+    .evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.testid!.slice(6)));
+  expect(ids).toHaveLength(16);
+  for (const id of ids) {
+    await page.goto('/?debug=1&theory=1&seed=7');
+    await page.getByTestId('open-lab').click();
+    await page.getByTestId('start-' + id).click();
+    await page.waitForFunction(() => (window as unknown as Player).__theory?.ready(), undefined, {
+      timeout: 40_000,
+    });
+    const film = await page.evaluate(async () => {
+      const T = (window as unknown as Player).__theory!;
+      T.pause();
+      let calls = 0;
+      for (const share of [0.15, 0.45, 0.75, 1]) {
+        T.seek(T.duration * share);
+        await new Promise((r) => setTimeout(r, 250));
+        calls = Math.max(calls, T.calls());
+      }
+      const shown = [...document.querySelectorAll<HTMLElement>('.theory .fl')].filter(
+        (e) => e.style.visibility === 'visible',
+      ).length;
+      return { calls, shown };
+    });
+    expect(film.calls, `${id}: draw calls`).toBeGreaterThan(3);
+    expect(film.calls, `${id}: draw calls`).toBeLessThanOrEqual(62);
+    expect(film.shown, `${id}: words in the last frame`).toBeGreaterThan(0);
+    await page.getByTestId('theory-skip').click();
+    await expect(page.getByTestId('stage-panel'), id).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByTestId('theory'), id).toHaveCount(0, { timeout: 15_000 });
+    await expect(page.locator('canvas'), id).toHaveCount(1);
+    expect(errors, id).toEqual([]);
+  }
 });

@@ -216,5 +216,20 @@
   "viva.absolute.o1": "The pressure would be zero at about −273 °C",
   "viva.absolute.o2": "The gas turns to liquid at 0 °C",
   "viva.absolute.o3": "The volume would be zero at 273 °C",
-  "viva.absolute.why": "Pθ = P₀(1 + γV θ) is zero at θ = −1/γV ≈ −273 °C: the absolute zero, where P = KT starts."
+  "viva.absolute.why": "Pθ = P₀(1 + γV θ) is zero at θ = −1/γV ≈ −273 °C: the absolute zero, where P = KT starts.",
+  "theory.strike": "Gas molecules strike the bulb's wall",
+  "theory.scale": "The molecules are not drawn to scale",
+  "theory.push": "The pressure pushes the mercury too",
+  "theory.guess": "Warm the gas: the mercury in C goes…",
+  "theory.guessUp": "up",
+  "theory.guessSame": "nowhere",
+  "theory.guessDown": "down",
+  "theory.yours": "Your guess: {{g}}",
+  "theory.faster": "Warm molecules strike faster and harder",
+  "theory.raise": "Raise M: the mercury is back at P",
+  "theory.volume": "constant volume",
+  "theory.even": "Every 25 °C adds the same pressure",
+  "theory.pTheta": "pressure at θ °C",
+  "theory.unknown": "Today's unknown, γV: the pressure coefficient at constant volume",
+  "theory.yourTurn": "Now it is your turn!"
 }

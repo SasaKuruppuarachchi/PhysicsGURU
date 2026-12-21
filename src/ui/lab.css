@@ -553,6 +553,15 @@ body:has(.exp .toast) .toast[data-testid='offline-ready'] {
   flex: 1 0 100%;
   display: block;
 }
+/* the side panel of a phone held sideways is too narrow for it beside Next */
+@container (max-width: 340px) {
+  .next-why {
+    order: -1;
+    flex: 1 0 100%;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+}
 .stage-foot .btn.small {
   padding: 6px 10px;
   white-space: nowrap;

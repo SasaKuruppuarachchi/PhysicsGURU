@@ -193,5 +193,18 @@
   "viva.keyOpen.o1": "To change the scale of the metre wire for the next value of R′",
   "viva.keyOpen.o2": "So that the plugs of the box can be pulled out at all",
   "viva.keyOpen.o3": "So the cell does not run down and the wire does not heat",
-  "viva.keyOpen.why": "A steady current polarises the Leclanché cell and warms the wire, which changes its resistance."
+  "viva.keyOpen.why": "A steady current polarises the Leclanché cell and warms the wire, which changes its resistance.",
+  "theory.split": "The current splits into two paths",
+  "theory.left": "Near A: the needle goes left",
+  "theory.right": "Near B: it goes right",
+  "theory.guess": "If R = 2R′, where is the balance point?",
+  "theory.guessA": "nearer A",
+  "theory.guessMid": "in the middle",
+  "theory.guessB": "nearer B",
+  "theory.yours": "Your guess: {{g}}",
+  "theory.zero": "Here! No deflection",
+  "theory.height": "height = potential",
+  "theory.same": "Same potential at both ends: no current",
+  "theory.unknown": "Today's unknown is the resistance R",
+  "theory.yourTurn": "Now it is your turn!"
 }

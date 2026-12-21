@@ -176,5 +176,20 @@
   "wire.closedNotice": "Circuit complete! ⚡",
   "read.again": "Read this point again",
   "read.nextPoint": "Press Next → for point {{n}}.",
-  "read.lastPoint": "That was the last point: press Next →."
+  "read.lastPoint": "That was the last point: press Next →.",
+  "theory.push": "The cell drives charge round the circuit",
+  "theory.inner": "internal resistance r",
+  "theory.loop": "The same current everywhere in the circuit",
+  "theory.guess": "If the current grows, what does V do?",
+  "theory.guessUp": "rises",
+  "theory.guessSame": "stays the same",
+  "theory.guessDown": "falls",
+  "theory.yours": "Your guess: {{g}}",
+  "theory.falls": "More current, less V!",
+  "theory.inside": "One part is spent inside the cell itself",
+  "theory.parts": "E is shared out in three parts",
+  "theory.emf": "electromotive force E",
+  "theory.ideal": "taking the meters as ideal",
+  "theory.unknown": "Today's unknowns are E and r",
+  "theory.yourTurn": "Now it is your turn!"
 }

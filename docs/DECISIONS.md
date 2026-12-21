@@ -1510,4 +1510,22 @@ they became (playbook T63–T68):
 - Sheet 22: the rays from the object pin meet in the image; the eye swings behind the bench and the
   tips part, the pin slides, and they stay together. (ii) the same with the concave lens's virtual
   image and pin B's image in the plane mirror. Then 1/v − 1/u = 1/f with f picked out.
+- The other 13 were built by six agents to the recipe, each film reviewed here (story, physics,
+  Sinhala). What each one shows: 21(i) two beams off the prism, 2A; (ii) the deviation shrinks,
+  stops, grows; 25 molecules on the bulb's wall, M raised at constant volume; 27 the same
+  calorimeter twice; 28 ice stays at 0 °C while it melts; 29 condensing gives +9 °C, cooling +1 °C;
+  30 places for vapour fill as the air cools; 31 heat through every section, 50 W; 32 E shared out in
+  three parts; 33 needle left, right, zero, equal heights; 34 inside the wire, then the balance point
+  moves; 35 height = potential, E₁ and E₂ as bars; 37 the bar gets shorter when the cell gives current.
+- `tests/unit/theoryPhysics.test.ts` checks the relations and balances inside the films.
+- Changed from the brief: 32 shows more current, less V, because the sheet's voltmeter is across the
+  rheostat (with the key open it reads 0, not E). 33 uses the notebook's R′/l = R/(100 − l).
+- Shared for circuits: `filmWires.ts`, `FilmCircuit.tsx`, `FilmPot.tsx`.
+- Found on the way in the practicals: 27's fan blew away from the calorimeter; 34's water bath stood
+  half inside the back wall; the waiting line was one word wide in the side panel of a phone held
+  sideways. All fixed.
+- For the teacher: the simplifications (exaggerated ion shaking and molecules, one step after the
+  other in 28 and 29, r = 2.5 Ω in 32, height as potential) and every new Sinhala line.
+- Not done: a real phone; the camera shifts a little at the handover in 31 and 21, whose first sheet
+  opens taller than the film expects.
 - Source: owner, this session ("yes and keep iterating until all have this").

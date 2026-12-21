@@ -224,5 +224,17 @@
   "wire.aiding": "The two cells are in series aiding (E₁ + E₂). For circuit (b) they must oppose: join their − terminals at C.",
   "wire.stillA": "The Daniell cell is still wired as in circuit (a). For (b) its − goes to C and its + to D.",
   "keys.opened": "The keys k₁ and k₂ were opened for you. Open k₁ whenever you change the circuit, so the accumulator does not run down.",
-  "formula.k": "k: the potential gradient along the wire, V cm⁻¹"
+  "formula.k": "k: the potential gradient along the wire, V cm⁻¹",
+  "theory.slope": "Height = potential: it falls evenly along the current",
+  "theory.where": "Where is the drop equal to E₂?",
+  "theory.here": "Here! No current leaves the cell",
+  "theory.guess": "E₁ is larger. Its balance length?",
+  "theory.guessLonger": "longer",
+  "theory.guessSame": "the same",
+  "theory.guessShorter": "shorter",
+  "theory.yours": "Your guess: {{g}}",
+  "theory.longer": "A larger E needs a longer length",
+  "theory.unknown": "Today's unknown is the ratio E₁/E₂",
+  "theory.yourTurn": "Now it is your turn!",
+  "theory.whole": "so the whole emf is measured"
 }

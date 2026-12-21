@@ -846,5 +846,57 @@
   "keys.opened": {
     "text": "ඔබ වෙනුවෙන් යතුරු විවෘත කළා. පරිපථය වෙනස් කරන සෑම විටම k₃ සහ k₁ විවෘත කරන්න; එවිට ඇකියුමිලේටරය සහ කෝෂය විසර්ජනය නොවේ.",
     "_review": true
+  },
+  "theory.alone": {
+    "text": "කෝෂයේ විද්‍යුත් ගාමක බලය E",
+    "_review": true
+  },
+  "theory.fits": {
+    "text": "E ට සමාන බැස්ම මෙතැන",
+    "_review": true
+  },
+  "theory.join": {
+    "text": "දැන් R හරහා ධාරාවක්!",
+    "_review": true
+  },
+  "theory.guess": {
+    "text": "දැන් සංතුලන දිගට කුමක් වේද?",
+    "_review": true
+  },
+  "theory.guessLonger": {
+    "text": "වැඩියි",
+    "_review": true
+  },
+  "theory.guessSame": {
+    "text": "සමානයි",
+    "_review": true
+  },
+  "theory.guessShorter": {
+    "text": "අඩුයි",
+    "_review": true
+  },
+  "theory.yours": {
+    "text": "ඔබේ අනුමානය: {{g}}",
+    "_review": true
+  },
+  "theory.inside": {
+    "text": "ධාරාව කෝෂය තුළින් ද ගලයි",
+    "_review": true
+  },
+  "theory.lost": {
+    "text": "r හි බැස්ම",
+    "_review": true
+  },
+  "theory.shorter": {
+    "text": "V අඩුයි: සංතුලන දිගත් අඩුයි",
+    "_review": true
+  },
+  "theory.unknown": {
+    "text": "අද සොයන්නේ r: කෝෂයේ අභ්‍යන්තර ප්‍රතිරෝධය",
+    "_review": true
+  },
+  "theory.yourTurn": {
+    "text": "දැන් ඔබේ වාරය!",
+    "_review": true
   }
 }

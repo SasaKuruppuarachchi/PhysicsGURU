@@ -230,5 +230,21 @@
   "temp.tooHot": "Past {{t}} °C: turn the flame off, let it cool back to {{t}} °C, then Hold.",
   "temp.waitSteady": "Nearly there: hold the flame and stir until the temperature stops changing.",
   "bath.stirNow": "Stir while you heat!",
-  "balance.readAgain": "Read l and θ again"
+  "balance.readAgain": "Read l and θ again",
+  "theory.inside": "Let us go into the coil's wire",
+  "theory.ion": "metal ions",
+  "theory.electron": "free electrons",
+  "theory.current": "The electrons flow between the ions",
+  "theory.guess": "Heat the wire: its resistance…",
+  "theory.guessLess": "falls",
+  "theory.guessSame": "stays",
+  "theory.guessMore": "rises",
+  "theory.yours": "Your guess: {{g}}",
+  "theory.why": "Ions shake more: more in the way",
+  "theory.scale": "(not drawn to scale)",
+  "theory.moves": "So the balance point moves too",
+  "theory.zero": "deflection 0",
+  "theory.rTheta": "resistance at θ °C",
+  "theory.unknown": "Today's unknown is α: the wire's temperature coefficient of resistance",
+  "theory.yourTurn": "Now it is your turn!"
 }

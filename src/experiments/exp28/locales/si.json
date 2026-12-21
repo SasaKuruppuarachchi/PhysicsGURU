@@ -658,5 +658,81 @@
   "theta1.nearNotice": {
     "text": "θ₁ ට ආසන්නයි: කාල වේගය නැවත 1×",
     "_review": true
+  },
+  "theory.in": {
+    "text": "0 °C අයිස් උණු ජලයට",
+    "_review": true
+  },
+  "theory.melts": {
+    "text": "දැන් අයිස් දිය වේ",
+    "_review": true
+  },
+  "theory.guess": {
+    "text": "දිය වන විට අයිස්වල උෂ්ණත්වය?",
+    "_review": true
+  },
+  "theory.up": {
+    "text": "වැඩි වේ",
+    "_review": true
+  },
+  "theory.same": {
+    "text": "වෙනස් නොවේ",
+    "_review": true
+  },
+  "theory.down": {
+    "text": "අඩු වේ",
+    "_review": true
+  },
+  "theory.yours": {
+    "text": "ඔබේ අනුමානය: {{g}}",
+    "_review": true
+  },
+  "theory.ice": {
+    "text": "අයිස්",
+    "_review": true
+  },
+  "theory.water": {
+    "text": "ජලය",
+    "_review": true
+  },
+  "theory.melt": {
+    "text": "දිය වූ ජලය",
+    "_review": true
+  },
+  "theory.flow": {
+    "text": "තාපය: ජලය + කැලරිමීටරය → අයිස්",
+    "_review": true
+  },
+  "theory.why": {
+    "text": "තාපයෙන් අයිස් දිය වේ, උණුසුම් නොවේ!",
+    "_review": true
+  },
+  "theory.warm": {
+    "text": "දිය වූ ජලය උණුසුම් වේ",
+    "_review": true
+  },
+  "theory.lost": {
+    "text": "හානි කළ තාපය",
+    "_review": true
+  },
+  "theory.toMelt": {
+    "text": "දිය වීමට",
+    "_review": true
+  },
+  "theory.toWarm": {
+    "text": "උණුසුම් වීමට",
+    "_review": true
+  },
+  "theory.assume": {
+    "text": "පරිසරය සමඟ තාප හුවමාරුවක් නැතැයි සලකමු",
+    "_review": true
+  },
+  "theory.unknown": {
+    "text": "අද සොයන්නේ L: විලයනයේ විශිෂ්ට ගුප්ත තාපය",
+    "_review": true
+  },
+  "theory.yourTurn": {
+    "text": "දැන් ඔබේ වාරය!",
+    "_review": true
   }
 }

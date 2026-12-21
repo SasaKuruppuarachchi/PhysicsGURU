@@ -8,6 +8,9 @@ import * as THREE from 'three';
 import type { ReactNode } from 'react';
 import type { Theory } from '../../src/engine/theory';
 import { firstInset, presetPose, type CameraPreset } from '../../src/apparatus/cameraPresets';
+import { POT_BENCH } from '../../src/apparatus/FilmPot';
+import { LAYOUT as layout35 } from '../../src/experiments/exp35/scene/layout';
+import { LAYOUT as layout37 } from '../../src/experiments/exp37/scene/layout';
 import { EXPERIMENTS } from '../../src/engine/registry';
 import { entryText, type Entry } from '../../src/i18n/translator';
 
@@ -44,10 +47,16 @@ function textOf(n: ReactNode): string {
 const words = (s: string) => s.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
 
 describe('theory intros', () => {
+  it('the potentiometer stands where both of its films draw the light over it', () => {
+    for (const l of [layout35, layout37]) {
+      expect(l.pot.equals(POT_BENCH.pot)).toBe(true);
+      expect(l.acc.equals(POT_BENCH.acc)).toBe(true);
+    }
+  });
+
   it('finds them', () => {
-    expect(list.length).toBeGreaterThan(0);
-    // sheets 21 and 22 have two practicals each
-    expect(list.length).toBeLessThanOrEqual(EXPERIMENTS.length);
+    // one for every practical (sheets 21 and 22 have two each)
+    expect(list.length).toBe(EXPERIMENTS.length);
   });
 
   for (const { exp, file, film } of list) {

@@ -182,5 +182,20 @@
   "viva.sameTemp.o1": "The liquid loses heat at a greater rate",
   "viva.sameTemp.o2": "The fan was running faster for the liquid",
   "viva.sameTemp.o3": "The liquid was hotter than the water at first",
-  "viva.sameTemp.why": "The rate of heat loss is the same at the same θ, so a faster fall means less heat stored per degree."
+  "viva.sameTemp.why": "The rate of heat loss is the same at the same θ, so a faster fall means less heat stored per degree.",
+  "theory.heat": "Heat leaves the hot water",
+  "theory.twin": "The same calorimeter, now with a hot liquid",
+  "theory.volume": "equal volumes",
+  "theory.water": "water",
+  "theory.liquid": "liquid",
+  "theory.both": "both alike",
+  "theory.guess": "Which will cool faster?",
+  "theory.yours": "Your guess: {{g}}",
+  "theory.first": "The liquid cools faster!",
+  "theory.same": "At the same temperature the rates of heat loss are equal",
+  "theory.slow": "large heat capacity × slow fall",
+  "theory.fast": "small heat capacity × fast fall",
+  "theory.assume": "if the surface and the wind are the same",
+  "theory.unknown": "Today's unknown is s_l: the specific heat capacity of the liquid",
+  "theory.yourTurn": "Now it is your turn!"
 }

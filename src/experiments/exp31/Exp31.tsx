@@ -17,6 +17,7 @@ import { CONFIG, STAGE_IDS, TRIAL_FIRST, TRIAL_LAST } from './content';
 import './exp31.css';
 
 const Exp31Debug = DEBUG ? lazy(() => import('./debug')) : undefined;
+const theory = () => import('./theory');
 
 function useReadingInterrupt() {
   const reading = useGame((s) => s.reading);
@@ -57,6 +58,7 @@ export default function Exp31() {
       fov={FOV}
       overlays={<Overlays />}
       DebugExtra={Exp31Debug}
+      theory={theory}
     />
   );
 }

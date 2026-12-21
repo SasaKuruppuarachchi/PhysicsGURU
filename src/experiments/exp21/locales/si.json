@@ -1134,5 +1134,81 @@
   "look.telescope": {
     "text": "දුරේක්ෂයෙන් බලන්න",
     "_review": true
+  },
+  "theory.yours": {
+    "text": "ඔබේ අනුමානය: {{g}}",
+    "_review": true
+  },
+  "theory.yourTurn": {
+    "text": "දැන් ඔබේ වාරය!",
+    "_review": true
+  },
+  "theory.i.light": {
+    "text": "සමාන්තර ආලෝකය ප්‍රිස්මයේ දාරයට",
+    "_review": true
+  },
+  "theory.i.guess": {
+    "text": "පරාවර්තිත කදම්බ දෙක අතර කෝණය කීයද?",
+    "_review": true
+  },
+  "theory.i.both": {
+    "text": "මුහුණත් දෙකෙන් දෙපසට පරාවර්තනය වේ",
+    "_review": true
+  },
+  "theory.i.sweep": {
+    "text": "දුරේක්ෂය එකකින් අනෙකට කරකවමු",
+    "_review": true
+  },
+  "theory.i.each": {
+    "text": "මුහුණතකින් ආලෝකය A බැගින් හැරේ",
+    "_review": true
+  },
+  "theory.i.turned2": {
+    "text": "කැරකුණු කෝණය",
+    "_review": true
+  },
+  "theory.i.verniers": {
+    "text": "වර්නියර දෙකෙන්ම මැන මධ්‍යන්‍යය ගනිමු",
+    "_review": true
+  },
+  "theory.i.unknown": {
+    "text": "අද සොයන්නේ A: ප්‍රිස්මයේ කෝණය",
+    "_review": true
+  },
+  "theory.ii.bend": {
+    "text": "ප්‍රිස්මය ආලෝකය පාදය දෙසට නවයි",
+    "_review": true
+  },
+  "theory.ii.table": {
+    "text": "මේසය කරකවන විට d අඩු වේ",
+    "_review": true
+  },
+  "theory.ii.guess": {
+    "text": "දිගටම කරකැවුවොත් d ට කුමක් වේද?",
+    "_review": true
+  },
+  "theory.ii.guessA": {
+    "text": "දිගටම අඩු වේ",
+    "_review": true
+  },
+  "theory.ii.guessB": {
+    "text": "ආපසු වැඩි වේ",
+    "_review": true
+  },
+  "theory.ii.back": {
+    "text": "අඩු වී, නැවතී, ආපසු වැඩි වේ!",
+    "_review": true
+  },
+  "theory.ii.middle": {
+    "text": "කිරණය සමමිතිකව යන විට d අවමයි",
+    "_review": true
+  },
+  "theory.ii.unknown": {
+    "text": "අද සොයන්නේ n: ප්‍රිස්මයේ වර්තනාංකය",
+    "_review": true
+  },
+  "theory.i.turned1": {
+    "text": "දුරේක්ෂය",
+    "_review": true
   }
 }

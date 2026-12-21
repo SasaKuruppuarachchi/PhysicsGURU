@@ -706,5 +706,77 @@
   "viva.pd.why": {
     "text": "සිසිල් කිරීම වාතයේ ඇති වාෂ්ප ප්‍රමාණය වෙනස් නොකරයි; තුෂාර අංකයේදී එම ප්‍රමාණය එය හරියටම සංතෘප්ත කරයි.",
     "_review": true
+  },
+  "theory.vapour": {
+    "text": "වාතයේ නොපෙනෙන ජල වාෂ්ප ඇත",
+    "_review": true
+  },
+  "theory.schematic": {
+    "text": "ජල අණු විශාල කර පෙන්වා ඇත",
+    "_review": true
+  },
+  "theory.cool": {
+    "text": "අයිස් දමා සිසිල් කරමු",
+    "_review": true
+  },
+  "theory.wall": {
+    "text": "බිත්තිය",
+    "_review": true
+  },
+  "theory.guess": {
+    "text": "මේ පිනි ආවේ කොහෙන්ද?",
+    "_review": true
+  },
+  "theory.inside": {
+    "text": "ඇතුළේ ජලයෙන්",
+    "_review": true
+  },
+  "theory.outside": {
+    "text": "පිටත වාතයෙන්",
+    "_review": true
+  },
+  "theory.yours": {
+    "text": "ඔබේ අනුමානය: {{g}}",
+    "_review": true
+  },
+  "theory.from": {
+    "text": "වාතයේ වාෂ්ප බිත්තියේදී පිනි බවට පත්වේ",
+    "_review": true
+  },
+  "theory.room": {
+    "text": "තව වාෂ්පවලට ඉඩ තිබේ",
+    "_review": true
+  },
+  "theory.less": {
+    "text": "සිසිල් වන විට ඉඩ අඩු වේ",
+    "_review": true
+  },
+  "theory.full": {
+    "text": "තුෂාර අංකය: වාෂ්පවලින් වාතය සංතෘප්තයි",
+    "_review": true
+  },
+  "theory.has": {
+    "text": "ඇති වාෂ්ප",
+    "_review": true
+  },
+  "theory.could": {
+    "text": "සංතෘප්ත නම්",
+    "_review": true
+  },
+  "theory.roomAir": {
+    "text": "කාමර වාතය",
+    "_review": true
+  },
+  "theory.atWall": {
+    "text": "බිත්තිය ළඟ",
+    "_review": true
+  },
+  "theory.unknown": {
+    "text": "අද සොයන්නේ තුෂාර අංකය T, එයින් R_H",
+    "_review": true
+  },
+  "theory.yourTurn": {
+    "text": "දැන් ඔබේ වාරය!",
+    "_review": true
   }
 }

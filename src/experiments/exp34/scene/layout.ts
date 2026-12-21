@@ -23,7 +23,7 @@ export const LAYOUT = {
   coil: new THREE.Vector3(-0.26, 0, -0.15),
   box: new THREE.Vector3(0.26, 0, -0.15),
   /** the water bath: tripod and burner on the bench, beaker on the gauze */
-  bath: new THREE.Vector3(-0.4, 0, -0.36),
+  bath: new THREE.Vector3(-0.42, 0, -0.27),
   cell: new THREE.Vector3(0.12, 0, -0.275),
   k2: new THREE.Vector3(-0.12, 0, -0.275),
   galvo: new THREE.Vector3(0.1, 0, 0.17),

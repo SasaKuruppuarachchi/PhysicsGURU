@@ -49,6 +49,8 @@ const bindings: Record<Variant, LabBinding> = {
   },
 };
 
+const theories = { i: () => import('./theory/i'), ii: () => import('./theory/ii') };
+
 export function Exp21Lab({ v }: { v: Variant }) {
   // before the shell renders (idempotent; the other sheet may have been open last)
   setVariant(v);
@@ -59,6 +61,7 @@ export function Exp21Lab({ v }: { v: Variant }) {
       fov={FOV}
       overlays={<Instruments />}
       DebugExtra={Exp21Debug}
+      theory={theories[v]}
     />
   );
 }

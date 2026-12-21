@@ -778,5 +778,57 @@
   "viva.keyOpen.why": {
     "text": "නොකඩවා ධාරාවක් ගැලීමෙන් ලෙක්ලාන්ච් කෝෂය ධ්‍රැවණය වී කම්බිය රත් වේ; එයින් කම්බියේ ප්‍රතිරෝධය වෙනස් වේ.",
     "_review": true
+  },
+  "theory.split": {
+    "text": "ධාරාව මාර්ග දෙකකට බෙදේ",
+    "_review": true
+  },
+  "theory.left": {
+    "text": "A ළඟ: දර්ශකය වමට",
+    "_review": true
+  },
+  "theory.right": {
+    "text": "B ළඟ: දර්ශකය දකුණට",
+    "_review": true
+  },
+  "theory.guess": {
+    "text": "R = 2R′ නම්, සංතුලන ලක්ෂ්‍යය කොතැනද?",
+    "_review": true
+  },
+  "theory.guessA": {
+    "text": "A පැත්තේ",
+    "_review": true
+  },
+  "theory.guessMid": {
+    "text": "මැද",
+    "_review": true
+  },
+  "theory.guessB": {
+    "text": "B පැත්තේ",
+    "_review": true
+  },
+  "theory.yours": {
+    "text": "ඔබේ අනුමානය: {{g}}",
+    "_review": true
+  },
+  "theory.zero": {
+    "text": "මෙන්න! උත්ක්‍රමණයක් නැත",
+    "_review": true
+  },
+  "theory.height": {
+    "text": "උස = විභවය",
+    "_review": true
+  },
+  "theory.same": {
+    "text": "දෙකෙළවරේම විභවය සමානයි: ධාරාවක් නැත",
+    "_review": true
+  },
+  "theory.unknown": {
+    "text": "අද සොයන්නේ R: නොදන්නා ප්‍රතිරෝධය",
+    "_review": true
+  },
+  "theory.yourTurn": {
+    "text": "දැන් ඔබේ වාරය!",
+    "_review": true
   }
 }

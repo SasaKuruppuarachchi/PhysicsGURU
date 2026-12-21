@@ -18,6 +18,8 @@ import './exp30.css';
 
 const Exp30Debug = DEBUG ? lazy(() => import('./debug')) : undefined;
 
+const theory = () => import('./theory');
+
 /** Max eye offset in the reading view, m (≈ ±30° at the reading distance). */
 export const EYE_RANGE = 0.028;
 
@@ -59,6 +61,7 @@ export default function Exp30() {
       binding={binding}
       Scene={Scene}
       fov={FOV}
+      theory={theory}
       overlays={<Overlays />}
       DebugExtra={Exp30Debug}
     />

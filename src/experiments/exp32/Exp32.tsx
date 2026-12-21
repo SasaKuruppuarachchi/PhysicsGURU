@@ -19,6 +19,7 @@ import { submitMeters } from './readings';
 import './exp32.css';
 
 const Exp32Debug = DEBUG ? lazy(() => import('./debug')) : undefined;
+const theory = () => import('./theory');
 
 /** The number pad for V, then for I (replaces the stage controls while open). */
 function MetersPad({ seen }: { seen: Seen }) {
@@ -110,6 +111,7 @@ export default function Exp32() {
       fov={FOV}
       overlays={<Instruments />}
       DebugExtra={Exp32Debug}
+      theory={theory}
     />
   );
 }

@@ -710,5 +710,65 @@
   "read.lastPoint": {
     "text": "මෙය අවසාන ලක්ෂ්‍යයයි: දැන් ඉදිරියට යන්න.",
     "_review": true
+  },
+  "theory.push": {
+    "text": "කෝෂය පරිපථය දිගේ ආරෝපණ තල්ලු කරයි",
+    "_review": true
+  },
+  "theory.inner": {
+    "text": "අභ්‍යන්තර ප්‍රතිරෝධය r",
+    "_review": true
+  },
+  "theory.loop": {
+    "text": "පරිපථයේ හැම තැනම එකම ධාරාව",
+    "_review": true
+  },
+  "theory.guess": {
+    "text": "ධාරාව වැඩි කළොත් V ට කුමක් වේද?",
+    "_review": true
+  },
+  "theory.guessUp": {
+    "text": "වැඩි වේ",
+    "_review": true
+  },
+  "theory.guessSame": {
+    "text": "එලෙසම",
+    "_review": true
+  },
+  "theory.guessDown": {
+    "text": "අඩු වේ",
+    "_review": true
+  },
+  "theory.yours": {
+    "text": "ඔබේ අනුමානය: {{g}}",
+    "_review": true
+  },
+  "theory.falls": {
+    "text": "ධාරාව වැඩියි, V අඩුයි!",
+    "_review": true
+  },
+  "theory.inside": {
+    "text": "එක් කොටසක් කෝෂය තුළම වැය වේ",
+    "_review": true
+  },
+  "theory.parts": {
+    "text": "E කොටස් තුනකට බෙදී යයි",
+    "_review": true
+  },
+  "theory.emf": {
+    "text": "විද්‍යුත් ගාමක බලය E",
+    "_review": true
+  },
+  "theory.ideal": {
+    "text": "මීටර පරිපූර්ණ යැයි සලකමු",
+    "_review": true
+  },
+  "theory.unknown": {
+    "text": "අද සොයන්නේ E සහ r",
+    "_review": true
+  },
+  "theory.yourTurn": {
+    "text": "දැන් ඔබේ වාරය!",
+    "_review": true
   }
 }

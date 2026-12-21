@@ -926,5 +926,69 @@
   "balance.readAgain": {
     "text": "l සහ θ නැවත කියවන්න",
     "_review": true
+  },
+  "theory.inside": {
+    "text": "දඟරයේ කම්බිය තුළට යමු",
+    "_review": true
+  },
+  "theory.ion": {
+    "text": "ලෝහ අයන",
+    "_review": true
+  },
+  "theory.electron": {
+    "text": "නිදහස් ඉලෙක්ට්‍රෝන",
+    "_review": true
+  },
+  "theory.current": {
+    "text": "ඉලෙක්ට්‍රෝන අයන අතරින් ගලයි",
+    "_review": true
+  },
+  "theory.guess": {
+    "text": "කම්බිය රත් කළොත් එහි ප්‍රතිරෝධය?",
+    "_review": true
+  },
+  "theory.guessLess": {
+    "text": "අඩු වේ",
+    "_review": true
+  },
+  "theory.guessSame": {
+    "text": "එලෙසමයි",
+    "_review": true
+  },
+  "theory.guessMore": {
+    "text": "වැඩි වේ",
+    "_review": true
+  },
+  "theory.yours": {
+    "text": "ඔබේ අනුමානය: {{g}}",
+    "_review": true
+  },
+  "theory.why": {
+    "text": "අයනවල කම්පනය වැඩියි: බාධාව වැඩියි",
+    "_review": true
+  },
+  "theory.scale": {
+    "text": "(පරිමාණයට ඇඳ නැත)",
+    "_review": true
+  },
+  "theory.moves": {
+    "text": "ඒ නිසා සංතුලන ලක්ෂ්‍යය ද මාරු වේ",
+    "_review": true
+  },
+  "theory.zero": {
+    "text": "උත්ක්‍රමණය 0",
+    "_review": true
+  },
+  "theory.rTheta": {
+    "text": "θ °C දී ප්‍රතිරෝධය",
+    "_review": true
+  },
+  "theory.unknown": {
+    "text": "අද සොයන්නේ α: කම්බියේ ප්‍රතිරෝධ උෂ්ණත්ව සංගුණකය",
+    "_review": true
+  },
+  "theory.yourTurn": {
+    "text": "දැන් ඔබේ වාරය!",
+    "_review": true
   }
 }

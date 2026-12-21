@@ -902,5 +902,53 @@
   "formula.k": {
     "text": "k: කම්බිය දිගේ විභව අනුක්‍රමණය, V cm⁻¹",
     "_review": true
+  },
+  "theory.slope": {
+    "text": "උස = විභවය: ධාරාව දිගේ ඒකාකාරව බසී",
+    "_review": true
+  },
+  "theory.where": {
+    "text": "E₂ ට සමාන විභව බැස්ම කොතැනද?",
+    "_review": true
+  },
+  "theory.here": {
+    "text": "මෙතැන! කෝෂයෙන් ධාරාවක් නැත",
+    "_review": true
+  },
+  "theory.guess": {
+    "text": "E₁ විශාලයි. එහි සංතුලන දිග?",
+    "_review": true
+  },
+  "theory.guessLonger": {
+    "text": "වැඩියි",
+    "_review": true
+  },
+  "theory.guessSame": {
+    "text": "සමානයි",
+    "_review": true
+  },
+  "theory.guessShorter": {
+    "text": "අඩුයි",
+    "_review": true
+  },
+  "theory.yours": {
+    "text": "ඔබේ අනුමානය: {{g}}",
+    "_review": true
+  },
+  "theory.longer": {
+    "text": "විශාල E ට වැඩි දිගක්",
+    "_review": true
+  },
+  "theory.unknown": {
+    "text": "අද සොයන්නේ E₁/E₂ අනුපාතය",
+    "_review": true
+  },
+  "theory.yourTurn": {
+    "text": "දැන් ඔබේ වාරය!",
+    "_review": true
+  },
+  "theory.whole": {
+    "text": "එබැවින් සම්පූර්ණ E මැනේ",
+    "_review": true
   }
 }

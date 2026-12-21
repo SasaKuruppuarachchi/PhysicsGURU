@@ -190,5 +190,19 @@
   "viva.time.o1": "More water and time make Δm and Δt relatively small",
   "viva.time.o2": "So that the beaker fills up to its marked line",
   "viva.time.o3": "Because the stopwatch is accurate only after a minute",
-  "viva.time.why": "Δt/t and 2Δm/(m₂ − m₁) both shrink as t and m₂ − m₁ grow."
+  "viva.time.why": "Δt/t and 2Δm/(m₂ − m₁) both shrink as t and m₂ − m₁ grow.",
+  "theory.heat": "Steam heats one end of the rod",
+  "theory.along": "Heat flows along the rod",
+  "theory.steady": "Now the temperatures stay the same",
+  "theory.guess": "Does heat still flow along the rod?",
+  "theory.guessNo": "no",
+  "theory.guessYes": "yes",
+  "theory.yours": "Your guess: {{g}}",
+  "theory.same": "Yes! The same heat through every section",
+  "theory.assume": "taking it that no heat is lost from the sides",
+  "theory.carry": "The cool water carries that heat away",
+  "theory.rodHeat": "heat along the rod each second",
+  "theory.waterHeat": "heat the water takes each second",
+  "theory.unknown": "Today's unknown is k: the thermal conductivity of the rod",
+  "theory.yourTurn": "Now it is your turn!"
 }

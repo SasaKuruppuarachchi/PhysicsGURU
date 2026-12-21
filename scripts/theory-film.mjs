@@ -17,6 +17,12 @@ async function open(w, h) {
   const p = await (await b.newContext({ viewport: { width: w, height: h } })).newPage();
   p.on('pageerror', (e) => console.log('page error:', e.message));
   p.on('console', (m) => m.type() === 'error' && console.log('console:', m.text().slice(0, 300)));
+  if (process.env.LANG_)
+    await p.addInitScript(
+      (lang) =>
+        localStorage.setItem('pg.settings', JSON.stringify({ state: { lang }, version: 2 })),
+      process.env.LANG_,
+    );
   await p.goto(`${base}/?debug=1&theory=1&seed=7`);
   await p.getByTestId('open-lab').click();
   await p.getByTestId('start-' + id).click();

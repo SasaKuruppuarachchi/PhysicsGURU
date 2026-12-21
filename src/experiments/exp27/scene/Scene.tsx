@@ -308,7 +308,10 @@ export function Scene({ lite }: { lite: boolean }) {
       <CalorimeterGroup views={views} />
       <ThermometerGroup views={views} />
       <Item item="fan" at={LAYOUT.fan}>
-        <DeskFan isOn={fanOn} level={fanLevel} />
+        {/* DeskFan blows towards −x; here it stands left of the calorimeter */}
+        <group rotation={[0, Math.PI, 0]}>
+          <DeskFan isOn={fanOn} level={fanLevel} />
+        </group>
       </Item>
       <group name="part:balance" position={LAYOUT.balance.toArray()}>
         <Balance view={views.balance} />

@@ -210,5 +210,18 @@
   "table.answers": "The right values were: {{list}}",
   "wire.accReversed": "The accumulator is the wrong way round: its + must go to A. Then the current in the wire flows from A to B and the potential falls along it.",
   "wire.LReversed": "The Leclanché cell is the wrong way round: its + must go to A, like the accumulator's. Otherwise the needle never balances.",
-  "keys.opened": "The keys were opened for you. Open k₃ and k₁ whenever you change the circuit, so the accumulator and the cell do not run down."
+  "keys.opened": "The keys were opened for you. Open k₃ and k₁ whenever you change the circuit, so the accumulator and the cell do not run down.",
+  "theory.alone": "The emf of the cell, E",
+  "theory.fits": "Here the drop equals E",
+  "theory.join": "Now a current through R!",
+  "theory.guess": "What happens to the balance length now?",
+  "theory.guessLonger": "longer",
+  "theory.guessSame": "the same",
+  "theory.guessShorter": "shorter",
+  "theory.yours": "Your guess: {{g}}",
+  "theory.inside": "The current flows through the cell too",
+  "theory.lost": "drop in r",
+  "theory.shorter": "V is less: so is the balance length",
+  "theory.unknown": "Today's unknown is r: the internal resistance",
+  "theory.yourTurn": "Now it is your turn!"
 }

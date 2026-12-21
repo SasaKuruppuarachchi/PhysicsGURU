@@ -734,5 +734,65 @@
   "viva.sameTemp.why": {
     "text": "එකම θ දී තාපය හානිවීමේ ශීඝ්‍රතාව සමාන නිසා වේගවත් පහළ යාමක් යනු එක් අංශකයකට ගබඩා වන තාපය අඩු බවයි.",
     "_review": true
+  },
+  "theory.heat": {
+    "text": "උණු ජලයෙන් තාපය පිටවේ",
+    "_review": true
+  },
+  "theory.twin": {
+    "text": "එම කැලරිමීටරයම, දැන් උණු ද්‍රවයක්",
+    "_review": true
+  },
+  "theory.volume": {
+    "text": "පරිමා සමානයි",
+    "_review": true
+  },
+  "theory.water": {
+    "text": "ජලය",
+    "_review": true
+  },
+  "theory.liquid": {
+    "text": "ද්‍රවය",
+    "_review": true
+  },
+  "theory.both": {
+    "text": "දෙකම එක සේ",
+    "_review": true
+  },
+  "theory.guess": {
+    "text": "වේගයෙන් සිසිල් වන්නේ කුමක්ද?",
+    "_review": true
+  },
+  "theory.yours": {
+    "text": "ඔබේ අනුමානය: {{g}}",
+    "_review": true
+  },
+  "theory.first": {
+    "text": "ද්‍රවය වේගයෙන් සිසිල් වේ!",
+    "_review": true
+  },
+  "theory.same": {
+    "text": "එකම උෂ්ණත්වයේදී තාපය හානිවීමේ ශීඝ්‍රතාව සමානයි",
+    "_review": true
+  },
+  "theory.slow": {
+    "text": "තාප ධාරිතාව වැඩියි × සෙමින් සිසිල් වේ",
+    "_review": true
+  },
+  "theory.fast": {
+    "text": "තාප ධාරිතාව අඩුයි × වේගයෙන් සිසිල් වේ",
+    "_review": true
+  },
+  "theory.assume": {
+    "text": "එකම පෘෂ්ඨය, එකම සුළඟ නම්",
+    "_review": true
+  },
+  "theory.unknown": {
+    "text": "අද සොයන්නේ s_l: ද්‍රවයේ විශිෂ්ට තාප ධාරිතාව",
+    "_review": true
+  },
+  "theory.yourTurn": {
+    "text": "දැන් ඔබේ වාරය!",
+    "_review": true
   }
 }

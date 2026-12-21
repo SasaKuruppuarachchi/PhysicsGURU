@@ -866,5 +866,81 @@
   "viva.stir.why": {
     "text": "මන්ථනය නොකළ විට විදිනයට යටින් උණු ස්තරයක් රැඳේ: එයින් අමතර තාපයක් හානි වන අතර උෂ්ණත්වමානයෙන් මුළු ජලයේම උෂ්ණත්වය නොපෙන්වයි.",
     "_review": true
+  },
+  "theory.steam": {
+    "text": "ජලය නටවා හුමාලය ගනිමු",
+    "_review": true
+  },
+  "theory.jet": {
+    "text": "හුමාලය සිසිල් ජලයට",
+    "_review": true
+  },
+  "theory.guess": {
+    "text": "1 g කින් වැඩි තාපය දෙන්නේ කුමක්ද?",
+    "_review": true
+  },
+  "theory.gSteam": {
+    "text": "100 °C හුමාලය",
+    "_review": true
+  },
+  "theory.gWater": {
+    "text": "100 °C ජලය",
+    "_review": true
+  },
+  "theory.gSame": {
+    "text": "දෙකම සමානයි",
+    "_review": true
+  },
+  "theory.yours": {
+    "text": "ඔබේ අනුමානය: {{g}}",
+    "_review": true
+  },
+  "theory.water": {
+    "text": "ජලය",
+    "_review": true
+  },
+  "theory.steamIs": {
+    "text": "හුමාලය",
+    "_review": true
+  },
+  "theory.drops": {
+    "text": "හුමාලයෙන් ලැබුණු ජලය",
+    "_review": true
+  },
+  "theory.condense": {
+    "text": "හුමාලය ඝනීභවනය වී තාපය පිට කරයි",
+    "_review": true
+  },
+  "theory.cool": {
+    "text": "සිසිල් වීමෙන් තාපය ටිකක් පමණයි",
+    "_review": true
+  },
+  "theory.why": {
+    "text": "වැඩි තාපය ඝනීභවනයෙන්!",
+    "_review": true
+  },
+  "theory.byCondense": {
+    "text": "ඝනීභවනයෙන්",
+    "_review": true
+  },
+  "theory.byCool": {
+    "text": "සිසිල් වීමෙන්",
+    "_review": true
+  },
+  "theory.gained": {
+    "text": "ලබාගත් තාපය",
+    "_review": true
+  },
+  "theory.assume": {
+    "text": "පරිසරය සමඟ තාප හුවමාරුවක් නැතැයි සලකමු",
+    "_review": true
+  },
+  "theory.unknown": {
+    "text": "අද සොයන්නේ L: වාෂ්පීකරණයේ විශිෂ්ට ගුප්ත තාපය",
+    "_review": true
+  },
+  "theory.yourTurn": {
+    "text": "දැන් ඔබේ වාරය!",
+    "_review": true
   }
 }

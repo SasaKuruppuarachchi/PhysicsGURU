@@ -102,6 +102,8 @@ const binding: LabBinding = {
   useStageNote: useTrialNote,
 };
 
+const theory = () => import('./theory');
+
 export default function Exp34() {
   return (
     <LabShell
@@ -110,6 +112,7 @@ export default function Exp34() {
       fov={FOV}
       overlays={<Instruments />}
       DebugExtra={Exp34Debug}
+      theory={theory}
     />
   );
 }

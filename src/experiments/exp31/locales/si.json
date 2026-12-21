@@ -766,5 +766,61 @@
   "viva.time.why": {
     "text": "t සහ m₂ − m₁ වැඩි වන විට Δt/t සහ 2Δm/(m₂ − m₁) දෙකම කුඩා වේ.",
     "_review": true
+  },
+  "theory.heat": {
+    "text": "හුමාලය දණ්ඩේ කෙළවරක් රත් කරයි",
+    "_review": true
+  },
+  "theory.along": {
+    "text": "තාපය දණ්ඩ දිගේ ගලා යයි",
+    "_review": true
+  },
+  "theory.steady": {
+    "text": "දැන් උෂ්ණත්ව වෙනස් නොවේ",
+    "_review": true
+  },
+  "theory.guess": {
+    "text": "තාපය තවමත් දණ්ඩ දිගේ ගලනවාද?",
+    "_review": true
+  },
+  "theory.guessNo": {
+    "text": "නැහැ",
+    "_review": true
+  },
+  "theory.guessYes": {
+    "text": "ඔව්",
+    "_review": true
+  },
+  "theory.yours": {
+    "text": "ඔබේ අනුමානය: {{g}}",
+    "_review": true
+  },
+  "theory.same": {
+    "text": "ඔව්! සෑම හරස්කඩක් හරහාම එකම තාපය",
+    "_review": true
+  },
+  "theory.assume": {
+    "text": "පැතිවලින් තාප හානියක් නැතැයි සලකමු",
+    "_review": true
+  },
+  "theory.carry": {
+    "text": "සිසිල් ජලය එම තාපය රැගෙන යයි",
+    "_review": true
+  },
+  "theory.rodHeat": {
+    "text": "තත්පරයකදී දණ්ඩ දිගේ ගලන තාපය",
+    "_review": true
+  },
+  "theory.waterHeat": {
+    "text": "තත්පරයකදී ජලය රැගෙන යන තාපය",
+    "_review": true
+  },
+  "theory.unknown": {
+    "text": "අද සොයන්නේ k: දණ්ඩේ තාප සන්නායකතාව",
+    "_review": true
+  },
+  "theory.yourTurn": {
+    "text": "දැන් ඔබේ වාරය!",
+    "_review": true
   }
 }

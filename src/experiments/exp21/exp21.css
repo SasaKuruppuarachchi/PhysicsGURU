@@ -78,3 +78,9 @@
   border-bottom: 1px solid #d8dee4;
   text-align: left;
 }
+
+/* theory intro: a small symbol inside an angle must not shade the angle */
+.fl[data-label^='turn0']::before,
+.fl[data-label^='turn1']::before {
+  inset: -2px -6px;
+}
