@@ -487,7 +487,7 @@ body:has(.exp .toast) .toast[data-testid='offline-ready'] {
   order: -1;
   flex: 1 0 100%;
   margin: 0;
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.35;
   color: var(--ink-soft);
 }
@@ -639,6 +639,8 @@ body:has(.exp .toast) .toast[data-testid='offline-ready'] {
   font-weight: 700;
 }
 .calc-value small {
+  /* units after a value: never under the 12 px label floor, whatever the text size (D65) */
+  font-size: max(0.9em, 12px);
   font-weight: 400;
   margin-left: 4px;
 }

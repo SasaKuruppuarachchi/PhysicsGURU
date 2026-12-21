@@ -64,7 +64,7 @@
   justify-content: space-between;
   align-items: baseline;
   column-gap: 4px;
-  font-size: 16px;
+  font-size: 1rem;
 }
 /* the steady one is also marked in bold (never by colour alone) */
 .gauge .trend.steady {

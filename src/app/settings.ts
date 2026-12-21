@@ -4,6 +4,11 @@ import { DEFAULT_LANG, type Lang } from '../i18n/translator';
 
 export type Mode = 'practice' | 'exam';
 
+/** Text sizes offered in Settings (root font size, px; every rem size scales with it). */
+export const FONT_SIZES = [14, 15, 16, 18, 20] as const;
+/** 15 px: the owner's smaller default (D65; it was 16 px). */
+export const DEFAULT_FONT_PX = 15;
+
 export interface SettingsState {
   lang: Lang;
   mode: Mode;
@@ -13,6 +18,8 @@ export interface SettingsState {
   sound: boolean;
   altitudeM: number;
   installDismissed: boolean;
+  /** root font size, px (one of FONT_SIZES) */
+  fontPx: number;
   set: (patch: Partial<Omit<SettingsState, 'set'>>) => void;
 }
 
@@ -35,6 +42,7 @@ export const useSettings = create<SettingsState>()(
       sound: false,
       altitudeM: 0,
       installDismissed: false,
+      fontPx: DEFAULT_FONT_PX,
       set: (patch) => set(patch),
     }),
     {
@@ -44,3 +52,14 @@ export const useSettings = create<SettingsState>()(
     },
   ),
 );
+
+/** Apply the text size to the page (the root font size every rem size follows). */
+function applyFont(px: number): void {
+  if (typeof document === 'undefined') return;
+  const v = (FONT_SIZES as readonly number[]).includes(px) ? px : DEFAULT_FONT_PX;
+  document.documentElement.style.fontSize = `${v}px`;
+}
+applyFont(useSettings.getState().fontPx);
+useSettings.subscribe((s, prev) => {
+  if (s.fontPx !== prev.fontPx) applyFont(s.fontPx);
+});

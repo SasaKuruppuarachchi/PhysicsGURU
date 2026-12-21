@@ -22,7 +22,7 @@ test('exp35: the balance step: four wire rows, Q, keys, a tap that moves the nee
   for (const r of [1, 2, 3, 4]) {
     const row = page.getByTestId(`jockey-strip-${r}`);
     await expect(row).toBeVisible();
-    expect((await row.boundingBox())!.height, `row ${r}`).toBeGreaterThanOrEqual(44);
+    expect((await row.boundingBox())!.height, `row ${r}`).toBeGreaterThanOrEqual(43.95);
   }
   await expect(page.getByTestId('balance-target')).toContainText('C');
   const qd = page.getByTestId('q-D');

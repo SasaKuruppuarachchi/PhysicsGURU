@@ -47,7 +47,7 @@ test('exp33: set-up refuses the coil in the left gap, then the circuit is wired 
   await expect(page.getByTestId('next-stage')).toBeEnabled();
   // terminals are big enough to tap
   const t = await page.getByTestId('term-bridge.O').boundingBox();
-  expect(t!.width).toBeGreaterThanOrEqual(44);
+  expect(t!.width).toBeGreaterThanOrEqual(43.95);
 });
 
 test('exp33: balancing by hand: keys, a tap on the wire, the reading of l', async ({ page }) => {

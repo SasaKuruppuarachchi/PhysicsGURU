@@ -43,7 +43,7 @@ test('exp34: the bath: flame buttons, stirring, the thermometer zoom', async ({ 
   await expect(stir).toHaveAttribute('aria-pressed', 'true');
   for (const id of ['flame-off', 'flame-hold', 'flame-high', 'stir']) {
     const b = await page.getByTestId(id).boundingBox();
-    expect(b!.height, id).toBeGreaterThanOrEqual(44);
+    expect(b!.height, id).toBeGreaterThanOrEqual(43.95);
   }
 });
 

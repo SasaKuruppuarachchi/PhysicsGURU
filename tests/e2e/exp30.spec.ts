@@ -21,7 +21,7 @@ test('exp30: the fan switch is on at the start and can be switched off', async (
   await expect(fan).toHaveAttribute('aria-pressed', 'false');
   await expect(fan).toContainText('off');
   const box = await fan.boundingBox();
-  expect(box!.height).toBeGreaterThanOrEqual(44);
+  expect(box!.height).toBeGreaterThanOrEqual(43.95);
 });
 
 test('exp30: without the dry reference, practice mode asks before going on', async ({ page }) => {

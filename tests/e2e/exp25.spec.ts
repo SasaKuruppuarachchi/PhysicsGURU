@@ -46,7 +46,7 @@ test('exp25: set up, read the barometer and P, then set the mercury at P and rea
   await expect(page.getByTestId('zoom-m')).toBeVisible();
   // move M off and back: the panel says which way
   const down = page.getByTestId('limb-down10');
-  expect((await down.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  expect((await down.boundingBox())!.height).toBeGreaterThanOrEqual(43.95);
   await down.click();
   await down.click();
   await expect(page.getByTestId('mark-off')).toBeVisible();

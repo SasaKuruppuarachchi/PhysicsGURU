@@ -20,7 +20,7 @@ test('exp22i: the eye view swings and a reading needs no parallax', async ({ pag
   await expect(page.getByTestId('eye-view')).toBeVisible();
   const side = page.getByTestId('eye-side');
   await expect(side).toBeVisible();
-  expect((await side.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  expect((await side.boundingBox())!.height).toBeGreaterThanOrEqual(43.95);
   await side.fill('-1');
   await side.fill('1');
   // the slide buttons move the search pin by 1 cm
@@ -40,7 +40,7 @@ test('exp22ii: a negative 1/v is typed with the ± key', async ({ page }) => {
     await expect(page.getByRole('button', { name: k, exact: true })).toBeInViewport({ ratio: 1 });
   for (const k of ['5', '.', '2']) await page.getByRole('button', { name: k, exact: true }).click();
   const sign = page.getByTestId('numpad-sign');
-  expect((await sign.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  expect((await sign.boundingBox())!.height).toBeGreaterThanOrEqual(43.95);
   await sign.click();
   await expect(page.getByTestId('numpad-value')).toContainText('−5.2');
   await page.getByTestId('numpad-ok').click();

@@ -1363,3 +1363,22 @@ they became (playbook T63–T68):
   frame, and images would outgrow D1 rows); Turnstile or per-device limits (would need a
   third-party call or an identifier).
 - Source: owner's request, this session.
+
+## D65 — 2026-12-21 — Text size setting; default 15 px (amends the 16 px body-text rule)
+
+- What: Settings → Text size offers 14, 15, 16, 18 and 20 px (the root font size; every rem
+  size follows, buttons keep their fixed ≥ 44 px targets). The default drops from 16 to 15 px at
+  the owner's request. Five fixed 16 px text styles (next-why, planned, gauge head, vapour-
+  pressure table, zoom captions) became 1rem so they follow the setting; instrument and graph
+  labels drawn at fixed pixel sizes stay fixed.
+- Rule change: CLAUDE.md's "body text ≥ 16 px" becomes "≥ 15 px at the default size"; the
+  review-rules test already checked paragraphs at ≥ 15 px and labels at ≥ 12 px, and does so at
+  the new default. 14 px is the student's own choice.
+- Why: the owner prefers a smaller default; 15 px keeps the tested readability floor for
+  Sinhala on small phones, and a student who wants larger (or smaller) text can choose it.
+- Found by the tests at 15 px and fixed: `.muted` (0.95rem → 1rem, the same 15 px it had) and
+  `small` (a 12 px floor) fell under the paragraph and label floors; button-size checks in the
+  e2e specs now allow 0.05 px of rounding (43.95), as review-rules already did. One full run
+  also showed exp31 m1 "beaker floating 3 mm over the pan" once, not seen in the next two runs:
+  the D61 settling-timing question, not a text-size effect.
+- Source: owner's request, this session.

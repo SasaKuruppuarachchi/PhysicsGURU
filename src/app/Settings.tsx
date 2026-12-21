@@ -1,5 +1,5 @@
 import { useNav } from './nav';
-import { useSettings } from './settings';
+import { FONT_SIZES, useSettings } from './settings';
 import { usePwa } from './pwa';
 import { useT } from '../i18n';
 import { play } from '../ui/sound';
@@ -62,6 +62,29 @@ export function Settings() {
         </div>
       </section>
 
+      <section className="card">
+        <h3 id="font-label" {...enLang(t('settings.font'))}>
+          {t('settings.font')}
+        </h3>
+        <div className="segmented font-sizes" role="radiogroup" aria-labelledby="font-label">
+          {FONT_SIZES.map((px) => (
+            <button
+              key={px}
+              role="radio"
+              aria-checked={s.fontPx === px}
+              aria-label={`${px} px`}
+              data-testid={`font-${px}`}
+              className={'btn' + (s.fontPx === px ? ' selected' : '')}
+              onClick={() => s.set({ fontPx: px })}
+            >
+              <span style={{ fontSize: `${px}px` }} aria-hidden="true">
+                අ A
+              </span>
+            </button>
+          ))}
+        </div>
+        <p className="muted">{t('settings.font.help')}</p>
+      </section>
       <section className="card">
         <Toggle
           label={t('settings.lite')}

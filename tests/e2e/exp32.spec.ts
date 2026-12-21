@@ -46,7 +46,7 @@ test('exp32: set-up, then the circuit is wired by taps and checked', async ({ pa
   await page.getByTestId('check-wiring').click();
   await expect(page.getByTestId('next-stage')).toBeEnabled();
   const t = await page.getByTestId('term-rh.C').boundingBox();
-  expect(t!.width).toBeGreaterThanOrEqual(44);
+  expect(t!.width).toBeGreaterThanOrEqual(43.95);
 });
 
 test('exp32: a reading by hand: hold the key, read V then I', async ({ page }) => {

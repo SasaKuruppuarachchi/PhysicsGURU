@@ -22,7 +22,7 @@ test('exp27: pour to the mark, set up, start the stopwatch and take a timed read
   // hold the pour button until the level reaches the mark
   const pour = page.getByTestId('pour');
   const box = (await pour.boundingBox())!;
-  expect(box.height).toBeGreaterThanOrEqual(44);
+  expect(box.height).toBeGreaterThanOrEqual(43.95);
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
   await page.mouse.down();
   await expect(page.getByTestId('fill')).toContainText('✓', { timeout: 20_000 });
@@ -43,7 +43,8 @@ test('exp27: the tangent tool sets a tangent and the graph shows both curves', a
   await expect(page.getByTestId('cooling-graph')).toBeVisible();
   await expect(page.getByTestId('tangent-target')).toContainText('1/8');
   const steeper = page.getByTestId('turn-steeper');
-  expect((await steeper.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  // 0.05 px slack: layout rounding can give 43.99 for a 44 px box (as in review-rules)
+  expect((await steeper.boundingBox())!.height).toBeGreaterThanOrEqual(43.95);
   await expect(page.getByTestId('tangent-set')).toBeInViewport();
   await skipTo(page, 'calc');
   await expect(page.getByTestId('notebook')).toBeVisible();

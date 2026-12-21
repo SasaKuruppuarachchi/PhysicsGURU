@@ -33,7 +33,7 @@ test('a report from a lab carries the step and goes out when the server answers'
     tiny: [...el.querySelectorAll('p, span, label, small, h2')]
       .filter((e) => e.textContent?.trim())
       .map((e) => parseFloat(getComputedStyle(e).fontSize))
-      .filter((px) => px < 16).length,
+      .filter((px) => px < 15).length, // body text floor at the default size (D65)
   }));
   expect(sizes).toEqual({ small: 0, tiny: 0 });
   await expect(page.getByTestId('feedback-send')).toBeDisabled();

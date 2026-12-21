@@ -42,7 +42,7 @@ self-hosted via @fontsource.
   and dev language; `ta` is a placeholder.
 - The default language is `sien` (සිංහල + English): app words in English, all teaching in Sinhala.
   Rules in `docs/LANGUAGE.md`; new app-chrome strings also get a short label in `sien.json`.
-- Touch targets ≥ 44 px, body text ≥ 16 px, never convey information by colour alone.
+- Touch targets ≥ 44 px, body text ≥ 15 px at the default size (Settings → Text size, D65), never convey information by colour alone.
 - Performance budgets: 30 fps on a low-end Android phone (check with Chrome 4× CPU throttle),
   DPR capped at 1.5 (1.0 in lite mode), lite mode = no shadows / fewer effects, few draw calls
   (reuse materials, merge static geometry), home screen does not load three.js.

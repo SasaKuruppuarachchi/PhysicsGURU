@@ -24,7 +24,7 @@ test('exp37: set R on the box, then balance with k₁ and the timer', async ({ p
   for (const r of [1, 2, 3, 4]) {
     const row = page.getByTestId(`jockey-strip-${r}`);
     await expect(row).toBeVisible();
-    expect((await row.boundingBox())!.height, `row ${r}`).toBeGreaterThanOrEqual(44);
+    expect((await row.boundingBox())!.height, `row ${r}`).toBeGreaterThanOrEqual(43.95);
   }
   await page.getByTestId('key-k3').click();
   await expect(page.getByTestId('key-k3')).toHaveAttribute('aria-pressed', 'true');

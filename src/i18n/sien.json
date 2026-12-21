@@ -77,5 +77,6 @@
   "fb.sent": "Thank you! Your report was sent. You are helping make PhysicsGURU better.",
   "fb.queued": "Saved on this phone. It will be sent by itself when you are online.",
   "fb.waiting": "{{n}} report(s) waiting to be sent",
-  "fb.close": "Close"
+  "fb.close": "Close",
+  "settings.font": "Text size"
 }
