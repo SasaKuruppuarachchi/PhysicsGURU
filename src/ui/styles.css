@@ -510,8 +510,22 @@ small {
 }
 /* Settings → Text size: five samples on one row of a phone */
 .font-sizes {
-  gap: 6px;
+  gap: 4px;
+  flex-wrap: nowrap;
 }
+/* six sizes share one row on a 360 px phone; the ✓ of the chosen one must fit too */
 .font-sizes .btn {
-  padding: 6px 8px;
+  flex: 1 1 0;
+  min-width: 44px;
+  padding: 6px 2px;
+  white-space: nowrap;
+  position: relative;
+}
+.font-sizes .btn.selected::before {
+  content: '✓';
+  position: absolute;
+  top: 1px;
+  right: 3px;
+  font-size: 12px;
+  line-height: 1;
 }

@@ -5,7 +5,7 @@ import { DEFAULT_LANG, type Lang } from '../i18n/translator';
 export type Mode = 'practice' | 'exam';
 
 /** Text sizes offered in Settings (root font size, px; every rem size scales with it). */
-export const FONT_SIZES = [14, 15, 16, 18, 20] as const;
+export const FONT_SIZES = [13, 14, 15, 16, 18, 20] as const;
 /** 15 px: the owner's smaller default (D65; it was 16 px). */
 export const DEFAULT_FONT_PX = 15;
 

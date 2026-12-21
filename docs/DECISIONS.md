@@ -1382,3 +1382,14 @@ they became (playbook T63–T68):
   also showed exp31 m1 "beaker floating 3 mm over the pan" once, not seen in the next two runs:
   the D61 settling-timing question, not a text-size effect.
 - Source: owner's request, this session.
+
+## D66 — 2026-12-21 — A 13 px text size (amends D65)
+
+- What: Settings → Text size also offers 13 px, so the choices are 13, 14, 15, 16, 18 and 20 px.
+  The default stays 15 px; 13 px is only an option. The `small` 12 px floor (D65) still holds.
+- Layout: the six buttons share one row equally (46 px wide on a 360 px phone, 48 px tall). The
+  chosen button's ✓ moved from before the letters to a small corner mark, because inline it
+  overflowed the 20 px button; the choice is still shown by the ✓, not by colour alone. The
+  e2e test checks one row and no overflow at 15 and 20 px.
+- Why: the owner asked for one more smaller size as an option.
+- Source: owner's request, this session.
