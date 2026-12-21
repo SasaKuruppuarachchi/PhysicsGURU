@@ -37,6 +37,8 @@ const binding: LabBinding = {
   useInterrupt: useReadingInterrupt,
 };
 
+const theory = () => import('./theory');
+
 export default function Exp26() {
   return (
     <LabShell
@@ -45,6 +47,7 @@ export default function Exp26() {
       fov={FOV}
       overlays={<Overlays />}
       DebugExtra={Exp26Debug}
+      theory={theory}
     />
   );
 }

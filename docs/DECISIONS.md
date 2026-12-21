@@ -1456,3 +1456,46 @@ they became (playbook T63–T68):
 - Rejected: a shelf with an "added later" tile (half the first screen empty or a promise) and a
   map of 16 numbers (means nothing to a new student).
 - Source: owner's request; design study with three mockups, this session. Short titles are drafts.
+
+## D71 — 2026-12-21 — A lean step panel: the controls first
+
+- What: when a step opens, the panel shows the title on one line, two lines of instruction with
+  "More", and then the controls; the waiting line stands beside Next (a tap shows all of it). A
+  half-way sheet is as tall as its content, up to 62 %, and the 3D view gets the rest. Before, 29
+  of 38 steps on a 360 × 640 phone opened with no control in sight (UI study).
+- An answer to an action takes the instruction's place instead of coming in above the controls,
+  which moved them under the finger; a click counts only on the button where the press began.
+- A hint is brought into view and says that it costs 2 %.
+- Balance views (26–29, 31) are framed from the pan to the pointer. Water stops at the brim in
+  26, 28 and 30, as it did in 29. Notices use the width of the screen; sliders have the app's
+  colour. Sheet 21 turns the telescope to a wall and then to a window with a far tree in 3D.
+- Left for later, from the same study: saving an unfinished run with "Continue", splitting long
+  instructions, the finished circuit diagram in 32–34 (before one of them is tested), a closer
+  view of long benches, fewer identical readings (ask the teacher).
+- Source: UI study (student walkthrough, design review, checker), this session.
+
+## D72 — 2026-12-21 — A theory intro in the practical's own 3D scene
+
+- What: before its first step a practical can play a short film in its own scene. Sheet 26 has
+  the first: the sample is heated, rides down the chute, the student guesses the final
+  temperature (90, 64 or 35 °C), heat flows until the temperatures are equal, the two sides of
+  m S (θs − θm) = (m_w S_w + m_c S_c)(θm − θR) rise from the things they describe, the unknown S is
+  picked out, and the camera flies to the practical's own first view.
+- Length: 17.5 s, plus up to 4 s for the guess (the owner asked for 10–15 s; both judges found 15 s
+  too short to read the captions and the equation).
+- It plays by itself on the first visit only; then a "Theory" button in step 1. Skip is always one
+  tap; holding a finger on the scene pauses; reduced motion gives stills and Next. Never with
+  `?debug=1` (unless `&theory=1`).
+- How it was chosen: three working prototypes (a flight through the lab; inside the particles; the
+  student does it), filmed and scored by a student and a teacher view. Both chose the flight, with
+  the guess from the third. Rejected: particles (heat drawn as flying objects, S ringed on one
+  atom) and a bar picture (leaves the 3D view, a new code to learn).
+- Checked physics: energy balances at every moment (`tests/unit/theory26.test.ts`); the values in
+  the film are an example (200 g, S = 386), not the student's hidden sample; "no heat is lost to
+  the surroundings" is stated, as the practical corrects for it later.
+- Pieces for the next sheets: `src/engine/theory.ts` (types), `src/ui/TheoryPlayer.tsx`; an
+  experiment adds `theory/` with a story (camera keys, apparatus as functions of time), a stage and
+  its words. Each new one needs about as much work as a stage of a practical.
+- Not measured on a real phone. The Sinhala words are drafts for the teacher.
+- Source: owner's request ("a short 10–15 second quick theory explanation before the practical with
+  3D animation … do multi-agent design study"), this session.

@@ -1,9 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
+import { skipTheory } from './helpers';
 
 async function openExp(page: Page, query = '') {
   await page.goto('/' + query);
   await page.getByTestId('open-lab').click();
   await page.getByTestId('start-exp26').click();
+  await skipTheory(page);
   await expect(page.getByTestId('stage-panel')).toBeVisible({ timeout: 20_000 });
 }
 

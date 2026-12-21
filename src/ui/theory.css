@@ -1,0 +1,310 @@
+/* The theory intro: the 3D scene fills the screen, the words float in it (D72). */
+.theory {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+  background: #07161f;
+  color: #fff;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.theory.leaving {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+.theory-scene {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+}
+.theory-scene canvas {
+  display: block;
+}
+/* the corners sink into the dark with the room */
+.theory-dark {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 75% 60% at 50% 46%, transparent 40%, rgb(4 14 20 / 82%) 100%);
+}
+.theory-words,
+.theory-words svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.theory-words line {
+  stroke: #fff;
+  stroke-width: 2;
+}
+.fl {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: max-content;
+  visibility: hidden;
+  will-change: transform;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+  text-shadow:
+    0 0 3px #04121a,
+    0 0 6px #04121a,
+    0 1px 10px #04121a,
+    0 0 16px #04121a;
+}
+/* no card: a soft shade, so a bright part behind the words does not fight them */
+.fl::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -16px -30px;
+  background: radial-gradient(closest-side, rgb(4 18 26 / 82%) 50%, transparent);
+}
+.fl .dim,
+.fl.eq,
+.fl.term small,
+.fl.term.cold b {
+  opacity: calc(1 - 0.4 * var(--f, 0));
+}
+/* its name makes room for the last caption */
+.fl.term.cold small {
+  opacity: calc(1 - var(--f, 0));
+}
+.fl .c {
+  display: inline-block;
+  padding: 0 0.12em;
+  transform: scale(calc(1 + 0.75 * var(--f, 0)));
+}
+.fl i {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+}
+.fl sub {
+  font-size: 0.66em;
+  line-height: 0;
+}
+.fl.cap {
+  max-width: min(340px, 86vw);
+  font-size: 26px;
+}
+.fl.cap .w {
+  display: inline-block;
+}
+.fl.note {
+  max-width: min(320px, 82vw);
+  font-size: 18px;
+  font-weight: 600;
+}
+.fl.tag {
+  font-size: 23px;
+  line-height: 1.25;
+  white-space: pre;
+  font-variant-numeric: tabular-nums;
+}
+.fl.term {
+  white-space: nowrap;
+}
+.fl.term b {
+  display: block;
+  font-size: 25px;
+}
+.fl.term small {
+  display: block;
+  font-size: 19px;
+}
+.fl.eq {
+  font-size: 34px;
+  line-height: 1;
+}
+/* colour is only the second cue: a single line is heat given out, a double line heat taken in */
+.fl.hot {
+  color: #ffcf7a;
+}
+.fl.cold {
+  color: #a6e3ff;
+}
+.fl.term.hot b {
+  border-bottom: 3px solid currentcolor;
+}
+.fl.term.cold b {
+  border-bottom: 5px double currentcolor;
+}
+.theory-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: max(8px, env(safe-area-inset-top)) 12px 0;
+  /* the 🐞 button is fixed at the right */
+  padding-right: 68px;
+  pointer-events: none;
+}
+.theory-beats {
+  display: flex;
+  gap: 4px;
+}
+.theory-beats span {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: rgb(255 255 255 / 40%);
+  box-shadow: 0 0 2px rgb(0 0 0 / 60%);
+}
+.theory-beats b {
+  display: block;
+  height: 100%;
+  background: #fff;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+.theory-buttons {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.theory-buttons button {
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 24px;
+  background: rgb(4 18 26 / 66%);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.theory-paused {
+  margin-right: auto;
+  font-size: 1.6rem;
+}
+.theory-guess {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 17%;
+  text-align: center;
+  animation: theory-in 0.25s ease-out;
+}
+.theory-guess p {
+  margin: 0 0 12px;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-shadow:
+    0 0 6px #04121a,
+    0 0 16px #04121a;
+}
+.theory-guess div {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.theory-guess button {
+  min-width: 92px;
+  min-height: 60px;
+  border: 2px solid #ffcf7a;
+  border-radius: 18px;
+  background: rgb(4 18 26 / 80%);
+  color: #fff;
+  font: inherit;
+  font-size: 22px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.theory-guess button[aria-pressed='true'] {
+  background: #ffcf7a;
+  color: #04121a;
+}
+.theory-yours {
+  position: absolute;
+  left: 50%;
+  top: 25%;
+  margin: 0;
+  padding: 8px 16px;
+  transform: translateX(-50%);
+  visibility: hidden;
+  border-radius: 14px;
+  background: rgb(253 232 228 / 95%);
+  color: var(--danger);
+  font-size: 18px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.theory-yours.right {
+  background: #e3f4e8;
+  color: var(--ok);
+}
+@keyframes theory-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+@media (orientation: landscape) and (min-aspect-ratio: 115/100) {
+  .theory-dark {
+    background: radial-gradient(
+      ellipse 60% 85% at 32% 48%,
+      transparent 40%,
+      rgb(4 14 20 / 82%) 100%
+    );
+  }
+  .fl.cap {
+    max-width: 280px;
+    font-size: 22px;
+  }
+  .fl.tag {
+    font-size: 21px;
+  }
+  .fl.term b {
+    font-size: 21px;
+  }
+  .fl.term small,
+  .fl.note {
+    font-size: 16px;
+  }
+  .fl.eq {
+    font-size: 26px;
+  }
+  .theory-guess {
+    left: 52%;
+    top: 26%;
+  }
+  .theory-yours {
+    left: 76%;
+    top: 68%;
+  }
+}
+@media (max-height: 700px) and (max-aspect-ratio: 115/100) {
+  .fl.cap,
+  .theory-guess p {
+    font-size: 23px;
+  }
+  .fl.tag {
+    font-size: 20px;
+  }
+  .fl.term b {
+    font-size: 22px;
+  }
+  .fl.term small,
+  .fl.note {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theory.leaving {
+    transition: none;
+  }
+}

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { skipTheory } from './helpers';
 
 test('the 3D view survives many taps on the sheet (one WebGL context, D68)', async ({ page }) => {
   const lost: string[] = [];
@@ -8,6 +9,7 @@ test('the 3D view survives many taps on the sheet (one WebGL context, D68)', asy
   await page.goto('/?seed=7');
   await page.getByTestId('open-lab').click();
   await page.getByTestId('start-exp26').click();
+  await skipTheory(page);
   await expect(page.getByTestId('stage-panel')).toBeVisible({ timeout: 20_000 });
   for (let i = 0; i < 24; i++) {
     const h = (await page.locator('.sheet-handle').boundingBox())!;

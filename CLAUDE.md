@@ -22,7 +22,8 @@ self-hosted via @fontsource.
 - `src/experiments/<id>/` — per-experiment content, stages, scene layout, scoring config, locales.
   Each stage is a `StageModule` (`src/engine/stages.ts`) with an `autoFill` for tests; the game
   store (`game.ts`) holds the attempt, the run store (`run.ts`) the lab and apparatus state.
-- `src/ui/` — shared HTML UI (panels, number pad, SVG graph, toasts).
+- `src/ui/` — shared HTML UI (panels, number pad, SVG graph, toasts, theory intro player).
+- `src/experiments/<id>/theory/` — the optional 3D theory intro (D72; exp26 is the example).
 - `src/storage/` — typed, versioned attempt record (= future sync payload), IndexedDB, export.
   Add fields only; bump `ATTEMPT_SCHEMA` and extend `migrate()` for a change of meaning.
 - `src/i18n/` — tiny typed translator; `si.json` is the master key set.
@@ -33,6 +34,8 @@ self-hosted via @fontsource.
 
 ## Hard rules
 
+- **The 3D view carries the lesson** (D67): fly the camera into the eye, eyepiece or scale; never
+  swap the scene for a drawing.
 - **No text inside WebGL.** All words are HTML/React overlays (Sinhala needs the browser's shaper).
   Instrument scale markings are canvas textures with digits only.
 - **Rendering reads simulation state; it never owns physics values.**
@@ -54,7 +57,7 @@ self-hosted via @fontsource.
 `node scripts/demo/exp26.mjs <dir>` + `scripts/video.sh <in.webm> <out.mp4>` (demo video) ·
 `node scripts/screenshot.mjs <url> <out.png> [w h]` · `node scripts/scene-shots.mjs <url> <dir> [w h]
 [click:<text>|tid:<testid>|wait:<ms>|shot:<name>]…` · `node scripts/perf.mjs <url>`.
-`?debug=1` (+ `&seed=N`) shows fps and the dev panel (skip to stage, auto-fill); it is a lazy chunk.
+`?debug=1` (+ `&seed=N`, `&theory=1` plays the intro) shows fps and the dev panel (skip to stage, auto-fill); it is a lazy chunk.
 Stop only preview servers you started, by PID (a `pkill -f` pattern also matches your own shell).
 
 ## New experiments and review rounds

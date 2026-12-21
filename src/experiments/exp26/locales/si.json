@@ -796,5 +796,57 @@
   "wait.graph": {
     "text": "ප්‍රස්තාරය සම්පූර්ණ කරන්න: θ₁, සිසිලන රේඛාව, ඉන්පසු θm.",
     "_review": true
+  },
+  "theory.heat": {
+    "text": "සාම්පලය රත් කරමු",
+    "_review": true
+  },
+  "theory.drop": {
+    "text": "සිසිල් ජලයට දැමුවොත්?",
+    "_review": true
+  },
+  "theory.guess": {
+    "text": "අවසාන උෂ්ණත්වය කීයද?",
+    "_review": true
+  },
+  "theory.yours": {
+    "text": "ඔබේ අනුමානය: {{g}}",
+    "_review": true
+  },
+  "theory.sample": {
+    "text": "සාම්පලය",
+    "_review": true
+  },
+  "theory.water": {
+    "text": "ජලය",
+    "_review": true
+  },
+  "theory.flow": {
+    "text": "තාපය: සාම්පලය → ජලය + කැලරිමීටරය",
+    "_review": true
+  },
+  "theory.why": {
+    "text": "ජලයේ තාප ධාරිතාව වැඩියි!",
+    "_review": true
+  },
+  "theory.lost": {
+    "text": "හානි කළ තාපය",
+    "_review": true
+  },
+  "theory.gained": {
+    "text": "ලබාගත් තාපය",
+    "_review": true
+  },
+  "theory.assume": {
+    "text": "පරිසරයට තාප හානියක් නැතැයි සලකමු",
+    "_review": true
+  },
+  "theory.unknown": {
+    "text": "අද සොයන්නේ S: සාම්පලයේ විශිෂ්ට තාප ධාරිතාව",
+    "_review": true
+  },
+  "theory.yourTurn": {
+    "text": "දැන් ඔබේ වාරය!",
+    "_review": true
   }
 }

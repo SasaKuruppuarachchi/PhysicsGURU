@@ -21,7 +21,11 @@ export default tseslint.config(
   {
     // 3D code: R3F animates by mutating three.js objects and view models inside useFrame, outside
     // React render. The React Compiler immutability rule does not apply to that pattern.
-    files: ['src/apparatus/**/*.{ts,tsx}', 'src/experiments/*/scene/**/*.tsx'],
+    files: [
+      'src/apparatus/**/*.{ts,tsx}',
+      'src/experiments/*/scene/**/*.tsx',
+      'src/experiments/*/theory/**/*.tsx',
+    ],
     rules: { 'react-hooks/immutability': 'off', 'react-refresh/only-export-components': 'off' },
   },
   {

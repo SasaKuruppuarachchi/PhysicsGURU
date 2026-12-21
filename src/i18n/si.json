@@ -441,10 +441,6 @@
     "text": "උපදෙස් පෙන්වන්න",
     "_review": true
   },
-  "panel.hideInstr": {
-    "text": "උපදෙස් සඟවන්න",
-    "_review": true
-  },
   "panel.expand": {
     "text": "පුවරුව විශාල කරන්න",
     "_review": true
@@ -736,6 +732,26 @@
   },
   "home.done": {
     "text": "{{total}} න් {{n}} ක් අවසන්",
+    "_review": true
+  },
+  "panel.hintCost": {
+    "text": "(එක් ඉඟියකට −2 %)",
+    "_review": true
+  },
+  "panel.more": {
+    "text": "තව",
+    "_review": true
+  },
+  "theory.skip": {
+    "text": "මඟ හරින්න",
+    "_review": true
+  },
+  "theory.next": {
+    "text": "ඊළඟ",
+    "_review": true
+  },
+  "theory.replay": {
+    "text": "න්‍යාය",
     "_review": true
   }
 }

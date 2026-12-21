@@ -18,12 +18,15 @@ import { setLeaveGuard, useNav } from '../app/nav';
 import { useSettings } from '../app/settings';
 import { DEBUG } from '../app/debug';
 import { useT } from '../i18n';
+import { enLang } from '../i18n/translator';
 import { play } from '../ui/sound';
 import { StagePanel } from '../ui/StagePanel';
 import { resetUserView } from '../apparatus/viewControls';
 import { onlyRendered } from '../apparatus/pickFilter';
 import { useFeedback } from '../feedback/store';
 import { askConfirmIn } from './session';
+import type { Theory } from './theory';
+import { TheoryPlayer } from '../ui/TheoryPlayer';
 import { LabContext, type LabBinding } from './lab';
 import { resetLabView, useLabView } from './labView';
 import '../ui/lab.css';
@@ -60,6 +63,14 @@ export interface LabShellProps {
   overlays?: ReactNode;
   /** experiment rows in the ?debug=1 panel (lazy, loaded only with the flag) */
   DebugExtra?: ComponentType;
+  /** the theory intro (lazy): plays by itself the first time, later from its button in step 1 */
+  theory?: () => Promise<{ default: Theory }>;
+}
+
+/** Plays by itself on the first visit; never with ?debug=1, unless ?theory=1 asks for it. */
+function autoTheory(id: string): boolean {
+  if (new URLSearchParams(location.search).get('theory') === '1') return true;
+  return !DEBUG && webglAvailable() && !useSettings.getState().theorySeen.includes(id);
 }
 
 export function LabShell(props: LabShellProps) {
@@ -70,7 +81,7 @@ export function LabShell(props: LabShellProps) {
   );
 }
 
-function Shell({ binding, Scene, fov, overlays, DebugExtra }: LabShellProps) {
+function Shell({ binding, Scene, fov, overlays, DebugExtra, theory }: LabShellProps) {
   const t = useT();
   const et = binding.useExpT();
   const up = useNav((s) => s.up);
@@ -91,6 +102,34 @@ function Shell({ binding, Scene, fov, overlays, DebugExtra }: LabShellProps) {
     const id = window.setTimeout(() => setViewHint(false), 8000);
     return () => window.clearTimeout(id);
   }, []);
+  // The theory intro: 'film' (only the film is drawn), 'over' (its last frame stands over the lab
+  // while the lab draws its first ones), 'leaving' (it fades), then the lab alone.
+  const [film, setFilm] = useState<Theory | null>(null);
+  const [phase, setPhase] = useState<'film' | 'over' | 'leaving' | 'lab'>(() =>
+    theory && autoTheory(binding.id) ? 'film' : 'lab',
+  );
+  useEffect(() => {
+    if (phase !== 'film' || film) return;
+    let live = true;
+    void theory?.().then((m) => live && setFilm(m.default));
+    return () => {
+      live = false;
+    };
+  }, [phase, film, theory]);
+  const filmDone = useCallback(() => {
+    const { theorySeen, set } = useSettings.getState();
+    if (!theorySeen.includes(binding.id)) set({ theorySeen: [...theorySeen, binding.id] });
+    setPhase('over');
+  }, [binding.id]);
+  useEffect(() => {
+    if (phase !== 'over' && phase !== 'leaving') return;
+    const id = window.setTimeout(
+      () => setPhase(phase === 'over' ? 'leaving' : 'lab'),
+      phase === 'over' ? 900 : 450,
+    );
+    return () => window.clearTimeout(id);
+  }, [phase]);
+  const showLab = phase !== 'film';
   const mod = binding.stages[stage];
   if (!mod) throw new Error(`unknown stage ${stage}`);
   // The graph, notebook and results cover the 3D view: stop rendering (and the sim) meanwhile.
@@ -170,7 +209,7 @@ function Shell({ binding, Scene, fov, overlays, DebugExtra }: LabShellProps) {
 
   return (
     <div className="exp" data-testid={`${binding.id}-screen`}>
-      {webglAvailable() ? (
+      {!showLab ? null : webglAvailable() ? (
         <Canvas
           className="exp-canvas"
           dpr={dpr}
@@ -221,7 +260,7 @@ function Shell({ binding, Scene, fov, overlays, DebugExtra }: LabShellProps) {
         )}
       </header>
 
-      {mod.fullScreen ? (
+      {!showLab ? null : mod.fullScreen ? (
         <div className="results-screen">
           <mod.Panel />
         </div>
@@ -237,7 +276,28 @@ function Shell({ binding, Scene, fov, overlays, DebugExtra }: LabShellProps) {
         </>
       )}
 
-      {viewHint && !viewChanged && !paused && (
+      {theory && phase === 'lab' && stage === first && (
+        <button
+          type="button"
+          className="btn theory-replay"
+          data-testid="theory-replay"
+          onClick={() => setPhase('film')}
+        >
+          ▶ <span {...enLang(t('theory.replay'))}>{t('theory.replay')}</span>
+        </button>
+      )}
+      {phase !== 'lab' && !film && <div className="theory" />}
+      {phase !== 'lab' && film && (
+        <TheoryPlayer
+          film={film}
+          fov={fov}
+          lite={lite}
+          onDone={filmDone}
+          leaving={phase === 'leaving'}
+        />
+      )}
+
+      {phase === 'lab' && viewHint && !viewChanged && !paused && (
         <p className="view-hint" role="status">
           {t('view.hint')}
         </p>

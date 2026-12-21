@@ -124,22 +124,18 @@
     padding-top: 0;
     transition: height 0.22s ease;
   }
-  /* pulled up half way: more controls in view, the bench still visible above */
+  .stage-panel:not(.mid):not(.expanded) {
+    height: max(40%, 300px);
+  }
+  /* half way: as tall as its content needs, up to 62 %, so the 3D view keeps the rest (D71) */
   .stage-panel.mid {
-    height: 62%;
+    height: auto;
+    min-height: max(40%, 300px);
+    max-height: 62%;
   }
   /* pulled up: everything in view, the header (back button) stays visible */
   .stage-panel.expanded {
     height: calc(100% - 60px - env(safe-area-inset-top));
-  }
-  .stage-panel:not(.expanded):not(.mid) .instr,
-  .stage-panel.mid .instr.clamp {
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    cursor: pointer;
   }
   /* typing a reading: grow just enough for the value, all keys and Confirm */
   .stage-panel:has(.reading-pad):not(.expanded) {
@@ -223,6 +219,60 @@
 }
 .instr {
   margin: 0;
+}
+/* two lines, so that the controls are in view when a step opens; "more" shows the rest */
+.instr.clamp {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.instr-slot {
+  position: relative;
+}
+.instr-slot.answer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.instr-slot.answer .feedback {
+  flex: 1;
+}
+/* at the end of the second line, over the text's last words */
+.instr-more {
+  position: absolute;
+  right: 0;
+  bottom: -10px;
+  display: flex;
+  align-items: flex-end;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 0 10px;
+  border: 0;
+  background: none;
+  color: var(--primary);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.instr-more span {
+  padding-left: 22px;
+  background: linear-gradient(90deg, rgb(255 255 255 / 0%), var(--surface) 20px);
+}
+.instr-slot.answer .instr-more {
+  position: static;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-size: 1.3rem;
+}
+.instr-slot.answer .instr-more span {
+  padding: 0;
+  background: none;
+}
+input[type='range'] {
+  accent-color: var(--primary);
 }
 .hint {
   margin: 0;
@@ -479,17 +529,29 @@ body:has(.exp .toast) .toast[data-testid='offline-ready'] {
 .stage-foot {
   flex-wrap: wrap;
 }
-/* buttons stay on one row; the waiting line (when Next is disabled) sits above them */
+/* buttons stay on one row */
 .stage-foot > .btn {
   flex: 0 0 auto;
 }
+/* the waiting line stands between the small buttons and Next; a tap shows all of a long one */
 .next-why {
-  order: -1;
-  flex: 1 0 100%;
+  flex: 1 1 0;
+  min-width: 0;
   margin: 0;
   font-size: 1rem;
-  line-height: 1.35;
+  line-height: 1.3;
   color: var(--ink-soft);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  cursor: pointer;
+}
+.next-why.full {
+  order: -1;
+  flex: 1 0 100%;
+  display: block;
 }
 .stage-foot .btn.small {
   padding: 6px 10px;
@@ -506,7 +568,9 @@ body:has(.exp .toast) .toast[data-testid='offline-ready'] {
 .stage-head-text {
   flex: 1;
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
 }
 .btn.icon {
   min-width: 44px;
@@ -715,6 +779,8 @@ body:has(.exp .toast) .toast[data-testid='offline-ready'] {
   gap: 8px;
 }
 .viva-option {
+  display: flex;
+  align-items: center;
   justify-content: flex-start;
   text-align: left;
   gap: 10px;
@@ -946,6 +1012,7 @@ body:has(.toast) .view-hint {
 /* the experiment's short notices (trial done, time back to 1×): top of the scene, never in the
    way of the panel; information only, so taps go through */
 .toast.notice {
+  width: max-content;
   pointer-events: auto;
   cursor: pointer;
   min-height: 44px;
@@ -1341,4 +1408,18 @@ body:has(.instruments) .view-hint {
 }
 .vernier-zoom svg {
   display: block;
+}
+
+/* the theory intro again, in step 1 */
+.theory-replay {
+  position: absolute;
+  z-index: 5;
+  left: 12px;
+  bottom: calc(var(--panel-h, 40%) + 10px);
+  background: rgb(255 255 255 / 92%);
+}
+@media (orientation: landscape) and (min-aspect-ratio: 115/100) {
+  .theory-replay {
+    bottom: 12px;
+  }
 }

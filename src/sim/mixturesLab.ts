@@ -278,6 +278,9 @@ export class MixturesLab {
 
   /** Pour water into the calorimeter (kg). Water is at the tap temperature. */
   pourWater(mass: number): void {
+    // at the brim the rest runs over the side: the can holds no more than it holds
+    const room = this.gapBelowRim() * this.calorimeterArea * DENSITY_WATER;
+    mass = Math.min(mass, room);
     if (mass <= 0) return;
     const s = this.state;
     const total = s.waterMass + mass;

@@ -67,7 +67,8 @@ its translator, and optionally a panel interrupt such as a pending reading) pass
    (the ideal actions), `beforeNext` checks that confirm in practice mode, and a camera preset.
 6. **Words**: every string through `t()`; Sinhala drafts `"_review": true`; glossary terms
    exactly; app words in `sien.json` (rules in `docs/LANGUAGE.md`).
-7. **Register** in `src/engine/registry.ts` with a `start-<id>` home card.
+7. **Register** in `src/engine/registry.ts` with its short title, method and symbol; it gets a `start-<id>` card in the practicals list
+   (and a picture in `public/thumbs/`).
 8. **Checks**: `pnpm lint && pnpm test && pnpm build && pnpm test:e2e`. The generic e2e
    `tests/e2e/review-rules.spec.ts` covers every experiment on the home screen automatically.
 9. **Look at it**: screenshots at 390 × 844 of every stage (`scripts/scene-shots.mjs`), then the
@@ -267,6 +268,7 @@ These lived in exp26 and were moved before the second experiment (exp26's tests 
 | number pad, eye strip, stopwatch dial      | `src/ui/ReadingEntry`, `EyeStrip`, `StopwatchHud`    | what a reading means and how it is checked                 |
 | HTML buttons that follow 3D points         | `src/apparatus/screenAnchors.ts`                     | anchors and the buttons                                    |
 | looking through an eye, eyepiece or loupe  | `CameraRig` `pov`, `InsetView`, `src/ui/Loupes.tsx`  | the pose and magnification, the inset's preset             |
+| theory intro before step 1                 | `src/engine/theory.ts`, `src/ui/TheoryPlayer.tsx`    | `theory/`: story, stage, words (exp26 is the example)      |
 | lab screen styles                          | `src/ui/lab.css`                                     | its own extra styles (`<id>.css`)                          |
 
 Panel, shell and confirmation words are in the common bundle (`src/i18n`); a confirmation from

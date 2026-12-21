@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { useFrame, useThree } from '@react-three/fiber';
-import { insetFor, presetPose, type CameraPreset } from './cameraPresets';
+import { insetFor, presetPose, type CameraPreset, type Inset } from './cameraPresets';
 import { applyUserView, attachViewControls, resetUserView, userView } from './viewControls';
 import { panelBox, useLabView } from '../engine/labView';
 
@@ -73,6 +73,8 @@ export function CameraRig({
   const first = useRef(true);
   const lastPreset = useRef<string | null>(null);
   const zoomed = useRef(false);
+  const framed = useRef<Inset>({ bottom: 0, right: 0 });
+  const tall = useRef({ id: '', sheet: '', f: 0 });
   /** the stage view's own camera place, kept while the camera is elsewhere */
   const at = useRef(new THREE.Vector3());
   const through = useMemo<Pov>(
@@ -88,7 +90,7 @@ export function CameraRig({
       attachViewControls(gl.domElement, () => ({
         camera: camera as THREE.PerspectiveCamera,
         size: get().size,
-        inset: insetFor(get().size.width, get().size.height, useLabView.getState().sheet),
+        inset: framed.current,
         target: look.current,
         enabled: () => !zoomed.current && povMix.value === 0,
         onChange: (changed) => useLabView.setState({ viewChanged: changed }),
@@ -106,7 +108,18 @@ export function CameraRig({
       lastPreset.current = id;
     }
     const aspect = size.width / Math.max(1, size.height);
-    const inset = insetFor(size.width, size.height, useLabView.getState().sheet);
+    // the half-way sheet is as tall as its content: frame the bench above its real height, and
+    // let that only grow within a view, so a longer message does not make the camera breathe
+    const sheet = useLabView.getState().sheet;
+    const inset = insetFor(size.width, size.height, sheet);
+    if (inset.bottom > 0 && panelBox.h > 0) {
+      const h = Math.min(0.62, Math.max(0.4, panelBox.h / size.height));
+      const same = tall.current.id === id && tall.current.sheet === sheet;
+      const f = same ? Math.max(tall.current.f, h) : h;
+      tall.current = { id, sheet, f };
+      inset.bottom = f;
+    }
+    framed.current = inset;
     const cam = camera as THREE.PerspectiveCamera;
     zoomed.current = zoom(pose);
     if (!zoomed.current) {

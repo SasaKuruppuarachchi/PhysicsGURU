@@ -210,6 +210,8 @@ export class DewLab {
 
   /** Pour tap water, kg. */
   pourWater(mass: number): void {
+    // at the brim the rest runs over the side: the can holds no more than it holds
+    mass = Math.min(mass, this.waterMassForShare(1) - this.state.waterMass - this.iceMass);
     if (mass <= 0) return;
     const s = this.state;
     const total = s.waterMass + mass;

@@ -29,6 +29,7 @@ import { useGame } from '../game';
 import { CAMERA_PRESETS, FOV, INSET_FOV, INSET_PRESET } from './cameras';
 import { InsetView, insetFrame } from '../../../apparatus/InsetView';
 import { LAYOUT, LAYOUT_RULES } from './layout';
+import { FarView } from './FarView';
 
 /** Copies the simulation into the apparatus view every frame. */
 function ViewBinder({ view }: { view: SpectroView }) {
@@ -171,6 +172,7 @@ export function Scene({ lite }: { lite: boolean }) {
         <Spectrometer view={view} />
       </group>
       <LampGroup view={view} />
+      <FarView axisY={SPECTRO.axisY} />
       <ViewBinder view={view} />
       <CameraRig
         presets={CAMERA_PRESETS}

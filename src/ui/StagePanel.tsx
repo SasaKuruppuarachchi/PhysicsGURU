@@ -40,9 +40,6 @@ export function StagePanel() {
   // state adjusted during render (React's pattern for state derived from a changing prop)
   if (n !== furthest) setFurthest(n);
   const practice = mode === 'practice';
-  // The instruction can be folded away (short landscape screens); it opens again on each new stage.
-  const [foldedFor, setFoldedFor] = useState<string | null>(null);
-  const instrOpen = foldedFor !== stage;
   // Portrait: the sheet can be pulled up to half or all of the screen. A new stage opens at its
   // own size (half way for a stage with many controls), so a size chosen for one step never hides
   // the next step's scene or graph (teen tester round 7)
@@ -63,6 +60,7 @@ export function StagePanel() {
   useEffect(() => useLabView.setState({ sheet: size }), [size]);
   // and a view through the eye or an eyepiece fills exactly what the sheet leaves free
   const panelRef = useRef<HTMLElement>(null);
+  const pressed = useRef<Element | null>(null);
   useEffect(() => (panelRef.current ? watchPanel(panelRef.current) : undefined), []);
   // each new stage starts at the top of its part
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -72,6 +70,17 @@ export function StagePanel() {
   // new feedback is brought into view: it sits above the controls, out of sight once the
   // student has scrolled down to the button that caused it
   const feedbackRef = useRef<HTMLParagraphElement>(null);
+  // an opened hint is brought into view (on a small phone it opened out of sight)
+  const hintRef = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (hintOpen) hintRef.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
+  }, [hintOpen]);
+  // is the instruction cut off? then "more" shows all of it
+  const [instrLong, setInstrLong] = useState(false);
+  useEffect(() => {
+    const el = scrollRef.current?.querySelector<HTMLElement>('.instr');
+    if (el?.classList.contains('clamp')) setInstrLong(el.scrollHeight > el.clientHeight + 2);
+  }, [stage, instrFull, feedback, size, confirm, interrupt]);
   const confirmRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (confirm) confirmRef.current?.scrollIntoView?.({ block: 'end' });
@@ -87,6 +96,14 @@ export function StagePanel() {
       aria-labelledby="stage-title"
       data-testid="stage-panel"
       data-stage={stage}
+      // a press that began on one button never works another that slid under the finger
+      onPointerDownCapture={(e) => {
+        pressed.current = (e.target as Element).closest('button');
+      }}
+      onClickCapture={(e) => {
+        const on = (e.target as Element).closest('button');
+        if (e.detail > 0 && pressed.current && on && on !== pressed.current) e.stopPropagation();
+      }}
     >
       <SheetHandle
         size={size}
@@ -103,17 +120,6 @@ export function StagePanel() {
             {et(mod.titleKey)}
           </h2>
         </div>
-        <button
-          className="btn small icon"
-          data-testid="instr-toggle"
-          aria-expanded={instrOpen}
-          aria-controls="stage-instr"
-          aria-label={instrOpen ? t('panel.hideInstr') : t('panel.showInstr')}
-          title={instrOpen ? t('panel.hideInstr') : t('panel.showInstr')}
-          onClick={() => setFoldedFor(instrOpen ? stage : null)}
-        >
-          {instrOpen ? '▾' : 'ⓘ'}
-        </button>
       </header>
 
       {confirm ? (
@@ -161,36 +167,45 @@ export function StagePanel() {
         <>
           {/* the stage's own part scrolls above the footer, never under it */}
           <div className="stage-scroll" data-testid="stage-scroll" ref={scrollRef}>
-            {instrOpen && (
-              // low sheet: clamped to 3 lines; a tap pulls the sheet up to show all of it. A
-              // half-way stage (many controls) clamps it too until tapped, so the controls fit
-              <p
-                className={
-                  'instr' + (size === 'mid' && mod.sheet === 'mid' && !instrFull ? ' clamp' : '')
-                }
-                id="stage-instr"
-                onClick={() => {
-                  if (size === 'low') setSize('mid');
-                  else setInstrFull(stage);
-                }}
-              >
-                {et(mod.instrKey)}
-              </p>
-            )}
+            {/* one slot for the instruction and for the answer to the last action: a warning that
+                came in above the controls pushed them down under the finger (UI study, D71) */}
+            <div className={'instr-slot' + (feedback ? ' answer' : '')}>
+              {feedback ? (
+                <p
+                  className={'feedback ' + feedback.tone}
+                  role="status"
+                  ref={feedbackRef}
+                  key={feedback.key + JSON.stringify(feedback.vars ?? {})}
+                >
+                  {feedback.tone === 'ok' ? '✓ ' : '⚠ '}
+                  {et(feedback.key, feedback.vars)}
+                </p>
+              ) : (
+                <p
+                  className={'instr' + (instrFull ? '' : ' clamp')}
+                  id="stage-instr"
+                  data-testid="instr"
+                >
+                  {et(mod.instrKey)}
+                </p>
+              )}
+              {(feedback || (instrLong && !instrFull)) && (
+                <button
+                  className="instr-more"
+                  data-testid="instr-more"
+                  aria-label={t('panel.showInstr')}
+                  onClick={() => {
+                    lab.session.setState({ feedback: null });
+                    setInstrFull(stage);
+                  }}
+                >
+                  <span aria-hidden="true">{feedback ? 'ⓘ' : `… ${t('panel.more')} ▾`}</span>
+                </button>
+              )}
+            </div>
             {hintOpen && (
-              <p className="hint" role="note" data-testid="hint">
-                💡 {et(mod.hintKey)}
-              </p>
-            )}
-            {feedback && (
-              <p
-                className={'feedback ' + feedback.tone}
-                role="status"
-                ref={feedbackRef}
-                key={feedback.key + JSON.stringify(feedback.vars ?? {})}
-              >
-                {feedback.tone === 'ok' ? '✓ ' : '⚠ '}
-                {et(feedback.key, feedback.vars)}
+              <p className="hint" role="note" data-testid="hint" ref={hintRef}>
+                💡 {et(mod.hintKey)} <small>{t('panel.hintCost')}</small>
               </p>
             )}
             <div className="stage-body stage-anim" key={stage}>
@@ -316,6 +331,7 @@ function NextButton({
 }) {
   const et = useLab().useExpT();
   const waiting = useWaitingFor();
+  const [full, setFull] = useState(false);
   const why =
     waiting === null
       ? null
@@ -325,7 +341,13 @@ function NextButton({
   return (
     <>
       {why && (
-        <p className="next-why" data-testid="next-why" id="next-why" role="status">
+        <p
+          className={'next-why' + (full ? ' full' : '')}
+          data-testid="next-why"
+          id="next-why"
+          role="status"
+          onClick={() => setFull(!full)}
+        >
           <span aria-hidden="true">⏳ </span>
           {why}
         </p>

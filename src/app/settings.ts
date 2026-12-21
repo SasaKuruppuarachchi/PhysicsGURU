@@ -20,6 +20,8 @@ export interface SettingsState {
   installDismissed: boolean;
   /** root font size, px (one of FONT_SIZES) */
   fontPx: number;
+  /** practicals whose theory intro has been shown (it plays by itself only once) */
+  theorySeen: string[];
   set: (patch: Partial<Omit<SettingsState, 'set'>>) => void;
 }
 
@@ -43,6 +45,7 @@ export const useSettings = create<SettingsState>()(
       altitudeM: 0,
       installDismissed: false,
       fontPx: DEFAULT_FONT_PX,
+      theorySeen: [],
       set: (patch) => set(patch),
     }),
     {

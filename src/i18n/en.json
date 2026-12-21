@@ -111,8 +111,7 @@
   "confirm.no": "No, go back",
   "leave.confirm": "If you leave, this attempt's progress is lost. Leave?",
   "stopwatch": "Stopwatch",
-  "panel.showInstr": "Show instructions",
-  "panel.hideInstr": "Hide instructions",
+  "panel.showInstr": "Show the instructions",
   "panel.expand": "Expand panel",
   "panel.collapse": "Collapse panel",
   "view.reset": "Back to the step view",
@@ -184,5 +183,10 @@
   "home.open": "Open",
   "home.next": "Next",
   "home.count": "{{n}} practicals",
-  "home.done": "{{n}} of {{total}} done"
+  "home.done": "{{n}} of {{total}} done",
+  "panel.hintCost": "(each hint: −2 %)",
+  "panel.more": "More",
+  "theory.skip": "Skip",
+  "theory.next": "Next",
+  "theory.replay": "Theory"
 }

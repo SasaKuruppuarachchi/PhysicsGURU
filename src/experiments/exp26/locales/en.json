@@ -199,5 +199,18 @@
   "wait.transfer": "Take the lid off and release the sample into the calorimeter.",
   "wait.stopwatch": "Start the stopwatch.",
   "wait.mix": "Record at least {{need}} readings ({{n}} so far).",
-  "wait.graph": "Finish the graph: θ₁, the cooling line, then θm."
+  "wait.graph": "Finish the graph: θ₁, the cooling line, then θm.",
+  "theory.heat": "Heat the sample",
+  "theory.drop": "And into cool water?",
+  "theory.guess": "What will the final temperature be?",
+  "theory.yours": "Your guess: {{g}}",
+  "theory.sample": "sample",
+  "theory.water": "water",
+  "theory.flow": "Heat: sample → water + calorimeter",
+  "theory.why": "Water has a large heat capacity!",
+  "theory.lost": "heat lost",
+  "theory.gained": "heat gained",
+  "theory.assume": "if no heat is lost to the surroundings",
+  "theory.unknown": "Today's unknown is S: the specific heat capacity of the sample",
+  "theory.yourTurn": "Now it is your turn!"
 }

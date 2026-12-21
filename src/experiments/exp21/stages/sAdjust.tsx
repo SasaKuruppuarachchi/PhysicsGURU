@@ -9,6 +9,7 @@ import type { StageModule } from '../../../engine/stages';
 import { SPECTRO_PARAMS as P } from '../../../sim/spectroParams';
 import { focusAll } from '../../../sim/spectroProcedure';
 import { act } from '../actions';
+import { stopTurning, turnTo, WALL_AT, WINDOW_AT } from '../aim';
 import { useRun, spectro } from '../run';
 import { addMistake, patchProcedure, useGame } from '../game';
 import { FocusSlider, TelescopeControls } from './controls';
@@ -33,6 +34,7 @@ export const eyepieceStage: StageModule = {
     if (!ok && exam()) addMistake('crosswires_blurred', spectro().crosswireBlur());
     return true;
   },
+  enter: () => turnTo(WALL_AT),
   autoFill: () => act((b) => b.setEyepiece(b.hidden.eyeStar)),
   Panel: () => (
     <div className="stack">
@@ -59,6 +61,7 @@ export const telescopeStage: StageModule = {
     if (!ok && exam()) addMistake('telescope_unfocused', spectro().distantBlur());
     return true;
   },
+  enter: () => turnTo(WINDOW_AT),
   autoFill: () => act((b) => b.setObjective(b.hidden.telStar)),
   Panel: () => (
     <div className="stack">
@@ -104,6 +107,7 @@ export const collimatorStage: StageModule = {
     }
     return true;
   },
+  enter: stopTurning,
   autoFill: () =>
     act((b) => {
       focusAll(b);
