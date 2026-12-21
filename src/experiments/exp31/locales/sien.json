@@ -5,15 +5,11 @@
   "trial.toCalc": "On to the calculation with {{n}} trials",
   "trial.doRest": "Do trials {{from}}–{{to}}",
   "trial.stop": "Go to the calculation",
-  "flame.label": "Burner",
   "flame.off": "Off",
   "flame.low": "Low",
   "flame.gentle": "Gentle",
   "flame.high": "Strong",
-  "setup.light": "Light the burner",
   "D.measure": "Measure {{n}}",
-  "d.vernier": "Vernier callipers",
-  "d.rule": "Metre rule",
   "head.lower": "Lower",
   "head.raise": "Raise",
   "supply.on": "Supply tap: on",
@@ -25,6 +21,5 @@
   "trend.up": "rising",
   "trend.down": "falling",
   "trend.steady": "steady",
-  "stopwatch.aria": "Stopwatch",
   "calc.trial": "Trial"
 }

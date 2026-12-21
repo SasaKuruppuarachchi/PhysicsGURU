@@ -217,7 +217,7 @@
   "mistake.reading_error.title": "A balance length was misread",
   "mistake.reading_error.why": "Read l on the zoomed scale under the jockey, to the millimetre.",
   "balance.farOff": "This l is far from the balance point (the needle was not at zero). Read l again before going on.",
-  "ratios.answers": "The right values were: {list}",
+  "ratios.answers": "The right values were: {{list}}",
   "wire.accReversed": "The accumulator is the wrong way round: its + must go to A. Then the current in the wire flows from A to B and the potential falls along it.",
   "wire.LReversed": "The Leclanché cell is the wrong way round: its + must go to A, like the accumulator's. Otherwise the needle never balances.",
   "wire.DReversed": "The Daniell cell is the wrong way round: its + must go to A, like the accumulator's. Otherwise the needle never balances.",

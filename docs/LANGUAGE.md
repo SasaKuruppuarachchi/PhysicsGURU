@@ -35,6 +35,28 @@ language: A/L physics is examined in Sinhala terminology.
    `lang="en"` so a Sinhala voice switches to English. The page itself stays `lang="si"`.
 6. **Glossary terms** (`src/i18n/glossary.json`) are always Sinhala, exactly as listed.
 
+## Words for touch, and how the app speaks (D69)
+
+First ask whether the gesture must be named at all: a teacher says "choose the lens", not "tap on
+the lens". When it must, one word per action:
+
+| action                                | write                             | not                              |
+| ------------------------------------- | --------------------------------- | -------------------------------- |
+| pick an object, terminal or option    | තෝරන්න                             | තට්ටු කරන්න (to knock, to pat)      |
+| press a named button                  | "Check" ඔබන්න (the name in quotes) | Check තට්ටු කරන්න                   |
+| press and hold / let go               | ඔබාගෙන සිටින්න / අතහරින්න              | අල්ලාගෙන සිටින්න / මුදා හරින්න          |
+| move a pin, card, lens, graph handle  | ගෙන යන්න                           | ලිස්සන්න (slip and fall), හසුරුව අදින්න |
+| touch the jockey to the wire          | ස්පර්ශ කරන්න                         | තට්ටු කරන්න                         |
+| turn a knob or screw / set instrument | කරකවන්න / සකසන්න                    | තියුණු කරන්න (sharpen a blade)       |
+| raise / lower                         | ඔසවන්න / පහත් කරන්න                  | ඉහළ කරන්න / පහළ කරන්න              |
+
+- The app asks "-නවාද?", never "-න්නද?". "Anyway" is එසේ වුවත්.
+- සිටිනවා and ගේ are for people only: a coil or a wall පමා වේ.
+- Number, space, unit: 25 mA. "Within 1 %" is "වෙනස 1 % ට අඩුයි".
+- In `sien`, English is for app words of a few words only: no sentences, no apparatus names.
+
+`tests/unit/wording.test.ts` fails on the words in the "not" column and on these `sien` rules.
+
 ## Adding a string
 
 1. Add the key to `si.json` (master) and `en.json`. Drafted Sinhala gets `"_review": true`.

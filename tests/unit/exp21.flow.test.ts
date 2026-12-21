@@ -132,7 +132,9 @@ describe('exp21 locales', () => {
     setVariant('i');
     expect(exp21Translator('en')('stage.readP.title')).toBe('Reflection from face AB (P)');
     const t = exp21Translator('sien');
-    expect(t('tel.clamp')).toBe('Clamp the telescope');
+    expect(t('tel.magnify')).toBe('Magnify');
+    // apparatus is named in Sinhala, also on buttons (LANGUAGE.md rule 6, D69)
+    expect(t('tel.clamp')).toBe(exp21Translator('si')('tel.clamp'));
     expect(t('stage.level.instr')).toBe(exp21Translator('si')('stage.level.instr'));
   });
 });

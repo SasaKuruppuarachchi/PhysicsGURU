@@ -14,7 +14,7 @@
   "calc.markRight": "Correct",
   "calc.markWrong": "Wrong",
   "stage.calc.instr": {
-    "text": "සටහන් පොතේ ඇති ඔබේම පාඨාංක භාවිතා කරන්න. එක් එක් පියවර පුරවා \"Check\" ඔබන්න.",
+    "text": "සටහන් පොතේ ඇති ඔබේම පාඨාංක භාවිත කරන්න. එක් එක් පියවර පුරවා \"Check\" ඔබන්න.",
     "_review": true
   },
   "stage.viva.title": "Viva",

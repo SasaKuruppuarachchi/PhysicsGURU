@@ -3,7 +3,6 @@
   "trial.done": "Reading {{n}} recorded",
   "trial.doRest": "Take them too",
   "trial.stop": "Go to the table",
-  "flame.label": "Bunsen flame",
   "flame.off": "Off",
   "flame.hold": "Hold",
   "flame.high": "Full",
@@ -12,13 +11,10 @@
   "bath.autoStir": "Auto-stir at ×{{x}}",
   "level.read": "Read M and θ",
   "level.readAgain": "Read again",
-  "baro.read": "Read the barometer",
   "pointer.read": "Read P's mark",
   "limb.up": "Raise M {{d}} mm",
   "limb.down": "Lower M {{d}} mm",
   "temp.holding": "Holding",
   "zoomC.caption": "C and P",
-  "zoomM.caption": "M",
-  "baro.caption": "Barometer",
-  "pointer.caption": "Pointer P"
+  "zoomM.caption": "M"
 }

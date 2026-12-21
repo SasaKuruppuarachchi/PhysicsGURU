@@ -9,7 +9,7 @@
   "item.calTripod": "Small tripod and wire gauze (for the calorimeter)",
   "item.calorimeter": "Calorimeter with stirrer",
   "stage.setup.title": "Set up the apparatus",
-  "stage.setup.instr": "Set up the apparatus as in the diagram. Tap an item in the list or on the bench to put it in place (you can also drag it).",
+  "stage.setup.instr": "Set up the apparatus. Choose an item in the list or on the bench to put it in place (you can also drag it).",
   "stage.setup.hint": "Tripod first, the Nicholson heater on it, the Bunsen burner under it. The calorimeter goes on the small tripod under the chute. Don't forget the asbestos screen between heater and calorimeter: it stops radiant heat from the burner reaching the calorimeter.",
   "setup.needTripod": "Place its tripod first.",
   "stage.m1.title": "Mass of the empty calorimeter (m₁)",

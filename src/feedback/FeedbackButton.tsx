@@ -194,7 +194,11 @@ function FeedbackPanel({ onClose }: { onClose: () => void }) {
                   {t('fb.attach')}
                   <br />
                   <small>
-                    {t('fb.where', { exp: probe.title, n: where.step ?? '?', m: where.steps ?? '?' })}
+                    {t('fb.where', {
+                      exp: probe.title,
+                      n: where.step ?? '?',
+                      m: where.steps ?? '?',
+                    })}
                   </small>
                 </span>
               </label>

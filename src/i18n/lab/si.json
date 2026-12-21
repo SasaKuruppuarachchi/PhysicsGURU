@@ -8,11 +8,11 @@
     "_review": true
   },
   "zoom.eye": {
-    "text": "ඇස උස් / පහත් කරන්න",
+    "text": "ඇස ඉහළට / පහළට ගෙන යන්න",
     "_review": true
   },
   "zoom.eyeHelp": {
-    "text": "දෝෂ වළක්වා ගැනීමට, ඔබේ ඇස ද්‍රව කඳේ මට්ටමට සමතලව තබා කියවන්න.",
+    "text": "ඇස ද්‍රව කඳේ මුදුනේ මට්ටමේ තබා කියවන්න; නැතිනම් පාඨාංකය වැරදේ.",
     "_review": true
   },
   "reading.read": {
@@ -36,7 +36,7 @@
     "_review": true
   },
   "reading.checkAgain": {
-    "text": "මෙම පාඨාංකය නිවැරදි නැති බව පෙනේ. නැවත පරීක්ෂා කර ඇතුළත් කරන්න.",
+    "text": "මෙම පාඨාංකය වැරදි බව පෙනේ. නැවත බලා ඇතුළත් කරන්න.",
     "_review": true
   },
   "reading.ok": {
@@ -52,7 +52,7 @@
     "_review": true
   },
   "numpad.clear": {
-    "text": "හිස් කරන්න",
+    "text": "සියල්ල මකන්න",
     "_review": true
   },
   "readings.title": {
@@ -70,7 +70,7 @@
     "_review": true
   },
   "setup.confirmMissing": {
-    "text": "සියලුම උපකරණ තබා නැත. එසේම ඉදිරියට යන්නද?",
+    "text": "තවම සියලු උපකරණ තබා නැත. එසේ වුවත් ඉදිරියට යනවාද?",
     "_review": true
   },
   "balance.beam": {
@@ -110,7 +110,7 @@
     "_review": true
   },
   "weigh.back": {
-    "text": "නැවත ස්ථානයට",
+    "text": "තිබූ තැනට ගන්න",
     "_review": true
   },
   "mix.stir": {
@@ -118,11 +118,11 @@
     "_review": true
   },
   "mix.stirHelp": {
-    "text": "තට්ටු කරන්න හෝ ඔබාගෙන සිටින්න",
+    "text": "වරින් වර ඔබන්න, නැතහොත් ඔබාගෙන සිටින්න",
     "_review": true
   },
   "mix.autoStir": {
-    "text": "×{{x}} වේගයේදී මන්ථය ඔබ වෙනුවෙන් දිගටම කලතයි",
+    "text": "×{{x}} වේගයේදී මන්ථනය ඉබේම සිදු වේ",
     "_review": true
   },
   "mix.lidOn": {
@@ -162,7 +162,7 @@
     "_review": true
   },
   "stage.calc.instr": {
-    "text": "සටහන් පොතේ ඇති ඔබේම පාඨාංක භාවිතා කරන්න. එක් එක් පියවර පුරවා \"පරීක්ෂා කරන්න\" ඔබන්න.",
+    "text": "සටහන් පොතේ ඇති ඔබේම පාඨාංක භාවිත කරන්න. එක් එක් පියවර පුරවා \"පරීක්ෂා කරන්න\" ඔබන්න.",
     "_review": true
   },
   "stage.viva.title": {
@@ -178,7 +178,7 @@
     "_review": true
   },
   "viva.wrong": {
-    "text": "නිවැරදි නැත. නිවැරදි පිළිතුර:",
+    "text": "පිළිතුර වැරදියි. නිවැරදි පිළිතුර:",
     "_review": true
   },
   "viva.next": {
@@ -245,7 +245,7 @@
     "_review": true
   },
   "results.saved": {
-    "text": "මෙම දුරකථනයේ සුරකින ලදී.",
+    "text": "මෙම දුරකථනයේ සුරැකිණි.",
     "_review": true
   },
   "results.notSaved": {
@@ -289,11 +289,11 @@
     "_review": true
   },
   "mistake.parallax.title": {
-    "text": "ඇසේ පිහිටීමේ දෝෂය (parallax)",
+    "text": "ඇසේ පිහිටීම නිසා ඇති වූ දෝෂය",
     "_review": true
   },
   "mistake.parallax.why": {
-    "text": "ඇස ද්‍රව කඳේ මට්ටමට සමතලව නොතබා කියවූ නිසා පාඨාංකය වෙනස් විය.",
+    "text": "ඇස ද්‍රව කඳේ මුදුනේ මට්ටමේ නොතිබූ නිසා පාඨාංකය වෙනස් විය.",
     "_review": true
   },
   "mistake.reading_error.title": {
@@ -301,7 +301,7 @@
     "_review": true
   },
   "mistake.reading_error.why": {
-    "text": "සලකුණු ගණන් කර, ආසන්නතම කොටසට කියවන්න.",
+    "text": "සලකුණු ගණන් කර, ආසන්නතම කොටස දක්වා කියවන්න.",
     "_review": true
   },
   "mistake.missed_reading.title": {
@@ -309,7 +309,7 @@
     "_review": true
   },
   "mistake.missed_reading.why": {
-    "text": "සෑම නියමිත වේලාවකම පාඨාංකය ගන්න.",
+    "text": "නියමිත සෑම වේලාවකදීම පාඨාංකය ගන්න.",
     "_review": true
   },
   "mistake.calc_error.title": {
@@ -317,7 +317,7 @@
     "_review": true
   },
   "mistake.calc_error.why": {
-    "text": "එක් එක් පියවර ඔබේම පාඨාංක භාවිතා කර නැවත ගණනය කරන්න.",
+    "text": "එක් එක් පියවර ඔබේම පාඨාංක භාවිත කර නැවත ගණනය කරන්න.",
     "_review": true
   },
   "mistake.error_calc_error.title": {
@@ -333,7 +333,7 @@
     "_review": true
   },
   "mistake.table_error.why": {
-    "text": "තීරු ශීර්ෂයේ දී ඇති ඒකකයෙන්, ඔබේම පාඨාංක භාවිතා කර තීරුව නැවත ගණනය කරන්න.",
+    "text": "තීරු ශීර්ෂයේ දී ඇති ඒකකයෙන්, ඔබේම පාඨාංක භාවිත කර තීරුව නැවත ගණනය කරන්න.",
     "_review": true
   }
 }

@@ -154,7 +154,7 @@
     "_review": true
   },
   "about.free": {
-    "text": "නොමිලේ · අන්තර්ජාලය නැතිවත් ක්‍රියා කරයි · ඔබ 🐞 වාර්තාවක් නොයවන තුරු කිසිවක් නොයවයි",
+    "text": "නොමිලේ · අන්තර්ජාලය නැතිවත් ක්‍රියා කරයි · ඔබ 🐞 වාර්තාවක් යැව්වොත් මිස කිසිවක් නොයවයි",
     "_review": true
   },
   "about.builtWith": {
@@ -202,7 +202,7 @@
     "_review": true
   },
   "settings.mode.practice": {
-    "text": "පුහුණු ප්‍රකාරය (ඉඟි සහ ආපසු හැරවීම)",
+    "text": "පුහුණු ප්‍රකාරය (ඉඟි සහ පියවර නැවත කිරීම)",
     "_review": true
   },
   "settings.mode.exam": {
@@ -214,7 +214,7 @@
     "_review": true
   },
   "settings.lite.help": {
-    "text": "සෙවණැලි සහ අමතර ප්‍රයෝග අක්‍රිය කර දුරකථනය වේගවත් කරයි.",
+    "text": "සෙවණැලි සහ අමතර දෘශ්‍ය ප්‍රයෝග අක්‍රිය කරයි; එවිට පැරණි දුරකථනවලත් සුමටව ක්‍රියා කරයි.",
     "_review": true
   },
   "settings.sound": {
@@ -234,7 +234,7 @@
     "_review": true
   },
   "settings.storage": {
-    "text": "සුරකින ලද දත්ත",
+    "text": "සුරැකි දත්ත",
     "_review": true
   },
   "settings.storage.persisted": {
@@ -242,7 +242,7 @@
     "_review": true
   },
   "settings.storage.notPersisted": {
-    "text": "බ්‍රව්සරයට ඔබේ ප්‍රතිඵල මකා දැමිය හැක. ස්ථාපනය කිරීමෙන් ඒවා ආරක්ෂා වේ.",
+    "text": "බ්‍රව්සරයෙන් ඔබේ ප්‍රතිඵල මැකී යාමට ඉඩ ඇත. යෙදුම ස්ථාපනය කළ විට ඒවා ආරක්ෂා වේ.",
     "_review": true
   },
   "settings.version": {
@@ -250,11 +250,11 @@
     "_review": true
   },
   "on.on": {
-    "text": "සක්‍රීය",
+    "text": "සක්‍රිය",
     "_review": true
   },
   "on.off": {
-    "text": "අක්‍රීය",
+    "text": "අක්‍රිය",
     "_review": true
   },
   "update.available": {
@@ -262,7 +262,7 @@
     "_review": true
   },
   "update.reload": {
-    "text": "යළි පූරණය",
+    "text": "යාවත්කාලීන කරන්න",
     "_review": true
   },
   "update.later": {
@@ -270,7 +270,7 @@
     "_review": true
   },
   "offline.ready": {
-    "text": "දැන් අන්තර්ජාලය නොමැතිව වුවද මෙය භාවිතා කළ හැක.",
+    "text": "දැන් අන්තර්ජාලය නැතිවත් භාවිත කළ හැක.",
     "_review": true
   },
   "install.title": {
@@ -290,7 +290,7 @@
     "_review": true
   },
   "install.ios.title": {
-    "text": "iPhone / iPad මත ස්ථාපනය කිරීම",
+    "text": "iPhone / iPad හි ස්ථාපනය කරන ආකාරය",
     "_review": true
   },
   "install.ios.step1": {
@@ -306,7 +306,7 @@
     "_review": true
   },
   "install.ios.why": {
-    "text": "ස්ථාපනය නොකළහොත්, ටික කලක් භාවිතා නොකළ විට Safari ඔබේ සුරකින ලද ප්‍රතිඵල මකා දැමිය හැක.",
+    "text": "ස්ථාපනය නොකළහොත්, ටික කලක් භාවිත නොකළ විට Safari ඔබේ ප්‍රතිඵල මකා දැමීමට ඉඩ ඇත.",
     "_review": true
   },
   "history.title": {
@@ -330,11 +330,11 @@
     "_review": true
   },
   "lite.suggest": {
-    "text": "මෙම දුරකථනයේ රූප සෙමින් දිස්වේ. සැහැල්ලු ප්‍රකාරය සක්‍රීය කරන්නද?",
+    "text": "මෙම දුරකථනයේ ත්‍රිමාණ දර්ශන සෙමින් ක්‍රියා කරයි. සැහැල්ලු ප්‍රකාරයට මාරු වෙනවාද?",
     "_review": true
   },
   "lite.enable": {
-    "text": "සක්‍රීය කරන්න",
+    "text": "සක්‍රිය කරන්න",
     "_review": true
   },
   "common.ok": {
@@ -394,7 +394,7 @@
     "_review": true
   },
   "webgl.missing": {
-    "text": "මෙම බ්‍රව්සරය ත්‍රිමාණ රූප පෙන්වීමට සහාය නොදක්වයි. Chrome හි නවතම අනුවාදය භාවිතා කරන්න.",
+    "text": "මෙම බ්‍රව්සරයෙන් ත්‍රිමාණ දර්ශන පෙන්විය නොහැක. Chrome හි අලුත්ම අනුවාදය භාවිත කරන්න.",
     "_review": true
   },
   "panel.stageOf": {
@@ -406,11 +406,11 @@
     "_review": true
   },
   "panel.hideHint": {
-    "text": "ඉඟිය වසන්න",
+    "text": "ඉඟිය සඟවන්න",
     "_review": true
   },
   "panel.undo": {
-    "text": "නැවත අරඹන්න",
+    "text": "පියවර නැවත කරන්න",
     "_review": true
   },
   "panel.next": {
@@ -430,7 +430,7 @@
     "_review": true
   },
   "leave.confirm": {
-    "text": "පරීක්ෂණයෙන් ඉවත් වුවහොත් මෙම උත්සාහයේ ප්‍රගතිය නැති වේ. ඉවත් වන්නද?",
+    "text": "දැන් ඉවත් වුවහොත් මෙම උත්සාහයේ මෙතෙක් කළ දේ නැති වී යයි. පරීක්ෂණයෙන් ඉවත් වෙනවාද?",
     "_review": true
   },
   "stopwatch": {
@@ -446,19 +446,19 @@
     "_review": true
   },
   "panel.expand": {
-    "text": "පුවරුව ඉහළට අදින්න",
+    "text": "පුවරුව විශාල කරන්න",
     "_review": true
   },
   "panel.collapse": {
-    "text": "පුවරුව පහළට දමන්න",
+    "text": "පුවරුව කුඩා කරන්න",
     "_review": true
   },
   "view.reset": {
-    "text": "පියවරේ දර්ශනයට ආපසු",
+    "text": "මුල් දර්ශනයට",
     "_review": true
   },
   "view.hint": {
-    "text": "වටපිට බැලීමට අදින්න · විශාලනයට අනුචලනය හෝ ඇඟිලි දෙකෙන් කරන්න · යළි සැකසීමට දෙවරක් ඔබන්න",
+    "text": "වටේ බැලීමට ඇඟිල්ලෙන් හරවන්න · විශාල කිරීමට ඇඟිලි දෙකෙන් · මුල් දර්ශනයට දෙවරක් ඔබන්න",
     "_review": true
   },
   "home.section.light": {
@@ -483,7 +483,7 @@
     "_review": true
   },
   "home.exp21i.title": {
-    "text": "වර්ණාවලිමානය සීරුමාරු කිරීම සහ ප්‍රිස්මයක ප්‍රිස්ම කෝණය සෙවීම",
+    "text": "වර්ණාවලීමානය සීරුමාරු කිරීම සහ ප්‍රිස්මයක ප්‍රිස්ම කෝණය සෙවීම",
     "_review": true,
     "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied."
   },
@@ -492,7 +492,7 @@
     "_review": true
   },
   "home.exp21ii.title": {
-    "text": "වර්ණාවලිමානය භාවිතයෙන් අවම අපගමන කෝණය සොයා ප්‍රිස්ම ද්‍රව්‍යයේ වර්තන අංකය සෙවීම",
+    "text": "වර්ණාවලීමානය භාවිතයෙන් අවම අපගමන කෝණය සොයා ප්‍රිස්ම ද්‍රව්‍යයේ වර්තනාංකය සෙවීම",
     "_review": true,
     "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied. Shortened: the sheet adds 'for a monochromatic ray through a prism'."
   },
@@ -567,7 +567,7 @@
     "_review": true
   },
   "fb.sent": {
-    "text": "ස්තූතියි! ඔබේ වාර්තාව යැවිණි. PhysicsGURU වඩා හොඳ කිරීමට ඔබ උදව් කරයි.",
+    "text": "ස්තූතියි! ඔබේ වාර්තාව යැවිණි. ඔබේ උදව්ව නිසා PhysicsGURU තවත් හොඳ වේ.",
     "_review": true
   },
   "fb.queued": {
@@ -575,7 +575,7 @@
     "_review": true
   },
   "fb.waiting": {
-    "text": "යැවීමට බලා සිටින වාර්තා {{n}}",
+    "text": "තවම නොයැවූ වාර්තා: {{n}}",
     "_review": true
   },
   "fb.close": {
@@ -587,7 +587,7 @@
     "_review": true
   },
   "settings.font.help": {
-    "text": "කුඩා අකුරුවලින් තිරයට වැඩිපුර දේ ගැළපේ; විශාල අකුරු කියවීමට පහසුය. බොත්තම්වල ප්‍රමාණය වෙනස් නොවේ.",
+    "text": "අකුරු කුඩා කළ විට තිරයේ වැඩි දෙයක් පෙනේ; විශාල කළ විට කියවීම පහසුයි. බොත්තම්වල ප්‍රමාණය වෙනස් නොවේ.",
     "_review": true
   }
 }

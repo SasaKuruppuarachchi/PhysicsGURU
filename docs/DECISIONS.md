@@ -1415,3 +1415,26 @@ they became (playbook T63–T68):
 - Why: owner: "the transition from 3D to 2D helper views are too abrupt and confusing … the 3D
   view should always animate with every change".
 - Source: owner's request, this session.
+
+## D68 — 2026-12-21 — One WebGL question, and src/feedback in git
+
+- What: the lab asks once whether the browser can draw 3D and gives that test context back. Before,
+  it asked on every render; a browser keeps about 16 contexts and drops the oldest, so the lab's
+  own view went blank after a few taps on the sheet (the version on the site has this fault).
+  Test: `tests/e2e/webgl-context.spec.ts`.
+- What: `.gitignore` had `feedback/` for the downloaded reports, which also hid `src/feedback/`:
+  commits f056457 to bf6fe1c do not build from a fresh clone. Now `/feedback/`.
+- Source: found by the UI study (three studies and a checker), confirmed by hand.
+
+## D69 — 2026-12-21 — How the app speaks: natural Sinhala for touch and instructions
+
+- What: every Sinhala string (3,097) was read beside its English by one agent and checked by a
+  second; 643 were changed. "තට්ටු කරන්න" is gone: an object is chosen (තෝරන්න), a button pressed
+  ("…" ඔබන්න), a pin moved (ගෙන යන්න). The table and rules are in `docs/LANGUAGE.md`;
+  `tests/unit/wording.test.ts` keeps them. All stay `_review: true` until a teacher has read them.
+- The mixed mode keeps English for short app words only: sentences and apparatus names went back
+  to Sinhala (amends D20's word lists for sheets 21, 25, 29, 31, 34 and the tester report).
+- Corrected on the way: "three halves" for two thirds (30), "sharpen the wires" (21), the literal
+  `{list}` (35, 37), and the viva answer on the mean of T₁ and T₂ (30), which was wrong physics.
+- For the teacher: ධ්‍රැවණය, වාෂ්පීභවනය, වෙසෙසි අංක, නක්ෂත්‍ර දුරේක්ෂය, පුඩුව, and the new viva answer.
+- Source: owner: "'thattu karanna' for touch is awkward, find more of these instances and improve".
