@@ -295,6 +295,8 @@ export function Rays() {
   );
 }
 
+const FAT = 3;
+
 /** The image itself, shown on the bench once the student has found it (practice). */
 export function FoundImage() {
   const ref = useRef<THREE.Mesh>(null);
@@ -308,9 +310,9 @@ export function FoundImage() {
         side: THREE.DoubleSide,
       }),
       halo: new THREE.MeshBasicMaterial({
-        color: '#ffb300',
+        color: '#ffffff',
         transparent: true,
-        opacity: 0.4,
+        opacity: 0.6,
         depthWrite: false,
       }),
     }),
@@ -339,16 +341,20 @@ export function FoundImage() {
     const x = benchX(img.at);
     o.position.set(x, AXIS_H, 0);
     // it grows out of the axis, where the rays meet
-    const s = o.scale.x + (Math.abs(img.m) - o.scale.x) * (1 - Math.exp(-delta * 4));
+    const s = o.scale.z / FAT + (Math.abs(img.m) - o.scale.z / FAT) * (1 - Math.exp(-delta * 4));
+    // three times as thick as the pin, to be seen on a phone
     o.scale.set(s, img.m < 0 ? s : -s, s);
-    halo.current?.scale.setScalar((1 + 0.25 * Math.sin(clock.elapsedTime * 4)) / Math.max(0.2, s));
+    const beat = (1 + 0.2 * Math.sin(clock.elapsedTime * 4)) / Math.max(0.2, s);
+    halo.current?.scale.set(beat / FAT, beat, beat / FAT);
+    o.scale.x *= FAT;
+    o.scale.z *= FAT;
     kit.m.opacity = 0.62 + 0.18 * Math.sin(clock.elapsedTime * 4);
   });
   return (
     <mesh ref={ref} geometry={kit.g} material={kit.m} visible={false}>
       {/* a glow round the tip, where the rays meet: a pin's image is too thin to be noticed */}
       <mesh ref={halo} material={kit.halo}>
-        <sphereGeometry args={[0.011, 16, 10]} />
+        <sphereGeometry args={[0.015, 20, 12]} />
       </mesh>
     </mesh>
   );
