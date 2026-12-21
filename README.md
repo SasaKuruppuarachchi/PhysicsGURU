@@ -90,7 +90,7 @@ The full guide, with the review checklist every experiment must pass, is
 ## Hosting
 
 Cloudflare Pages static hosting by direct upload (`pnpm build && npx wrangler pages deploy dist`),
-with `wrangler.toml` and `public/_headers`. Buying the domain, the first deploy, updates,
+with `wrangler.toml` and `public/_headers`. The first deploy (Phase 0 runs on pages.dev), updates,
 rollback and how to share the app with testers: `docs/DEPLOY.md`. Phase 1 adds Workers + D1 for
 class codes and sync.
 

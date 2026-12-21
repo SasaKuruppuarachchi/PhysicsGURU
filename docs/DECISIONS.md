@@ -1329,3 +1329,14 @@ they became (playbook T63–T68):
   D1) is the point to revisit this. Cloudflare Access was rejected: it needs email logins and its
   expiring sessions break the installed app offline.
 - Source: Cloudflare Pages limits and direct-upload docs (checked 2026-12-20).
+
+## D63 — 2026-12-21 — Phase 0 tests on pages.dev; domain chosen before Phase 1 (amends D62)
+
+- What: the Phase 0 human tests use the free `physicsguru.pages.dev` address; no domain is bought
+  now. D62's `physicsguru.org` is taken. Preferred names for Phase 1: `physicsguru.lk` (LK Domain
+  Registry, DNS on Cloudflare free), then `.app`, then `.net`. Rejected: `.org.uk` (reads as a UK
+  site, long to type), `.cc` and `.science` (abuse history, distrusted by some filters).
+- Why: six testers need no domain and the tests can start at once; the name is hard to change
+  later (a new origin leaves installed apps and saved results behind), so it is chosen calmly
+  before the pilot class. Owner's decision.
+- Source: owner, this session; steps in `docs/DEPLOY.md` sections 3 and 8.

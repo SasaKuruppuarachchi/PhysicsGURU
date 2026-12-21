@@ -65,7 +65,7 @@ Before the second experiment copies anything from exp26, extract it first (playb
 ## Docs
 
 `docs/ARCHITECTURE.md` (modules, stage machine, sim equations and parameters), `docs/DECISIONS.md`,
-`docs/DEPLOY.md` (domain, Cloudflare Pages deploy, sharing with testers),
+`docs/DEPLOY.md` (Cloudflare Pages deploy, sharing with testers, the later domain),
 `docs/OPEN_QUESTIONS.md` (teacher), `docs/PERFORMANCE.md` (measured fps, bundle size),
 `docs/EXPERIMENT_PLAYBOOK.md` (how to build and review an experiment), `docs/EXPERIMENTS_PLAN.md`
 (the sheets for 21–37, shared pieces, build order). The brief
