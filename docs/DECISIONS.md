@@ -1499,3 +1499,15 @@ they became (playbook T63–T68):
 - Not measured on a real phone. The Sinhala words are drafts for the teacher.
 - Source: owner's request ("a short 10–15 second quick theory explanation before the practical with
   3D animation … do multi-agent design study"), this session.
+
+## D73 — 2026-12-22 — Every practical gets a theory intro; one kit, one set of rules
+
+- What: the owner asked for an intro in every practical before the next deploy. The parts of sheet
+  26's film that every sheet needs are shared (`film.ts`, `FilmSet.tsx`); the recipe is section 8
+  of the playbook; `tests/unit/theory.test.ts` and `scripts/theory-film.mjs … check` hold every film
+  to the same rules (length, reading time, one right guess, last frame = first view, no word
+  over another).
+- Sheet 22: the rays from the object pin meet in the image; the eye swings behind the bench and the
+  tips part, the pin slides, and they stay together. (ii) the same with the concave lens's virtual
+  image and pin B's image in the plane mirror. Then 1/v − 1/u = 1/f with f picked out.
+- Source: owner, this session ("yes and keep iterating until all have this").

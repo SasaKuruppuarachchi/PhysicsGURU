@@ -277,3 +277,47 @@ readings, calculation, viva, results, the generic mistakes) are in `src/i18n/lab
 experiment's translator is `createExpTranslator(ownBundles)`, its own keys over those. The attempt record (`src/storage/attempt.ts`) is
 exp26-shaped: give the second experiment its own `readings` type under the same envelope, and
 bump `ATTEMPT_SCHEMA` only for a change of meaning.
+
+## 8. Theory intro (every practical has one: D72, D73)
+
+A film of 12 to 20 seconds in the practical's own 3D scene, before step 1: why the practical works, so
+that a student who saw it knows what they will measure and why. Read `exp26/theory/` (heat, one
+guess, an equation that rises from its parts) and `exp22/theory/` (rays, two practicals on one
+bench) first; they are the reference for look, pace and code.
+
+**Files** in `src/experiments/<id>/theory/`: `story.ts` (times, camera keys, physics and apparatus
+as pure functions of `t`), `Stage.tsx` (the practical's own apparatus from `src/apparatus`, posed
+from the story), `index.tsx` (labels, guess, the `Theory` object as default export; two practicals
+on one bench: `i.ts` and `ii.ts`). Bind it lazily with `theory={…}` in `<Exp>.tsx`. Shared pieces:
+`src/apparatus/film.ts` (`flight`, `ramp`, `pulse`), `src/apparatus/FilmSet.tsx` (`FilmSet`,
+`FilmItem`, `Flow` arrows and beads, `Beams`), `src/ui/Sym.tsx`, `src/engine/theory.ts` (types).
+
+**The story, in this order:** the thing itself, moving at once → what happens → a guess, with the
+tempting wrong answer → the result, and why in four or five words → the relation, each part rising
+from the object it describes → the unknown picked out ("අද සොයන්නේ …") → "දැන් ඔබේ වාරය!" while the
+apparatus flies to the tray and the camera arrives at the `setup` preset.
+
+**Rules**
+
+1. One idea. Leave out what the practical itself teaches (settings, precautions, error, graphs), unless
+   the graph is the idea.
+2. The 3D scene does the explaining, with the real apparatus. No charts, no flat pictures, no text
+   or symbols in WebGL. Cut parts open, slow time down, make the invisible visible.
+3. The symbols and signs of the practical's own notebook, exactly. Glossary terms exactly.
+4. The physics is right at every frame: conservation, directions, sizes from one worked example that
+   is not the student's hidden value. Heat and charge flow; they are never "stored heat" or "used up
+   current". An assumption the relation needs is said on screen in a `note`.
+5. Captions: 3 to 6 Sinhala words, natural spoken-style written Sinhala (`docs/LANGUAGE.md`), one at a
+   time, near the top of the picture; short tags with a leader line at the objects. 2.6 words a
+   second at most. All strings `theory.*` in `si.json` (`_review: true`) and `en.json`.
+6. Portrait first (412 × 860): the subject fills the width; look along a long bench, not at its side.
+   Give landscape its own framing (`l`) where needed. Nothing but the subject in front of the camera:
+   items not in use wait behind the bench and come to the tray at the end.
+7. The last frame is the practical's first view exactly: every item in its tray pose, instruments
+   at their first readings, lamps and flames off, the same light values as its scene.
+8. At most 60 draw calls. Never by colour alone (single line = given out, double line = taken in, …).
+
+**Checks:** `tests/unit/theory.test.ts` finds the new film by itself. `node scripts/theory-film.mjs
+<practical id> <dir>` makes a film strip (look at it, and at single frames in full size);
+`… <dir> x check` must report 0 faults on all three screens. Then play it once live with
+`?debug=1&theory=1`: the guess, Skip, and the handover to step 1.

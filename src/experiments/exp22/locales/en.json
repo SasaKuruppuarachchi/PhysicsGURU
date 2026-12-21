@@ -184,5 +184,22 @@
   "eye.back.pinB": "Eye: {{d}} cm behind pin B",
   "look.bench": "Show the whole bench",
   "look.eye": "Look through the lens",
-  "look.card": "Look at the card"
+  "look.card": "Look at the card",
+  "theory.rays": "Rays run from the object pin to the lens",
+  "theory.i.guess": "How will the image stand?",
+  "theory.i.guessA": "upright ↑",
+  "theory.i.guessB": "inverted ↓",
+  "theory.i.meet": "The image is where the rays meet",
+  "theory.i.image": "real image:\ninverted ↓",
+  "theory.i.unknown": "Today's unknown is f: the focal length of the lens",
+  "theory.ii.guess": "How big will the image be?",
+  "theory.ii.guessA": "larger",
+  "theory.ii.guessB": "smaller",
+  "theory.ii.meet": "The rays seem to come from here",
+  "theory.ii.image": "virtual image:\nsmaller",
+  "theory.ii.unknown": "Today's unknown is f: the focal length of the concave lens",
+  "theory.apart": "Move your eye: the tips part",
+  "theory.together": "Now together: the pin is at the image!",
+  "theory.yours": "Your guess: {{g}}",
+  "theory.yourTurn": "Now it is your turn!"
 }

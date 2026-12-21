@@ -1,7 +1,7 @@
 /** The practical's own bench and apparatus, posed from the story time (no state of its own). */
-import { useEffect, useMemo, useRef, type ReactNode } from 'react';
+import { useMemo, useRef, type ReactNode } from 'react';
 import * as THREE from 'three';
-import { useFrame, useThree } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
 import { Room, ClampStand } from '../../../apparatus/Room';
 import { Tripod, AsbestosScreen } from '../../../apparatus/Tripod';
 import { Burner } from '../../../apparatus/Burner';
@@ -27,46 +27,29 @@ import {
   TRAY_POSE,
   type SetupItem,
 } from '../scene/layout';
-import { away, rig, shotAt, temps, WATER_TOP } from './story';
+import { FilmItem, FilmSet } from '../../../apparatus/FilmSet';
+import { away, DURATION, rig, shotAt, temps, WATER_TOP } from './story';
 
 /** the film's one time value, seconds (set by the player through `clock`) */
 const now = { t: 0 };
 
-const DARK = new THREE.Color('#07161f');
-const LIGHT = new THREE.Color('#e6f0ee');
 const COOL_WATER = new THREE.Color(COLORS.water);
 const MILD_WATER = new THREE.Color('#8fd3ea');
 const CHUTE_START = LAYOUT.heater.clone().add(HEATER.chuteStart);
 const LID_REST: [number, number, number] = [0.078, -LAYOUT.calorimeterStand.y + 0.0015, 0.085];
 
-/** A set-up item between its place on the bench and the tray where the practical starts. */
+/** A set-up item: built up on the bench, at the end in the tray. */
 function Item({ item, children }: { item: SetupItem; children: ReactNode }) {
-  const ref = useRef<THREE.Group>(null);
-  const turn = useRef<THREE.Group>(null);
-  const tilt = useRef<THREE.Group>(null);
-  const pose = TRAY_POSE[item];
-  const at = LAYOUT[item === 'calorimeter' ? 'calorimeterStand' : item];
-  useFrame(() => {
-    const u = away(item, now.t);
-    const g = ref.current!;
-    g.position.lerpVectors(at, TRAY[item], u);
-    g.position.y += 0.09 * Math.sin(Math.PI * u);
-    if (pose) {
-      turn.current!.rotation.y = pose.turn * u;
-      tilt.current!.rotation.z = pose.tilt * u;
-    }
-  });
-  const pivot = pose?.pivot ?? 0;
   return (
-    <group ref={ref}>
-      <group ref={turn}>
-        <group position={[-pivot, 0, 0]}>
-          <group ref={tilt}>
-            <group position={[pivot, 0, 0]}>{children}</group>
-          </group>
-        </group>
-      </group>
-    </group>
+    <FilmItem
+      clock={now}
+      at={LAYOUT[item === 'calorimeter' ? 'calorimeterStand' : item]}
+      tray={TRAY[item]}
+      pose={TRAY_POSE[item]}
+      away={(t) => away(item, t)}
+    >
+      {children}
+    </FilmItem>
   );
 }
 
@@ -179,19 +162,10 @@ function Drops() {
   );
 }
 
-/** Copies the story into the apparatus views, the light and the camera. */
-function Director({ views, lite }: { views: LabViews; lite: boolean }) {
-  const { gl, scene } = useThree();
-  const baked = useRef(false);
-  const hemi = useRef<THREE.HemisphereLight>(null);
-  const sun = useRef<THREE.DirectionalLight>(null);
-  useEffect(() => {
-    gl.localClippingEnabled = true;
-    gl.shadowMap.autoUpdate = false; // drawn once, not every frame
-  }, [gl]);
-  useFrame(({ camera, size }) => {
-    const t = now.t;
-    const r = rig(t);
+/** Copies the story into the apparatus views. */
+function Rig({ views }: { views: LabViews }) {
+  useFrame(() => {
+    const r = rig(now.t);
     views.steamThermo.temp = r.steamT;
     views.calThermo.temp = r.calT;
     views.heater.cutaway = r.heaterCut;
@@ -204,52 +178,8 @@ function Director({ views, lite }: { views: LabViews; lite: boolean }) {
     views.calorimeter.stirOffset = r.stir;
     views.pieces.where = r.where;
     views.pieces.progress = r.progress;
-
-    const s = shotAt(t, size.width, size.height);
-    const cam = camera as THREE.PerspectiveCamera;
-    cam.setViewOffset(size.width, size.height, s.offX, s.offY, size.width, size.height);
-    cam.position.copy(s.position);
-    cam.lookAt(s.target);
-    cam.updateMatrixWorld();
-
-    // theory light: the room behind the subject sinks into the dark
-    const fog = scene.fog as THREE.Fog;
-    fog.color.lerpColors(LIGHT, DARK, r.dark);
-    (scene.background as THREE.Color).copy(fog.color);
-    const far = 1 - r.dark;
-    fog.near = s.dist + 0.05 + far * far * 4;
-    fog.far = s.dist + 0.32 + far * 12;
-    hemi.current!.intensity = 1.6 - 0.75 * r.dark;
-    sun.current!.intensity = 1.5 - 0.3 * r.dark;
-
-    if (!lite) {
-      // one bake for the whole film: the player warms up the last frame before the first is shown
-      if (t >= 17.1 && !baked.current) {
-        baked.current = true;
-        gl.shadowMap.needsUpdate = true;
-      }
-      sun.current!.shadow.intensity = r.shadow;
-    }
   }, -1);
-  return (
-    <>
-      <hemisphereLight ref={hemi} args={['#ffffff', '#c9b79a', 1.6]} />
-      <directionalLight
-        ref={sun}
-        position={[-0.6, 1.2, 0.8]}
-        intensity={1.5}
-        castShadow={!lite}
-        shadow-mapSize={[1024, 1024]}
-        shadow-camera-left={-0.7}
-        shadow-camera-right={0.7}
-        shadow-camera-top={0.7}
-        shadow-camera-bottom={-0.4}
-        shadow-camera-near={0.5}
-        shadow-camera-far={3}
-        shadow-bias={-0.0005}
-      />
-    </>
-  );
+  return null;
 }
 
 export function Stage({ lite, clock }: { lite: boolean; clock: { t: number } }) {
@@ -275,9 +205,14 @@ export function Stage({ lite, clock }: { lite: boolean; clock: { t: number } }) 
   }, []);
   return (
     <>
-      <color attach="background" args={['#e6f0ee']} />
-      <fog attach="fog" args={['#e6f0ee', 10, 20]} />
-      <Director views={views} lite={lite} />
+      <FilmSet
+        clock={now}
+        lite={lite}
+        duration={DURATION}
+        shotAt={shotAt}
+        dark={(t) => rig(t).dark}
+      />
+      <Rig views={views} />
       <Room />
       <Item item="heaterTripod">
         <Tripod height={HEATER_TRIPOD_H} />

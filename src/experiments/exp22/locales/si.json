@@ -742,5 +742,73 @@
   "look.card": {
     "text": "කාඩ්පත ළඟින් බලන්න",
     "_review": true
+  },
+  "theory.rays": {
+    "text": "වස්තු කූරේ සිට කිරණ කාචයට",
+    "_review": true
+  },
+  "theory.i.guess": {
+    "text": "ප්‍රතිබිම්බය කොහොමද?",
+    "_review": true
+  },
+  "theory.i.guessA": {
+    "text": "උඩුකුරු ↑",
+    "_review": true
+  },
+  "theory.i.guessB": {
+    "text": "යටිකුරු ↓",
+    "_review": true
+  },
+  "theory.i.meet": {
+    "text": "කිරණ හමු වන තැන ප්‍රතිබිම්බයයි",
+    "_review": true
+  },
+  "theory.i.image": {
+    "text": "තාත්වික ප්‍රතිබිම්බය:\nයටිකුරු ↓",
+    "_review": true
+  },
+  "theory.i.unknown": {
+    "text": "අද සොයන්නේ f: කාචයේ නාභීය දුර",
+    "_review": true
+  },
+  "theory.ii.guess": {
+    "text": "ප්‍රතිබිම්බය කොහොමද?",
+    "_review": true
+  },
+  "theory.ii.guessA": {
+    "text": "විශාලයි",
+    "_review": true
+  },
+  "theory.ii.guessB": {
+    "text": "කුඩායි",
+    "_review": true
+  },
+  "theory.ii.meet": {
+    "text": "කිරණ එන බව පෙනෙන්නේ මෙතැනින්",
+    "_review": true
+  },
+  "theory.ii.image": {
+    "text": "අතාත්වික ප්‍රතිබිම්බය:\nකුඩායි",
+    "_review": true
+  },
+  "theory.ii.unknown": {
+    "text": "අද සොයන්නේ f: අවතල කාචයේ නාභීය දුර",
+    "_review": true
+  },
+  "theory.apart": {
+    "text": "ඇස සෙලවූ විට තුඩු වෙන් වේ",
+    "_review": true
+  },
+  "theory.together": {
+    "text": "දැන් එකට: කූර ප්‍රතිබිම්බයේමයි!",
+    "_review": true
+  },
+  "theory.yours": {
+    "text": "ඔබේ අනුමානය: {{g}}",
+    "_review": true
+  },
+  "theory.yourTurn": {
+    "text": "දැන් ඔබේ වාරය!",
+    "_review": true
   }
 }

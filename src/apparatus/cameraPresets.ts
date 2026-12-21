@@ -24,6 +24,12 @@ export function insetFor(
   return { bottom: sheet === 'mid' ? 0.62 : 0.4, right: 0 };
 }
 
+/** The inset when a practical opens: the low sheet is never under 300 px (lab.css). */
+export function firstInset(width: number, height: number): Inset {
+  const i = insetFor(width, height);
+  return i.bottom > 0 ? { ...i, bottom: Math.min(0.62, Math.max(i.bottom, 300 / height)) } : i;
+}
+
 /** Camera pose for a preset: distance so that `fit` (w × h, metres) fits beside the panel. */
 export function presetPose(
   p: CameraPreset,

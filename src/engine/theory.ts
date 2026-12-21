@@ -34,7 +34,16 @@ export interface LabelSpec {
   focus?: number;
   /** stands where its point will be in the last frame (words over a moving camera) */
   settle?: boolean;
-  cls: 'cap' | 'tag hot' | 'tag cold' | 'tag same' | 'term hot' | 'term cold' | 'eq' | 'note';
+  cls:
+    | 'cap'
+    | 'tag hot'
+    | 'tag cold'
+    | 'tag same'
+    | 'term hot'
+    | 'term cold'
+    | 'term same'
+    | 'eq'
+    | 'note';
   /** a caption: its words come in one after another */
   words?: string;
   /** a text that changes with time (a running reading) */

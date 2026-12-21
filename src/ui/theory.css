@@ -137,6 +137,17 @@
 .fl.term.cold b {
   border-bottom: 5px double currentcolor;
 }
+/* 1 over a distance */
+.fl .over {
+  display: inline-flex;
+  flex-direction: column;
+  vertical-align: middle;
+  margin: 0 4px;
+  line-height: 1.15;
+}
+.fl .over > :first-child {
+  border-bottom: 2px solid currentcolor;
+}
 .theory-top {
   position: absolute;
   top: 0;

@@ -4,16 +4,11 @@ import type { LabelSpec, Theory } from '../../../engine/theory';
 import { HEATER } from '../../../apparatus/Heater';
 import { CAL } from '../../../apparatus/Calorimeter';
 import { CHUTE_OUTLET_WORLD, LAYOUT, STEAM_THERMO_POS } from '../scene/layout';
-import { BEATS, DURATION, GUESS_AT, P, ramp, rig, shotAt, T_END, temps, WATER_TOP } from './story';
+import { BEATS, DURATION, GUESS_AT, P, rig, shotAt, T_END, temps, WATER_TOP } from './story';
+import { ramp } from '../../../apparatus/film';
+import { Sym } from '../../../ui/Sym';
 import { Stage } from './Stage';
 
-/** A symbol with its subscript, as the notebook writes it. */
-const V = ({ s, i }: { s: string; i?: string }) => (
-  <>
-    <i>{s}</i>
-    {i && <sub>{i}</sub>}
-  </>
-);
 const pieces = STEAM_THERMO_POS.clone().add(new THREE.Vector3(0.012, -0.002, 0));
 const chuteMid = LAYOUT.heater.clone().add(HEATER.chuteStart).lerp(CHUTE_OUTLET_WORLD, 0.5);
 const pile = LAYOUT.calorimeterStand.clone().add(new THREE.Vector3(0, CAL.bottom + 0.008, 0));
@@ -49,7 +44,7 @@ function labels(et: (key: string) => string): LabelSpec[] {
       leader: true,
       node: (
         <>
-          <V s="θ" i="s" /> = {P.Ts} °C
+          <Sym s="θ" i="s" /> = {P.Ts} °C
         </>
       ),
       at: () => pieces,
@@ -74,7 +69,7 @@ function labels(et: (key: string) => string): LabelSpec[] {
       leader: true,
       node: (
         <>
-          <V s="θ" i="R" /> = {P.Tr} °C
+          <Sym s="θ" i="R" /> = {P.Tr} °C
         </>
       ),
       at: () => water,
@@ -129,7 +124,7 @@ function labels(et: (key: string) => string): LabelSpec[] {
       leader: true,
       node: (
         <>
-          <V s="θ" i="m" /> = {END} °C
+          <Sym s="θ" i="m" /> = {END} °C
         </>
       ),
       at: () => pile.clone().lerp(water, 0.5),
@@ -151,7 +146,7 @@ function labels(et: (key: string) => string): LabelSpec[] {
             <i className="c">S</i>
             <span className="dim">
               {' '}
-              (<V s="θ" i="s" /> − <V s="θ" i="m" />)
+              (<Sym s="θ" i="s" /> − <Sym s="θ" i="m" />)
             </span>
           </b>
         </>
@@ -169,9 +164,9 @@ function labels(et: (key: string) => string): LabelSpec[] {
       node: (
         <>
           <b>
-            (<V s="m" i="w" /> <V s="S" i="w" /> + <V s="m" i="c" /> <V s="S" i="c" />
+            (<Sym s="m" i="w" /> <Sym s="S" i="w" /> + <Sym s="m" i="c" /> <Sym s="S" i="c" />
             )(
-            <V s="θ" i="m" /> − <V s="θ" i="R" />)
+            <Sym s="θ" i="m" /> − <Sym s="θ" i="R" />)
           </b>
           <small>{et('theory.gained')}</small>
         </>

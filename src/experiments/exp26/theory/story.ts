@@ -1,11 +1,9 @@
 /**
- * Sheet 26's theory in 17 seconds (D72). The story of the intro as pure functions of ONE time value (seconds): what the apparatus shows,
- * where the camera is, how hot things are. Nothing here keeps state, so it can be scrubbed.
+ * Sheet 26's theory in 17 seconds (D72), as pure functions of ONE time value (seconds): what the
+ * apparatus shows, where the camera is, how hot things are.
  */
-import * as THREE from 'three';
-import type { Shot } from '../../../engine/theory';
+import { flight, pulse, ramp, type CameraKey } from '../../../apparatus/film';
 import { CAMERA_PRESETS, FOV } from '../scene/cameras';
-import { insetFor, presetPose, type CameraPreset } from '../../../apparatus/cameraPresets';
 import { LAYOUT, SETUP_ITEMS, type SetupItem } from '../scene/layout';
 import { CAL } from '../../../apparatus/Calorimeter';
 
@@ -23,11 +21,6 @@ export const BEATS = [
   { at: 13.2, still: 14.1 },
   { at: 15.9, still: DURATION },
 ] as const;
-
-/** 0 → 1 between a and b, eased at both ends. */
-export const ramp = (t: number, a: number, b: number) => THREE.MathUtils.smootherstep(t, a, b);
-const pulse = (t: number, a: number, b: number, c: number, d: number) =>
-  ramp(t, a, b) - ramp(t, c, d);
 
 // ---------- physics (energy is conserved at every instant) ----------
 export const P = { Ts: 100, Tr: 28, m: 0.2, c: 386, mw: 0.165, cw: 4200, mc: 0.065, cc: 385 };
@@ -83,7 +76,6 @@ export function rig(t: number) {
     lift: 0.2 * pulse(t, 8.7, 9.3, 15.3, 16),
     /** 1 = theory light (room dark), 0 = the lab as the practical shows it */
     dark: pulse(t, 0.15, 1.3, 15.7, 17),
-    shadow: ramp(t, 17.05, 17.45),
   };
 }
 
@@ -101,12 +93,7 @@ export const away = (item: SetupItem, t: number) =>
 export { SETUP_ITEMS };
 
 // ---------- camera: one unbroken flight through these keys ----------
-interface Key extends CameraPreset {
-  t: number;
-  /** landscape: the subject fits by height, and the right side is kept free for words */
-  l?: Partial<CameraPreset>;
-}
-const KEYS: Key[] = [
+const KEYS: CameraKey[] = [
   { t: 0, target: [-0.13, 0.235, 0], dir: [0.1, 0.2, 1], fit: { w: 0.5, h: 0.56 } },
   {
     t: 1.3,
@@ -129,48 +116,6 @@ const KEYS: Key[] = [
   { t: 9.3, target: [0, 0.137, 0], dir: [0.12, 0.18, 1], fit: { w: 0.12, h: 0.2 } },
   { t: 13.2, target: [0, 0.137, 0], dir: [0.04, 0.18, 1], fit: { w: 0.12, h: 0.2 } },
   { t: 15.5, target: [0, 0.137, 0], dir: [0, 0.22, 1], fit: { w: 0.125, h: 0.2 } },
-  { t: 17.25, ...CAMERA_PRESETS.setup },
-  { t: DURATION, ...CAMERA_PRESETS.setup },
 ];
 
-/** target xyz, yaw, pitch, log distance, inset bottom, inset right */
-function params(k: Key, w: number, h: number): number[] {
-  const land = w > h * 1.15;
-  const last = k.t >= 17.2;
-  const end = insetFor(w, h);
-  const inset = last ? end : { bottom: 0, right: land ? 0.4 : 0 };
-  const pose = { position: new THREE.Vector3(), target: new THREE.Vector3() };
-  presetPose({ ...k, ...(land ? k.l : {}) }, w / h, pose, inset, FOV);
-  const s = new THREE.Spherical().setFromVector3(pose.position.clone().sub(pose.target));
-  return [...pose.target.toArray(), s.theta, s.phi, Math.log(s.radius), inset.bottom, inset.right];
-}
-
-export function shotAt(t: number, w: number, h: number): Shot {
-  const n = KEYS.length;
-  let i = 0;
-  while (i < n - 2 && t > KEYS[i + 1]!.t) i++;
-  const v = KEYS.map((k) => params(k, w, h));
-  const slope = (j: number, c: number): number => {
-    if (j === 0 || j >= n - 2) return 0;
-    const a = (v[j]![c]! - v[j - 1]![c]!) / (KEYS[j]!.t - KEYS[j - 1]!.t);
-    const b = (v[j + 1]![c]! - v[j]![c]!) / (KEYS[j + 1]!.t - KEYS[j]!.t);
-    return a * b <= 0 ? 0 : (2 * a * b) / (a + b); // monotone: never swings past a key
-  };
-  const dt = KEYS[i + 1]!.t - KEYS[i]!.t;
-  const u = Math.min(1, Math.max(0, (t - KEYS[i]!.t) / dt));
-  const u2 = u * u;
-  const u3 = u2 * u;
-  const q = v[0]!.map(
-    (_, c) =>
-      (2 * u3 - 3 * u2 + 1) * v[i]![c]! +
-      (u3 - 2 * u2 + u) * dt * slope(i, c) +
-      (-2 * u3 + 3 * u2) * v[i + 1]![c]! +
-      (u3 - u2) * dt * slope(i + 1, c),
-  );
-  const target = new THREE.Vector3(q[0], q[1], q[2]);
-  const dist = Math.exp(q[5]!);
-  const position = new THREE.Vector3()
-    .setFromSpherical(new THREE.Spherical(dist, q[4], q[3]))
-    .add(target);
-  return { position, target, dist, offX: (q[7]! * w) / 2, offY: (q[6]! * h) / 2 };
-}
+export const shotAt = flight(KEYS, CAMERA_PRESETS.setup, DURATION, FOV);

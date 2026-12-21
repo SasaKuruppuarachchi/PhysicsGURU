@@ -30,6 +30,8 @@ export interface TheoryHandle {
   play: () => void;
   pause: () => void;
   calls: () => number;
+  /** drawn and running */
+  ready: () => boolean;
 }
 declare global {
   interface Window {
@@ -147,6 +149,7 @@ export function TheoryPlayer({
       play: () => (run.current.playing = true),
       pause: () => (run.current.playing = false),
       calls: () => view.current?.gl.info.render.calls ?? 0,
+      ready: () => view.current !== null,
     };
     return () => {
       cancelAnimationFrame(raf);
