@@ -181,5 +181,8 @@
   "table.sign@ii": "The size of 1/v is right, but its sign is not: v of a virtual image is positive.",
   "stage.calc.instr@ii": "From your line: the gradient G, the intercept C, then f = 100/C and the error Δf. With the sheet's signs a concave lens's f is positive.",
   "eye.back.search": "Eye: {{d}} cm behind the search pin",
-  "eye.back.pinB": "Eye: {{d}} cm behind pin B"
+  "eye.back.pinB": "Eye: {{d}} cm behind pin B",
+  "look.bench": "Show the whole bench",
+  "look.eye": "Look through the lens",
+  "look.card": "Look at the card"
 }

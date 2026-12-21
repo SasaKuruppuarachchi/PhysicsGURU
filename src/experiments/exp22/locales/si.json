@@ -730,5 +730,17 @@
   "eye.back.pinB": {
     "text": "ඇස: B කූරට {{d}} cm පිටුපසින්",
     "_review": true
+  },
+  "look.bench": {
+    "text": "මුළු බංකුවම පෙන්වන්න",
+    "_review": true
+  },
+  "look.eye": {
+    "text": "කාචය තුළින් බලන්න",
+    "_review": true
+  },
+  "look.card": {
+    "text": "කාඩ්පත ළඟින් බලන්න",
+    "_review": true
   }
 }

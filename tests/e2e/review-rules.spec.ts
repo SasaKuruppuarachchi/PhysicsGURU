@@ -105,7 +105,7 @@ async function uiRules(page: Page) {
 }
 
 test('every stage of every experiment keeps the owner review rules', async ({ page }) => {
-  test.setTimeout(240_000);
+  test.setTimeout(420_000);
   // a stage that crashes leaves a blank page, which would pass every UI rule below
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));

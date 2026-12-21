@@ -6,10 +6,10 @@
 import type { StageModule } from '../../../engine/stages';
 import { useGame } from '../game';
 import { useRun } from '../run';
+import { lookSoon } from '../../../engine/labView';
 import { useExpT } from '../i18n';
 import { range, setCard } from '../actions';
 import { BenchSlide } from '../ui/BenchSlide';
-import { CardView } from '../ui/CardView';
 import { cardDefocus } from '../view';
 import { CONFIG, LENS_AT } from '../content';
 import { truthOf } from '../readings';
@@ -84,6 +84,7 @@ export const roughStage: StageModule = {
   sheet: 'mid',
   enter: () => {
     if (useRun.getState().card === null) useRun.setState({ card: LENS_AT - 25 });
+    lookSoon();
   },
   useWaitingFor: () => {
     const et = useExpT();
@@ -96,5 +97,4 @@ export const roughStage: StageModule = {
     submitRough(truthOf('rough')!);
   },
   Panel,
-  Overlay: CardView,
 };

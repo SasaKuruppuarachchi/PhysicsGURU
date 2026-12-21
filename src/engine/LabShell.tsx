@@ -149,7 +149,13 @@ function Shell({ binding, Scene, fov, overlays, DebugExtra }: LabShellProps) {
           dpr={dpr}
           frameloop={paused ? 'never' : 'always'}
           shadows={!lite}
-          gl={{ antialias: !lite, powerPreference: 'high-performance', alpha: false }}
+          gl={{
+            antialias: !lite,
+            powerPreference: 'high-performance',
+            alpha: false,
+            // the lens and mirror cut out what is seen through them (sheet 22)
+            stencil: true,
+          }}
           events={(store) => ({ ...events(store), filter: onlyRendered })}
           camera={{ fov, near: 0.005, far: 6, position: [0, 0.5, 1] }}
           // key: remount the renderer when lite mode changes (antialias is fixed at creation)

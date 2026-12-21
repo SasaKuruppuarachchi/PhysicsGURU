@@ -23,6 +23,13 @@ test('exp22i: the eye view swings and a reading needs no parallax', async ({ pag
   expect((await side.boundingBox())!.height).toBeGreaterThanOrEqual(43.95);
   await side.fill('-1');
   await side.fill('1');
+  // the view is the 3D scene: the whole bench stays in a second live view, and a tap on it steps
+  // back out of the eye (D67)
+  await page.getByTestId('inset-view').click();
+  await expect(page.getByTestId('look-through')).toBeVisible();
+  await expect(side).toHaveCount(0);
+  await page.getByTestId('look-through').click();
+  await expect(side).toBeVisible();
   // the slide buttons move the search pin by 1 cm
   const right = page.getByTestId('slide-search-r1');
   await right.scrollIntoViewIfNeeded();

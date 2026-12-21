@@ -15,6 +15,8 @@ import { useExpT, type Exp22Key } from './i18n';
 import { flowOf } from './flow';
 import { useGame } from './game';
 import { useRun } from './run';
+import { lookFrom } from '../../engine/labView';
+import { Hud } from './ui/Hud';
 import { STAGES, STAGES_II } from './stages';
 import { EXP22_IDS, setVariant, stageIds, type Variant } from './content';
 import { submitDistance } from './readings';
@@ -55,6 +57,8 @@ function DistancePad() {
         const kind = useGame.getState().stage === 'real' ? 'real' : 'virtual';
         const r = submitDistance(kind, q, v);
         if (r.retry) return et('reading.checkAgain');
+        // the last distance is in: back out to the bench, where the image now shows
+        if (!useGame.getState().reading) lookFrom('bench');
         useGame.setState({
           feedback: !practice
             ? null
@@ -112,5 +116,13 @@ const bindings: Record<Variant, LabBinding> = {
 export function Exp22Lab({ v }: { v: Variant }) {
   // before the shell renders (idempotent; the other sheet may have been open last)
   setVariant(v);
-  return <LabShell binding={bindings[v]} Scene={Scene} fov={FOV} DebugExtra={Exp22Debug} />;
+  return (
+    <LabShell
+      binding={bindings[v]}
+      Scene={Scene}
+      fov={FOV}
+      overlays={<Hud />}
+      DebugExtra={Exp22Debug}
+    />
+  );
 }

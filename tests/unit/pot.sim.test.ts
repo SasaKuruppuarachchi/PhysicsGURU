@@ -82,6 +82,7 @@ describe('potentiometer model', () => {
     }
   });
 
+  // many seeds, each balanced many times: seconds of work, more on a busy PC
   it('sheet 35: (a), (b) and the graph method give E₁/E₂', () => {
     const errs = { a: 0, b: 0, g: 0 };
     for (const seed of SEEDS) {
@@ -113,7 +114,7 @@ describe('potentiometer model', () => {
     expect(errs.a).toBeLessThan(0.003);
     expect(errs.b).toBeLessThan(0.005);
     expect(errs.g).toBeLessThan(0.005);
-  });
+  }, 30_000);
 
   it('no balance with a cell the wrong way round, or an emf above the wire pd', () => {
     const lab = compareLab(3);

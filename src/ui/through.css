@@ -1,0 +1,167 @@
+/* Looking through something in the 3D view (eye, eyepiece, loupe): the inset bench view, the way
+   in and out, and the controls that float over the view. The frame has no fill: the canvas draws
+   the second 3D view under it. */
+.through-hud {
+  position: absolute;
+  z-index: 5;
+  top: calc(58px + env(safe-area-inset-top));
+  left: 0;
+  right: 0;
+  bottom: var(--panel-h, 40%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 0 6px 6px;
+  pointer-events: none;
+}
+.through-hud > * {
+  pointer-events: auto;
+}
+@media (orientation: landscape) and (min-aspect-ratio: 115/100) {
+  .through-hud {
+    right: 38%;
+    bottom: 0;
+  }
+}
+.inset-frame {
+  flex: none;
+  position: relative;
+  width: 100%;
+  height: clamp(56px, 11vh, 104px);
+  padding: 0;
+  border: 2px solid #fff;
+  outline: 1px solid rgb(30 42 58 / 45%);
+  border-radius: 0;
+  background: none;
+  cursor: pointer;
+}
+.inset-frame.corner {
+  align-self: flex-end;
+  width: 42%;
+  max-width: 230px;
+  height: auto;
+  aspect-ratio: 1;
+  max-height: 100%;
+}
+.inset-frame span {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 26px;
+  height: 26px;
+  line-height: 26px;
+  border-radius: 6px;
+  background: rgb(30 42 58 / 72%);
+  color: #fff;
+  font-size: 16px;
+}
+.through-btn {
+  align-self: center;
+  margin-top: auto;
+  background: rgb(255 255 255 / 92%);
+}
+/* laid on the 3D eyepiece by the scene (src/ui/eyepiece.ts) */
+.telescope-view {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  top: 0;
+  transform-origin: 50% 50%;
+  pointer-events: none;
+  border-radius: 50%;
+}
+.telescope-view svg {
+  display: block;
+  border-radius: 50%;
+}
+.loupe-help {
+  margin: 0 0 2px;
+}
+/* the soft edge of what an eye takes in */
+.eye-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s 0.6s;
+  background: radial-gradient(
+    ellipse 75% 30% at 50% 28%,
+    transparent 60%,
+    rgb(20 28 40 / 38%) 100%
+  );
+}
+.eye-vignette.on {
+  opacity: 1;
+}
+.look-area {
+  flex: 1;
+  min-height: 0;
+  touch-action: none;
+  cursor: ew-resize;
+}
+.float-controls {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 86%);
+}
+.loupes {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+.loupe {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 4px 6px 6px;
+  border: 2px solid #1e2a3a;
+  border-radius: 10px;
+  background: #fff;
+  transform-origin: 50% 0;
+  animation: loupe-in 0.45s 0.35s cubic-bezier(0.2, 1.3, 0.5, 1) backwards;
+}
+.loupe-name {
+  display: block;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.loupe > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.loupe-lines {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+@keyframes loupe-in {
+  from {
+    transform: scale(0.1);
+    opacity: 0;
+  }
+}
+@media (orientation: landscape) and (min-aspect-ratio: 115/100) {
+  .eye-vignette {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loupe {
+    animation: none;
+  }
+  .eye-vignette {
+    transition: none;
+  }
+}

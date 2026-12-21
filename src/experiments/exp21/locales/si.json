@@ -1126,5 +1126,13 @@
   "viva.nFormula.why": {
     "text": "(A + d_m)/2 = 49° සහ A/2 = 30°: n = sin 49° ÷ sin 30° = 1.51.",
     "_review": true
+  },
+  "look.bench": {
+    "text": "මුළු උපකරණයම පෙන්වන්න",
+    "_review": true
+  },
+  "look.telescope": {
+    "text": "දුරේක්ෂයෙන් බලන්න",
+    "_review": true
   }
 }

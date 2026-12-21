@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useStore } from 'zustand';
 import { useLab } from '../engine/lab';
-import { useLabView } from '../engine/labView';
+import { useLabView, watchPanel } from '../engine/labView';
 import { useT } from '../i18n';
 import { enLang } from '../i18n/translator';
 import type { Waiting } from '../engine/stages';
@@ -61,6 +61,9 @@ export function StagePanel() {
   const instrFull = instrFullFor === stage;
   // the camera frames the bench above the sheet
   useEffect(() => useLabView.setState({ sheet: size }), [size]);
+  // and a view through the eye or an eyepiece fills exactly what the sheet leaves free
+  const panelRef = useRef<HTMLElement>(null);
+  useEffect(() => (panelRef.current ? watchPanel(panelRef.current) : undefined), []);
   // each new stage starts at the top of its part
   const scrollRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -79,6 +82,7 @@ export function StagePanel() {
 
   return (
     <section
+      ref={panelRef}
       className={'stage-panel' + (size === 'full' ? ' expanded' : size === 'mid' ? ' mid' : '')}
       aria-labelledby="stage-title"
       data-testid="stage-panel"

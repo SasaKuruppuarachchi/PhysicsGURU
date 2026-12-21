@@ -101,18 +101,41 @@ export function LensOnHolder({ kind }: { kind: 'convex' | 'concave' }) {
   );
 }
 
-/** An optical pin standing in a cork base, its tip at AXIS_H; the tip's bead has `tip` colour. */
+/** a pin's shaft radius and the length of its coloured end, m */
+const PIN_R = 0.0007;
+const PIN_TIP = 0.011;
+
+/**
+ * A pin's shaft from its tip at `tipY`, `len` long, up (hanging) or down (standing): the last
+ * centimetre has the `color` of the pin, so its tip (and its image's) is told from the other's.
+ */
+export function pinShaft(tipY: number, len: number, up: boolean, color: string): ColoredPart[] {
+  const s = up ? 1 : -1;
+  return [
+    rodBetween(
+      [0, tipY + s * PIN_TIP, RULE_Z],
+      [0, tipY + s * len, RULE_Z],
+      PIN_R,
+      COLORS.steelDark,
+      8,
+    ),
+    rodBetween([0, tipY + s * 0.0022, RULE_Z], [0, tipY + s * PIN_TIP, RULE_Z], PIN_R, color, 10),
+    {
+      geometry: new THREE.ConeGeometry(PIN_R, 0.0022, 10),
+      color,
+      position: [0, tipY + s * 0.0011, RULE_Z],
+      rotation: [up ? Math.PI : 0, 0, 0],
+    },
+  ];
+}
+
+/** An optical pin standing in a cork base, its tip at AXIS_H; the pin's end has `tip` colour. */
 export function StandingPin({ tip }: { tip: string }) {
   const geom = useMemo(
     () =>
       mergeColored([
         ...footParts(0.024, COLORS.cork),
-        rodBetween([0, RULE_TOP + 0.012, RULE_Z], [0, AXIS_H, RULE_Z], 0.0009, COLORS.steel),
-        {
-          geometry: new THREE.SphereGeometry(0.0028, 10, 6),
-          color: tip,
-          position: [0, AXIS_H + 0.0066, RULE_Z],
-        },
+        ...pinShaft(AXIS_H, AXIS_H - RULE_TOP - 0.012, false, tip),
       ]),
     [tip],
   );
@@ -132,12 +155,12 @@ export function HangingPin({ tip }: { tip: string }) {
           COLORS.steel,
         ),
         rodBetween([0, 0.185, RULE_Z - 0.02], [0, 0.185, RULE_Z], 0.0025, COLORS.steelDark),
+        ...pinShaft(AXIS_H, 0.18 - AXIS_H, true, tip),
         {
-          geometry: new THREE.SphereGeometry(0.0028, 10, 6),
-          color: tip,
-          position: [0, 0.18, RULE_Z],
+          geometry: new THREE.CylinderGeometry(0.0026, 0.0026, 0.012, 8),
+          color: COLORS.black,
+          position: [0, 0.183, RULE_Z],
         },
-        rodBetween([0, 0.18, RULE_Z], [0, AXIS_H, RULE_Z], 0.0009, COLORS.steel),
       ]),
     [tip],
   );
@@ -171,8 +194,8 @@ export function MirrorStand() {
   return (
     <group>
       <mesh geometry={stand} material={vertexColored()} castShadow name="mirror-stand" />
-      <mesh material={face} position={[0.0005, AXIS_H + 0.03, RULE_Z]} name="mirror">
-        <boxGeometry args={[0.001, 0.056, 0.066]} />
+      <mesh material={face} position={[0.0005, AXIS_H + 0.0285, RULE_Z]} name="mirror">
+        <boxGeometry args={[0.001, 0.057, 0.066]} />
       </mesh>
     </group>
   );

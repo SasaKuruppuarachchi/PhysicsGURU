@@ -12,6 +12,8 @@ export interface LabViewState {
   sheet: 'low' | 'mid' | 'full';
   /** a number pad is open inside the sheet: the sheet opens at least half way so every key shows */
   padOpen: boolean;
+  /** where the student looks from: the bench from outside, or close up (the eye, the eyepiece) */
+  look: 'bench' | 'close';
 }
 
 export const useLabView = create<LabViewState>()(() => ({
@@ -19,8 +21,54 @@ export const useLabView = create<LabViewState>()(() => ({
   suggestLite: false,
   sheet: 'low',
   padOpen: false,
+  look: 'bench',
 }));
 
 export function resetLabView(): void {
-  useLabView.setState({ viewChanged: false, suggestLite: false, sheet: 'low', padOpen: false });
+  clearTimeout(soon);
+  useLabView.setState({
+    viewChanged: false,
+    suggestLite: false,
+    sheet: 'low',
+    padOpen: false,
+    look: 'bench',
+  });
+}
+
+let soon: ReturnType<typeof setTimeout> | undefined;
+
+/** Show the whole bench for a moment, then fly close (into the eye, the eyepiece, to the card). */
+export function lookSoon(ms = 1500): void {
+  clearTimeout(soon);
+  useLabView.setState({ look: 'bench' });
+  soon = setTimeout(() => useLabView.setState({ look: 'close' }), ms);
+}
+
+/** The student's own choice of view wins over a flight that is still to come. */
+export function lookFrom(look: LabViewState['look']): void {
+  clearTimeout(soon);
+  useLabView.setState({ look });
+}
+
+/**
+ * The stage panel's real height now, px (portrait; it changes with its content while a number pad
+ * is open). Plain data read every frame; the same number is the CSS variable --panel-h.
+ */
+export const panelBox = { h: 0 };
+
+/** Keep `panelBox` and --panel-h up to date for the panel element; returns the clean-up. */
+export function watchPanel(el: HTMLElement): () => void {
+  const root = el.parentElement;
+  const measure = () => {
+    panelBox.h = el.offsetHeight;
+    root?.style.setProperty('--panel-h', `${panelBox.h}px`);
+  };
+  measure();
+  const ro = new ResizeObserver(measure);
+  ro.observe(el);
+  return () => {
+    ro.disconnect();
+    panelBox.h = 0;
+    root?.style.removeProperty('--panel-h');
+  };
 }

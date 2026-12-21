@@ -10,10 +10,13 @@ import type { StageModule } from '../../../engine/stages';
 import type { Exp22Trial } from '../../../storage/attempt';
 import { doneOf, planned, useGame } from '../game';
 import { useRun } from '../run';
+import { lookSoon } from '../../../engine/labView';
+import { enterImage, imageFound, startedCount } from '../found';
 import { useExpT } from '../i18n';
 import {
   eyeSwung,
   range,
+  setEyeBack,
   setEyeSide,
   setMirror,
   setObject,
@@ -22,16 +25,13 @@ import {
   startMirrorMethod,
   startSearchMethod,
 } from '../actions';
+import { RepeatButton } from '../../../ui/RepeatButton';
 import { BenchSlide } from '../ui/BenchSlide';
-import { EyeView } from '../ui/EyeView';
 import { CONFIG, LENS_AT, MIRROR_X, variant } from '../content';
 import { readOrder, submitDistance, truthOf } from '../readings';
 import { offerStop, suggestedObjectAt, suggestedU } from '../trials';
 
 type Kind = Exp22Trial['kind'];
-
-/** readings of this kind finished when the stage was entered */
-const startedWith: Record<Kind, number> = { real: 0, virtual: 0 };
 
 /** The image is on the rule where a pin can reach it (real: on the eye side of the lens). */
 function imageReachable(kind: Kind): boolean {
@@ -72,10 +72,6 @@ export function startReading(kind: Kind): void {
   useGame.setState({ reading: { q: readOrder(kind)[0]! }, feedback: null });
 }
 
-function finishedHere(kind: Kind, g = useGame.getState()): boolean {
-  return doneOf(kind, g).length > startedWith[kind];
-}
-
 function makePanel(kind: Kind) {
   return function Panel() {
     const et = useExpT();
@@ -83,7 +79,7 @@ function makePanel(kind: Kind) {
     const g = useGame();
     const b = useRun.getState().bench;
     const s = b.state;
-    const done = finishedHere(kind, g);
+    const done = imageFound(kind, g);
     const last = doneOf(kind, g).at(-1);
     const tipKey =
       kind === 'real' ? 'real.tip' : variant() === 'i' ? 'virtual.tipI' : 'virtual.tip';
@@ -133,6 +129,29 @@ function makePanel(kind: Kind) {
             )}
           </>
         )}
+        {!done && (
+          <div className="eye-controls eye-back">
+            <span>
+              {et(s.mirror !== null ? 'eye.back.pinB' : 'eye.back.search', { d: s.eyeBack })}
+            </span>
+            <RepeatButton
+              className="icon"
+              label={et('eye.nearer')}
+              testId="eye-nearer"
+              onStep={() => setEyeBack(useRun.getState().bench.state.eyeBack - 2)}
+            >
+              −
+            </RepeatButton>
+            <RepeatButton
+              className="icon"
+              label={et('eye.further')}
+              testId="eye-further"
+              onStep={() => setEyeBack(useRun.getState().bench.state.eyeBack + 2)}
+            >
+              +
+            </RepeatButton>
+          </div>
+        )}
         {done && last ? (
           <p className="done-line" data-testid="image-done">
             ✓{' '}
@@ -180,13 +199,15 @@ function makeStage(kind: Kind): StageModule {
     hintKey: `stage.${kind}.hint`,
     sheet: 'mid',
     enter: () => {
-      startedWith[kind] = doneOf(kind).length;
+      enterImage(kind);
       if (kind === 'real') startSearchMethod();
       else startMirrorMethod();
+      // the bench first, then into the eye behind the pin
+      lookSoon();
     },
     useWaitingFor: () => {
       const et = useExpT();
-      const done = useGame((g) => finishedHere(kind, g));
+      const done = useGame((g) => imageFound(kind, g));
       return done ? null : { key: `wait.${kind}`, vars: { read: et(`${kind}.read`) } };
     },
     beforeNext: async () => {
@@ -198,7 +219,6 @@ function makeStage(kind: Kind): StageModule {
       for (const q of readOrder(kind)) submitDistance(kind, q, truthOf(q)!);
     },
     Panel: makePanel(kind),
-    Overlay: EyeView,
   };
 }
 
@@ -208,5 +228,5 @@ export const virtualStage = makeStage('virtual');
 /** "Image n/N" while taking readings. */
 export function trialNote(kind: Kind): { n: number; total: number } {
   const g = useGame.getState();
-  return { n: Math.min(startedWith[kind] + 1, planned(kind, g)), total: planned(kind, g) };
+  return { n: Math.min(startedCount(kind) + 1, planned(kind, g)), total: planned(kind, g) };
 }

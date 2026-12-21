@@ -33,43 +33,10 @@
   font-weight: 600;
   margin: 0;
 }
-.eye-view {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 4px;
-  width: 100%;
-  max-width: 420px;
-  margin: 0 auto;
-}
-.eye-svg {
-  width: 100%;
-  height: auto;
-  max-height: 34vh;
-  border-radius: 10px;
-  border: 2px solid #33414f;
-  background: #e9e4d8;
-}
 .eye-mark {
   min-width: 24px;
   text-align: center;
   font-weight: 700;
-}
-.read-zooms {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  width: 100%;
-  max-width: 420px;
-  margin: 0 auto;
-}
-.read-zoom {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.read-zoom-name {
-  font-weight: 600;
 }
 .nb-scroll {
   overflow-x: auto;

@@ -30,6 +30,8 @@ export const SPECTRO = {
   screwR: 0.03,
   collimator: { from: 0.07, to: 0.245 },
   telescope: { from: 0.07, to: 0.25 },
+  /** the eyepiece's end and its rubber rim's radius */
+  eyepiece: { at: 0.295, r: 0.012 },
   /** the slit, world x */
   slitX: -0.25,
   /** vernier V₁'s index on the table, degrees in the table's frame (towards the student) */
@@ -37,6 +39,8 @@ export const SPECTRO = {
 } as const;
 
 const DEG = Math.PI / 180;
+/** beads of light on the beams */
+const BEADS = 12;
 const SCREW_IDS = ['D', 'E', 'F'] as const;
 
 export interface SpectroView {
@@ -252,6 +256,35 @@ export function Spectrometer({ view }: { view: SpectroView }) {
     });
   });
   const beamMat = additive('#ffc928', 0.75);
+  const beads = useRef<THREE.InstancedMesh>(null);
+  const bead = useMemo(
+    () => ({
+      g: new THREE.SphereGeometry(0.0045, 8, 6),
+      m: new THREE.MeshBasicMaterial({ color: '#fff6cf' }),
+      at: new THREE.Matrix4(),
+    }),
+    [],
+  );
+  // light on its way: beads run from the slit to the axis and on along each beam
+  useFrame(({ clock }) => {
+    const b = beads.current;
+    if (!b) return;
+    b.visible = view.lit;
+    if (!view.lit) return;
+    const into = -SPECTRO.slitX;
+    const out = 0.34;
+    for (let i = 0; i < BEADS; i++) {
+      const dir = view.beams[i % Math.max(1, view.beams.length)];
+      const run = into + (dir === undefined ? 0 : out);
+      const s = (clock.elapsedTime * 0.2 + (i / BEADS) * run) % run;
+      const r = s - into;
+      const a = r > 0 && dir !== undefined ? dir * DEG : Math.PI;
+      const d = Math.abs(r);
+      bead.at.makeTranslation(Math.cos(a) * d, SPECTRO.axisY, -Math.sin(a) * d);
+      b.setMatrixAt(i, bead.at);
+    }
+    b.instanceMatrix.needsUpdate = true;
+  });
   return (
     <group>
       <mesh
@@ -301,6 +334,13 @@ export function Spectrometer({ view }: { view: SpectroView }) {
           />
         </group>
       </group>
+      <instancedMesh
+        name="light-beads"
+        ref={beads}
+        args={[bead.g, bead.m, BEADS]}
+        frustumCulled={false}
+        visible={false}
+      />
       <group position={[SPECTRO.slitX, SPECTRO.axisY, 0]}>
         <mesh name="beam-in" ref={inRef} geometry={beamIn} material={beamMat} visible={false} />
       </group>

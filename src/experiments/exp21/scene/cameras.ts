@@ -10,6 +10,14 @@ export const CAMERA_PRESETS = {
   table: { target: [0, 0.14, 0], dir: [0, 0.6, 1], fit: { w: 0.24, h: 0.15 } },
 } satisfies Record<string, CameraPreset>;
 
+/** the inset view beside the eyepiece: from straight above, the light, the prism and the arm */
+export const INSET_FOV = 24;
+export const INSET_PRESET: CameraPreset = {
+  target: [0, 0.15, 0],
+  dir: [0, 1, 0.12],
+  fit: { w: 0.6, h: 0.6 },
+};
+
 export type CameraPresetId = keyof typeof CAMERA_PRESETS;
 
 export const FOV = 40;

@@ -1,5 +1,6 @@
 /**
- * What the eye sees through the telescope's eyepiece (HTML/SVG over the scene; no words): the
+ * What the eye sees through the telescope's eyepiece (SVG laid on the eyepiece of
+ * the 3D telescope, see src/ui/eyepiece.ts; no words): the
  * cross-wires, and either a bright wall (focusing the eyepiece), a distant tree and house seen
  * upside down (focusing the telescope for parallel light), or the yellow slit images in the dark.
  * Blur comes from the simulation's focus; the slit image's width from the slit. Magnified, the
@@ -8,12 +9,15 @@
 import { SPECTRO_PARAMS as P } from '../../../sim/spectroParams';
 import { wrap180 } from '../../../sim/spectroCalc';
 import type { ImageKind } from '../../../sim/spectrometer';
+import { eyepiece } from '../../../ui/eyepiece';
 import { imageFor } from '../actions';
 import { useRun } from '../run';
 import { useGame } from '../game';
 import { useExpT } from '../i18n';
 
 const R = 92;
+/** the radius it is drawn with; the scene scales it onto the eyepiece's rim */
+export const TELESCOPE_VIEW_R = R;
 const MAG = 8;
 
 export type ViewMode = 'wall' | 'distant' | 'slit';
@@ -101,7 +105,13 @@ export function TelescopeView({ mode }: { mode: ViewMode }) {
   const bg = mode === 'wall' ? '#f4f1e8' : mode === 'distant' ? '#9fd0f0' : '#07090c';
   const wire = mode === 'slit' ? '#d9dde2' : '#1b1f24';
   return (
-    <div className="telescope-view" data-testid="telescope-view">
+    <div
+      className="telescope-view"
+      data-testid="telescope-view"
+      ref={(e) => {
+        eyepiece.el = e;
+      }}
+    >
       <svg
         width={2 * R}
         height={2 * R}

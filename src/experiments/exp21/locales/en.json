@@ -280,5 +280,7 @@
   "viva.nFormula.o1": "sin 49° ÷ sin 30°",
   "viva.nFormula.o2": "sin 98° ÷ sin 60°",
   "viva.nFormula.o3": "sin 38° ÷ sin 30°",
-  "viva.nFormula.why": "(A + d_m)/2 = 49° and A/2 = 30°: n = sin 49° ÷ sin 30° = 1.51."
+  "viva.nFormula.why": "(A + d_m)/2 = 49° and A/2 = 30°: n = sin 49° ÷ sin 30° = 1.51.",
+  "look.bench": "Show the whole spectrometer",
+  "look.telescope": "Look through the telescope"
 }

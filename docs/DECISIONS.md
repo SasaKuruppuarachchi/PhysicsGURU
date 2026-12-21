@@ -1393,3 +1393,25 @@ they became (playbook T63–T68):
   e2e test checks one row and no overflow at 15 and 20 px.
 - Why: the owner asked for one more smaller size as an option.
 - Source: owner's request, this session.
+
+## D67 — 2026-12-21 — The 3D view carries the lesson: fly into the eye, the eyepiece, the scale
+
+- What: sheets 21 and 22 no longer cut to flat drawings. A shared "view through something"
+  (`CameraRig` `pov`) flies the 3D camera into the student's eye behind the lens, behind the
+  telescope's eyepiece, up to the card, or over the rule or vernier, and back out. While the view
+  is close, the whole apparatus stays on screen as a second live 3D view (`InsetView`), so every
+  slide, turn and ray is seen moving; a tap on it steps back to the bench.
+- Sheet 22: the lens's and mirror's images are 3D pins standing where the simulation puts them,
+  cut out by the lens rim and mirror edge (stencil); the camera is the eye, so parallax comes
+  from the real perspective, not from a drawing. The rays run from the object pin through the
+  lens; they stop short until the image is found, then meet in it (practice only, so the exam and
+  the search itself give nothing away). The card's picture is on the 3D card.
+- Sheet 21: the view through the telescope is laid on the 3D eyepiece and grows out of it; the
+  camera turns with the telescope. Light runs along the beams, seen from above in the inset.
+- Readings: the magnified scale is a loupe joined by a line to its mark on the 3D scale.
+- Cost: two views a frame (28 draw calls in sheet 22 against 20); what the stage panel covers is
+  not drawn. Not yet measured on a real phone.
+- Also: pins now have a pointed coloured end at the axis (the old bead floated above the tip).
+- Why: owner: "the transition from 3D to 2D helper views are too abrupt and confusing … the 3D
+  view should always animate with every change".
+- Source: owner's request, this session.

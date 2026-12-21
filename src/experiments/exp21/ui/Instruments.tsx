@@ -1,7 +1,12 @@
 /**
- * Over the scene: the view through the telescope (while adjusting, levelling and reading), and
- * the magnified vernier (the least count, and while reading: V₁ or V₂ by its tab).
+ * Over the scene: the view through the telescope, laid on the 3D eyepiece (while adjusting,
+ * levelling and reading), and the magnified vernier growing out of its window on the 3D scale
+ * (the least count, and while reading V₁ or V₂).
  */
+import { useEffect } from 'react';
+import { lookFrom, lookSoon, useLabView } from '../../../engine/labView';
+import { InsetFrame, ThroughButton } from '../../../ui/InsetFrame';
+import { LoupeLines, Loupes } from '../../../ui/Loupes';
 import { AngleVernierZoom } from '../../../ui/AngleVernierZoom';
 import { useRun } from '../run';
 import { useGame } from '../game';
@@ -19,37 +24,70 @@ const MODE: Partial<Record<StageId, ViewMode>> = {
   readP: 'slit',
 };
 
+const STAGES_THROUGH = Object.keys(MODE);
+
 /** The magnified vernier: the whole of it to count (count stage), or the one being read. */
-function VernierPanel({ count }: { count: boolean }) {
+function VernierLoupe({ count }: { count: boolean }) {
   const et = useExpT();
   useRun((s) => s.ver);
   const v = useRun((s) => s.vernier);
   const b = useRun((s) => s.spectro);
+  const name = v === 1 ? 'V₁' : 'V₂';
   return (
-    <div className="vernier-panel" data-testid="vernier-panel">
-      <p className="muted small">
-        {count ? et('vernier.countHelp') : et('vernier.which', { v: v === 1 ? 'V₁' : 'V₂' })}
-      </p>
-      <AngleVernierZoom
-        readingDeg={b.reading(v)}
-        label={et('vernier.aria', { v: v === 1 ? 'V₁' : 'V₂' })}
-        whole={count}
-      />
-    </div>
+    <>
+      <LoupeLines ids={['vernier']} />
+      <div className="through-hud" data-testid="vernier-panel">
+        <Loupes
+          of={[
+            {
+              id: 'vernier',
+              body: (
+                <>
+                  <p className="muted small loupe-help">
+                    {count ? et('vernier.countHelp') : et('vernier.which', { v: name })}
+                  </p>
+                  <AngleVernierZoom
+                    readingDeg={b.reading(v)}
+                    label={et('vernier.aria', { v: name })}
+                    whole={count}
+                  />
+                </>
+              ),
+            },
+          ]}
+        />
+      </div>
+    </>
   );
 }
 
 export function Instruments() {
+  const et = useExpT();
   const stage = useGame((s) => s.stage);
   const reading = useGame((s) => s.reading !== null);
+  const look = useLabView((s) => s.look);
   const mode = MODE[stage];
-  const read = stage === 'readQ' || stage === 'readP';
-  if (!mode && stage !== 'count') return null;
+  // the first step with the telescope shows the instrument, then flies up to the eyepiece; the
+  // next steps stay there
+  useEffect(() => {
+    if (!STAGES_THROUGH.includes(stage)) lookFrom('bench');
+    else if (useLabView.getState().look !== 'close') lookSoon();
+  }, [stage]);
+  if (stage === 'count' || reading) return <VernierLoupe count={stage === 'count'} />;
+  if (!mode) return null;
+  const close = look === 'close';
   return (
-    <div className="instruments spectro-instruments">
-      {/* while a vernier is read, it takes the telescope view's place above the sheet */}
-      {mode && !(read && reading) && <TelescopeView mode={mode} />}
-      {(stage === 'count' || (read && reading)) && <VernierPanel count={stage === 'count'} />}
-    </div>
+    <>
+      <TelescopeView mode={mode} />
+      <div className="through-hud">
+        {close ? (
+          <InsetFrame corner label={et('look.bench')} onOpen={() => lookFrom('bench')} />
+        ) : (
+          <ThroughButton icon="🔭" onClick={() => lookFrom('close')}>
+            {et('look.telescope')}
+          </ThroughButton>
+        )}
+      </div>
+    </>
   );
 }
