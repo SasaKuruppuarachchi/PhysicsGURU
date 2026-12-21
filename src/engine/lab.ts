@@ -19,6 +19,8 @@ export interface LabBinding {
   ids: readonly string[];
   stages: Readonly<Record<string, StageModule>>;
   session: SessionStore<string, unknown>;
+  /** the experiment's run store (apparatus state and seed): attached to tester reports */
+  run?: { getState(): unknown };
   flow: FlowMethods;
   /** hook: the experiment's translator for the current language */
   useExpT: () => ExpTranslator['t'];

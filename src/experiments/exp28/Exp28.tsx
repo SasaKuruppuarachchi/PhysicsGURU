@@ -46,6 +46,7 @@ const binding: LabBinding = {
   ids: STAGE_IDS,
   stages: STAGES,
   session: useGame,
+  run: useRun,
   flow: asFlowMethods(flow),
   useExpT,
   useInterrupt: useReadingInterrupt,

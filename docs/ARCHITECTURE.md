@@ -152,6 +152,15 @@ badge, mistakes (tag, stage, detail), hints, restarts, timestamps. It is saved t
 `{format: "physicsguru-attempts", schema, appVersion, exportedAt, attempts[]}` as a file.
 Add fields only; bump `ATTEMPT_SCHEMA` and extend `migrate()` when the meaning must change.
 
+## Tester reports (`src/feedback`, `functions/api/feedback.ts`, D64)
+
+`FeedbackButton` (in `App`, fixed top right) opens the panel. While a lab is open, `LabShell`
+registers a probe in `useFeedback` (experiment, step, mode, seed from the binding's `run` store,
+hints, restarts, current keys, and the game and run stores for `pruneToJson`) and pauses the
+scene while the panel is open. `outbox.ts` keeps reports in localStorage until
+`POST /api/feedback` stores them (2xx, or a permanent 4xx); it retries on `online` and at start.
+The Function checks the same `validateReport` and writes one D1 row per report id.
+
 ## Adding an experiment
 
 1. `src/experiments/<id>/`: content/config, locales (si master keys), stage modules, scene

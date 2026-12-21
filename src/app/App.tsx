@@ -7,6 +7,7 @@ import { Settings } from './Settings';
 import { About } from './About';
 import { History } from './History';
 import { UpdateToast } from './UpdateToast';
+import { FeedbackButton } from '../feedback/FeedbackButton';
 import { useT } from '../i18n';
 import { htmlLang } from '../i18n/translator';
 
@@ -44,6 +45,7 @@ export function App() {
       {screen.name === 'history' && <History />}
       {screen.name === 'experiment' && <Lab id={screen.id} />}
       <UpdateToast />
+      <FeedbackButton />
     </>
   );
 }

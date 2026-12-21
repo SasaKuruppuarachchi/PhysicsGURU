@@ -60,5 +60,22 @@
   "panel.collapse": "Collapse",
   "view.reset": "Reset view",
   "view.hint": "Drag to look around · pinch or scroll to zoom · double-tap to reset",
-  "home.planned": "Coming soon"
+  "home.planned": "Coming soon",
+  "fb.open": "Report a problem or idea",
+  "fb.title": "Tell us what happened",
+  "fb.kind": "Kind of report",
+  "fb.kind.bug": "Problem",
+  "fb.kind.confusing": "Confusing",
+  "fb.kind.idea": "Idea",
+  "fb.text": "What happened, or what would make it better?",
+  "fb.placeholder": "e.g. The thermometer reading did not change when I stirred",
+  "fb.name": "Your name or nickname (optional)",
+  "fb.attach": "Attach the step I am on and my readings",
+  "fb.where": "{{exp}} · step {{n}} of {{m}}",
+  "fb.privacy": "Only what you write here (and the step, if attached) is sent. Nothing is sent until you tap Send.",
+  "fb.send": "Send",
+  "fb.sent": "Thank you! Your report was sent. You are helping make PhysicsGURU better.",
+  "fb.queued": "Saved on this phone. It will be sent by itself when you are online.",
+  "fb.waiting": "{{n}} report(s) waiting to be sent",
+  "fb.close": "Close"
 }

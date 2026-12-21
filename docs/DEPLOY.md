@@ -34,9 +34,16 @@ from a clean, committed tree so the commit in the stamp is the code they ran.
 
 ```sh
 npx wrangler@latest login                     # opens a browser to authorise this machine
+npx wrangler@latest d1 create physicsguru-feedback
+#   → copy the printed database_id into wrangler.toml ([[d1_databases]]), commit, rebuild
+npx wrangler@latest d1 migrations apply physicsguru-feedback --remote
 npx wrangler@latest pages project create physicsguru --production-branch main
 npx wrangler@latest pages deploy dist --project-name physicsguru --branch main
 ```
+
+The D1 database holds the testers' 🐞 reports (section 7); `functions/api/feedback.ts` is
+deployed with the site by the same command. Both stay on the free plan (D1: 5 GB, 100 000 rows
+written a day; Functions: 100 000 requests a day).
 
 The last command prints the address, normally `https://physicsguru.pages.dev`. If that name is
 already taken on pages.dev, Cloudflare adds a suffix: use the address it prints everywhere below
@@ -88,8 +95,10 @@ separately for each. Keep one address for the whole of a test round.
 
 ## 6. Who can open it
 
-The link is public but unlisted (`noindex`). The app collects no data and needs no login, so
-for Phase 0 that is enough. Cloudflare Access (free up to 50 users) could put a login in front,
+The link is public but unlisted (`noindex`). The app needs no login and sends nothing except a
+🐞 report the tester chooses to send, so for Phase 0 that is enough. The report endpoint is
+public too: it checks every report, keeps no IP address or cookie, and accepts at most 600
+reports an hour in all, which keeps a flood inside the free plan. Cloudflare Access (free up to 50 users) could put a login in front,
 but it asks for an email and its sessions expire, which breaks offline use and updates of the
 installed app; not recommended here.
 
@@ -100,13 +109,18 @@ offline, and their result is physically sensible. The other experiments are a bo
 
 Before you send the link:
 
-- The students are minors: get the teacher's and the parents' agreement, and say plainly that
-  the app collects nothing; results stay on the phone until they choose to send them.
-- Make a short feedback form (Google Forms is fine; it is outside the app, so the app still makes
-  no network calls): phone model and Android version, app version (from Settings), which
-  experiments, finished yes/no, about how long, did it stutter, which step was confusing, any
-  Sinhala word that is wrong or unclear, fun 1–10, clarity 1–10, and an upload for the results
-  file.
+- The students are minors: get the teacher's and the parents' agreement. Say plainly what the
+  app sends: only a 🐞 report they write and send themselves (their words, an optional
+  nickname, the step they were on, the readings so far, the phone's browser name and screen
+  size). Results stay on the phone otherwise. Ask them not to put their full name or phone
+  number in a report.
+- The 🐞 button (top right on every screen) is the main channel: a tester taps it the moment
+  something is wrong, confusing, or could be better. The step, the readings, the random seed
+  and the app version go with it, so most reports can be replayed exactly
+  (`?debug=1&seed=<seed>`, skip to the step). It works offline: the report waits on the phone
+  and goes out by itself when there is a connection.
+- Optional, once at the end: a short form (Google Forms) for what a report cannot hold: phone
+  model, finished yes/no, about how long, fun 1–10, clarity 1–10.
 - Make a QR code of the link for the classroom (any offline QR tool, or the QR option in Chrome's
   share menu on the phone).
 
@@ -118,13 +132,25 @@ review:
 > 1. ජංගම දුරකථනයේ Chrome වලින් https://physicsguru.pages.dev විවෘත කරන්න.
 > 2. "Ready to work offline" පෙන්වන තුරු රැඳී සිටින්න, ඉන්පසු මෙනුවෙන් **Install app** ඔබන්න.
 > 3. Experiment 26 (විශිෂ්ට තාප ධාරිතාව) අවසානය දක්වා කරන්න. අන්තර්ජාලය අවශ්‍ය නැත.
-> 4. අවසානයේ **My results → Save my results as a file** ඔබා, එම ගොනුව මෙම පෝරමයට යවන්න: <form link>
+> 4. යමක් වැරදුණු විට, අපහසු වූ විට හෝ අදහසක් ආ විට, ඉහළ දකුණු කෙළවරේ ඇති 🐞 බොත්තම ඔබා
+>    ලියා **Send** ඔබන්න. අන්තර්ජාලය නැති නම් එය දුරකථනයේ රැඳී, පසුව ඉබේම යැවේ.
+> 5. ඔබේ සම්පූර්ණ නම හෝ දුරකථන අංකය වාර්තාවේ ලියන්න එපා; අන්වර්ථ නාමයක් ප්‍රමාණවත්.
 >
-> The app collects no data. Thank you for helping!
+> The app sends nothing except the 🐞 reports you send. Thank you for helping!
 
-What to bring back for the next fix round: the form answers, the results files (they hold the
-readings, mistakes and scores of each attempt), and screenshots of anything that looked wrong,
-each with the version line from Settings.
+### Reading the reports
+
+```sh
+node scripts/feedback-pull.mjs --since 2026-12-22
+```
+
+It writes `feedback/<date>.json` (every report in full) and `feedback/<date>.md` (grouped by
+experiment and step, most-reported first) and prints the summary. `feedback/` is git-ignored:
+reports hold the testers' own words. Hand the summary to Claude for the next fix round; add the
+form answers and any screenshots testers send.
+
+To switch the button off (after the tests, or for a build that is not a test build), set
+`FEEDBACK_ENABLED = false` in `src/feedback/store.ts`.
 
 ## 8. Later: the real domain (before the Phase 1 pilot)
 

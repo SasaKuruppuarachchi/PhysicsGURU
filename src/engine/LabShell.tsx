@@ -14,6 +14,7 @@ import { play } from '../ui/sound';
 import { StagePanel } from '../ui/StagePanel';
 import { resetUserView } from '../apparatus/viewControls';
 import { onlyRendered } from '../apparatus/pickFilter';
+import { useFeedback } from '../feedback/store';
 import { askConfirmIn } from './session';
 import { LabContext, type LabBinding } from './lab';
 import { resetLabView, useLabView } from './labView';
@@ -73,7 +74,44 @@ function Shell({ binding, Scene, fov, overlays, DebugExtra }: LabShellProps) {
   const mod = binding.stages[stage];
   if (!mod) throw new Error(`unknown stage ${stage}`);
   // The graph, notebook and results cover the 3D view: stop rendering (and the sim) meanwhile.
-  const paused = !!mod.Overlay || !!mod.fullScreen;
+  // An open report panel pauses too, so nothing runs on while the tester writes.
+  const fbOpen = useFeedback((s) => s.open);
+  const paused = !!mod.Overlay || !!mod.fullScreen || fbOpen;
+
+  // Where the tester is, for the 🐞 report (taken when the panel opens).
+  const title = et('title');
+  useEffect(() => {
+    useFeedback.setState({
+      probe: {
+        title,
+        where: () => {
+          const g = binding.session.getState();
+          const run = binding.run?.getState() as { seed?: unknown } | undefined;
+          return {
+            exp: binding.id,
+            stage: g.stage,
+            step: binding.ids.indexOf(g.stage) + 1,
+            steps: binding.ids.length,
+            mode: g.mode,
+            ...(typeof run?.seed === 'number' ? { seed: run.seed } : {}),
+            hintsUsed: g.hintsUsed,
+            restarts: g.restarts,
+            ...(g.feedback ? { feedback: g.feedback.key } : {}),
+            ...(g.notice ? { notice: g.notice.lines[0]?.key } : {}),
+            ...(g.confirm ? { confirm: g.confirm.key } : {}),
+          };
+        },
+        state: () => {
+          // the per-stage snapshots repeat the state many times over: leave them out
+          const game: Record<string, unknown> = { ...binding.session.getState() };
+          delete game.snapshot;
+          delete game.snapshots;
+          return { game, run: binding.run?.getState() };
+        },
+      },
+    });
+    return () => useFeedback.setState({ probe: null });
+  }, [binding, title]);
 
   // Optional sound cues (off by default): feedback, new stage (not the first or a full-screen one).
   useEffect(

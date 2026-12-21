@@ -9,7 +9,8 @@ Phase 0 = Experiment 26 (specific heat capacity of a solid, method of mixtures).
 pnpm · Vite · React 19 · TypeScript (strict, 6.0.x — typescript-eslint does not support TS 7 yet) ·
 three + @react-three/fiber + drei · zustand · idb · vite-plugin-pwa (Workbox) · Vitest · Playwright ·
 ESLint + Prettier. Ask before adding any other major dependency. No analytics, trackers or runtime
-network calls; fonts are self-hosted via @fontsource.
+network calls, except the 🐞 tester report sent when the tester taps Send (D64); fonts are
+self-hosted via @fontsource.
 
 ## Folder rules
 
@@ -26,6 +27,8 @@ network calls; fonts are self-hosted via @fontsource.
   Add fields only; bump `ATTEMPT_SCHEMA` and extend `migrate()` for a change of meaning.
 - `src/i18n/` — tiny typed translator; `si.json` is the master key set.
 - `src/debug/` — `?debug=1` tools, loaded only when the flag is set.
+- `src/feedback/` + `functions/api/feedback.ts` + `migrations/` — the 🐞 tester report (D64): panel,
+  offline outbox, shared payload checks, the Pages Function and its D1 table.
 - Tests: `tests/unit` (Vitest), `tests/e2e` (Playwright, runs against `pnpm build` output).
 
 ## Hard rules

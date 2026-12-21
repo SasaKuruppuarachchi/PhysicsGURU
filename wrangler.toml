@@ -1,6 +1,13 @@
-# Cloudflare Pages (static hosting) for the PhysicsGURU PWA — PREPARED, NOT DEPLOYED.
-# Deploy later:  pnpm build && npx wrangler pages deploy dist --project-name physicsguru
-# Phase 1 adds Workers + D1 (class codes, attempt sync) to this project.
+# Cloudflare Pages (static hosting + one Function) for the PhysicsGURU PWA. Steps: docs/DEPLOY.md.
+# Deploy:  pnpm build && npx wrangler pages deploy dist --project-name physicsguru --branch main
 name = "physicsguru"
 pages_build_output_dir = "./dist"
 compatibility_date = "2026-12-01"
+
+# Tester reports from the 🐞 button (functions/api/feedback.ts, D64). database_id comes from
+# `npx wrangler d1 create physicsguru-feedback` (docs/DEPLOY.md section 3).
+[[d1_databases]]
+binding = "FEEDBACK_DB"
+database_name = "physicsguru-feedback"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"

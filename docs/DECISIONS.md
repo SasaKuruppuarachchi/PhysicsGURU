@@ -1340,3 +1340,26 @@ they became (playbook T63–T68):
   later (a new origin leaves installed apps and saved results behind), so it is chosen calmly
   before the pilot class. Owner's decision.
 - Source: owner, this session; steps in `docs/DEPLOY.md` sections 3 and 8.
+
+## D64 — 2026-12-21 — 🐞 tester reports for the Phase 0 tests (amends the "no network calls" rule)
+
+- What: a 🐞 button, top right on every screen, opens a report panel (kind: problem, confusing,
+  idea; text; optional nickname). From a lab it attaches the experiment, step, mode, seed, hints,
+  restarts, the current feedback/notice/question keys and a pruned JSON of the game and run
+  stores (≤ 16 KB). The lab pauses while the panel is open. Reports go to a Pages Function
+  (`functions/api/feedback.ts`) that validates them (`src/feedback/payload.ts`, shared with the
+  app) and stores them in D1 (`physicsguru-feedback`, `migrations/`). Offline, a report waits in
+  localStorage and is sent when the browser is online or the app starts; resends are stored
+  once (client id, INSERT OR IGNORE). `scripts/feedback-pull.mjs` pulls and groups them. Switch:
+  `FEEDBACK_ENABLED` in `src/feedback/store.ts`.
+- Rule change: CLAUDE.md's "no runtime network calls" now has this one exception: a report the
+  tester chose to send, nothing in the background, no analytics. The server keeps no IP address
+  or cookie; a global cap of 600 reports an hour keeps a flood inside the free plan.
+- Why: the owner wants testers to report the moment they meet a problem, with the state
+  attached, so fix rounds start from replayable reports instead of recollection. D1 needs no
+  payment card and is the store Phase 1 plans anyway; localStorage (not IndexedDB) for the
+  outbox avoids a database version bump for a few small items.
+- Not done: screenshots in reports (the 3D canvas needs preserveDrawingBuffer or a capture
+  frame, and images would outgrow D1 rows); Turnstile or per-device limits (would need a
+  third-party call or an identifier).
+- Source: owner's request, this session.

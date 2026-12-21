@@ -96,5 +96,6 @@ class codes and sync.
 
 ## Privacy
 
-No accounts, analytics, trackers or network calls at run time. Results stay on the device
-(IndexedDB) until the student exports them.
+No accounts, analytics or trackers. The only network call is a 🐞 tester report, sent when the
+tester taps Send (Phase 0 tests, D64; it waits on the device while offline). Results stay on the
+device (IndexedDB) until the student exports them.

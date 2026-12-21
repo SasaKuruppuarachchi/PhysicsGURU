@@ -154,7 +154,7 @@
     "_review": true
   },
   "about.free": {
-    "text": "නොමිලේ · අන්තර්ජාලය නැතිවත් ක්‍රියා කරයි · කිසිදු දත්තයක් එකතු නොකරයි",
+    "text": "නොමිලේ · අන්තර්ජාලය නැතිවත් ක්‍රියා කරයි · ඔබ 🐞 වාර්තාවක් නොයවන තුරු කිසිවක් නොයවයි",
     "_review": true
   },
   "about.builtWith": {
@@ -513,5 +513,73 @@
     "text": "අවතල කාචයක ප්‍රතිබිම්බවල පිහිටීම සමපාත ක්‍රමයෙන් සොයා ගැනීම සහ එමගින් කාචයේ නාභීය දුර සෙවීම",
     "_review": true,
     "note": "Title as printed on the lab sheet (transcribed from the scan); glossary terms applied."
+  },
+  "fb.open": {
+    "text": "ගැටලුවක් හෝ අදහසක් කියන්න",
+    "_review": true
+  },
+  "fb.title": {
+    "text": "සිදු වූයේ කුමක්දැයි අපට කියන්න",
+    "_review": true
+  },
+  "fb.kind": {
+    "text": "වාර්තාවේ වර්ගය",
+    "_review": true
+  },
+  "fb.kind.bug": {
+    "text": "ගැටලුවක්",
+    "_review": true
+  },
+  "fb.kind.confusing": {
+    "text": "තේරුම් ගැනීමට අපහසුයි",
+    "_review": true
+  },
+  "fb.kind.idea": {
+    "text": "අදහසක්",
+    "_review": true
+  },
+  "fb.text": {
+    "text": "සිදු වූයේ කුමක්ද, නැතහොත් මෙය වඩා හොඳ කළ හැක්කේ කෙසේද?",
+    "_review": true
+  },
+  "fb.placeholder": {
+    "text": "උදා: මන්ථයෙන් කැලතූ විට උෂ්ණත්වමානයේ පාඨාංකය වෙනස් නොවීය",
+    "_review": true
+  },
+  "fb.name": {
+    "text": "ඔබේ නම හෝ අන්වර්ථ නාමය (අවශ්‍ය නම් පමණක්)",
+    "_review": true
+  },
+  "fb.attach": {
+    "text": "මා සිටින පියවර සහ මගේ පාඨාංක අමුණන්න",
+    "_review": true
+  },
+  "fb.where": {
+    "text": "{{exp}} · පියවර {{n}} / {{m}}",
+    "_review": true
+  },
+  "fb.privacy": {
+    "text": "ඔබ මෙහි ලියන දේ (සහ අමුණා ඇත්නම් පියවර) පමණක් යැවේ. 'යවන්න' එබීමට පෙර කිසිවක් නොයැවේ.",
+    "_review": true
+  },
+  "fb.send": {
+    "text": "යවන්න",
+    "_review": true
+  },
+  "fb.sent": {
+    "text": "ස්තූතියි! ඔබේ වාර්තාව යැවිණි. PhysicsGURU වඩා හොඳ කිරීමට ඔබ උදව් කරයි.",
+    "_review": true
+  },
+  "fb.queued": {
+    "text": "මෙම දුරකථනයේ සුරැකිණි. ඔබ අන්තර්ජාලයට සම්බන්ධ වූ විට එය ඉබේම යැවේ.",
+    "_review": true
+  },
+  "fb.waiting": {
+    "text": "යැවීමට බලා සිටින වාර්තා {{n}}",
+    "_review": true
+  },
+  "fb.close": {
+    "text": "වසන්න",
+    "_review": true
   }
 }

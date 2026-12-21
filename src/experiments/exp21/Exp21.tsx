@@ -12,6 +12,7 @@ import { FOV } from './scene/cameras';
 import { useExpT } from './i18n';
 import { flowOf } from './flow';
 import { useGame } from './game';
+import { useRun } from './run';
 import { STAGES, STAGES_II } from './stages';
 import { EXP21_IDS, setVariant, stageIds, type Variant } from './content';
 import { ReadingPad } from './ui/ReadingPad';
@@ -31,6 +32,7 @@ const bindings: Record<Variant, LabBinding> = {
     ids: stageIds('i'),
     stages: STAGES,
     session: useGame,
+    run: useRun,
     flow: asFlowMethods(flowOf('i')),
     useExpT,
     useInterrupt: useReadingInterrupt,
@@ -40,6 +42,7 @@ const bindings: Record<Variant, LabBinding> = {
     ids: stageIds('ii'),
     stages: STAGES_II,
     session: useGame,
+    run: useRun,
     flow: asFlowMethods(flowOf('ii')),
     useExpT,
     useInterrupt: useReadingInterrupt,
