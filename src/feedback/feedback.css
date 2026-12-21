@@ -1,0 +1,110 @@
+/* The 🐞 report button (fixed, top-right on every screen) and its panel. */
+.fb-open {
+  position: fixed;
+  top: max(8px, env(safe-area-inset-top));
+  right: 12px;
+  z-index: 40;
+  background: rgb(255 255 255 / 92%);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 18%);
+}
+.fb-waiting {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 4px;
+  border-radius: 11px;
+  background: var(--ink, #1d2b2b);
+  color: #fff;
+  font-size: 0.8rem;
+  line-height: 22px;
+}
+/* keep the screens' own top-right controls clear of the fixed button */
+.exp-top,
+.home-header,
+.topbar {
+  padding-right: 68px;
+}
+.fb-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgb(0 0 0 / 35%);
+  touch-action: auto;
+}
+.fb-sheet {
+  width: min(560px, 100%);
+  max-height: 92dvh;
+  overflow-y: auto;
+  margin: 0;
+  border-radius: 18px 18px 0 0;
+  padding: 16px 16px max(16px, env(safe-area-inset-bottom));
+  font-size: 1rem;
+}
+.fb-sheet h2 {
+  margin: 0 0 12px;
+  font-size: 1.2rem;
+}
+.fb-kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.fb-kind {
+  padding: 8px 12px;
+}
+.fb-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.fb-field textarea,
+.fb-field input {
+  font: inherit;
+  font-size: 1rem;
+  min-height: 48px;
+  padding: 10px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  resize: vertical;
+}
+.fb-attach {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  min-height: 44px;
+  margin-bottom: 8px;
+}
+.fb-attach input {
+  width: 28px;
+  height: 28px;
+  margin: 2px 0 0;
+  flex: none;
+}
+.fb-attach small {
+  color: var(--ink-soft);
+  font-size: 1rem;
+}
+.fb-privacy {
+  color: var(--ink-soft);
+  font-size: 1rem;
+  margin: 0 0 12px;
+}
+.fb-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.fb-done {
+  text-align: center;
+}
+.fb-done-icon {
+  font-size: 2.5rem;
+  margin: 0;
+}
