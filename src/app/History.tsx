@@ -18,7 +18,7 @@ const fmt6 = (x: number) => (x / 1e6).toFixed(2);
 /** Attempt history (IndexedDB) and "Export my results (JSON)". Does not load three.js. */
 export function History() {
   const t = useT();
-  const go = useNav((s) => s.go);
+  const up = useNav((s) => s.up);
   const lang = useSettings((s) => s.lang);
   const [list, setList] = useState<AttemptRecord[] | null>(null);
   useEffect(() => {
@@ -33,11 +33,7 @@ export function History() {
 
   return (
     <main className="screen" data-testid="history">
-      <TopBar
-        title={t('history.title')}
-        onBack={() => go({ name: 'home' })}
-        backLabel={t('nav.back')}
-      />
+      <TopBar title={t('history.title')} onBack={() => up()} backLabel={t('nav.back')} />
       {list === null ? (
         <p className="muted">{t('history.loading')}</p>
       ) : list.length === 0 ? (

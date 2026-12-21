@@ -1438,3 +1438,21 @@ they became (playbook T63–T68):
   `{list}` (35, 37), and the viva answer on the mean of T₁ and T₂ (30), which was wrong physics.
 - For the teacher: ධ්‍රැවණය, වාෂ්පීභවනය, වෙසෙසි අංක, නක්ෂත්‍ර දුරේක්ෂය, පුඩුව, and the new viva answer.
 - Source: owner: "'thattu karanna' for touch is awkward, find more of these instances and improve".
+
+## D70 — 2026-12-21 — Home is a door to the virtual lab; the phone's Back works
+
+- What: home shows one large entry, "Virtual lab", with a picture of the real bench; behind it is
+  the list of the 16 practicals (picture, number, what is found, the method, the symbol, best
+  stars) with tabs for light, heat and electricity. After the first result home also shows the
+  next practical and the XP. No three.js on either screen; the 17 pictures are 66 kB, offline.
+- Later kinds of material: a second door beside this one (the design study tested two equal
+  cards). Nothing is promised on screen before it exists.
+- Every screen is an entry in the browser's history: Back goes practical → list → home. Leaving
+  an unfinished practical asks first, by the button and by Back; a finished practical is not a
+  place to come back to (the next screen takes its entry). A reload still starts at home.
+- Why: owner: "the home screen should start with a virtual lab entry … this will allow us to
+  design and deploy other types of educational material along with practicals". Back used to
+  leave the site and lose the attempt (UI study).
+- Rejected: a shelf with an "added later" tile (half the first screen empty or a promise) and a
+  map of 16 numbers (means nothing to a new student).
+- Source: owner's request; design study with three mockups, this session. Short titles are drafts.

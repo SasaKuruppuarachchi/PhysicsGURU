@@ -13,6 +13,7 @@ const p = await (
 p.on('console', (m) => m.type() === 'error' && console.log('console error:', m.text()));
 p.on('pageerror', (e) => console.log('page error:', e.message));
 await p.goto(base + '/?debug=1');
+await p.getByTestId('open-lab').click();
 await p.getByTestId('start-' + (process.env.EXP ?? 'exp26')).click();
 await p.getByTestId('debug-panel').waitFor();
 await p.waitForTimeout(2500);

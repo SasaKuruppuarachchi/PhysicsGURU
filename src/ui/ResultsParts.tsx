@@ -9,7 +9,7 @@ import { enLang } from '../i18n/translator';
 import { useNav } from '../app/nav';
 import { downloadJson, exportFileName, exportPayload } from '../storage/export';
 import type { AttemptRecord } from '../storage/attempt';
-import { EXPERIMENTS } from '../engine/registry';
+import { inHomeOrder } from '../engine/registry';
 import type { Category } from '../sim/mistakes';
 import { Stars, useCountUp } from './Stars';
 import { InstallCard } from '../app/InstallCard';
@@ -96,8 +96,10 @@ export function ResultsActions({
   const lab = useLab();
   const et = lab.useExpT();
   const go = useNav((s) => s.go);
-  const i = EXPERIMENTS.findIndex((e) => e.id === rec.experimentId);
-  const next = i >= 0 ? EXPERIMENTS[i + 1] : undefined;
+  const up = useNav((s) => s.up);
+  const order = inHomeOrder();
+  const i = order.findIndex((e) => e.id === lab.id);
+  const next = i >= 0 ? order[i + 1] : undefined;
   return (
     <>
       <p className="muted" role="status" data-testid="results-saved">
@@ -131,7 +133,7 @@ export function ResultsActions({
         <button className="btn" onClick={() => go({ name: 'history' })}>
           📊 <span {...enLang(t('nav.history'))}>{t('nav.history')}</span>
         </button>
-        <button className="btn" onClick={() => go({ name: 'home' })}>
+        <button className="btn" onClick={() => up()}>
           🏠 <span {...enLang(t('nav.home'))}>{t('nav.home')}</span>
         </button>
       </div>

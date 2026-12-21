@@ -70,5 +70,9 @@
   "fb.where": "{{exp}} · step {{n}} of {{m}}",
   "fb.send": "Send",
   "fb.close": "Close",
-  "settings.font": "Text size"
+  "settings.font": "Text size",
+  "home.lab": "Virtual lab",
+  "home.open": "Open",
+  "home.next": "Next",
+  "home.done": "{{n}} of {{total}} done"
 }

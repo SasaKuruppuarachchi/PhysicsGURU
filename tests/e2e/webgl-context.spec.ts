@@ -6,6 +6,7 @@ test('the 3D view survives many taps on the sheet (one WebGL context, D68)', asy
     if (/context lost|too many active webgl/i.test(m.text())) lost.push(m.text());
   });
   await page.goto('/?seed=7');
+  await page.getByTestId('open-lab').click();
   await page.getByTestId('start-exp26').click();
   await expect(page.getByTestId('stage-panel')).toBeVisible({ timeout: 20_000 });
   for (let i = 0; i < 24; i++) {

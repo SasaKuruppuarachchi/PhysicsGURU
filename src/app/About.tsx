@@ -10,14 +10,10 @@ export const CONCEPT_URL = 'https://www.facebook.com/RanjanPhysicsGuru/';
 
 export function About() {
   const t = useT();
-  const go = useNav((s) => s.go);
+  const up = useNav((s) => s.up);
   return (
     <main className="screen about">
-      <TopBar
-        title={t('nav.about')}
-        onBack={() => go({ name: 'home' })}
-        backLabel={t('nav.back')}
-      />
+      <TopBar title={t('nav.about')} onBack={() => up()} backLabel={t('nav.back')} />
 
       <section className="card about-app">
         <img src="/icons/logo-128.webp" alt="" width={72} height={72} />

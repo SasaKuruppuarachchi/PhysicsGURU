@@ -39,6 +39,7 @@ async function measure({ label, args, throttle, lite }) {
     return e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : 'unknown';
   });
   await p.goto(base + '/?debug=1');
+  await p.getByTestId('open-lab').click();
   await p.getByTestId('start-exp26').click();
   await p.getByTestId('debug-panel').waitFor();
   await p.getByRole('button', { name: 'debug ▸', exact: true }).click();

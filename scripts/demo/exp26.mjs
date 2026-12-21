@@ -32,6 +32,7 @@ await p.getByRole('button', { name: /Settings/ }).click();
 await w(2500);
 await p.getByRole('button', { name: 'Back' }).click();
 await w(800);
+await p.getByTestId('open-lab').click();
 await p.getByTestId('start-exp26').click();
 await p.getByTestId('stage-panel').waitFor();
 await hideDebug();

@@ -3,10 +3,18 @@
  * stage overlay or full-screen stage, the stage panel, the "look around" hint, the lite-mode
  * suggestion and the ?debug=1 panel. The experiment passes its scene and its own HTML overlays.
  */
-import { lazy, Suspense, useEffect, useState, type ComponentType, type ReactNode } from 'react';
+import {
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useState,
+  type ComponentType,
+  type ReactNode,
+} from 'react';
 import { Canvas, events } from '@react-three/fiber';
 import { useStore } from 'zustand';
-import { useNav } from '../app/nav';
+import { setLeaveGuard, useNav } from '../app/nav';
 import { useSettings } from '../app/settings';
 import { DEBUG } from '../app/debug';
 import { useT } from '../i18n';
@@ -65,7 +73,7 @@ export function LabShell(props: LabShellProps) {
 function Shell({ binding, Scene, fov, overlays, DebugExtra }: LabShellProps) {
   const t = useT();
   const et = binding.useExpT();
-  const go = useNav((s) => s.go);
+  const up = useNav((s) => s.up);
   const lite = useSettings((s) => s.liteMode);
   const liteSuggested = useSettings((s) => s.liteSuggested);
   const setSettings = useSettings((s) => s.set);
@@ -144,11 +152,18 @@ function Shell({ binding, Scene, fov, overlays, DebugExtra }: LabShellProps) {
     );
   }, [binding]);
 
-  const leave = async () => {
+  // leaving an unfinished practical is asked about, by the button and by the phone's Back
+  const mayLeave = useCallback(async () => {
     const s = binding.session.getState().stage;
-    const free = s === first || !!binding.stages[s]?.fullScreen;
-    if (free || (await askConfirmIn(binding.session, 'leave.confirm', 'common')))
-      go({ name: 'home' });
+    const free = s === binding.ids[0] || !!binding.stages[s]?.fullScreen;
+    return free || askConfirmIn(binding.session, 'leave.confirm', 'common');
+  }, [binding]);
+  useEffect(() => {
+    setLeaveGuard(mayLeave);
+    return () => setLeaveGuard(null);
+  }, [mayLeave]);
+  const leave = async () => {
+    if (await mayLeave()) up();
   };
 
   const dpr = lite ? 1 : Math.min(1.5, window.devicePixelRatio || 1);

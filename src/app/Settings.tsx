@@ -8,17 +8,13 @@ import { steamTemperature } from '../sim/environment';
 
 export function Settings() {
   const t = useT();
-  const go = useNav((s) => s.go);
+  const up = useNav((s) => s.up);
   const s = useSettings();
   const persisted = usePwa((p) => p.persisted);
 
   return (
     <main className="screen">
-      <TopBar
-        title={t('settings.title')}
-        onBack={() => go({ name: 'home' })}
-        backLabel={t('nav.back')}
-      />
+      <TopBar title={t('settings.title')} onBack={() => up()} backLabel={t('nav.back')} />
 
       <section className="card">
         <h3 id="lang-label" {...enLang(t('settings.language'))}>

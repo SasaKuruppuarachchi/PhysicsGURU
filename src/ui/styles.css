@@ -241,14 +241,6 @@ small {
   margin: 0;
   color: var(--ink-soft);
 }
-.exp-card {
-  border-left: 6px solid var(--accent);
-}
-.exp-number {
-  margin: 0;
-  font-weight: 700;
-  color: var(--primary);
-}
 
 .bottom-nav {
   position: fixed;
@@ -406,9 +398,6 @@ small {
   font-weight: 700;
   font-size: 1.25rem;
 }
-.xp-chip ~ .about-btn {
-  margin-left: 0;
-}
 .about-app {
   display: flex;
   align-items: center;
@@ -457,46 +446,7 @@ small {
   font-weight: 600;
 }
 
-/* home: built experiments by section; the sheets not built yet in one folded list */
-.home-section {
-  margin-top: 1rem;
-}
-.home-section-title {
-  font-size: 1.05rem;
-  margin: 0.75rem 0 0.5rem;
-  color: var(--ink-soft);
-}
-.planned-box {
-  margin-top: 1.25rem;
-  border: 1px dashed var(--line);
-  border-radius: var(--radius);
-  padding: 0 0.75rem;
-}
-.planned-box > summary {
-  min-height: 44px;
-  list-style: none;
-  display: flex;
-  align-items: center;
-  cursor: pointer;
-  font-weight: 600;
-}
-.planned-box > summary::-webkit-details-marker {
-  display: none;
-}
-.planned-box > summary::before {
-  content: '▸';
-  margin-right: 0.5rem;
-}
-.planned-box[open] > summary::before {
-  content: '▾';
-}
-.planned-list {
-  list-style: none;
-  margin: 0 0 0.75rem;
-  padding: 0;
-  display: grid;
-  gap: 0.35rem;
-}
+/* a sheet of the plan that is not built yet */
 .planned {
   display: grid;
   grid-template-columns: 3.6rem 1fr;

@@ -17,6 +17,7 @@ test('a report from a lab carries the step and goes out when the server answers'
   });
 
   await page.goto('/?debug=1&seed=5');
+  await page.getByTestId('open-lab').click();
   await page.getByTestId('start-exp26').click();
   await expect(page.getByTestId('exp26-screen')).toBeVisible({ timeout: 20_000 });
 

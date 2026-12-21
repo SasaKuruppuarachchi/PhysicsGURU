@@ -3,6 +3,7 @@ import { EXPERIMENTS } from '../engine/registry';
 import { useNav } from './nav';
 import { useSettings } from './settings';
 import { Home } from './Home';
+import { LabList } from './Lab';
 import { Settings } from './Settings';
 import { About } from './About';
 import { History } from './History';
@@ -40,10 +41,11 @@ export function App() {
   return (
     <>
       {screen.name === 'home' && <Home />}
+      {screen.name === 'lab' && <LabList />}
       {screen.name === 'settings' && <Settings />}
       {screen.name === 'about' && <About />}
       {screen.name === 'history' && <History />}
-      {screen.name === 'experiment' && <Lab id={screen.id} />}
+      {screen.name === 'experiment' && <Lab id={screen.id} key={screen.id} />}
       <UpdateToast />
       <FeedbackButton />
     </>

@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test('home and Experiment 26 load offline after one online visit', async ({ page, context }) => {
   await page.goto('/');
-  await expect(page.getByTestId('exp26-card')).toBeVisible();
+  await expect(page.getByTestId('open-lab')).toBeVisible();
 
   // Wait until the service worker is active and controls the page.
   await page.evaluate(async () => {
@@ -17,10 +17,20 @@ test('home and Experiment 26 load offline after one online visit', async ({ page
 
   await context.setOffline(true);
   await page.reload();
-  await expect(page.getByTestId('exp26-card')).toBeVisible();
+  await expect(page.getByTestId('open-lab')).toBeVisible();
   await expect(page.locator('h1')).toHaveText('Physicsගුරු');
 
-  // The lazily loaded experiment chunk must come from the precache too.
+  // The pictures of the door and the list, then the lazily loaded experiment chunk, must come
+  // from the precache too.
+  const drawn = (src: string) =>
+    expect
+      .poll(() =>
+        page.locator(`img[src="${src}"]`).evaluate((i: HTMLImageElement) => i.naturalWidth),
+      )
+      .toBeGreaterThan(0);
+  await drawn('/thumbs/hero.webp');
+  await page.getByTestId('open-lab').click();
+  await drawn('/thumbs/exp21i.webp');
   await page.getByTestId('start-exp26').click();
   await expect(page.getByTestId('exp26-screen')).toBeVisible({ timeout: 20_000 });
 

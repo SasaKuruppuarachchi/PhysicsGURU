@@ -589,5 +589,153 @@
   "settings.font.help": {
     "text": "අකුරු කුඩා කළ විට තිරයේ වැඩි දෙයක් පෙනේ; විශාල කළ විට කියවීම පහසුයි. බොත්තම්වල ප්‍රමාණය වෙනස් නොවේ.",
     "_review": true
+  },
+  "home.exp21i.short": {
+    "text": "ප්‍රිස්මයක ප්‍රිස්ම කෝණය",
+    "_review": true
+  },
+  "home.exp21i.method": {
+    "text": "වර්ණාවලීමානය",
+    "_review": true
+  },
+  "home.exp21ii.short": {
+    "text": "ප්‍රිස්ම ද්‍රව්‍යයේ වර්තනාංකය",
+    "_review": true
+  },
+  "home.exp21ii.method": {
+    "text": "වර්ණාවලීමානය",
+    "_review": true
+  },
+  "home.exp22i.short": {
+    "text": "උත්තල කාචයක නාභීය දුර",
+    "_review": true
+  },
+  "home.exp22i.method": {
+    "text": "සමපාත ක්‍රමය",
+    "_review": true
+  },
+  "home.exp22ii.short": {
+    "text": "අවතල කාචයක නාභීය දුර",
+    "_review": true
+  },
+  "home.exp22ii.method": {
+    "text": "සමපාත ක්‍රමය",
+    "_review": true
+  },
+  "home.exp25.short": {
+    "text": "පීඩන ප්‍රසාරණතාවය",
+    "_review": true
+  },
+  "home.exp25.method": {
+    "text": "නියත පරිමාවේ දී",
+    "_review": true
+  },
+  "home.exp26.short": {
+    "text": "ඝන ද්‍රව්‍යයක විශිෂ්ට තාප ධාරිතාව",
+    "_review": true
+  },
+  "home.exp26.method": {
+    "text": "මිශ්‍රණ ක්‍රමය",
+    "_review": true
+  },
+  "home.exp27.short": {
+    "text": "ද්‍රවයක විශිෂ්ට තාප ධාරිතාව",
+    "_review": true
+  },
+  "home.exp27.method": {
+    "text": "සිසිලන ක්‍රමය",
+    "_review": true
+  },
+  "home.exp28.short": {
+    "text": "අයිස්වල විලයනයේ විශිෂ්ට ගුප්ත තාපය",
+    "_review": true
+  },
+  "home.exp28.method": {
+    "text": "මිශ්‍රණ ක්‍රමය",
+    "_review": true
+  },
+  "home.exp29.short": {
+    "text": "ජලයේ වාෂ්පීකරණයේ විශිෂ්ට ගුප්ත තාපය",
+    "_review": true
+  },
+  "home.exp29.method": {
+    "text": "මිශ්‍රණ ක්‍රමය",
+    "_review": true
+  },
+  "home.exp30.short": {
+    "text": "තුෂාර අංකය සහ සාපේක්ෂ ආර්ද්‍රතාවය",
+    "_review": true
+  },
+  "home.exp30.method": {
+    "text": "ඔප දැමූ කැලරිමීටරය",
+    "_review": true
+  },
+  "home.exp31.short": {
+    "text": "ලෝහයක තාප සන්නායකතාව",
+    "_review": true
+  },
+  "home.exp31.method": {
+    "text": "සර්ල් ක්‍රමය",
+    "_review": true
+  },
+  "home.exp32.short": {
+    "text": "අභ්‍යන්තර ප්‍රතිරෝධය සහ විද්‍යුත් ගාමක බලය",
+    "_review": true
+  },
+  "home.exp32.method": {
+    "text": "වියළි කෝෂය",
+    "_review": true
+  },
+  "home.exp33.short": {
+    "text": "නොදන්නා ප්‍රතිරෝධය",
+    "_review": true
+  },
+  "home.exp33.method": {
+    "text": "මීටර් සේතුව",
+    "_review": true
+  },
+  "home.exp34.short": {
+    "text": "කම්බියක ප්‍රතිරෝධ උෂ්ණත්ව සංගුණකය",
+    "_review": true
+  },
+  "home.exp34.method": {
+    "text": "මීටර් සේතුව",
+    "_review": true
+  },
+  "home.exp35.short": {
+    "text": "කෝෂ දෙකක විද්‍යුත් ගාමක බල සංසන්දනය",
+    "_review": true
+  },
+  "home.exp35.method": {
+    "text": "විභවමානය",
+    "_review": true
+  },
+  "home.exp37.short": {
+    "text": "කෝෂයක අභ්‍යන්තර ප්‍රතිරෝධය",
+    "_review": true
+  },
+  "home.exp37.method": {
+    "text": "විභවමානය",
+    "_review": true
+  },
+  "home.lab": {
+    "text": "අතථ්‍ය විද්‍යාගාරය",
+    "_review": true
+  },
+  "home.open": {
+    "text": "විවෘත කරන්න",
+    "_review": true
+  },
+  "home.next": {
+    "text": "ඊළඟට",
+    "_review": true
+  },
+  "home.count": {
+    "text": "පරීක්ෂණ {{n}}",
+    "_review": true
+  },
+  "home.done": {
+    "text": "{{total}} න් {{n}} ක් අවසන්",
+    "_review": true
   }
 }

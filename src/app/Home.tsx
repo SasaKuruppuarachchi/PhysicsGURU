@@ -1,55 +1,43 @@
+/**
+ * Home: the door to the virtual lab (a picture of the real 3D bench, no three.js here), and after
+ * the first result the next practical and the XP. Other kinds of material get a door of their own
+ * beside it (see D70).
+ */
+import { useState } from 'react';
 import { useNav } from './nav';
 import { useT } from '../i18n';
 import { enLang } from '../i18n/translator';
-import { useEffect, useState } from 'react';
 import { InstallCard } from './InstallCard';
-import { Stars } from '../ui/Stars';
-import { stars } from '../sim/scoring';
-import { listAttempts } from '../storage/db';
-import { EXPERIMENTS, PLANNED, SECTIONS, type ExperimentEntry } from '../engine/registry';
+import { PracticalCard, SectionIcon } from './PracticalCard';
+import { suggestNext, useProgress } from './progress';
+import { EXPERIMENTS, SECTIONS } from '../engine/registry';
+import './home.css';
+
+const OPEN_MS = 280;
 
 export function Home() {
   const go = useNav((s) => s.go);
   const t = useT();
-  const [xp, setXp] = useState<number | null>(null);
-  const [best, setBest] = useState<Record<string, number>>({});
-  useEffect(() => {
-    let live = true;
-    void listAttempts().then((l) => {
-      if (!live || !l.length) return;
-      setXp(l.reduce((a, r) => a + r.xp, 0));
-      // the best total (0..1) of each experiment, for its card
-      const b: Record<string, number> = {};
-      for (const r of l) b[r.experimentId] = Math.max(b[r.experimentId] ?? 0, r.total);
-      setBest(b);
-    });
-    return () => {
-      live = false;
-    };
-  }, []);
+  const progress = useProgress();
+  const [opening, setOpening] = useState(false);
+  const next = progress ? suggestNext(progress.last, progress.best) : undefined;
+  const open = () => {
+    if (opening) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return go({ name: 'lab' });
+    setOpening(true);
+    window.setTimeout(() => go({ name: 'lab' }), OPEN_MS);
+  };
   return (
     <main className="screen home">
       <header className="home-header">
-        <img src="/icons/logo-128.webp" alt="" width={56} height={56} />
-        <div>
+        <img src="/icons/logo-128.webp" alt="" width={52} height={52} />
+        <div className="home-name">
           <h1>
             <span lang="en">Physics</span>
             <span {...enLang(t('app.guru'))}>{t('app.guru')}</span>
           </h1>
-          <p className="tagline">
-            {t('app.subject')} <span {...enLang(t('app.labs'))}>{t('app.labs')}</span>
-          </p>
+          <p className="tagline">{t('app.subject')}</p>
         </div>
-        {xp !== null && (
-          <button
-            className="xp-chip"
-            data-testid="home-xp"
-            onClick={() => go({ name: 'history' })}
-            aria-label={t('history.totalXp', { xp })}
-          >
-            ⭐ {xp} XP
-          </button>
-        )}
         <button
           className="btn icon about-btn"
           data-testid="nav-about"
@@ -61,83 +49,58 @@ export function Home() {
         </button>
       </header>
 
-      <InstallCard />
-
-      <h2>{t('home.experiments')}</h2>
-      {SECTIONS.map((sec) => {
-        const built = EXPERIMENTS.filter((e) => e.section === sec);
-        if (!built.length) return null;
-        return (
-          <section key={sec} className="home-section" data-testid={`section-${sec}`}>
-            <h3 className="home-section-title">{t(`home.section.${sec}`)}</h3>
-            {built.map((e) => (
-              <ExperimentCard best={best[e.id]} key={e.id} e={e} />
+      <button className={'door' + (opening ? ' open' : '')} data-testid="open-lab" onClick={open}>
+        <img className="door-pic" src="/thumbs/hero.webp" alt="" />
+        <span className="door-plate">
+          <span className="door-title" role="heading" aria-level={2} {...enLang(t('home.lab'))}>
+            {t('home.lab')}
+          </span>
+          <span className="door-sections">
+            {SECTIONS.map((s) => (
+              <span key={s} className={`sec-tile ${s}`}>
+                <b>
+                  <SectionIcon s={s} /> {EXPERIMENTS.filter((e) => e.section === s).length}
+                </b>
+                {t(`home.section.${s}`)}
+              </span>
             ))}
-          </section>
-        );
-      })}
+          </span>
+          <span className="btn primary big door-cta" {...enLang(t('home.open'))}>
+            {t('home.open')} →
+          </span>
+        </span>
+      </button>
 
-      {PLANNED.length > 0 && (
-        <details className="planned-box" data-testid="planned">
-          <summary {...enLang(t('home.planned'))}>
-            {t('home.planned')} ({PLANNED.length})
-          </summary>
-          {SECTIONS.map((sec) => {
-            const planned = PLANNED.filter((p) => p.section === sec);
-            if (!planned.length) return null;
-            return (
-              <section key={sec} aria-label={t(`home.section.${sec}`)}>
-                <h4 className="home-section-title">{t(`home.section.${sec}`)}</h4>
-                <ul className="planned-list">
-                  {planned.map((p) => (
-                    <li key={p.number} className="planned" data-testid={`planned-${p.number}`}>
-                      <span className="planned-n">{p.number}</span>
-                      <span className="planned-title">{t(p.titleKey)}</span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            );
-          })}
-        </details>
+      {progress && (
+        <section className="home-next" aria-label={t('home.next')}>
+          <div className="home-next-head">
+            <h2 {...enLang(t('home.next'))}>{next ? t('home.next') : ''}</h2>
+            <button
+              className="xp-chip"
+              data-testid="home-xp"
+              onClick={() => go({ name: 'history' })}
+              aria-label={`${t('history.totalXp', { xp: progress.xp })}, ${t('home.done', {
+                n: progress.done,
+                total: EXPERIMENTS.length,
+              })}`}
+            >
+              ⭐ {progress.xp} XP · {progress.done}/{EXPERIMENTS.length}
+            </button>
+          </div>
+          {next && <PracticalCard e={next} best={progress.best[next.id]} testId="next" />}
+        </section>
       )}
+
+      <InstallCard />
 
       <nav className="bottom-nav">
         <button className="btn" data-testid="nav-history" onClick={() => go({ name: 'history' })}>
           📊 <span {...enLang(t('nav.history'))}>{t('nav.history')}</span>
         </button>
-        <button className="btn" onClick={() => go({ name: 'settings' })}>
+        <button className="btn" data-testid="nav-settings" onClick={() => go({ name: 'settings' })}>
           ⚙️ <span {...enLang(t('nav.settings'))}>{t('nav.settings')}</span>
         </button>
       </nav>
     </main>
-  );
-}
-
-function ExperimentCard({ e, best }: { e: ExperimentEntry; best?: number }) {
-  const go = useNav((s) => s.go);
-  const t = useT();
-  // Warm the chunk so tapping "Start" is instant (it is precached anyway).
-  const prefetch = () => void e.load();
-  return (
-    <article className="card exp-card" data-testid={`${e.id}-card`}>
-      <p className="exp-number">{t(e.numberKey)}</p>
-      <h3>{t(e.titleKey)}</h3>
-      {best !== undefined && (
-        <p className="exp-best" data-testid={`${e.id}-best`}>
-          <Stars n={stars(best)} label={t('home.best', { p: Math.round(best * 100) })} />{' '}
-          <span {...enLang(t('home.best'))}>{t('home.best', { p: Math.round(best * 100) })}</span>
-        </p>
-      )}
-      <button
-        className="btn primary big"
-        data-testid={`start-${e.id}`}
-        onPointerEnter={prefetch}
-        onFocus={prefetch}
-        onClick={() => go({ name: 'experiment', id: e.id })}
-      >
-        ▶ <span {...enLang(t('home.start'))}>{t('home.start')}</span>
-      </button>
-    </article>
   );
 }

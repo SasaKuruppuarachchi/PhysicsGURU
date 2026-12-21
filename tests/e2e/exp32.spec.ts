@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 async function openExp(page: Page, query = '?debug=1&seed=7') {
   await page.goto('/' + query);
+  await page.getByTestId('open-lab').click();
   await page.getByTestId('start-exp32').click();
   await expect(page.getByTestId('stage-panel')).toBeVisible({ timeout: 20_000 });
 }

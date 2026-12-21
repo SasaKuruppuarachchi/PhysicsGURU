@@ -110,12 +110,15 @@ test('every stage of every experiment keeps the owner review rules', async ({ pa
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('/?debug=1&seed=7');
+  await page.getByTestId('open-lab').click();
+  await expect(page.getByTestId('lab-list')).toBeVisible();
   const cards = await page
     .locator('[data-testid^="start-"]')
     .evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.testid!));
   expect(cards.length).toBeGreaterThan(0);
   for (const card of cards) {
     await page.goto('/?debug=1&seed=7');
+    await page.getByTestId('open-lab').click();
     await page.getByTestId(card).click();
     await expect(page.getByTestId('stage-panel')).toBeVisible({ timeout: 20_000 });
     await page.getByRole('button', { name: 'debug ▸' }).click();
