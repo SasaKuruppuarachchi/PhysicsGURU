@@ -5,6 +5,9 @@ export type Screen =
   | { name: 'home' }
   /** the list of practicals, behind the "Virtual lab" entry of the home screen */
   | { name: 'lab' }
+  /** the detailed theory animations: the list, and one of them (D78) */
+  | { name: 'studies' }
+  | { name: 'study'; id: string }
   | { name: 'settings' }
   | { name: 'about' }
   | { name: 'history' }

@@ -1603,6 +1603,36 @@ they became (playbook T63–T68):
 - Source: owner ("yes, build the question board … admin, student and teacher accounts"; "any student
   should be able to test and view the experiments without a class code"), this session.
 
+## D78 — 2026-12-22 — A detailed theory animation for every practical, at the student's pace
+
+- What: besides the intro of D72/D73 (unchanged) every practical has a longer version for a student
+  who has not learned the topic: 16 films, 5 or 6 parts each, 2 to 4 minutes of watching time. It
+  stops after every part. Back, play or pause, next, and a list of the parts; two or more questions
+  with the reason; the relation grows term by term under the 3D scene.
+- Where: a "Theory animations" door on the home screen with a list by section; a "Detailed theory"
+  button in step 1 beside the intro's replay, and on the results. It lies over the practical, which
+  stays as it was; the phone's Back closes the lesson, not the practical.
+- How: the intro's own scene, run slowly along its story time (`src/engine/study.ts`,
+  `src/ui/StudyPlayer.tsx`). Captions are sentences in a panel, not floating words: a learner needs
+  whole sentences and time, and the panel keeps them off the bench. One view of the lab at a time:
+  the lab's 3D view is put away while the lesson is open.
+- New 3D: two samples side by side with their heat as arrows, to scale (26, 27, 28, 29), for "twice
+  the mass, twice the heat" and for the size of S and L.
+- Rejected: only slowing the intro down (its captions are four words long and it has one question);
+  sound (no Sinhala voice that works offline).
+- Rules: playbook section 9; `tests/unit/study.test.ts`, `studyPhysics.test.ts`,
+  `tests/e2e/study.spec.ts`, `scripts/study-film.mjs`.
+- For the teacher: all new Sinhala (`_review`), and these simplifications. 26: the example metal is
+  copper. 27: the rate Q/t in place of dQ/dt. 28, 29: melting then warming, condensing then
+  cooling, one after the other (29 says so on screen). 30: "places" for vapour; the vapour pressure is
+  taken as the table's value at the dew point. 31: the area as "a thicker rod carries more". 34:
+  electrons as balls that strike ions. 21(i): glancing angles A/2 in place of angles of incidence.
+  25: the open limb's column read as the pressure above the atmosphere's.
+- Not done: tried on a real phone; read by a student.
+- Source: owner ("the theory seemed a bit fast for a student who has not learned … build longer
+  versions … list them in the home page … link them at the beginning and end of each practical"),
+  this session.
+
 ## D79 — 2026-12-22 — Mastery levels, sharing by choice, and teacher feedback
 
 - What: "My results" opens with the student's skills (procedure, readings, graph, calculation, viva),

@@ -845,5 +845,65 @@
   "theory.replay": {
     "text": "න්‍යාය",
     "_review": true
+  },
+  "study.open": {
+    "text": "විස්තර සහිත සිද්ධාන්තය",
+    "_review": true
+  },
+  "study.list": {
+    "text": "සිද්ධාන්ත සජීවිකරණ",
+    "_review": true
+  },
+  "study.list.sub": {
+    "text": "එක් එක් පරීක්ෂණයට අදාළ භෞතික විද්‍යාව හෙමින්, පියවරෙන් පියවර",
+    "_review": true
+  },
+  "study.list.intro": {
+    "text": "මාතෘකාවක් තෝරන්න. එක් එක් කොටස අවසානයේ එය ඔබ එන තෙක් නවතී. ඉක්මන් වන්න එපා.",
+    "_review": true
+  },
+  "study.length": {
+    "text": "කොටස් {{p}} · මිනිත්තු {{m}} ක් පමණ",
+    "_review": true
+  },
+  "study.parts": {
+    "text": "මෙම පාඩමේ කොටස්",
+    "_review": true
+  },
+  "study.close": {
+    "text": "සිද්ධාන්තය වසන්න",
+    "_review": true
+  },
+  "study.back": {
+    "text": "ආපසු",
+    "_review": true
+  },
+  "study.play": {
+    "text": "ධාවනය කරන්න",
+    "_review": true
+  },
+  "study.pause": {
+    "text": "නවත්වන්න",
+    "_review": true
+  },
+  "study.again": {
+    "text": "මෙම කොටස නැවත",
+    "_review": true
+  },
+  "study.next": {
+    "text": "ඊළඟ",
+    "_review": true
+  },
+  "study.nextPart": {
+    "text": "ඊළඟ කොටස",
+    "_review": true
+  },
+  "study.done": {
+    "text": "අවසන්",
+    "_review": true
+  },
+  "study.practical": {
+    "text": "පරීක්ෂණය කරමු",
+    "_review": true
   }
 }

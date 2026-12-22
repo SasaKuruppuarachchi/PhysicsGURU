@@ -8,6 +8,7 @@ import { useNav } from './nav';
 import { useT } from '../i18n';
 import { enLang } from '../i18n/translator';
 import { InstallCard } from './InstallCard';
+import { StudyDoor } from './StudyScreens';
 import { PracticalCard, SectionIcon } from './PracticalCard';
 import { suggestNext, useProgress } from './progress';
 import { EXPERIMENTS, SECTIONS } from '../engine/registry';
@@ -108,6 +109,8 @@ export function Home() {
           {next && <PracticalCard e={next} best={progress.best[next.id]} testId="next" />}
         </section>
       )}
+
+      <StudyDoor />
 
       <InstallCard />
 

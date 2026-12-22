@@ -1,0 +1,32 @@
+/* The door to the theory animations on the home screen (D78). */
+.study-door {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  min-height: 72px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.study-door strong {
+  display: block;
+  font-size: 1.2rem;
+  line-height: 1.35;
+}
+.study-door-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #07161f;
+  color: #ffcf7a;
+}

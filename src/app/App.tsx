@@ -4,6 +4,7 @@ import { useNav } from './nav';
 import { useSettings } from './settings';
 import { Home } from './Home';
 import { LabList } from './Lab';
+import { StudyList, StudyScreen } from './StudyScreens';
 import { Settings } from './Settings';
 import { About } from './About';
 import { History } from './History';
@@ -48,6 +49,8 @@ export function App() {
     <>
       {screen.name === 'home' && <Home />}
       {screen.name === 'lab' && <LabList />}
+      {screen.name === 'studies' && <StudyList />}
+      {screen.name === 'study' && <StudyScreen id={screen.id} />}
       {screen.name === 'settings' && <Settings />}
       {screen.name === 'about' && <About />}
       {screen.name === 'history' && <History />}

@@ -27,11 +27,13 @@ const back = new THREE.Vector3();
 export function placeLabels(
   specs: readonly LabelSpec[],
   els: LabelEls,
-  film: Theory,
+  film: Pick<Theory, 'shotAt' | 'duration'>,
   cam: THREE.PerspectiveCamera,
   size: { width: number; height: number },
   t: number,
   reduced: boolean,
+  /** px kept free of words at the right and at the bottom (a caption panel) */
+  keep: { right: number; bottom: number } = { right: 0, bottom: 0 },
 ): void {
   const { width: w, height: h } = size;
   const land = w > h * 1.15;
@@ -83,8 +85,8 @@ export function placeLabels(
     const k = near * (s.grow?.(t) ?? 1) * (reduced || s.words ? 1 : 0.7 + 0.3 * outBack(a));
     const bw = (el.offsetWidth * k) / 2;
     const bh = (el.offsetHeight * k) / 2;
-    x = clamp(x, 14 + bw, Math.max(14 + bw, w - 14 - bw));
-    y = clamp(y, 76 + bh, Math.max(76 + bh, h - 20 - bh));
+    x = clamp(x, 14 + bw, Math.max(14 + bw, w - keep.right - 14 - bw));
+    y = clamp(y, 76 + bh, Math.max(76 + bh, h - keep.bottom - 20 - bh));
     el.style.opacity = a.toFixed(3);
     el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -50%) scale(${k.toFixed(3)})`;
     if (!line) continue;
