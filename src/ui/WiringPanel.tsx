@@ -1,5 +1,5 @@
 /**
- * The panel of a wiring step with a finished diagram (sheets 32–34): check the circuit and look at
+ * The panel of a wiring step with a finished diagram (sheets 32–37): check the circuit and look at
  * the diagram side by side, above the list of wires, so a growing list never pushes them away.
  */
 import type { Wire } from '../sim/wiring';

@@ -1,5 +1,5 @@
 /**
- * The finished circuit diagram of a wiring step (sheets 32–34). It fills the board's place: first
+ * The finished circuit diagram of a wiring step (sheets 32–37). It fills the board's place: first
  * when the step opens, later from the "circuit diagram" button in the panel.
  */
 import type { ReactNode } from 'react';

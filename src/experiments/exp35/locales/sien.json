@@ -3,7 +3,7 @@
   "trial.done": "Balance {{n}} done",
   "trial.doRest": "Take them too",
   "trial.stop": "Go to the graph",
-  "wire.check": "Check the circuit",
+  "wire.check": "Check circuit",
   "wire.remove": "Remove this wire",
   "wire.count": "Wires: {{n}}",
   "setR.out": "out",

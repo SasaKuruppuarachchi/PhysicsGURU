@@ -1,5 +1,5 @@
 /**
- * A finished circuit diagram as data (sheets 32–34): where each terminal is and the way of each
+ * A finished circuit diagram as data (sheets 32–37): where each terminal is and the way of each
  * wire. The wires are the sheet's own list (the one the check and auto-fill use), so the diagram
  * cannot show another circuit; `tests/unit/circuitFigure.test.ts` holds every figure to that.
  */

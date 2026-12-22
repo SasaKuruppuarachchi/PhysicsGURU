@@ -1,131 +1,122 @@
 /**
- * Sheet 37's circuit board as a diagram (as in figure 37.1): the accumulator and k₃ across the
- * potentiometer wire AB, the Leclanché cell (C at A, D its − terminal), the box R and the load
- * key k₁, the galvanometer, the protective resistor with k₂, and the jockey. Symbols only; the
+ * Sheet 37's wiring step: the finished circuit (figure 37.1), and the board: the accumulator and k₃
+ * across the potentiometer wire AB, the Leclanché cell (C at A, D its − terminal), the box R and the
+ * load key k₁, the galvanometer, the protective resistor with k₂, and the jockey. Symbols only; the
  * terminal names come from the locale.
  */
 import { WiringBoard, type BoardTerminal } from '../../../ui/circuit';
+import { CircuitDiagram } from '../../../ui/CircuitDiagram';
+import {
+  CellSym,
+  MeterSym,
+  PenSym,
+  PenUprightSym,
+  PlugKeySym,
+  PotWireSym,
+  ProtectSym,
+  ResistorSym,
+  SymLabel,
+} from '../../../ui/circuitSymbols';
 import { useRun } from '../run';
 import { useExpT, type Exp37Key } from '../i18n';
 import { TERMINALS, type TerminalId } from '../wiring';
 import { tapTerminal } from '../stages/sWire';
 
+import { FIGURE_37 } from './figure';
+
 const POS: Record<TerminalId, [number, number, string?]> = {
-  'acc.+': [50, 40, '+'],
-  'acc.-': [114, 40, '−'],
-  'k3.a': [214, 40],
-  'k3.b': [278, 40],
-  'pot.A': [30, 112, 'A'],
-  'pot.B': [330, 112, 'B'],
-  'L.+': [36, 196, '+'],
-  'L.-': [100, 196, '−'],
-  'box.a': [148, 196],
-  'box.b': [212, 196],
-  'k1.a': [262, 196],
-  'k1.b': [326, 196],
-  'galvo.a': [110, 290],
-  'galvo.b': [164, 290],
-  'prot.a': [210, 290],
-  'prot.b': [260, 290],
-  jockey: [322, 72],
+  'acc.+': [50, 38, '+'],
+  'acc.-': [114, 38, '−'],
+  'k3.a': [214, 38],
+  'k3.b': [278, 38],
+  'pot.A': [30, 101, 'A'],
+  'pot.B': [330, 101, 'B'],
+  'L.+': [36, 170, '+'],
+  'L.-': [100, 170, '−'],
+  'box.a': [148, 170],
+  'box.b': [212, 170],
+  'k1.a': [262, 170],
+  'k1.b': [326, 170],
+  'galvo.a': [110, 254],
+  'galvo.b': [164, 254],
+  'prot.a': [210, 254],
+  'prot.b': [260, 254],
+  jockey: [322, 61],
 };
 
-const INK = '#33414f';
-
-/** A cell symbol between two terminals at y: long plate +, short plate −. */
-function Cell({ x1, x2, y, label }: { x1: number; x2: number; y: number; label: string }) {
-  const m = (x1 + x2) / 2;
-  return (
-    <g>
-      <line x1={x1} y1={y} x2={m - 6} y2={y} stroke={INK} strokeWidth="2" />
-      <line x1={m - 6} y1={y - 16} x2={m - 6} y2={y + 16} stroke={INK} strokeWidth="3" />
-      <line x1={m + 6} y1={y - 8} x2={m + 6} y2={y + 8} stroke={INK} strokeWidth="5" />
-      <line x1={m + 6} y1={y} x2={x2} y2={y} stroke={INK} strokeWidth="2" />
-      <text x={m} y={y - 22} textAnchor="middle" className="sch-label">
-        {label}
-      </text>
-    </g>
-  );
-}
-
-/** A plug key: two blocks with a gap, its name above. */
-function PlugKeySymbol({ x, y, label }: { x: number; y: number; label: string }) {
-  return (
-    <g>
-      <line x1={x - 32} y1={y} x2={x - 24} y2={y} stroke={INK} strokeWidth="2" />
-      <rect x={x - 24} y={y - 8} width="20" height="16" fill="#d1aa4a" stroke={INK} />
-      <rect x={x + 4} y={y - 8} width="20" height="16" fill="#d1aa4a" stroke={INK} />
-      <line x1={x + 24} y1={y} x2={x + 32} y2={y} stroke={INK} strokeWidth="2" />
-      <text x={x} y={y - 20} textAnchor="middle" className="sch-label">
-        {label}
-      </text>
-    </g>
-  );
-}
-
-function Drawing() {
+function Board() {
   return (
     <g aria-hidden>
-      <Cell x1={50} x2={114} y={40} label="2 V" />
-      <PlugKeySymbol x={246} y={40} label="k₃" />
-      {/* the potentiometer wire AB with its scale */}
-      <line x1="30" y1="112" x2="330" y2="112" stroke="#6c7884" strokeWidth="2.5" />
-      {Array.from({ length: 9 }, (_, i) => (
-        <line key={i} x1={30 + i * 37.5} x2={30 + i * 37.5} y1="116" y2="124" stroke={INK} />
-      ))}
-      <text x="180" y="140" textAnchor="middle" className="sch-label">
+      <CellSym x0={50} x1={114} y={38} plus="left" />
+      <SymLabel x={82} y={16}>
+        2 V
+      </SymLabel>
+      <PlugKeySym x0={214} x1={278} y={38} />
+      <SymLabel x={246} y={20}>
+        k₃
+      </SymLabel>
+      <PotWireSym y={101} />
+      <SymLabel x={180} y={128}>
         400 cm
-      </text>
-      <Cell x1={36} x2={100} y={196} label="E, r" />
-      <text x="20" y="226" className="sch-label">
+      </SymLabel>
+      <CellSym x0={36} x1={100} y={170} plus="left" />
+      <SymLabel x={68} y={148}>
+        E, r
+      </SymLabel>
+      <SymLabel x={26} y={197}>
         C
-      </text>
-      <text x="96" y="226" className="sch-label">
+      </SymLabel>
+      <SymLabel x={102} y={197}>
         D
-      </text>
-      {/* the box R: a resistor with the arrow of a variable one */}
-      <path
-        d="M 148 196 l 8 0 l 4 -7 l 6 14 l 6 -14 l 6 14 l 6 -14 l 6 14 l 4 -7 l 18 0"
-        fill="none"
-        stroke={INK}
-        strokeWidth="2"
-      />
-      <path d="M 158 214 L 202 176" stroke={INK} strokeWidth="1.6" />
-      <path d="M 202 176 l -9 2 l 5 5 z" fill={INK} />
-      <text x="180" y="230" textAnchor="middle" className="sch-label">
+      </SymLabel>
+      <ResistorSym x0={148} x1={212} y={170} lead={10} variable />
+      <SymLabel x={180} y={206}>
         R
-      </text>
-      <PlugKeySymbol x={294} y={196} label="k₁" />
-      {/* galvanometer */}
-      <line x1="110" y1="290" x2="122" y2="290" stroke={INK} strokeWidth="2" />
-      <circle cx="137" cy="290" r="15" fill="#fff" stroke={INK} strokeWidth="2" />
-      <text x="137" y="296" textAnchor="middle" className="sch-label">
-        G
-      </text>
-      <line x1="152" y1="290" x2="164" y2="290" stroke={INK} strokeWidth="2" />
-      {/* protective resistor with k₂ across it */}
-      <path
-        d="M 210 290 l 6 0 l 4 -7 l 6 14 l 6 -14 l 6 14 l 6 -14 l 6 14 l 4 -7 l 6 0"
-        fill="none"
-        stroke={INK}
-        strokeWidth="2"
-      />
-      <path
-        d="M 216 290 L 216 268 L 254 268 L 254 290"
-        fill="none"
-        stroke={INK}
-        strokeWidth="1.6"
-      />
-      <rect x="227" y="262" width="7" height="12" fill="#d1aa4a" stroke={INK} />
-      <rect x="236" y="262" width="7" height="12" fill="#d1aa4a" stroke={INK} />
-      <text x="235" y="256" textAnchor="middle" className="sch-label">
-        k₂
-      </text>
-      {/* jockey: a pen touching the wire */}
-      <path d="M 300 112 l -6 -10 l 14 -26 l 10 6 l -14 26 z" fill="#2b3440" stroke={INK} />
-      <text x="282" y="96" textAnchor="middle" className="sch-label">
-        J
-      </text>
+      </SymLabel>
+      <PlugKeySym x0={262} x1={326} y={170} />
+      <SymLabel x={294} y={152}>
+        k₁
+      </SymLabel>
+      <MeterSym x0={110} y0={254} x1={164} y1={254} letter="G" />
+      <ProtectSym x0={210} x1={260} y={254} k="k₂" />
+      <PenSym x={300} y={101} />
+    </g>
+  );
+}
+
+function Diagram() {
+  return (
+    <g aria-hidden>
+      <PlugKeySym x0={70} x1={134} y={34} />
+      <SymLabel x={102} y={16}>
+        k₃
+      </SymLabel>
+      <CellSym x0={206} x1={270} y={34} plus="left" />
+      <SymLabel x={238} y={13}>
+        2 V
+      </SymLabel>
+      <PotWireSym y={88} />
+      <CellSym x0={58} x1={178} y={156} plus="left" />
+      <SymLabel x={118} y={134}>
+        E, r
+      </SymLabel>
+      <SymLabel x={44} y={176}>
+        C
+      </SymLabel>
+      <SymLabel x={191} y={176}>
+        D
+      </SymLabel>
+      <ResistorSym x0={72} x1={108} y={210} variable />
+      <SymLabel x={78} y={192}>
+        R
+      </SymLabel>
+      <PlugKeySym x0={120} x1={178} y={210} />
+      <SymLabel x={149} y={192}>
+        k₁
+      </SymLabel>
+      <MeterSym x0={258} y0={156} x1={306} y1={156} letter="G" />
+      <ProtectSym x0={198} x1={246} y={156} k="k₂" />
+      <PenUprightSym x={306} y={88} h={34} />
     </g>
   );
 }
@@ -134,6 +125,18 @@ export function Schematic() {
   const et = useExpT();
   const wires = useRun((s) => s.wires);
   const from = useRun((s) => s.wireFrom);
+  const diagram = useRun((s) => s.diagram);
+  if (diagram)
+    return (
+      <CircuitDiagram
+        figure={FIGURE_37}
+        label={`${et('wire.diagram')}: ${et('stage.wire.hint')}`}
+        close={et('wire.start')}
+        onClose={() => useRun.setState({ diagram: false })}
+      >
+        <Diagram />
+      </CircuitDiagram>
+    );
   const terminals: BoardTerminal[] = TERMINALS.map((id) => {
     const [x, y, mark] = POS[id];
     return { id, x, y, mark, name: et(`term.${id}` as Exp37Key) };
@@ -142,14 +145,14 @@ export function Schematic() {
     <div className="schematic-wrap">
       <WiringBoard
         width={360}
-        height={320}
+        height={278}
         terminals={terminals}
         wires={wires}
         selected={from}
         onTap={(id) => tapTerminal(id as TerminalId)}
         label={et('wire.boardLabel')}
       >
-        <Drawing />
+        <Board />
       </WiringBoard>
     </div>
   );

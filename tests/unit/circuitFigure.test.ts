@@ -1,5 +1,5 @@
 /**
- * The finished circuit diagrams of sheets 32–34 (D74): each shows every terminal of the board and a
+ * The finished circuit diagrams of sheets 32–37 (D74, D75): each shows every terminal of the board and a
  * circuit that the wiring check accepts, and no wire runs through a terminal it does not join.
  */
 import { describe, expect, it } from 'vitest';
@@ -8,12 +8,19 @@ import { bridgeFigure } from '../../src/ui/bridgeFigure';
 import { FIGURE_32 } from '../../src/experiments/exp32/ui/figure';
 import * as w32 from '../../src/experiments/exp32/wiring';
 import * as w33 from '../../src/experiments/exp33/wiring';
+import { FIGURE_35 } from '../../src/experiments/exp35/ui/figures';
+import { FIGURE_37 } from '../../src/experiments/exp37/ui/figure';
 import * as w34 from '../../src/experiments/exp34/wiring';
+import * as w35 from '../../src/experiments/exp35/wiring';
+import * as w37 from '../../src/experiments/exp37/wiring';
 
 const CASES: [string, CircuitFigureSpec, readonly string[], typeof w33.wiringProblem][] = [
   ['32', FIGURE_32, w32.TERMINALS, w32.wiringProblem],
   ['33', bridgeFigure(w33.SHEET_WIRES), w33.TERMINALS, w33.wiringProblem],
   ['34', bridgeFigure(w34.SHEET_WIRES), w34.TERMINALS, w34.wiringProblem],
+  ['35 (a)', FIGURE_35.a, w35.TERMINALS, (w) => w35.wiringProblem(w, 'a')],
+  ['35 (b)', FIGURE_35.b, w35.TERMINALS, (w) => w35.wiringProblem(w, 'b')],
+  ['37', FIGURE_37, w37.TERMINALS, w37.wiringProblem],
 ];
 
 /** distance from p to the piece a–b */

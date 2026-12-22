@@ -19,6 +19,8 @@ export interface RunState {
   wires: Wire[];
   /** the first terminal of a wire being made */
   wireFrom: TerminalId | null;
+  /** the wiring step shows the finished circuit diagram instead of the board */
+  diagram: boolean;
   /** the jockey is held down on the wire by the student (real seconds since it went down) */
   holdFor: number | null;
   /** a tap: lift the jockey when this many real seconds are left */
@@ -43,6 +45,7 @@ function fresh(seed: number) {
     placed: Object.fromEntries(SETUP_ITEMS.map((k) => [k, false])) as Record<SetupItem, boolean>,
     wires: [] as Wire[],
     wireFrom: null,
+    diagram: false,
     holdFor: null,
     tapLeft: null,
     endSides: { A: 0, B: 0 },

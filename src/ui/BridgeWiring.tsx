@@ -10,8 +10,9 @@ import { BOARD, BRIDGE_POS, FIGURE, bridgeFigure } from './bridgeFigure';
 import {
   BridgeSym,
   CellSym,
-  INK,
   MeterSym,
+  PenSym,
+  PenUprightSym,
   PlugKeySym,
   ProtectSym,
   SymLabel,
@@ -37,12 +38,8 @@ function Board(gaps: BridgeGaps) {
       </SymLabel>
       <BridgeSym top={BOARD.top} wire={BOARD.wire} {...gaps} />
       <MeterSym x0={122} y0={252} x1={176} y1={252} letter="G" />
-      <ProtectSym x0={222} x1={272} y={252} />
-      {/* jockey: a pen touching the wire */}
-      <path d="M 300 190 l -6 -10 l 14 -26 l 10 6 l -14 26 z" fill="#2b3440" stroke={INK} />
-      <SymLabel x={282} y={176}>
-        J
-      </SymLabel>
+      <ProtectSym x0={222} x1={272} y={252} k="k₁" />
+      <PenSym x={300} y={BOARD.wire} />
     </g>
   );
 }
@@ -60,9 +57,8 @@ function Diagram(gaps: BridgeGaps) {
       </SymLabel>
       <BridgeSym top={FIGURE.top} wire={FIGURE.wire} {...gaps} />
       <MeterSym x0={118} y0={164} x1={172} y1={164} letter="G" />
-      <ProtectSym x0={202} x1={252} y={164} />
-      {/* jockey: its point on the wire */}
-      <path d="M 284 214 l -5 -10 l 0 -24 l 10 0 l 0 24 z" fill="#2b3440" stroke={INK} />
+      <ProtectSym x0={202} x1={252} y={164} k="k₁" />
+      <PenUprightSym x={284} y={FIGURE.wire} h={-34} />
     </g>
   );
 }

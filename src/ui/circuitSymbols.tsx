@@ -1,5 +1,5 @@
 /**
- * Circuit symbols for the wiring boards and the finished circuit diagrams (sheets 32–34): each is
+ * Circuit symbols for the wiring boards and the finished circuit diagrams (sheets 32–37): each is
  * drawn between two points, leads included, so a terminal dot can sit at either end.
  */
 export const INK = '#33414f';
@@ -132,8 +132,8 @@ export function RheostatSym(p: {
   );
 }
 
-/** The protective resistor with the plug key k₁ across it. */
-export function ProtectSym(p: { x0: number; x1: number; y: number }) {
+/** The protective resistor with its plug key across it. */
+export function ProtectSym(p: { x0: number; x1: number; y: number; k: string }) {
   const c = (p.x0 + p.x1) / 2;
   return (
     <>
@@ -147,7 +147,7 @@ export function ProtectSym(p: { x0: number; x1: number; y: number }) {
       <rect x={c - 8} y={p.y - 28} width="7" height="12" fill={BRASS} stroke={INK} />
       <rect x={c + 1} y={p.y - 28} width="7" height="12" fill={BRASS} stroke={INK} />
       <SymLabel x={c} y={p.y - 34}>
-        k₁
+        {p.k}
       </SymLabel>
     </>
   );
@@ -184,6 +184,66 @@ export function BridgeSym(p: {
       <line x1="30" y1={wire} x2="330" y2={wire} stroke="#6c7884" strokeWidth="2" />
       {Array.from({ length: 11 }, (_, i) => (
         <line key={i} x1={30 + i * 30} x2={30 + i * 30} y1={wire + 4} y2={wire + 12} stroke={INK} />
+      ))}
+    </>
+  );
+}
+
+/** The potentiometer wire from x = 30 to 330 at height `y`, a mark every 50 cm under it. */
+export function PotWireSym({ y }: { y: number }) {
+  return (
+    <>
+      <line x1="30" y1={y} x2="330" y2={y} stroke="#6c7884" strokeWidth="2.5" />
+      {Array.from({ length: 9 }, (_, i) => (
+        <line key={i} x1={30 + i * 37.5} x2={30 + i * 37.5} y1={y + 4} y2={y + 12} stroke={INK} />
+      ))}
+    </>
+  );
+}
+
+/** The jockey: a pen with its point on the wire at (x, y), leaning as on the boards. */
+export function PenSym({ x, y }: { x: number; y: number }) {
+  return (
+    <>
+      <path d={`M ${x} ${y} l -6 -10 l 14 -26 l 10 6 l -14 26 z`} fill="#2b3440" stroke={INK} />
+      <SymLabel x={x - 18} y={y - 14}>
+        J
+      </SymLabel>
+    </>
+  );
+}
+
+/** The jockey in a finished diagram: upright, `h` long, below (+) or above (−) the wire. */
+export function PenUprightSym({ x, y, h }: { x: number; y: number; h: number }) {
+  const s = Math.sign(h);
+  return (
+    <path
+      d={`M ${x} ${y} l -5 ${10 * s} L ${x - 5} ${y + h} l 10 0 L ${x + 5} ${y + 10 * s} z`}
+      fill="#2b3440"
+      stroke={INK}
+    />
+  );
+}
+
+/** The lever of the two-way key Q, dashed towards both of its positions. */
+export function TwoWaySym(p: {
+  com: readonly [number, number];
+  c: readonly [number, number];
+  d: readonly [number, number];
+}) {
+  return (
+    <>
+      {[p.c, p.d].map(([x, y]) => (
+        <line
+          key={`${x},${y}`}
+          x1={p.com[0]}
+          y1={p.com[1]}
+          x2={x}
+          y2={y}
+          stroke={INK}
+          strokeWidth="2"
+          strokeDasharray="4 3"
+        />
       ))}
     </>
   );

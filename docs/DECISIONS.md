@@ -1550,3 +1550,14 @@ they became (playbook T63–T68):
   `BridgeWiring.tsx` (33 and 34 had the same drawing twice).
 - Not done: 35 and 37 still point to the 💡 hint instead of a diagram. Not tried on a real phone.
 - Source: owner ("Fix the 3 and then push"), this session.
+
+## D75 — 2026-12-22 — The finished circuit diagram in 35 and 37 too
+
+- What: the same as D74, which left these two pointing to the 💡 hint. Sheet 35 has two diagrams:
+  (a) for the wiring step and (b) for the rewiring step, which also opens on its diagram.
+- 35 keeps E₁ = the Leclanché cell (Q25); the printed figures name the Daniell cell E₁.
+- Parts stand where figures 35.1, 35.2 and 37.1 have them. The unit test holds all six diagrams to a
+  circuit the check accepts.
+- The boards of 35 and 37 are lower too, so all five fit a 360 × 640 screen without scrolling.
+- Not tried on a real phone.
+- Source: owner ("add the same diagram to 35 and 37 and push"), this session.

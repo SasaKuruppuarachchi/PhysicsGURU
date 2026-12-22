@@ -1,6 +1,6 @@
 {
   "trial.doRest": "Take them too",
-  "wire.check": "Check the circuit",
+  "wire.check": "Check circuit",
   "wire.remove": "Remove this wire",
   "wire.count": "Wires: {{n}}",
   "setR.out": "out",
