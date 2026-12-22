@@ -27,11 +27,15 @@ import { useFeedback } from '../feedback/store';
 import { askConfirmIn } from './session';
 import type { Theory } from './theory';
 import { TheoryPlayer } from '../ui/TheoryPlayer';
+import { STUDIES } from './studies';
 import { LabContext, type LabBinding } from './lab';
 import { resetLabView, useLabView } from './labView';
 import '../ui/lab.css';
 
 const DebugPanel = DEBUG ? lazy(() => import('../debug/ScenePanel')) : null;
+
+/** the detailed theory animation (D78), opened from step 1 or from the results */
+const StudyView = lazy(() => import('../ui/StudyView'));
 
 let webgl: boolean | undefined;
 
@@ -130,12 +134,23 @@ function Shell({ binding, Scene, fov, overlays, DebugExtra, theory }: LabShellPr
     return () => window.clearTimeout(id);
   }, [phase]);
   const showLab = phase !== 'film';
+  const [studying, setStudying] = useState(false);
+  const study = STUDIES[binding.id] && (
+    <button
+      type="button"
+      className="btn study-open"
+      data-testid="study-open"
+      onClick={() => setStudying(true)}
+    >
+      🎓 <span {...enLang(t('study.open'))}>{t('study.open')}</span>
+    </button>
+  );
   const mod = binding.stages[stage];
   if (!mod) throw new Error(`unknown stage ${stage}`);
   // The graph, notebook and results cover the 3D view: stop rendering (and the sim) meanwhile.
   // An open report panel pauses too, so nothing runs on while the tester writes.
   const fbOpen = useFeedback((s) => s.open);
-  const paused = !!mod.Overlay || !!mod.fullScreen || fbOpen;
+  const paused = !!mod.Overlay || !!mod.fullScreen || fbOpen || studying;
 
   // Where the tester is, for the 🐞 report (taken when the panel opens).
   const title = et('title');
@@ -193,10 +208,14 @@ function Shell({ binding, Scene, fov, overlays, DebugExtra, theory }: LabShellPr
 
   // leaving an unfinished practical is asked about, by the button and by the phone's Back
   const mayLeave = useCallback(async () => {
+    if (studying) {
+      setStudying(false);
+      return false;
+    }
     const s = binding.session.getState().stage;
     const free = s === binding.ids[0] || !!binding.stages[s]?.fullScreen;
     return free || askConfirmIn(binding.session, 'leave.confirm', 'common');
-  }, [binding]);
+  }, [binding, studying]);
   useEffect(() => {
     setLeaveGuard(mayLeave);
     return () => setLeaveGuard(null);
@@ -209,7 +228,8 @@ function Shell({ binding, Scene, fov, overlays, DebugExtra, theory }: LabShellPr
 
   return (
     <div className="exp" data-testid={`${binding.id}-screen`}>
-      {!showLab ? null : webglAvailable() ? (
+      {/* one 3D view at a time: the panels under the lesson stay as they are */}
+      {!showLab || studying ? null : webglAvailable() ? (
         <Canvas
           className="exp-canvas"
           dpr={dpr}
@@ -263,6 +283,7 @@ function Shell({ binding, Scene, fov, overlays, DebugExtra, theory }: LabShellPr
       {!showLab ? null : mod.fullScreen ? (
         <div className="results-screen">
           <mod.Panel />
+          {study && <p className="study-after">{study}</p>}
         </div>
       ) : (
         <>
@@ -277,14 +298,22 @@ function Shell({ binding, Scene, fov, overlays, DebugExtra, theory }: LabShellPr
       )}
 
       {theory && phase === 'lab' && stage === first && (
-        <button
-          type="button"
-          className="btn theory-replay"
-          data-testid="theory-replay"
-          onClick={() => setPhase('film')}
-        >
-          ▶ <span {...enLang(t('theory.replay'))}>{t('theory.replay')}</span>
-        </button>
+        <div className="theory-again">
+          <button
+            type="button"
+            className="btn"
+            data-testid="theory-replay"
+            onClick={() => setPhase('film')}
+          >
+            ▶ <span {...enLang(t('theory.replay'))}>{t('theory.replay')}</span>
+          </button>
+          {study}
+        </div>
+      )}
+      {studying && (
+        <Suspense fallback={<div className="theory" />}>
+          <StudyView id={binding.id} onClose={() => setStudying(false)} />
+        </Suspense>
       )}
       {phase !== 'lab' && !film && <div className="theory" />}
       {phase !== 'lab' && film && (

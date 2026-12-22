@@ -188,5 +188,20 @@
   "panel.more": "More",
   "theory.skip": "Skip",
   "theory.next": "Next",
-  "theory.replay": "Theory"
+  "theory.replay": "Theory",
+  "study.open": "Detailed theory",
+  "study.list": "Theory animations",
+  "study.list.sub": "The physics behind every practical, slowly and step by step",
+  "study.list.intro": "Choose a topic. Each part waits for you, so take the time you need.",
+  "study.length": "{{p}} parts · about {{m}} min",
+  "study.parts": "Parts of this lesson",
+  "study.close": "Close the theory",
+  "study.back": "Back",
+  "study.play": "Play",
+  "study.pause": "Pause",
+  "study.again": "This part again",
+  "study.next": "Next",
+  "study.nextPart": "Next part",
+  "study.done": "Done",
+  "study.practical": "Do the practical"
 }

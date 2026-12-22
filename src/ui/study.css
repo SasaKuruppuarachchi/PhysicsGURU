@@ -1,0 +1,227 @@
+/* The detailed theory animation (D78): the intro's scene, a caption panel and its controls. */
+.study {
+  /* over the lab, under the 🐞 button */
+  z-index: 35;
+  --study-h: max(37dvh, 270px);
+}
+.study .theory-scene {
+  cursor: pointer;
+}
+.study-black {
+  position: absolute;
+  inset: 0;
+  background: #07161f;
+  opacity: 0;
+  pointer-events: none;
+}
+.study button {
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 14%);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.study button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.study button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.study button.primary {
+  background: #ffcf7a;
+  color: #04121a;
+}
+.study-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: max(6px, env(safe-area-inset-top)) 10px 0;
+}
+body:has(.fb-open) .study-top {
+  padding-right: 68px;
+}
+.study-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+.study-bar button {
+  flex: none;
+  padding: 0;
+  background: rgb(4 18 26 / 72%);
+  font-size: 1.2rem;
+}
+.study-bar h2 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.35;
+  text-align: center;
+  text-shadow:
+    0 0 4px #04121a,
+    0 0 12px #04121a;
+}
+.study-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  /* it grows for a long question; the scene moves up with it */
+  min-height: var(--study-h);
+  max-height: 66dvh;
+  padding: 12px 14px max(12px, env(safe-area-inset-bottom));
+  border-radius: 18px 18px 0 0;
+  background: #0b2430;
+}
+.study-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  gap: 8px;
+  min-height: 0;
+  overflow-y: auto;
+  text-align: center;
+}
+.study-text p {
+  margin: 0;
+}
+.study-say {
+  font-size: 1.2rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.study-eq {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.study-eq i {
+  font-family: Georgia, 'Times New Roman', serif;
+}
+.study-eq sub {
+  font-size: 0.7em;
+  line-height: 0;
+}
+.study-eq .word {
+  font-size: 1.1rem;
+}
+.study-eq .new {
+  color: #ffcf7a;
+  border-bottom: 3px solid currentcolor;
+}
+.study-eq .new:has(.over) {
+  display: inline-block;
+}
+.study-eq.long {
+  font-size: 1.12rem;
+}
+.study-eq .over {
+  display: inline-flex;
+  flex-direction: column;
+  vertical-align: middle;
+  margin: 0 4px;
+  line-height: 1.25;
+}
+.study-eq .over > span {
+  white-space: nowrap;
+}
+.study-eq .over > :first-child {
+  border-bottom: 2px solid #fff;
+}
+.study-check {
+  font-size: 1.1rem;
+}
+.study-choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.study-choices button {
+  border: 2px solid #ffcf7a;
+}
+.study-check .right {
+  color: #a5e6b5;
+}
+.study-check .wrong {
+  color: #ffb4a8;
+}
+.study-controls {
+  display: flex;
+  gap: 8px;
+}
+.study-controls button {
+  font-size: 1.1rem;
+}
+.study-controls button:not(:last-child) {
+  min-width: 56px;
+  font-size: 1.4rem;
+}
+.study-controls button:last-child {
+  flex: 1;
+}
+.study-menu {
+  position: absolute;
+  top: calc(max(6px, env(safe-area-inset-top)) + 66px);
+  left: 10px;
+  right: 10px;
+  max-width: 460px;
+  max-height: calc(100dvh - 90px);
+  margin: 0;
+  padding: 8px;
+  overflow-y: auto;
+  list-style: none;
+  border-radius: 16px;
+  background: #0b2430;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 60%);
+}
+.study-menu button {
+  width: 100%;
+  padding: 8px 12px;
+  background: none;
+  text-align: left;
+}
+.study-menu button[aria-current='true'] {
+  background: rgb(255 255 255 / 16%);
+}
+.study-menu button[aria-current='true']::after {
+  content: ' ●';
+}
+@media (orientation: landscape) and (min-aspect-ratio: 115/100) {
+  .study-top {
+    right: 40%;
+  }
+  body:has(.fb-open) .study-top {
+    padding-right: 10px;
+  }
+  body:has(.fb-open) .study-panel {
+    padding-top: 64px;
+  }
+  .study-panel {
+    top: 0;
+    left: 60%;
+    max-height: none;
+    border-radius: 0;
+  }
+  .study-say {
+    font-size: 1.1rem;
+  }
+  .study-eq {
+    font-size: 1.12rem;
+  }
+}

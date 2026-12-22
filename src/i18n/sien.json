@@ -77,5 +77,18 @@
   "panel.more": "More",
   "theory.skip": "Skip",
   "theory.next": "Next",
-  "theory.replay": "Theory"
+  "theory.replay": "Theory",
+  "study.open": "Detailed theory",
+  "study.list": "Theory animations",
+  "study.length": "{{p}} parts · about {{m}} min",
+  "study.parts": "Parts",
+  "study.close": "Close",
+  "study.back": "Back",
+  "study.play": "Play",
+  "study.pause": "Pause",
+  "study.again": "This part again",
+  "study.next": "Next",
+  "study.nextPart": "Next part",
+  "study.done": "Done",
+  "study.practical": "Do the practical"
 }

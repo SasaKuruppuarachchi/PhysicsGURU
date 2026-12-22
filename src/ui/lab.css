@@ -1458,16 +1458,28 @@ body:has(:is(.circuit-diagram, .wiring-board)):has([data-testid='next-stage']:di
   display: block;
 }
 
-/* the theory intro again, in step 1 */
-.theory-replay {
+/* the theory intro again, and the detailed theory (D78), in step 1 */
+.theory-again {
   position: absolute;
   z-index: 5;
   left: 12px;
   bottom: calc(var(--panel-h, 40%) + 10px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.theory-again .btn {
   background: rgb(255 255 255 / 92%);
 }
+.study-after {
+  margin: 12px 0 0;
+}
+.study-after .btn {
+  width: 100%;
+}
 @media (orientation: landscape) and (min-aspect-ratio: 115/100) {
-  .theory-replay {
+  .theory-again {
     bottom: 12px;
+    max-width: 58%;
   }
 }
