@@ -322,3 +322,36 @@ apparatus flies to the tray and the camera arrives at the `setup` preset.
 <practical id> <dir>` makes a film strip (look at it, and at single frames in full size);
 `… <dir> x check` must report 0 faults on all three screens. Then play it once live with
 `?debug=1&theory=1`: the guess, Skip, and the handover to step 1.
+
+## 9. Detailed theory (every practical has one: D78)
+
+The intro is for a student who has met the topic; this is for one who has not. It plays in the
+intro's own scene, slowly, and waits for the student after every part. It is opened from the home
+screen's list, from step 1 and from the results, and never plays by itself.
+
+**Files:** `theory/study.tsx` (two practicals on one bench: `study-i`, `study-ii`) beside the intro,
+one line in `src/engine/studies.ts`, the words `study.<part>.<step>` in the bundles. A step names a
+stretch of the intro's story time, the intro's labels to show (`tags`) and the relation so far (`eq`,
+markup in `src/ui/Eq.tsx`); own labels, another view (`cam`) or more 3D (`Extra`) only where the
+intro does not show the idea. Two samples side by side with their heat: `src/apparatus/FilmHeat.tsx`.
+
+**The parts, in this order:** something the student has seen → what happens → each quantity by itself,
+shown before it is named → the relation, one term at a time, with the new term marked → our example in
+numbers → what the practical measures, and one sentence to remember. Four to seven parts of two to
+five steps.
+
+**Rules**
+
+1. One idea a step: at most 26 Sinhala words, in short sentences. Never a symbol that has not been
+   shown and named.
+2. At least two questions, after the part that answers them, with the tempting wrong answer. The
+   reason is given for a right answer too.
+3. Say the typical mistake where it is made (the plain average, the forgotten calorimeter, the sign
+   of v), and how the practical avoids it.
+4. Numbers in the words come from the film's own physics (`vars`), never typed in.
+5. The scene must show what the sentence says at that moment: no arrows missing while heat flows, no
+   label on something that has gone.
+
+**Checks:** `tests/unit/study.test.ts` (rules) and `studyPhysics.test.ts` (numbers);
+`node scripts/study-film.mjs <practical id> <dir>` makes a sheet of all steps (look at it);
+`… <dir> x check` must report 0 faults.
