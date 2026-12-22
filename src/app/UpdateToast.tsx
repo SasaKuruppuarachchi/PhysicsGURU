@@ -11,11 +11,19 @@ export function UpdateToast() {
   // Reloading in the middle of an experiment would lose the attempt: offer updates elsewhere.
   const inExperiment = useNav((s) => s.screen.name === 'experiment');
 
+  // "Ready offline" waits until the film or the practical is over: it lay over the first caption
+  // of the theory film just when a new student should read it (D82).
+  const busy = useNav(
+    (s) =>
+      s.screen.name === 'experiment' || s.screen.name === 'studies' || s.screen.name === 'study',
+  );
+  const showOffline = offlineReady && !busy;
+
   useEffect(() => {
-    if (!offlineReady) return;
+    if (!showOffline) return;
     const id = window.setTimeout(dismissOfflineReady, 4000);
     return () => window.clearTimeout(id);
-  }, [offlineReady, dismissOfflineReady]);
+  }, [showOffline, dismissOfflineReady]);
 
   if (needRefresh && !inExperiment) {
     return (
@@ -34,7 +42,7 @@ export function UpdateToast() {
       </div>
     );
   }
-  if (offlineReady) {
+  if (showOffline) {
     return (
       <div className="toast passive" role="status" data-testid="offline-ready">
         <span {...enLang(t('offline.ready'))}>{t('offline.ready')}</span>
