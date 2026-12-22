@@ -61,6 +61,13 @@ async function look(page: Page, name: string, root = '.ask-screen'): Promise<voi
   await page.setViewportSize(before);
 }
 
+/** The admin's dashboard, loaded again, at one of its tabs. */
+async function dashboard(admin: Page, tab: string): Promise<void> {
+  await admin.goto(`${URL}/?ask=1`);
+  await admin.getByTestId('open-ask').click();
+  await admin.getByTestId(`ask-tab-${tab}`).click();
+}
+
 async function openLab(page: Page, query = '?ask=1'): Promise<void> {
   await page.goto(`${URL}/${query}`);
   await page.getByTestId('open-lab').click();
@@ -91,9 +98,10 @@ test('a question goes from a student through the teacher to everybody', async ({
   await expect(teacher.getByTestId('ask-pending')).toBeVisible();
 
   // the admin accepts, and is asked once more first
-  await admin.reload();
-  await admin.getByTestId('open-ask').click();
+  await dashboard(admin, 'overview');
+  await expect(admin.getByTestId('ask-todo').getByRole('button')).toHaveCount(1);
   await look(admin, 'admin');
+  await dashboard(admin, 'teachers');
   await admin.getByTestId('ask-teacher-accept').click();
   await admin.getByTestId('ask-teacher-accept-yes').click();
   await expect(admin.getByTestId('ask-teacher-block')).toBeVisible();
@@ -181,11 +189,25 @@ test('a question goes from a student through the teacher to everybody', async ({
   await visitor.getByTestId('ask-open').click();
   await expect(visitor.getByTestId('ask-board')).toBeVisible();
   await expect(item).toHaveCount(0);
-  await admin.reload();
-  await admin.getByTestId('open-ask').click();
+  await dashboard(admin, 'questions');
   await admin.getByTestId('ask-keep').click();
   await expect(admin.getByTestId('ask-keep')).toHaveCount(0);
-  await look(admin, 'admin-after');
+  await admin.getByTestId('ask-tab-teachers').click();
+  await look(admin, 'admin-teachers');
+
+  // asking closed for everybody: the student can only read, until it is opened again
+  await admin.getByTestId('ask-tab-overview').click();
+  await expect(admin.getByTestId('ask-total-answered')).toContainText('1');
+  await admin.getByTestId('ask-pause').click();
+  await admin.getByTestId('ask-pause-yes').click();
+  await expect(admin.getByTestId('ask-reopen')).toBeVisible();
+  await look(admin, 'admin-overview');
+  await openLab(student);
+  await student.getByTestId('ask-open').click();
+  await expect(student.getByTestId('ask-paused')).toBeVisible();
+  await expect(student.getByTestId('ask-item')).toHaveCount(1);
+  await admin.getByTestId('ask-reopen').click();
+  await expect(admin.getByTestId('ask-pause')).toBeVisible();
 });
 
 test('without an account every practical opens, and nothing is sent anywhere', async ({ page }) => {
@@ -228,8 +250,7 @@ test('a student shares results by choice, and reads the teacher’s feedback bef
     school: 'Central College',
     contact: 'school office',
   });
-  await admin.reload();
-  await admin.getByTestId('open-ask').click();
+  await dashboard(admin, 'teachers');
   const row = admin.getByTestId('ask-teacher').filter({ hasText: 'silva' });
   await row.getByTestId('ask-teacher-accept').click();
   await row.getByTestId('ask-teacher-accept-yes').click();
@@ -337,8 +358,7 @@ test('a student shares results by choice, and reads the teacher’s feedback bef
   await words.getByTestId('ask-fb-report').click();
   await words.getByTestId('ask-fb-report-yes').click();
   await expect(words).toContainText('⚑');
-  await admin.reload();
-  await admin.getByTestId('open-ask').click();
+  await dashboard(admin, 'feedback');
   await expect(admin.getByTestId('ask-admin-feedback')).toContainText('⚑');
   await look(admin, 'admin-feedback');
 

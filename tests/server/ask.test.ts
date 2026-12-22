@@ -24,9 +24,18 @@ let env: AskEnv;
 let now: Date;
 type Reply = { status: number; body: Record<string, unknown> };
 
-/** One browser: keeps its cookie. */
+/** One browser: keeps its cookies. */
 class Browser {
-  cookie = '';
+  jar: Record<string, string> = {};
+  get cookie() {
+    return Object.entries(this.jar)
+      .map(([k, v]) => `${k}=${v}`)
+      .join('; ');
+  }
+  /** as after closing every session, or as another person's browser */
+  forget(...names: string[]) {
+    for (const n of names) delete this.jar[n];
+  }
   async send(path: string, body?: unknown, headers: Record<string, string> = {}): Promise<Reply> {
     const res = await handleAsk(
       new Request(`https://lab.test/api/ask/${path}`, {
@@ -41,8 +50,10 @@ class Browser {
       env,
       now,
     );
-    const set = res.headers.get('set-cookie');
-    if (set) this.cookie = set.split(';')[0]!;
+    for (const set of res.headers.getSetCookie()) {
+      const [k, v] = set.split(';')[0]!.split('=') as [string, string];
+      this.jar[k] = v;
+    }
     return { status: res.status, body: (await res.json()) as Record<string, unknown> };
   }
   async ok<T = Record<string, unknown>>(path: string, body?: unknown): Promise<T> {
@@ -198,7 +209,7 @@ describe('accounts', () => {
     ]);
     expect(all).not.toContain('402918');
     expect(all).not.toContain(PASS);
-    expect(all).not.toContain(s.cookie.split('=')[1]);
+    expect(all).not.toContain(s.jar.pg_ask);
   });
 
   it('refuses a post from another site, and unknown paths', async () => {
@@ -207,6 +218,79 @@ describe('accounts', () => {
     expect(r.status).toBe(403);
     expect((await b.send('constructor', {})).status).toBe(404);
     expect((await b.send('toString')).status).toBe(404);
+  });
+});
+
+describe('the admin', () => {
+  it('needs a longer password, and can set a new one with the setup code', async () => {
+    const b = new Browser();
+    const form = { username: 'owner', code: 'setup-code' };
+    await b.refused('setup', { ...form, password: 'thirteen char' }, 400, 'form');
+    await b.ok('setup', { ...form, password: PASS });
+    // forgotten: the code and the same username; every other device is signed out
+    const other = new Browser();
+    await other.ok('setup', { ...form, password: 'another long password' });
+    expect((await b.ok<{ me: Me | null }>('me')).me).toBeNull();
+    await b.refused('login', { username: 'owner', secret: PASS }, 403, 'login');
+    await b.ok('login', { username: 'owner', secret: 'another long password' });
+    // without the code on the server, nobody can
+    env = { ASK_DB: db, ASK_PEPPER: 'pepper' };
+    await other.refused('setup', { ...form, password: PASS }, 403, 'code');
+  });
+
+  it('a stranger who keeps guessing cannot lock the owner out', async () => {
+    const a = await admin();
+    const stranger = new Browser();
+    for (let i = 0; i < 5; i++)
+      await stranger.refused('login', { username: 'owner', secret: 'guess' }, 403, 'login');
+    await stranger.refused('login', { username: 'owner', secret: PASS }, 429, 'locked');
+    a.forget('pg_ask');
+    await a.ok('login', { username: 'owner', secret: PASS });
+    // but the known browser is limited as well
+    a.forget('pg_ask');
+    for (let i = 0; i < 5; i++)
+      await a.refused('login', { username: 'owner', secret: 'guess' }, 403, 'login');
+    await a.refused('login', { username: 'owner', secret: PASS }, 429, 'locked');
+  });
+
+  it('can close asking for everybody; reading stays open', async () => {
+    const a = await admin();
+    const t = await teacher(a, 'first');
+    const s = await student(t.code, 'Nimali');
+    await accept(t.b, 'Nimali');
+    await t.b.refused('pause', { on: true }, 403, 'role');
+    await a.ok('pause', { on: true });
+    expect((await a.ok<AdminHome>('admin')).paused).toBe(true);
+    expect((await s.ok<{ me: Me }>('me')).me.paused).toBe(true);
+    await s.refused('ask', Q, 403, 'paused');
+    expect(await board()).toEqual([]);
+    await a.ok('pause', { on: false });
+    await s.ok('ask', Q);
+  });
+
+  it('sees who has waited longest, and where students get stuck', async () => {
+    const a = await admin();
+    const t = await teacher(a, 'first');
+    await teacher(a, 'second');
+    const s = await student(t.code, 'Nimali');
+    await accept(t.b, 'Nimali');
+    const asked = now.toISOString();
+    await s.ok('ask', Q);
+    await s.ok('ask', { ...Q, step: 7 });
+    now = new Date(now.getTime() + 3 * 86_400_000);
+    await s.ok('ask', { ...Q, step: 7 });
+    const [first] = (await t.b.ok<TeacherHome>('teacher')).questions;
+    await t.b.ok('question/publish', { id: first!.id, text: Q.text, answer: 'Because.' });
+    // the admin's sign-in lasts one day only
+    await a.ok('login', { username: 'owner', secret: PASS });
+    const home = await a.ok<AdminHome>('admin');
+    expect(home.totals).toEqual({ students: 1, asked: 3, answered: 1, sharing: 0 });
+    expect(home.teachers.map((x) => [x.username, x.waiting, x.oldest, x.answered])).toEqual([
+      ['first', 2, asked, 1],
+      ['second', 0, null, 0],
+    ]);
+    expect(home.stuck[0]).toMatchObject({ exp: 'exp26', step: 7, questions: 2 });
+    expect(home.teachers[0]!.lastDay).toBe('2026-12-22');
   });
 });
 

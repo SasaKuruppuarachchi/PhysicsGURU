@@ -200,7 +200,12 @@ Then the server:
 1. `npx wrangler d1 create physicsguru-ask`; bind it as `ASK_DB` in `wrangler.toml` with
    `migrations_dir = "migrations-ask"`, and apply the migrations.
 2. Two Pages secrets: `ASK_PEPPER` (32 random bytes; if it is lost, every PIN and password stops
-   working) and `ASK_SETUP_CODE` (delete it once the admin account exists).
-3. On a preview deployment, sign in several times and check in the Cloudflare log that the CPU time
+   working) and `ASK_SETUP_CODE` (a long random code).
+3. The admin account, by its owner: open `https://<the site>/?ask=setup`, type the setup code, the
+   username and a new password of 14 characters or more that is used nowhere else. Never send the
+   password to anybody, and never put it in a file or a chat. Then delete `ASK_SETUP_CODE`, so that
+   nobody can use it. Forgotten password: set a new `ASK_SETUP_CODE`, open the same page with the
+   same username, and delete the code again.
+4. On a preview deployment, sign in several times and check in the Cloudflare log that the CPU time
    stays under 10 ms (`ROUNDS` in `server/ask.ts`).
-4. Set `ASK_ON` to true in `src/ask/flag.ts`.
+5. Set `ASK_ON` to true in `src/ask/flag.ts`.

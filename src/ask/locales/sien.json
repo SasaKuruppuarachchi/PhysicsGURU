@@ -173,6 +173,70 @@
   "t.results": "Results",
   "t.date": "Date",
   "t.exam": "Exam mode",
+  "a.tabs": "Dashboard",
+  "a.tab.overview": "Overview",
+  "a.tab.teachers": "Teachers",
+  "a.tab.questions": "Questions",
+  "a.tab.feedback": "Feedback",
+  "a.tab.log": "Log",
+  "a.todo": "Needs you now",
+  "a.todo.urgent": {
+    "text": "උපකාර අවශ්‍ය විය හැකි students ලාගේ ප්‍රශ්න {{n}}",
+    "_review": true
+  },
+  "a.todo.reported": {
+    "text": "Reports ලැබූ ප්‍රශ්න {{n}}",
+    "_review": true
+  },
+  "a.todo.feedback": {
+    "text": "Students ලා ඔබට පෙන්වූ feedback {{n}}",
+    "_review": true
+  },
+  "a.todo.teachers": {
+    "text": "එක් වීමට කැමති teachers ලා {{n}}",
+    "_review": true
+  },
+  "a.total.students": "Students",
+  "a.total.asked": "Questions, 30 days",
+  "a.total.answered": "Answers, 30 days",
+  "a.total.sharing": "Share results",
+  "a.pause.title": "Asking questions",
+  "a.pause.open": {
+    "text": "Open. Students ලාට ප්‍රශ්න ඇසිය හැකිය.",
+    "_review": true
+  },
+  "a.pause.close": "Close asking",
+  "a.pause.sure": {
+    "text": "සියලු classes වලට ප්‍රශ්න ඇසීම වසනවාද?",
+    "_review": true
+  },
+  "a.pause.reopen": "Open asking",
+  "a.stuck": {
+    "text": "Students ලාට වැඩියෙන්ම අපහසු තැන්",
+    "_review": true
+  },
+  "a.stuck.none": {
+    "text": "Students ලා ප්‍රශ්න ඇසූ විට මෙය පිරේ.",
+    "_review": true
+  },
+  "a.stuck.n": {
+    "text": "Questions {{q}} · එම ගැටලුවම ඇති තවත් students ලා {{v}}",
+    "_review": true
+  },
+  "a.t.waiting": "Waiting",
+  "a.t.answered": "Answered (30 days)",
+  "a.t.feedback": "Feedback (30 days)",
+  "a.t.last": "Last sign-in",
+  "a.t.never": "never",
+  "ask.paused": {
+    "text": "Teachers ලාට ප්‍රශ්න බැලිය නොහැකි නිසා ප්‍රශ්න ඇසීම දැනට වසා ඇත. සියලු පිළිතුරු ඔබට කියවිය හැකිය.",
+    "_review": true
+  },
+  "f.adminPassword": "Password (14 characters or more)",
+  "admin.help": {
+    "text": "වෙන තැනක යොදා නැති password එකක් තෝරන්න. Password manager එකකින් එය සාදා save කිරීම වඩා හොඳයි. අමතක වුවහොත් මෙම පිටුව නැවත විවෘත කර setup code එකෙන් අලුත් එකක් සාදන්න.",
+    "_review": true
+  },
   "a.feedback": "Feedback to students",
   "a.feedback.none": {
     "text": "තවම feedback නැත.",

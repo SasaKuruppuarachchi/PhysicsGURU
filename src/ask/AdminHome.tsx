@@ -1,6 +1,11 @@
-/** The admin: who may teach here, reported and urgent questions of every class, and the log. */
+/**
+ * The admin's dashboard (D81): what needs a person first, then the numbers (counts, no student
+ * names), the switch that closes asking, and tabs for teachers, questions, feedback and the log.
+ */
 import { useState } from 'react';
 import { useSettings } from '../app/settings';
+import { useT } from '../i18n';
+import { experimentById } from '../engine/registry';
 import type { AdminFeedback, AdminHome, TeacherRow } from './shared';
 import { api } from './store';
 import { enLang, useAskT } from './i18n';
@@ -11,54 +16,205 @@ import { FeedbackText } from './Feedback';
 
 const loadHome = () => api<AdminHome>('admin');
 
+const TABS = ['overview', 'teachers', 'questions', 'feedback', 'log'] as const;
+type Tab = (typeof TABS)[number];
+const DAY = 86_400_000;
+/** a question should not wait longer than this for its teacher */
+const SLOW_DAYS = 2;
+
 export function AdminView() {
   const t = useAskT();
   const lang = useSettings((s) => s.lang);
   const { data, error, again } = useLoad(loadHome);
+  const [tab, setTab] = useState<Tab>('overview');
   if (!data) return <Loading error={error} again={again} />;
+  const count: Partial<Record<Tab, number>> = {
+    teachers: data.teachers.filter((x) => x.status === 'pending').length,
+    questions: data.questions.length,
+    feedback: data.feedback.filter((f) => f.reported).length,
+  };
+  return (
+    <div className="ask-admin">
+      <ErrorLine code={error} />
+      <div className="ask-tabs" role="tablist" aria-label={t('a.tabs')}>
+        {TABS.map((k) => (
+          <button
+            key={k}
+            role="tab"
+            aria-selected={k === tab}
+            className={'btn' + (k === tab ? ' selected' : '')}
+            data-testid={`ask-tab-${k}`}
+            onClick={() => setTab(k)}
+          >
+            <T k={`a.tab.${k}`} />
+            {!!count[k] && <b className="ask-count">{count[k]}</b>}
+          </button>
+        ))}
+      </div>
+      {tab === 'overview' && <Overview data={data} again={again} open={setTab} />}
+      {tab === 'questions' && (
+        <section>
+          <h2>{t('a.watch')}</h2>
+          {!data.questions.length && <p className="muted">{t('a.watch.none')}</p>}
+          <ul className="ask-list">
+            {data.questions.map((q) => (
+              <QuestionCard key={`${q.id} ${q.status}`} q={q} onDone={again} />
+            ))}
+          </ul>
+        </section>
+      )}
+      {tab === 'teachers' && (
+        <section>
+          <h2 {...enLang(t('a.teachers'))}>{t('a.teachers')}</h2>
+          {!!count.teachers && <p>{t('a.check')}</p>}
+          {!data.teachers.length && <p className="muted">{t('a.teachers.none')}</p>}
+          <ul className="ask-list">
+            {data.teachers.map((x) => (
+              <Teacher key={x.id} x={x} again={again} />
+            ))}
+          </ul>
+        </section>
+      )}
+      {tab === 'feedback' && (
+        <section>
+          <h2 {...enLang(t('a.feedback'))}>{t('a.feedback')}</h2>
+          {!data.feedback.length && <p className="muted">{t('a.feedback.none')}</p>}
+          <ul className="ask-list">
+            {data.feedback.map((f) => (
+              <FeedbackItem key={f.id} f={f} again={again} />
+            ))}
+          </ul>
+        </section>
+      )}
+      {tab === 'log' && (
+        <section>
+          <h2>{t('a.log')}</h2>
+          {/* the action names are the server's own words, for the admin only */}
+          <ul className="ask-log card">
+            {data.log.map((l, i) => (
+              <li key={i}>
+                {new Date(l.at).toLocaleString(lang === 'si' ? 'si-LK' : 'en-GB')} · {l.actor} ·{' '}
+                <span lang="en">{l.action}</span> {l.target ?? ''} {l.detail ?? ''}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
+  );
+}
+
+/** What needs the admin first, then the numbers, the switch, and where students get stuck. */
+function Overview(p: { data: AdminHome; again: () => void; open: (tab: Tab) => void }) {
+  const t = useAskT();
+  const at = useT();
+  const { data } = p;
+  const { busy, error, run } = useCall();
+  // when the page was opened: a render must not depend on the clock
+  const [now] = useState(() => Date.now());
+  const pause = (on: boolean) => void run(() => api('pause', { on })).then((ok) => ok && p.again());
+
+  const urgent = data.questions.filter((q) => q.urgent).length;
+  const reported = data.questions.filter((q) => !q.urgent).length;
+  const flagged = data.feedback.filter((f) => f.reported).length;
+  const pending = data.teachers.filter((x) => x.status === 'pending').length;
+  const todo: { mark: string; text: string; tab: Tab }[] = [
+    ...(urgent
+      ? [{ mark: '❗', text: t('a.todo.urgent', { n: urgent }), tab: 'questions' as const }]
+      : []),
+    ...(reported
+      ? [{ mark: '⚑', text: t('a.todo.reported', { n: reported }), tab: 'questions' as const }]
+      : []),
+    ...(flagged
+      ? [{ mark: '⚑', text: t('a.todo.feedback', { n: flagged }), tab: 'feedback' as const }]
+      : []),
+    ...(pending
+      ? [{ mark: '👤', text: t('a.todo.teachers', { n: pending }), tab: 'teachers' as const }]
+      : []),
+    ...data.teachers.flatMap((x) => {
+      const d = x.oldest ? Math.floor((now - Date.parse(x.oldest)) / DAY) : 0;
+      return d >= SLOW_DAYS
+        ? [
+            {
+              mark: '⏳',
+              text: t('a.todo.slow', { name: x.fullName, d }),
+              tab: 'teachers' as const,
+            },
+          ]
+        : [];
+    }),
+  ];
   return (
     <>
-      <ErrorLine code={error} />
-      <section>
-        <h2>{t('a.watch')}</h2>
-        {!data.questions.length && <p className="muted">{t('a.watch.none')}</p>}
-        <ul className="ask-list">
-          {data.questions.map((q) => (
-            <QuestionCard key={`${q.id} ${q.status}`} q={q} onDone={again} />
-          ))}
-        </ul>
+      <section data-testid="ask-todo">
+        <h2 {...enLang(t('a.todo'))}>{t('a.todo')}</h2>
+        {!todo.length && <p className="card">✓ {t('a.todo.none')}</p>}
+        {todo.map((x) => (
+          <button key={x.text} className="btn ask-todo" onClick={() => p.open(x.tab)}>
+            <span aria-hidden="true">{x.mark}</span>
+            <span>{x.text}</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        ))}
       </section>
-      <section>
-        <h2 {...enLang(t('a.teachers'))}>{t('a.teachers')}</h2>
-        {data.teachers.some((x) => x.status === 'pending') && <p>{t('a.check')}</p>}
-        {!data.teachers.length && <p className="muted">{t('a.teachers.none')}</p>}
-        <ul className="ask-list">
-          {data.teachers.map((x) => (
-            <Teacher key={x.id} x={x} again={again} />
-          ))}
-        </ul>
+      <dl className="ask-totals">
+        {(['students', 'asked', 'answered', 'sharing'] as const).map((k) => (
+          <div key={k} className="card" data-testid={`ask-total-${k}`}>
+            <dt>
+              <T k={`a.total.${k}`} />
+            </dt>
+            <dd>{data.totals[k]}</dd>
+          </div>
+        ))}
+      </dl>
+      <section className="card">
+        <h2 {...enLang(t('a.pause.title'))}>{t('a.pause.title')}</h2>
+        <p data-testid="ask-pause-state">
+          <strong>
+            {data.paused ? '⏸ ' : '✓ '}
+            {t(data.paused ? 'a.pause.closed' : 'a.pause.open')}
+          </strong>
+        </p>
+        <p className="muted">{t('a.pause.help')}</p>
+        {data.paused ? (
+          <button
+            className="btn primary"
+            data-testid="ask-reopen"
+            disabled={busy}
+            onClick={() => pause(false)}
+          >
+            <T k="a.pause.reopen" />
+          </button>
+        ) : (
+          <SureButton
+            label="a.pause.close"
+            sure={t('a.pause.sure')}
+            testId="ask-pause"
+            disabled={busy}
+            onYes={() => pause(true)}
+          />
+        )}
+        <ErrorLine code={error} />
       </section>
-      <section>
-        <h2 {...enLang(t('a.feedback'))}>{t('a.feedback')}</h2>
-        {!data.feedback.length && <p className="muted">{t('a.feedback.none')}</p>}
-        <ul className="ask-list">
-          {data.feedback.map((f) => (
-            <FeedbackItem key={f.id} f={f} again={again} />
-          ))}
-        </ul>
+      <section className="card">
+        <h2>{t('a.stuck')}</h2>
+        {!data.stuck.length && <p className="muted">{t('a.stuck.none')}</p>}
+        <ol className="ask-stuck">
+          {data.stuck.map((s) => {
+            const e = experimentById(s.exp);
+            return (
+              <li key={`${s.exp} ${s.step}`}>
+                <strong>
+                  {e ? at(e.numberKey) : s.exp}
+                  {s.step !== null && <> · {t('board.step', { n: s.step })}</>}
+                </strong>
+                <br />
+                {t('a.stuck.n', { q: s.questions, v: s.votes })}
+              </li>
+            );
+          })}
+        </ol>
       </section>
-      <details className="card">
-        <summary>{t('a.log')}</summary>
-        {/* the action names are the server's own words, for the admin only */}
-        <ul className="ask-log">
-          {data.log.map((l, i) => (
-            <li key={i}>
-              {new Date(l.at).toLocaleString(lang === 'en' ? 'en-GB' : 'si-LK')} · {l.actor} ·{' '}
-              <span lang="en">{l.action}</span> {l.target ?? ''} {l.detail ?? ''}
-            </li>
-          ))}
-        </ul>
-      </details>
     </>
   );
 }
@@ -118,6 +274,25 @@ function Teacher({ x, again }: { x: TeacherRow; again: () => void }) {
           </>
         )}
       </p>
+      {x.status !== 'pending' && (
+        <dl className="ask-facts">
+          {(
+            [
+              ['a.t.waiting', x.waiting],
+              ['a.t.answered', x.answered],
+              ['a.t.feedback', x.feedback],
+              ['a.t.last', x.lastDay?.split('-').reverse().join('/') ?? t('a.t.never')],
+            ] as const
+          ).map(([k, v]) => (
+            <div key={k}>
+              <dt>
+                <T k={k} />
+              </dt>
+              <dd>{v}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
       {secret && (
         <p role="status" data-testid="ask-new-secret">
           {t('t.reset.done', { name: x.username, secret })}

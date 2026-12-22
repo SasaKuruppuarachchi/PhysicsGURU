@@ -23,6 +23,8 @@ export const ASK_LIMITS = {
   field: 80,
   password: 100,
   passwordMin: 10,
+  /** the admin sees everything: a longer one */
+  adminPasswordMin: 14,
   pin: 6,
   /** unanswered questions one student may have, and questions in 24 hours */
   waiting: 5,
@@ -43,6 +45,8 @@ export interface Me {
   teacherName?: string;
   /** student: results finished from this time on go to the teacher; null: nothing is shared */
   shareFrom?: string | null;
+  /** student: the admin has closed asking for now */
+  paused?: boolean;
   /** student: feedback not read yet */
   newFeedback?: number;
   /** the one switch for asking and "I have this doubt too" */
@@ -126,6 +130,22 @@ export interface TeacherRow {
   school: string;
   contact: string;
   students: number;
+  /** questions nobody has read yet, and since when */
+  waiting: number;
+  oldest: string | null;
+  /** in the last 30 days */
+  answered: number;
+  feedback: number;
+  /** the day of the last sign-in */
+  lastDay: string | null;
+}
+
+/** A step many students ask about. */
+export interface StuckRow {
+  exp: string;
+  step: number | null;
+  questions: number;
+  votes: number;
 }
 
 export interface LogRow {
@@ -137,6 +157,11 @@ export interface LogRow {
 }
 
 export interface AdminHome {
+  /** asking is closed for everybody */
+  paused: boolean;
+  /** `asked` and `answered`: in the last 30 days */
+  totals: { students: number; asked: number; answered: number; sharing: number };
+  stuck: StuckRow[];
   teachers: TeacherRow[];
   /** reported or urgent questions of every class */
   questions: TeacherQuestion[];

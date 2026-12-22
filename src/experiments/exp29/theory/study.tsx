@@ -110,7 +110,7 @@ const study: Study = {
         {
           scene: [7.3, 9],
           tags: ['drops'],
-          eq: `${STEAM} L + [${STEAM} S_w (100 − θ_2)]\n= ${GAINED}`,
+          eq: `${STEAM} L\n+ [${STEAM} S_w (100 − θ_2)]\n= ${GAINED}`,
         },
       ],
       check: { right: 1, of: 2 },
@@ -126,7 +126,7 @@ const study: Study = {
         {
           scene: [4.7, 7],
           tags: ['drops'],
-          eq: `${STEAM} L + ${STEAM} S_w (100 − θ_2)\n= ${GAINED}`,
+          eq: `${STEAM} L\n+ ${STEAM} S_w (100 − θ_2)\n= ${GAINED}`,
         },
       ],
     },

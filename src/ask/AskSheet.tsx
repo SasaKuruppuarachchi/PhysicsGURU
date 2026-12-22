@@ -88,6 +88,12 @@ function Ask({ place }: { place: AskPlace }) {
         {!me.classStatus && <JoinClass />}
       </div>
     );
+  if (me.paused)
+    return (
+      <p className="card" data-testid="ask-paused">
+        ⏸ {t('ask.paused')}
+      </p>
+    );
   const change = (v: string) => {
     draft = v;
     setText(v);

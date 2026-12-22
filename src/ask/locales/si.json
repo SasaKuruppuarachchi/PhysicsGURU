@@ -379,6 +379,150 @@
     "text": "විභාග ආකාරය",
     "_review": true
   },
+  "a.tabs": {
+    "text": "පරිපාලක පුවරුවේ කොටස්",
+    "_review": true
+  },
+  "a.tab.overview": {
+    "text": "සාරාංශය",
+    "_review": true
+  },
+  "a.tab.teachers": {
+    "text": "ගුරුවරු",
+    "_review": true
+  },
+  "a.tab.questions": {
+    "text": "ප්‍රශ්න",
+    "_review": true
+  },
+  "a.tab.feedback": {
+    "text": "අදහස්",
+    "_review": true
+  },
+  "a.tab.log": {
+    "text": "සටහන්",
+    "_review": true
+  },
+  "a.todo": {
+    "text": "දැන් ඔබ බැලිය යුතු දේ",
+    "_review": true
+  },
+  "a.todo.none": {
+    "text": "දැන් ඔබ බැලිය යුතු කිසිවක් නැත.",
+    "_review": true
+  },
+  "a.todo.urgent": {
+    "text": "උපකාර අවශ්‍ය විය හැකි සිසුන්ගේ ප්‍රශ්න {{n}}",
+    "_review": true
+  },
+  "a.todo.reported": {
+    "text": "පැමිණිලි ලැබූ ප්‍රශ්න {{n}}",
+    "_review": true
+  },
+  "a.todo.feedback": {
+    "text": "සිසුන් ඔබට පෙන්වූ අදහස් {{n}}",
+    "_review": true
+  },
+  "a.todo.teachers": {
+    "text": "එක් වීමට කැමති ගුරුවරු {{n}}",
+    "_review": true
+  },
+  "a.todo.slow": {
+    "text": "{{name}}: ප්‍රශ්නයක් දින {{d}} ක් තිස්සේ රැඳී ඇත",
+    "_review": true
+  },
+  "a.total.students": {
+    "text": "සිසුන්",
+    "_review": true
+  },
+  "a.total.asked": {
+    "text": "දින 30 ක ප්‍රශ්න",
+    "_review": true
+  },
+  "a.total.answered": {
+    "text": "දින 30 ක පිළිතුරු",
+    "_review": true
+  },
+  "a.total.sharing": {
+    "text": "ප්‍රතිඵල බෙදාගන්නා සිසුන්",
+    "_review": true
+  },
+  "a.pause.title": {
+    "text": "ප්‍රශ්න ඇසීම",
+    "_review": true
+  },
+  "a.pause.open": {
+    "text": "විවෘතයි: සිසුන්ට ප්‍රශ්න ඇසිය හැකිය.",
+    "_review": true
+  },
+  "a.pause.closed": {
+    "text": "වසා ඇත: කිසිවෙකුට ප්‍රශ්න ඇසිය නොහැකිය. සියලු පිළිතුරු කියවිය හැකිය.",
+    "_review": true
+  },
+  "a.pause.help": {
+    "text": "නිවාඩු කාලය වැනි, වැඩිහිටියෙකුට ප්‍රශ්න බැලිය නොහැකි විට මෙය වසන්න.",
+    "_review": true
+  },
+  "a.pause.close": {
+    "text": "ප්‍රශ්න ඇසීම වසන්න",
+    "_review": true
+  },
+  "a.pause.sure": {
+    "text": "සියලු පන්තිවලට ප්‍රශ්න ඇසීම වසනවාද?",
+    "_review": true
+  },
+  "a.pause.reopen": {
+    "text": "ප්‍රශ්න ඇසීම විවෘත කරන්න",
+    "_review": true
+  },
+  "a.stuck": {
+    "text": "සිසුන්ට වැඩියෙන්ම අපහසු තැන්",
+    "_review": true
+  },
+  "a.stuck.none": {
+    "text": "සිසුන් ප්‍රශ්න ඇසූ විට මෙය පිරේ.",
+    "_review": true
+  },
+  "a.stuck.n": {
+    "text": "ප්‍රශ්න {{q}} · එම ගැටලුවම ඇති තවත් සිසුන් {{v}}",
+    "_review": true
+  },
+  "a.t.waiting": {
+    "text": "රැඳී ඇති ප්‍රශ්න",
+    "_review": true
+  },
+  "a.t.answered": {
+    "text": "පිළිතුරු (දින 30)",
+    "_review": true
+  },
+  "a.t.feedback": {
+    "text": "අදහස් (දින 30)",
+    "_review": true
+  },
+  "a.t.last": {
+    "text": "අවසන් පිවිසීම",
+    "_review": true
+  },
+  "a.t.never": {
+    "text": "තවම නැත",
+    "_review": true
+  },
+  "ask.paused": {
+    "text": "ගුරුවරුන්ට ප්‍රශ්න බැලිය නොහැකි නිසා ප්‍රශ්න ඇසීම දැනට වසා ඇත. සියලු පිළිතුරු ඔබට කියවිය හැකිය.",
+    "_review": true
+  },
+  "err.paused": {
+    "text": "ප්‍රශ්න ඇසීම දැනට වසා ඇත. ඔබ ලියූ දේ මෙහි තිබේ.",
+    "_review": true
+  },
+  "f.adminPassword": {
+    "text": "මුරපදය (අවම වශයෙන් අකුරු 14)",
+    "_review": true
+  },
+  "admin.help": {
+    "text": "වෙන තැනක යොදා නැති මුරපදයක් තෝරන්න. මුරපද කළමනාකරුවෙකු එය සාදා තබා ගැනීම වඩා හොඳයි. අමතක වුවහොත් මෙම පිටුව නැවත විවෘත කර සැකසුම් කේතයෙන් අලුත් එකක් සාදන්න.",
+    "_review": true
+  },
   "a.feedback": {
     "text": "සිසුන්ට දුන් අදහස්",
     "_review": true

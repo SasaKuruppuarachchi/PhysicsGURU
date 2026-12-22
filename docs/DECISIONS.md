@@ -1665,3 +1665,20 @@ they became (playbook T63–T68):
   students do not say.
 - Source: owner ("words like admin, teacher are commonly used and should be in the sinhala english
   mode in english"), this session.
+
+## D81 — 2026-12-22 — The admin's dashboard, and how the admin account is made and recovered
+
+- What: five tabs. Overview: what needs a person now (urgent and reported questions, feedback a
+  student has shown, teachers waiting, a question older than 2 days), four totals, the switch that
+  closes asking, and the five steps students ask most about. Then teachers (with waiting questions,
+  answers and feedback in 30 days, last sign-in day), questions, feedback and the log.
+- Only counts on the overview, no student names: the admin needs a student's name only with a
+  question or feedback that was reported or is urgent.
+- Closing asking: guidance for children's communities is to make a board read-only when nobody can
+  look after it. It stops new questions in every class; answers stay readable.
+- The admin account: made once at `?ask=setup` with the server's setup code; the password (14
+  characters or more) is typed there by its owner and never written anywhere else. With the code and
+  the same username the same page sets a new password. Without the code on the server, nobody can.
+- Locking by username alone would let anybody who knows the admin's name lock the account again and
+  again. A browser that has signed in before has its own count of wrong tries.
+- Source: owner ("I will be the admin and design a admin dashboard too"), this session.

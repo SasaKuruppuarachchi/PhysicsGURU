@@ -34,6 +34,7 @@ import {
   type ReportReason,
   type Role,
   type StudentRow,
+  type StuckRow,
   type StudentView,
   type TeacherHome,
   type TeacherQuestion,
@@ -75,6 +76,8 @@ const REPORTS_PER_HOUR = 60;
  */
 const ROUNDS = 20_000;
 const COOKIE = 'pg_ask';
+/** a browser this account has signed in from before (see `tryKey`) */
+const DEVICE = 'pg_ask_device';
 const CODE_LETTERS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 
 interface UserRow {
@@ -166,7 +169,8 @@ class Call {
   now: Date;
   user: UserRow | null = null;
   cookie: string | null = null;
-  setCookie: string | null = null;
+  setCookies: string[] = [];
+  device: string | null = null;
   https: boolean;
   constructor(db: Db, env: AskEnv, now: Date, https: boolean) {
     this.db = db;
@@ -209,11 +213,25 @@ class Call {
     if (this.user.status !== 'active') return no(403, 'pending');
     return this.user;
   }
+  bake(token: string, maxAge: number) {
+    this.cookieOut(COOKIE, token, maxAge);
+  }
+  cookieOut(name: string, value: string, maxAge: number) {
+    this.setCookies.push(
+      `${name}=${value}; Path=/api/ask; HttpOnly; SameSite=Strict; Max-Age=${maxAge}` +
+        (this.https ? '; Secure' : ''),
+    );
+  }
   async open(user: UserRow) {
     const token = randomHex(32);
     const days = SESSION_DAYS[user.role];
     await this.db.batch([
       this.q('DELETE FROM sessions WHERE expires_at < ?', this.now.toISOString()),
+      this.q(
+        'UPDATE users SET last_day = ? WHERE id = ?',
+        this.now.toISOString().slice(0, 10),
+        user.id,
+      ),
       this.q(
         'INSERT INTO sessions (token_hash, user_id, expires_at) VALUES (?, ?, ?)',
         await sha256(token),
@@ -223,11 +241,7 @@ class Call {
     ]);
     this.user = user;
     this.bake(token, days * 86400);
-  }
-  bake(token: string, maxAge: number) {
-    this.setCookie =
-      `${COOKIE}=${token}; Path=/api/ask; HttpOnly; SameSite=Strict; Max-Age=${maxAge}` +
-      (this.https ? '; Secure' : '');
+    this.cookieOut(DEVICE, await deviceMark(this, user.id), 365 * 86400);
   }
 }
 
@@ -253,6 +267,7 @@ async function me(c: Call): Promise<{ me: Me | null }> {
       ...(u.role === 'student'
         ? {
             shareFrom: u.share_from,
+            paused: await paused(c),
             newFeedback: await c.count(
               'SELECT COUNT(*) AS n FROM feedback WHERE student_id = ? AND seen = 0',
               u.id,
@@ -329,6 +344,16 @@ const wrongTry = (c: Call, key: string) =>
     )
     .run();
 
+const deviceMark = (c: Call, id: string) => sha256(`${c.pepper} device ${id}`);
+/**
+ * Wrong tries are counted by username, and apart for a browser that has signed in to the account
+ * before: a stranger who knows the name can lock himself out, but not its owner.
+ */
+async function tryKey(c: Call, key: string, id: string | undefined): Promise<string> {
+  const known = id && c.device && same(c.device, await deviceMark(c, id));
+  return known ? `${key} known` : key;
+}
+
 const password = (b: Body, k = 'password') =>
   str(b, k, ASK_LIMITS.password, ASK_LIMITS.passwordMin);
 
@@ -350,21 +375,31 @@ async function newCode(c: Call): Promise<string> {
 }
 
 const accounts: Record<string, (c: Call, b: Body) => Promise<unknown>> = {
+  /** The one admin account; with its own username again, a new password (it was forgotten). */
   async setup(c, b) {
     await tooMany(c, 'setup');
-    if (await c.one("SELECT id FROM users WHERE role = 'admin'")) no(409, 'taken');
     const want = c.env.ASK_SETUP_CODE;
     if (!want || !same(str(b, 'code', 100), want)) {
       await wrongTry(c, 'setup');
       no(403, 'code');
     }
-    await addUser(c, { role: 'admin', name: str(b, 'username', 40), secret: password(b) });
+    const name = str(b, 'username', 40);
+    const secret = str(b, 'password', ASK_LIMITS.password, ASK_LIMITS.adminPasswordMin);
+    const old = await c.one<UserRow>("SELECT * FROM users WHERE role = 'admin'");
+    if (!old) {
+      await addUser(c, { role: 'admin', name, secret });
+      return me(c);
+    }
+    if (usernameKey(old.username) !== usernameKey(name)) no(409, 'taken');
+    await resetSecret(c, old.id, secret, old);
+    await c.open(old);
     return me(c);
   },
   async login(c, b) {
-    const key = usernameKey(str(b, 'username', 40));
+    const name = usernameKey(str(b, 'username', 40));
+    const u = await c.one<UserRow>('SELECT * FROM users WHERE username_key = ?', name);
+    const key = await tryKey(c, name, u?.id);
     await tooMany(c, key);
-    const u = await c.one<UserRow>('SELECT * FROM users WHERE username_key = ?', key);
     const ok = await secretOk(str(b, 'secret', ASK_LIMITS.password), u?.secret ?? NOBODY, c.pepper);
     if (!u || !ok) {
       await wrongTry(c, key);
@@ -415,7 +450,12 @@ const accounts: Record<string, (c: Call, b: Body) => Promise<unknown>> = {
       await wrongTry(c, usernameKey(u.username));
       no(403, 'login');
     }
-    const next = u.role === 'student' ? str(b, 'secret', 10) : password(b, 'secret');
+    const next =
+      u.role === 'student'
+        ? str(b, 'secret', 10)
+        : u.role === 'admin'
+          ? str(b, 'secret', ASK_LIMITS.password, ASK_LIMITS.adminPasswordMin)
+          : password(b, 'secret');
     if (u.role === 'student' && badPin(next)) no(400, 'pin');
     await c.db.batch([
       c.q('UPDATE users SET secret = ? WHERE id = ?', await hashSecret(next, c.pepper), u.id),
@@ -427,6 +467,11 @@ const accounts: Record<string, (c: Call, b: Body) => Promise<unknown>> = {
 };
 
 // ---- students ----
+
+/** The admin has closed asking for now (nobody can look): reading stays open. */
+const paused = async (c: Call) =>
+  (await c.one<{ value: string }>("SELECT value FROM settings WHERE key = 'paused'"))?.value ===
+  '1';
 
 /** The student may ask: in an active class of an active teacher. */
 async function needAsk(c: Call): Promise<UserRow & { teacher_id: string }> {
@@ -470,7 +515,11 @@ const student: Record<string, (c: Call, b: Body) => Promise<unknown>> = {
       c.q('DELETE FROM results WHERE student_id = ?', u.id),
       c.q('DELETE FROM feedback WHERE student_id = ?', u.id),
       c.q('DELETE FROM sessions WHERE user_id = ?', u.id),
-      c.q('DELETE FROM tries WHERE key = ?', usernameKey(u.username)),
+      c.q(
+        "DELETE FROM tries WHERE key IN (?, ? || ' known')",
+        usernameKey(u.username),
+        usernameKey(u.username),
+      ),
       c.q('DELETE FROM users WHERE id = ?', u.id),
     ]);
     c.user = null;
@@ -479,6 +528,7 @@ const student: Record<string, (c: Call, b: Body) => Promise<unknown>> = {
   },
   async ask(c, b) {
     const u = await needAsk(c);
+    if (await paused(c)) no(403, 'paused');
     const text = str(b, 'text', ASK_LIMITS.question, 8);
     const exp = str(b, 'exp', 12);
     if (!/^exp\d{2}i{0,2}$/.test(exp)) no(400, 'form');
@@ -885,11 +935,19 @@ async function teacherHome(c: Call): Promise<TeacherHome> {
 
 async function adminHome(c: Call): Promise<AdminHome> {
   c.need('admin');
+  const month = c.ago(30 * DAY);
   const teachers = await c.all<TeacherRow>(
-    `SELECT id, username, status, full_name AS fullName, school, contact,
+    `SELECT id, username, status, full_name AS fullName, school, contact, last_day AS lastDay,
        (SELECT COUNT(*) FROM users s WHERE s.teacher_id = t.id AND s.class_status = 'active')
-         AS students
-     FROM users t WHERE role = 'teacher' ORDER BY status = 'pending' DESC, created_at DESC`,
+         AS students,
+       (SELECT COUNT(*) FROM questions WHERE teacher_id = t.id AND status = 'waiting') AS waiting,
+       (SELECT MIN(created_at) FROM questions WHERE teacher_id = t.id AND status = 'waiting')
+         AS oldest,
+       (SELECT COUNT(*) FROM questions WHERE teacher_id = t.id AND answered_at > ?) AS answered,
+       (SELECT COUNT(*) FROM feedback WHERE teacher_id = t.id AND created_at > ?) AS feedback
+     FROM users t WHERE role = 'teacher' ORDER BY status = 'pending' DESC, oldest IS NULL, oldest, full_name`,
+    month,
+    month,
   );
   const questions = await c.all<QRow>(
     `${TEACHER_SELECT} WHERE q.status = 'hidden' OR (q.urgent = 1 AND q.status = 'waiting')
@@ -904,7 +962,24 @@ async function adminHome(c: Call): Promise<AdminHome> {
   const feedback = await c.all<FRow>(
     `${FEEDBACK} ORDER BY f.reported DESC, f.created_at DESC LIMIT 100`,
   );
+  // where students get stuck: the steps with the most questions and "me too" (counts, no names)
+  const stuck = await c.all<StuckRow>(
+    `SELECT q.exp, q.step, COUNT(DISTINCT q.id) AS questions, COUNT(v.user_id) AS votes
+     FROM questions q LEFT JOIN votes v ON v.question_id = q.id
+     WHERE q.status IN ('waiting', 'published') GROUP BY q.exp, q.step
+     ORDER BY COUNT(DISTINCT q.id) + COUNT(v.user_id) DESC, q.exp, q.step LIMIT 5`,
+  );
+  const n = (sql: string, ...v: unknown[]) => c.count(`SELECT COUNT(*) AS n FROM ${sql}`, ...v);
+  const totals = {
+    students: await n("users WHERE role = 'student' AND class_status = 'active'"),
+    asked: await n('questions WHERE created_at > ?', month),
+    answered: await n('questions WHERE answered_at > ?', month),
+    sharing: await n('users WHERE share_from IS NOT NULL'),
+  };
   return {
+    paused: await paused(c),
+    totals,
+    stuck,
     teachers,
     questions: questions.map(forTeacher),
     feedback: feedback.map((r): AdminFeedback => ({ ...feedbackOf(r), student: r.student })),
@@ -939,7 +1014,8 @@ async function theirStudent(c: Call, b: Body) {
 }
 
 /** A new secret the adult passes on in person; it is shown once and signs out every device. */
-async function resetSecret(c: Call, id: string, secret: string) {
+async function resetSecret(c: Call, id: string, secret: string, by?: UserRow) {
+  if (by) c.user = by;
   const key = (await c.one<{ username_key: string }>(
     'SELECT username_key FROM users WHERE id = ?',
     id,
@@ -947,7 +1023,7 @@ async function resetSecret(c: Call, id: string, secret: string) {
   await c.db.batch([
     c.q('UPDATE users SET secret = ? WHERE id = ?', await hashSecret(secret, c.pepper), id),
     c.q('DELETE FROM sessions WHERE user_id = ?', id),
-    c.q('DELETE FROM tries WHERE key = ?', key),
+    c.q("DELETE FROM tries WHERE key IN (?, ? || ' known')", key, key),
     c.log('reset', id),
   ]);
   return { secret };
@@ -1046,6 +1122,20 @@ const staff: Record<string, (c: Call, b: Body) => Promise<unknown>> = {
     ]);
     return { code };
   },
+  /** Close or open asking for everybody: when no adult can look, as in the holidays. */
+  async pause(c, b) {
+    c.need('admin');
+    const on = b.on === true;
+    await c.db.batch([
+      c.q(
+        `INSERT INTO settings (key, value) VALUES ('paused', ?)
+         ON CONFLICT (key) DO UPDATE SET value = excluded.value`,
+        on ? '1' : '0',
+      ),
+      c.log(on ? 'pause' : 'resume', null),
+    ]);
+    return { ok: true };
+  },
   async 'teacher/set'(c, b) {
     c.need('admin');
     const to = oneOf(b.to, ['accept', 'reject', 'block', 'reset'] as const);
@@ -1105,6 +1195,7 @@ const POST: Record<string, (c: Call, b: Body) => Promise<unknown>> = {
 };
 
 async function signedIn(c: Call, header: string | null) {
+  c.device = new RegExp(`(?:^|;\\s*)${DEVICE}=([0-9a-f]{64})`).exec(header ?? '')?.[1] ?? null;
   const token = new RegExp(`(?:^|;\\s*)${COOKIE}=([0-9a-f]{64})`).exec(header ?? '')?.[1];
   if (!token) return;
   c.cookie = await sha256(token);
@@ -1124,15 +1215,14 @@ export async function handleAsk(
   const url = new URL(request.url);
   const path = url.pathname.replace(/^\/api\/ask\/?/, '');
   let c: Call | null = null;
-  const reply = (status: number, body: unknown) =>
-    new Response(JSON.stringify(body), {
-      status,
-      headers: {
-        'content-type': 'application/json',
-        'cache-control': 'no-store',
-        ...(c?.setCookie ? { 'set-cookie': c.setCookie } : {}),
-      },
+  const reply = (status: number, body: unknown) => {
+    const headers = new Headers({
+      'content-type': 'application/json',
+      'cache-control': 'no-store',
     });
+    for (const x of c?.setCookies ?? []) headers.append('set-cookie', x);
+    return new Response(JSON.stringify(body), { status, headers });
+  };
   try {
     if (!env.ASK_DB || !env.ASK_PEPPER) return reply(503, { error: 'off' });
     c = new Call(env.ASK_DB, env, now, url.protocol === 'https:');

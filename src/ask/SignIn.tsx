@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { ASK_LIMITS } from './shared';
 import { apiMe } from './store';
-import { useAskT } from './i18n';
+import { useAskT, type AskKey } from './i18n';
 import { useCall } from './calls';
 import { Field, Form, T } from './parts';
 
@@ -172,6 +172,7 @@ function Apply() {
 function UserAndPassword(p: {
   f: { username: string; password: string };
   set: (k: 'username' | 'password') => (v: string) => void;
+  label?: AskKey;
 }) {
   return (
     <>
@@ -184,7 +185,7 @@ function UserAndPassword(p: {
         onChange={p.set('username')}
       />
       <Field
-        k="f.password"
+        k={p.label ?? 'f.password'}
         testId="ask-password"
         type="password"
         auto="new-password"
@@ -221,6 +222,7 @@ export function JoinClass() {
 
 /** `?ask=setup`: the owner makes the one admin account, with the server's setup code. */
 function Setup() {
+  const t = useAskT();
   const [f, setF] = useState({ code: '', username: '', password: '' });
   const set = (k: keyof typeof f) => (v: string) => setF({ ...f, [k]: v });
   const { busy, error, run } = useCall();
@@ -235,8 +237,9 @@ function Setup() {
         busy={busy}
         error={error}
       >
+        <p>{t('admin.help')}</p>
         <Field k="f.setup" testId="ask-code" max={100} value={f.code} onChange={set('code')} />
-        <UserAndPassword f={f} set={set} />
+        <UserAndPassword f={f} set={set} label="f.adminPassword" />
       </Form>
     </div>
   );

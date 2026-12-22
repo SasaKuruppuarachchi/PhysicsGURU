@@ -164,3 +164,68 @@
   padding: 8px 0;
   border-bottom: 1px solid var(--line);
 }
+
+/* the admin's dashboard (D81) */
+.ask-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 16px;
+}
+.ask-count {
+  display: inline-block;
+  min-width: 1.6em;
+  margin-left: 8px;
+  padding: 0 0.4em;
+  border-radius: 1em;
+  background: var(--danger);
+  color: #fff;
+  text-align: center;
+}
+.ask-todo {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 8px;
+  text-align: left;
+}
+.ask-totals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+.ask-totals > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin: 0;
+}
+.ask-totals dd {
+  margin: 4px 0 0;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.ask-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px 16px;
+  margin: 0 0 12px;
+}
+.ask-facts dt {
+  color: var(--ink-soft);
+}
+.ask-facts dd {
+  margin: 0;
+  font-weight: 700;
+}
+.ask-stuck {
+  margin: 0;
+  padding-left: 1.4em;
+}
+.ask-stuck li {
+  margin-bottom: 8px;
+}

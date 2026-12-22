@@ -67,7 +67,11 @@ createServer(async (req, res) => {
       }),
       env,
     );
-    res.writeHead(r.status, Object.fromEntries(r.headers));
+    // several cookies are several headers: a plain object would keep one of them
+    res.writeHead(r.status, {
+      ...Object.fromEntries(r.headers),
+      'set-cookie': r.headers.getSetCookie(),
+    });
     return res.end(await r.text());
   }
   const path = join(dist, normalize(decodeURIComponent(url.pathname)));
