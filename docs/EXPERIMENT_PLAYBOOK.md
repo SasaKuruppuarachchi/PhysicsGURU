@@ -281,7 +281,8 @@ bump `ATTEMPT_SCHEMA` only for a change of meaning.
 
 ## 8. Theory intro (every practical has one: D72, D73)
 
-A film of 12 to 20 seconds in the practical's own 3D scene, before step 1: why the practical works, so
+A film of 12 to 20 seconds of story in the practical's own 3D scene (the player adds a short stop
+wherever new words appear, D82), before step 1: why the practical works, so
 that a student who saw it knows what they will measure and why. Read `exp26/theory/` (heat, one
 guess, an equation that rises from its parts) and `exp22/theory/` (rays, two practicals on one
 bench) first; they are the reference for look, pace and code.

@@ -11,6 +11,7 @@ import { firstInset, presetPose, type CameraPreset } from '../../src/apparatus/c
 import { POT_BENCH } from '../../src/apparatus/FilmPot';
 import { LAYOUT as layout35 } from '../../src/experiments/exp35/scene/layout';
 import { LAYOUT as layout37 } from '../../src/experiments/exp37/scene/layout';
+import { pausesOf } from '../../src/engine/theoryPauses';
 import { EXPERIMENTS } from '../../src/engine/registry';
 import { entryText, type Entry } from '../../src/i18n/translator';
 
@@ -110,6 +111,30 @@ describe('theory intros', () => {
           const n = words(l.words ?? l.text?.(l.from) ?? textOf(l.node));
           expect(n, `${l.id}: too many words`).toBeLessThanOrEqual(9);
           expect(l.to - l.from, l.id).toBeGreaterThanOrEqual(Math.max(1.5, n / 2.6));
+        }
+      });
+
+      it('stands still when words appear, long enough to read them (D82)', () => {
+        for (const lang of ['si', 'en'] as const) {
+          const labels = film.labels(tr(lang));
+          const at = film.guess?.(tr(lang)).at;
+          const pauses = pausesOf(labels, film.duration, at);
+          pauses.forEach((p, i) => {
+            if (i) expect(p.at).toBeGreaterThan(pauses[i - 1]!.at);
+          });
+          for (const l of labels) {
+            if (l.cls !== 'cap' && l.cls !== 'note') continue;
+            const n = words(l.words ?? l.text?.(l.from) ?? textOf(l.node));
+            // all pauses while it is on screen; the guess stops the film as well
+            const still =
+              pauses.reduce((a, p) => a + (p.at >= l.from && p.at < l.to ? p.hold : 0), 0) +
+              (at !== undefined && at > l.from && at <= l.to + 0.1 ? 3 : 0);
+            expect(l.to - l.from + still, `${lang} ${l.id}`).toBeGreaterThanOrEqual(
+              Math.max(2.4, n / 2.1),
+            );
+          }
+          const total = film.duration + pauses.reduce((a, p) => a + p.hold, 0);
+          expect(total).toBeLessThanOrEqual(45);
         }
       });
 

@@ -1,6 +1,7 @@
 /**
  * Plays a theory intro (src/engine/theory.ts) full screen: the clock, the floating words, the
- * student's guess, Skip and Replay. Hold a finger on the scene to pause, as in phone stories.
+ * student's guess, Skip and Replay. When words appear the picture stands still long enough to read
+ * them (D82); a tap goes on at once. Hold a finger on the scene to pause, as in phone stories.
  * With reduced motion it shows one still per beat and a Next button.
  */
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -10,6 +11,7 @@ import { useT } from '../i18n';
 import { enLang } from '../i18n/translator';
 import { useLab } from '../engine/lab';
 import type { Theory } from '../engine/theory';
+import { pausesOf } from '../engine/theoryPauses';
 import { placeLabels, type LabelEls } from './theoryLabels';
 import { play as sound } from './sound';
 import './theory.css';
@@ -23,6 +25,11 @@ interface View {
   size: { width: number; height: number };
 }
 
+/** the picture slows down to a pause and speeds up again in this time, s */
+const EASE = 0.3;
+/** a press shorter than this is a tap, ms */
+const TAP = 250;
+
 /** For tests and the author's film strips. */
 export interface TheoryHandle {
   duration: number;
@@ -30,6 +37,8 @@ export interface TheoryHandle {
   play: () => void;
   pause: () => void;
   calls: () => number;
+  /** story time now, s */
+  at: () => number;
   /** drawn and running */
   ready: () => boolean;
 }
@@ -60,7 +69,21 @@ export function TheoryPlayer({
   const labels = useMemo(() => film.labels(et), [film, et]);
   const guess = useMemo(() => film.guess?.(et), [film, et]);
   const clock = useMemo(() => ({ t: 0 }), []);
-  const run = useRef({ t: 0, playing: false, dirty: true, held: false, waited: 0, asked: false });
+  const pauses = useMemo(() => pausesOf(labels, film.duration, guess?.at), [labels, film, guess]);
+  const run = useRef({
+    t: 0,
+    playing: false,
+    dirty: true,
+    held: false,
+    waited: 0,
+    asked: false,
+    /** how fast the story runs now, 0 … 1 */
+    rate: 1,
+    /** still to stand, s; and the first pause that has not been taken */
+    rest: 0,
+    pause: 0,
+  });
+  const pressed = useRef(0);
   const view = useRef<View | null>(null);
   const els = useMemo<LabelEls>(() => ({ labels: new Map(), lines: new Map() }), []);
   const segs = useRef<(HTMLElement | null)[]>([]);
@@ -97,8 +120,15 @@ export function TheoryPlayer({
       before = ms;
       if (c.playing && !c.held) {
         const stop = guess && !c.asked && c.t < guess.at ? guess.at : film.duration;
-        c.t = Math.min(stop, c.t + dt);
-        c.dirty = true;
+        const p = pauses[c.pause];
+        if (p && c.t >= p.at) {
+          c.rest = p.hold;
+          c.pause++;
+        }
+        c.rate = Math.min(1, Math.max(0, c.rate + (c.rest > 0 ? -dt : dt) / EASE));
+        if (c.rest > 0 && c.rate === 0) c.rest -= dt;
+        c.t = Math.min(stop, c.t + dt * c.rate);
+        c.dirty = c.rate > 0 || c.t >= stop;
         if (guess && !c.asked && c.t >= guess.at) {
           c.asked = true;
           c.playing = false;
@@ -143,12 +173,22 @@ export function TheoryPlayer({
     window.__theory = {
       duration: film.duration,
       seek: (x) => {
-        Object.assign(run.current, { t: x, dirty: true, asked: true, waited: -1 });
+        const pause = pauses.filter((p) => p.at < x).length;
+        Object.assign(run.current, {
+          t: x,
+          dirty: true,
+          asked: true,
+          waited: -1,
+          rate: 1,
+          rest: 0,
+          pause,
+        });
         setAsking(false);
       },
       play: () => (run.current.playing = true),
       pause: () => (run.current.playing = false),
       calls: () => view.current?.gl.info.render.calls ?? 0,
+      at: () => run.current.t,
       ready: () => view.current !== null,
     };
     return () => {
@@ -156,7 +196,7 @@ export function TheoryPlayer({
       window.removeEventListener('resize', redraw);
       delete window.__theory;
     };
-  }, [film, labels, guess, clock, els, reduced, finish]);
+  }, [film, labels, guess, pauses, clock, els, reduced, finish]);
 
   const onCreated = useCallback(
     (s: { gl: unknown; get: () => unknown }) => {
@@ -211,8 +251,15 @@ export function TheoryPlayer({
     <div className={'theory' + (leaving ? ' leaving' : '')} data-testid="theory">
       <div
         className="theory-scene"
-        onPointerDown={() => hold(true)}
-        onPointerUp={() => hold(false)}
+        onPointerDown={(e) => {
+          pressed.current = e.timeStamp;
+          hold(true);
+        }}
+        onPointerUp={(e) => {
+          // a tap: read already, go on
+          if (e.timeStamp - pressed.current < TAP) run.current.rest = 0;
+          hold(false);
+        }}
         onPointerCancel={() => hold(false)}
         onPointerLeave={() => hold(false)}
       >

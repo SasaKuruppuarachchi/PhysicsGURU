@@ -7,6 +7,7 @@ interface Player {
     seek: (t: number) => void;
     pause: () => void;
     calls: () => number;
+    at: () => number;
     ready: () => boolean;
   };
 }
@@ -43,6 +44,42 @@ test('the theory intro plays once, asks for a guess, and becomes the practical (
   await expect(page.getByTestId('stage-panel')).toBeVisible({ timeout: 20_000 });
   await expect(page.getByTestId('theory')).toHaveCount(0);
   expect(errors).toEqual([]);
+});
+
+test('the picture stands still while new words are read, and a tap goes on (D82)', async ({
+  page,
+}) => {
+  await page.goto('/?seed=7');
+  await page.getByTestId('open-lab').click();
+  await page.getByTestId('start-exp26').click();
+  await page.waitForFunction(() => (window as unknown as Player).__theory?.ready(), undefined, {
+    timeout: 40_000,
+  });
+  const at = () => page.evaluate(() => (window as unknown as Player).__theory!.at());
+  const stands = async () =>
+    page.waitForFunction(
+      async (from) => {
+        const T = (window as unknown as Player).__theory!;
+        const a = T.at();
+        await new Promise((r) => setTimeout(r, 200));
+        return a > from && T.at() === a;
+      },
+      await at(),
+      { timeout: 20_000 },
+    );
+  await stands();
+  const first = await at();
+  await expect(page.locator('[data-label="heat"]')).toBeVisible();
+  // by itself, to the next words
+  await expect.poll(at, { timeout: 15_000 }).toBeGreaterThan(first + 0.3);
+  await stands();
+  const second = await at();
+  expect(second).toBeGreaterThan(first + 0.5);
+  // or at once, with a tap
+  const before = Date.now();
+  await page.locator('.theory-scene').click({ position: { x: 60, y: 420 } });
+  await expect.poll(at, { timeout: 5_000, intervals: [50] }).toBeGreaterThan(second);
+  expect(Date.now() - before).toBeLessThan(2_000);
 });
 
 test('with reduced motion the intro is stills with a Next button', async ({ page }) => {

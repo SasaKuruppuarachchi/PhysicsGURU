@@ -1682,3 +1682,14 @@ they became (playbook T63–T68):
 - Locking by username alone would let anybody who knows the admin's name lock the account again and
   again. A browser that has signed in before has its own count of wrong tries.
 - Source: owner ("I will be the admin and design a admin dashboard too"), this session.
+
+## D82 — 2026-12-22 — The short theory films stand still while new words are read (amends D72)
+
+- What: when text appears, the picture eases to a stop, waits, and goes on by itself. A wait is at
+  most 3 s: two words a second, less part of the time the words stay up while the film moves on. A
+  tap goes on at once. The student's guess, Skip and hold-to-pause are as before.
+- The films' own time lines are unchanged (12 to 20 s of story); on screen they now take roughly
+  half a minute to 40 s in Sinhala. The waits come from the label times (`src/engine/theoryPauses.ts`),
+  so a new film has them without adding anything. `tests/unit/theory.test.ts` holds every film to it.
+- Why: a teacher liked the short films, but wanted a pause when text appears, to read and understand.
+- Source: a teacher's feedback, passed on by the owner, this session.
