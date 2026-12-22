@@ -57,10 +57,10 @@ const EXPECTED: Record<string, string[]> = {
   exp30: ['place', 'ice', 'fan'],
   exp31: ['place', 'clink', 'ignite', 'flame', 'trickle'],
   exp32: ['place', 'key'],
-  exp33: ['place', 'key', 'touch'],
-  exp34: ['place', 'key', 'touch', 'ignite', 'flame'],
-  exp35: ['place', 'key', 'touch'],
-  exp37: ['place', 'key', 'touch'],
+  exp33: ['place', 'key'],
+  exp34: ['place', 'key', 'ignite', 'flame'],
+  exp35: ['place', 'key'],
+  exp37: ['place', 'key'],
 };
 
 test('every practical is heard, and falls silent for the graph and the results', async ({
@@ -139,6 +139,34 @@ test('every practical is heard, and falls silent for the graph and the results',
     });
     expect(last, `${id}: still going on at the end`).toEqual([]);
     expect(errors, id).toEqual([]);
+    await page.close();
+  }
+});
+
+test('the jockey is heard when a finger puts it on the wire', async ({ browser }) => {
+  // auto-fill presses and lifts it in one instant, so this is done by hand
+  for (const id of ['exp33', 'exp34', 'exp35', 'exp37']) {
+    const page = await browser.newPage();
+    await page.addInitScript(() => {
+      (window as unknown as Heard).__sounds = [];
+      const state = { sound: true, liteSuggested: true, lang: 'sien' };
+      localStorage.setItem('pg.settings', JSON.stringify({ state, version: 2 }));
+    });
+    await page.goto('/?debug=1&seed=5');
+    await page.getByTestId('open-lab').click();
+    await page.getByTestId('start-' + id).click();
+    await expect(page.getByTestId('stage-panel')).toBeVisible({ timeout: 20_000 });
+    await page.getByRole('button', { name: 'debug ▸' }).click();
+    await page.getByTestId('debug-skip-balance').click();
+    await expect(page.getByTestId('stage-panel')).toHaveAttribute('data-stage', 'balance');
+    await page.getByRole('button', { name: 'debug ▾' }).click();
+    const touches = () =>
+      page.evaluate(
+        () => (window as unknown as Heard).__sounds.filter((e) => e.hit === 'touch').length,
+      );
+    const before = await touches();
+    await page.getByTestId('jockey-tap').click();
+    await expect.poll(touches, { message: id }).toBe(before + 1);
     await page.close();
   }
 });
