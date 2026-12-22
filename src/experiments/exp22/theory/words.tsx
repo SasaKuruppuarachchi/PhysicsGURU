@@ -7,6 +7,7 @@ import { Sym } from '../../../ui/Sym';
 import type { Variant } from '../content';
 import { BEATS, dark, DURATION, GUESS_AT, imageOf, LENS_CM, OPTICS, pinAt, shotOf } from './story';
 import { makeStage } from './Stage';
+import { SOUNDS } from './sounds';
 
 const on = (cm: number, y = AXIS_H) => new THREE.Vector3(benchX(cm), y, 0);
 
@@ -139,6 +140,7 @@ export function film(v: Variant): Theory {
     dark,
     warmUp: [2.4, 6.6, 11.6, 15, DURATION, 0],
     Stage: makeStage(v),
+    sounds: SOUNDS,
     labels,
     guess: (et) => ({
       at: GUESS_AT,

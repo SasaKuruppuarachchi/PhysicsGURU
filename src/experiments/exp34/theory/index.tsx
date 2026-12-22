@@ -22,6 +22,7 @@ import {
   WIRE,
 } from './story';
 import { electron, Stage } from './Stage';
+import { SOUNDS } from './sounds';
 
 const mix = (a: [number, number], b: [number, number], u: number): [number, number] => [
   a[0] + (b[0] - a[0]) * u,
@@ -213,6 +214,7 @@ const theory: Theory = {
   dark,
   warmUp: [2.5, 6.5, 10, 12.9, DURATION, 0],
   Stage,
+  sounds: SOUNDS,
   labels,
   guess: (et) => ({
     at: GUESS_AT,

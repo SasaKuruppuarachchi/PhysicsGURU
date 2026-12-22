@@ -29,6 +29,7 @@ import {
   turned,
   verniers,
 } from './storyI';
+import { SOUNDS_I } from './sounds';
 
 /** the angle A in one colour wherever it is, the turn of the telescope in another */
 const BLUE = '#6fd0ff';
@@ -259,6 +260,7 @@ const theory: Theory = {
   dark,
   warmUp: [2.6, 5.4, 9, 12, 15.5, DURATION, 0],
   Stage,
+  sounds: SOUNDS_I,
   labels,
   guess: (et) => ({
     at: GUESS_AT,

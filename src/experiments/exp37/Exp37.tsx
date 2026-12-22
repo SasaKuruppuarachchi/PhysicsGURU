@@ -17,6 +17,7 @@ import { STAGES } from './stages';
 import { STAGE_IDS } from './content';
 import { submitBalance } from './readings';
 import { LoadTimer } from './stages/sBalance';
+import { listen } from './sounds';
 import './exp37.css';
 
 const Exp37Debug = DEBUG ? lazy(() => import('./debug')) : undefined;
@@ -90,6 +91,7 @@ export default function Exp37() {
       binding={binding}
       Scene={Scene}
       fov={FOV}
+      listen={listen}
       overlays={<Instruments />}
       DebugExtra={Exp37Debug}
       theory={theory}

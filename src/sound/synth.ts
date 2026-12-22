@@ -13,6 +13,11 @@ export const HITS = [
   'ignite', // the burner catches
   'splash', // the hot pieces into the water
   'heat', // heat begins to flow
+  'key', // a plug or tapping key closes
+  'tick', // a knob or a slide moves on by one mark
+  'touch', // the jockey's edge on the wire
+  'ice', // a piece of ice drops into water
+  'light', // a beam appears
   'word', // new words in a film
   'part', // a part of the relation appears
   'found', // the unknown, the answer
@@ -20,7 +25,17 @@ export const HITS = [
 export type Hit = (typeof HITS)[number];
 
 /** Sounds that go on while something happens; each is a loop without a seam. */
-export const BEDS = ['flame', 'boil', 'pour', 'stir', 'slide'] as const;
+export const BEDS = [
+  'flame',
+  'boil',
+  'pour',
+  'stir',
+  'slide',
+  'fan',
+  'steam', // out of a tube
+  'trickle', // water running from an outlet
+  'patter', // very many small hits: molecules on a wall, electrons on ions
+] as const;
 export type Bed = (typeof BEDS)[number];
 
 export const RATE = 22050;
@@ -209,6 +224,62 @@ const HIT: Record<Hit, () => Float32Array> = {
       ),
       0.28,
     ),
+  key: () => {
+    const x = struck(0.16, [
+      [1150, 0.7, 0.016],
+      [2620, 0.5, 0.01],
+      [310, 0.8, 0.022],
+    ]);
+    mix(x, shape(above(noise(0.03, 71), 1800), fall(0.0005, 0.004)), 0, 0.6);
+    return level(x, 0.36);
+  },
+  tick: () =>
+    level(
+      struck(0.05, [
+        [1480, 1, 0.005],
+        [520, 0.7, 0.008],
+      ]),
+      0.12,
+    ),
+  touch: () =>
+    level(
+      struck(0.28, [
+        [2790, 1, 0.035],
+        [4180, 0.5, 0.022],
+        [690, 0.5, 0.012],
+      ]),
+      0.2,
+    ),
+  ice: () => {
+    const x = struck(0.6, [
+      [3350, 0.35, 0.02],
+      [2210, 0.3, 0.025],
+    ]);
+    mix(
+      x,
+      shape(
+        band(noise(0.35, 73), () => 1100, 0.9),
+        fall(0.006, 0.05),
+      ),
+      0,
+      0.5,
+    );
+    mix(x, bubble(420, 0.12), 0.06, 1);
+    mix(x, bubble(610, 0.08), 0.17, 0.5);
+    return level(x, 0.42);
+  },
+  light: () => {
+    const x = empty(0.9);
+    [1175, 1568, 2349].forEach((f, i) =>
+      mix(
+        x,
+        shape(struck(0.7, [[f, 1, 0.22]]), (t) => Math.min(1, t / 0.12)),
+        i * 0.05,
+        1,
+      ),
+    );
+    return level(x, 0.12);
+  },
   word: () => level(bar(660, 0.22), 0.1),
   part: () => level(bar(784, 0.5), 0.22),
   found: () => {
@@ -256,6 +327,39 @@ const BED: Record<Bed, () => Float32Array> = {
         true,
       );
     return level(x, 0.24);
+  },
+  fan: () => {
+    const x = loop(band(noise(3.25, 79), () => 330, 0.8));
+    // the blades: 24 a second, and a low motor tone, whole numbers of turns in the loop
+    return level(
+      x.map((s, i) => {
+        const t = i / RATE;
+        return s * (0.8 + 0.2 * Math.sin(TAU * 24 * t)) + 0.05 * Math.sin(TAU * 96 * t);
+      }),
+      0.17,
+    );
+  },
+  steam: () => {
+    const x = above(
+      band(noise(3.25, 83), () => 3300, 0.7),
+      1200,
+    );
+    const wave = below(noise(3.25, 89), 5);
+    return level(loop(x.map((s, i) => s * (1 + 5 * wave[i]!))), 0.13);
+  },
+  trickle: () => {
+    const x = loop(band(noise(2.25, 97), () => 2100, 1)).map((s) => s * 0.12);
+    bubbles(x, 34, 101, 700, 2100);
+    return level(x, 0.18);
+  },
+  patter: () => {
+    const x = empty(2);
+    const r = random(103);
+    for (let i = 0; i < 90; i++) {
+      const f = 900 + 1500 * r();
+      mix(x, struck(0.05, [[f, 1, 0.008]]), r() * 2, 0.2 + 0.8 * r(), true);
+    }
+    return level(x, 0.13);
   },
   // metal pieces down a metal chute
   slide: () => {

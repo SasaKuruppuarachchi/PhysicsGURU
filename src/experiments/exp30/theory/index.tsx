@@ -20,6 +20,7 @@ import {
   state,
 } from './story';
 import { Stage } from './Stage';
+import { SOUNDS } from './sounds';
 
 const up = (v: THREE.Vector3, y: number) => v.clone().add(new THREE.Vector3(0, y, 0));
 const both = LAYOUT.calorimeter.clone().lerp(LAYOUT.reference, 0.4);
@@ -247,6 +248,7 @@ const theory: Theory = {
   dark: (t) => rig(t).dark,
   warmUp: [2, 4.6, 7, 12, 15, DURATION, 0],
   Stage,
+  sounds: SOUNDS,
   labels,
   guess: (et) => ({
     at: GUESS_AT,

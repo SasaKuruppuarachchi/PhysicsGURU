@@ -20,6 +20,7 @@ import {
   TOP,
 } from './story';
 import { Stage } from './Stage';
+import { SOUNDS } from './sounds';
 
 const tip = (t: number) => new THREE.Vector3(JET_XZ.x, tipY(t), JET_XZ.y);
 const drops = (t: number) => dropAt(3, t, new THREE.Vector3());
@@ -283,6 +284,7 @@ const theory: Theory = {
   dark: (t) => rig(t).dark,
   warmUp: [0.8, 3.6, 6, 8, DURATION, 0],
   Stage,
+  sounds: SOUNDS,
   labels,
   guess: (et) => ({
     at: GUESS_AT,

@@ -35,8 +35,6 @@ export interface StudyStep {
   eq?: string;
   /** heard as the step begins; a new part of the relation has its own sound anyway */
   sound?: Hit;
-  /** nothing of the intro's background is heard: the step shows something else */
-  quiet?: boolean;
   /** another view than the intro has at this moment */
   cam?: StudyView;
 }

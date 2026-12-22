@@ -17,6 +17,7 @@ import { CONFIG, STAGE_IDS, TRIAL_FIRST, TRIAL_LAST } from './content';
 import { submitLevel, submitMark, type Submitted } from './readings';
 import { BaroZooms } from './stages/sBaro';
 import { LevelZooms } from './stages/sLevel';
+import { listen } from './sounds';
 import './exp25.css';
 
 const Exp25Debug = DEBUG ? lazy(() => import('./debug')) : undefined;
@@ -130,6 +131,7 @@ export default function Exp25() {
       binding={binding}
       Scene={Scene}
       fov={FOV}
+      listen={listen}
       overlays={<Instruments />}
       DebugExtra={Exp25Debug}
       theory={theory}

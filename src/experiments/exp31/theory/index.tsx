@@ -9,6 +9,7 @@ import { Sym } from '../../../ui/Sym';
 import { LAYOUT, thermoAt } from '../scene/layout';
 import { BEATS, dark, DURATION, GUESS_AT, outletT, P, POWER, rodT, shotAt } from './story';
 import { AXIS, SECTIONS, Stage } from './Stage';
+import { SOUNDS } from './sounds';
 
 const on = (x: number, y = AXIS.y, z = AXIS.z) => new THREE.Vector3(LAYOUT.searle.x + x, y, z);
 const S = SEARLE;
@@ -337,6 +338,7 @@ const theory: Theory = {
   dark,
   warmUp: [1.5, 4, 8.5, 11, 15, DURATION, 0],
   Stage,
+  sounds: SOUNDS,
   labels,
   guess: (et) => ({
     at: GUESS_AT,

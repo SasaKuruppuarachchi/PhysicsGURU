@@ -15,6 +15,7 @@ import { plannedTrials, useGame } from './game';
 import { STAGES } from './stages';
 import { CONFIG, STAGE_IDS, TRIAL_FIRST, TRIAL_LAST } from './content';
 import { submitLength } from './readings';
+import { listen } from './sounds';
 import './exp33.css';
 
 const Exp33Debug = DEBUG ? lazy(() => import('./debug')) : undefined;
@@ -93,6 +94,7 @@ export default function Exp33() {
       binding={binding}
       Scene={Scene}
       fov={FOV}
+      listen={listen}
       overlays={<Instruments />}
       DebugExtra={Exp33Debug}
       theory={theory}

@@ -16,6 +16,7 @@ import { plannedTrials, useGame } from './game';
 import { STAGES } from './stages';
 import { STAGE_IDS } from './content';
 import { submitBalance } from './readings';
+import { listen } from './sounds';
 import './exp35.css';
 
 const Exp35Debug = DEBUG ? lazy(() => import('./debug')) : undefined;
@@ -89,6 +90,7 @@ export default function Exp35() {
       binding={binding}
       Scene={Scene}
       fov={FOV}
+      listen={listen}
       overlays={<Instruments />}
       DebugExtra={Exp35Debug}
       theory={theory}

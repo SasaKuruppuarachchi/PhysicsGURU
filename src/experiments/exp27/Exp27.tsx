@@ -16,6 +16,7 @@ import { flow } from './flow';
 import { useGame } from './game';
 import { STAGES } from './stages';
 import { STAGE_IDS } from './content';
+import { listen } from './sounds';
 import './exp27.css';
 
 const Exp27Debug = DEBUG ? lazy(() => import('./debug')) : undefined;
@@ -58,6 +59,7 @@ export default function Exp27() {
       binding={binding}
       Scene={Scene}
       fov={FOV}
+      listen={listen}
       theory={theory}
       overlays={
         <>

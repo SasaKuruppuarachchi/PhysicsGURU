@@ -17,6 +17,7 @@ import { STAGES, STAGES_II } from './stages';
 import { EXP21_IDS, setVariant, stageIds, type Variant } from './content';
 import { ReadingPad } from './ui/ReadingPad';
 import { Instruments } from './ui/Instruments';
+import { listen } from './sounds';
 import './exp21.css';
 
 const Exp21Debug = DEBUG ? lazy(() => import('./debug')) : undefined;
@@ -59,6 +60,7 @@ export function Exp21Lab({ v }: { v: Variant }) {
       binding={bindings[v]}
       Scene={Scene}
       fov={FOV}
+      listen={listen}
       overlays={<Instruments />}
       DebugExtra={Exp21Debug}
       theory={theories[v]}

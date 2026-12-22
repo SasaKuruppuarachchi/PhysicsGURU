@@ -22,6 +22,7 @@ import { EXP22_IDS, setVariant, stageIds, type Variant } from './content';
 import { submitDistance } from './readings';
 import { submitRough } from './stages/sRough';
 import { trialNote } from './stages/sImage';
+import { listen } from './sounds';
 import './exp22.css';
 
 const Exp22Debug = DEBUG ? lazy(() => import('./debug')) : undefined;
@@ -123,6 +124,7 @@ export function Exp22Lab({ v }: { v: Variant }) {
       binding={bindings[v]}
       Scene={Scene}
       fov={FOV}
+      listen={listen}
       overlays={<Hud />}
       DebugExtra={Exp22Debug}
       theory={theories[v]}

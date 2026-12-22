@@ -20,6 +20,7 @@ import {
 } from './story';
 import { Over } from '../../../ui/Sym';
 import { Stage } from './Stage';
+import { SOUNDS } from './sounds';
 
 const mid = new THREE.Vector3(0, 0.03, 0);
 const galvo = GALVO_AT.clone().setY(0.045);
@@ -239,6 +240,7 @@ const theory: Theory = {
   dark,
   warmUp: [2, 4.6, 10.6, 13.5, DURATION, 0],
   Stage,
+  sounds: SOUNDS,
   labels,
   guess: (et) => ({
     at: GUESS_AT,

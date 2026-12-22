@@ -1706,6 +1706,29 @@ they became (playbook T63–T68):
   the lab. Every sound goes with something visible; no background music, which can distract.
 - A practical only listens to its own stores (`sounds.ts`), so no step knows about sound.
 - `scripts/sound-video.mjs` records a run and mixes in the same waveforms at the logged times.
-- Not done: the other 15 practicals; a listening test on a phone's loudspeaker.
+- Not done: the other 15 practicals (D84); a listening test on a phone's loudspeaker.
 - Source: a tester's feedback passed on by the owner ("accent sounds like in games when animation
   happens"), this session.
+
+## D84 — 2026-12-22 — Effect sounds in every practical and film (after D83)
+
+- What: all 16 practicals and their 32 films. New sounds: key, jockey, ice, fan, steam, running
+  water, a beam of light, many small hits (molecules, electrons on ions), and a soft tick for each
+  degree or centimetre something is turned or slid.
+- The balance riders are the quietest sound of all (0.14 of full): one weighing moves dozens.
+- A practical fills in a list (`src/experiments/<id>/sounds.ts`): what to watch in its run store and
+  what is heard when it changes (`src/sound/lab.ts`). A film lists what happens on its bench;
+  captions, the parts of the relation and the answer sound by themselves (`wordHits`).
+- Wires, current and light make no sound in a real lab: only what closes, touches or appears is
+  heard. The knocking of electrons and molecules is part of the enlarged picture it goes with.
+- Source: owner ("sounds are good, add them to the other 15 … reduce the volume of the scale weight
+  movement"), this session.
+
+## D85 — 2026-12-22 — A closed wall muffles what is inside
+
+- What: boiling, stirring and splashing inside a vessel are dull (low-pass at 380 Hz) and a little
+  under half as loud while its wall is closed; in the cross-section they become clear and loud, in
+  about a third of a second. In the films it follows the wall as it opens. Only 26 and 28 have the
+  button; the steam generators of 29 and 31 are closed cans and stay dull.
+- Source: owner ("sound effect volume change and muffled effect when toggling the cross section
+  view"), this session.

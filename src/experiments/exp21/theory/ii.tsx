@@ -27,6 +27,7 @@ import {
   shown,
   straight,
 } from './storyII';
+import { SOUNDS_II } from './sounds';
 
 const BLUE = '#6fd0ff';
 const AMBER = '#ffb347';
@@ -231,6 +232,7 @@ const theory: Theory = {
   dark,
   warmUp: [2.8, 8.4, 11.5, 15.5, DURATION, 0],
   Stage,
+  sounds: SOUNDS_II,
   labels,
   guess: (et) => ({
     at: GUESS_AT,

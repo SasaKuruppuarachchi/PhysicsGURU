@@ -16,6 +16,7 @@ import { plannedTrials, useGame } from './game';
 import { STAGES } from './stages';
 import { CONFIG, STAGE_IDS, TRIAL_FIRST, TRIAL_LAST } from './content';
 import { thermoTemp } from './truth';
+import { listen } from './sounds';
 import './exp29.css';
 
 const Exp29Debug = DEBUG ? lazy(() => import('./debug')) : undefined;
@@ -62,6 +63,7 @@ export default function Exp29() {
       binding={binding}
       Scene={Scene}
       fov={FOV}
+      listen={listen}
       overlays={<Overlays />}
       DebugExtra={Exp29Debug}
       theory={theory}

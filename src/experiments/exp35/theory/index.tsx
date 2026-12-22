@@ -22,6 +22,7 @@ import {
   E2,
 } from './story';
 import { Stage } from './Stage';
+import { SOUNDS } from './sounds';
 
 const mid = new THREE.Vector3(0, 0.08, 0);
 const mix = (a: [number, number], b: [number, number], u: number): [number, number] => [
@@ -203,6 +204,7 @@ const theory: Theory = {
   dark,
   warmUp: [3.2, 5.4, 12.4, 15.4, DURATION, 0],
   Stage,
+  sounds: SOUNDS,
   labels,
   guess: (et) => ({
     at: GUESS_AT,

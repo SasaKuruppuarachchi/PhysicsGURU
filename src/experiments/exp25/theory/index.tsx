@@ -21,6 +21,7 @@ import {
   yMm,
 } from './story';
 import { Stage } from './Stage';
+import { SOUNDS } from './sounds';
 
 const P_MM = GAS_PARAMS.pointerMm;
 const inC = (mm: number) => new THREE.Vector3(C_AXIS.x, yMm(mm), C_AXIS.z);
@@ -237,6 +238,7 @@ const theory: Theory = {
   dark,
   warmUp: [2.4, 7.5, 11.5, 14, DURATION, 0],
   Stage,
+  sounds: SOUNDS,
   labels,
   guess: (et) => ({
     at: GUESS_AT,

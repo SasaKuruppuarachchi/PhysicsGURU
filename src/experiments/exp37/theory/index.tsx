@@ -7,6 +7,7 @@ import { LAYOUT } from '../scene/layout';
 import { onPot, PER_VOLT } from '../../../apparatus/FilmPot';
 import { barLost, barV, BEATS, dark, DURATION, GUESS_AT, JOIN, L, L0, shotAt } from './story';
 import { Stage } from './Stage';
+import { SOUNDS } from './sounds';
 
 const mid = new THREE.Vector3(0, 0.08, 0);
 const cell = LAYOUT.lecl.clone().setY(0.1);
@@ -239,6 +240,7 @@ const theory: Theory = {
   dark,
   warmUp: [1.9, 4.4, 8.8, 10.7, 15.4, DURATION, 0],
   Stage,
+  sounds: SOUNDS,
   labels,
   guess: (et) => ({
     at: GUESS_AT,

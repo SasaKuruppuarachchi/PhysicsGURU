@@ -8,16 +8,14 @@ export const SOUNDS: FilmSounds = {
     { at: 2.3, hit: 'cork' },
     { at: 4.3, hit: 'splash' },
     { at: 4.75, hit: 'heat' },
-    { at: 7.45, hit: 'found' },
-    // the balance of heat: lost, gained, equal
-    { at: 9.3, hit: 'part' },
-    { at: 9.85, hit: 'part' },
-    { at: 10.4, hit: 'part' },
-    { at: 13.25, hit: 'found' },
     // the bench is cleared for the student
     { at: 16.85, hit: 'place' },
     { at: 17.15, hit: 'place', level: 0.7 },
   ],
+  open: (t) => {
+    const r = rig(t);
+    return { boil: r.heaterCut, splash: r.calCut, stir: r.calCut };
+  },
   beds: (t) => {
     const r = rig(t);
     // near the heater it is loud, at the calorimeter far away; behind the equation it is silent

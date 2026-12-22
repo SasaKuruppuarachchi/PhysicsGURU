@@ -44,7 +44,7 @@ lab.setQ('C');
 export const L1 = lab.balancePoint()!;
 lab.setDriverKey(false);
 
-const KEY_IN = 0.6;
+export const KEY_IN = 0.6;
 /** Q goes over from the Daniell cell (D) to the Leclanché cell (C) */
 export const SWITCH = 9.3;
 export const TOUCHES: Touch[] = [

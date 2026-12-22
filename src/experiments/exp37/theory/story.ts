@@ -49,7 +49,7 @@ export const L0 = lab.balancePoint({ load: false })!;
 export const L = lab.balancePoint({ load: true })!;
 lab.setDriverKey(false);
 
-const KEY_IN = 0.3;
+export const KEY_IN = 0.3;
 /** k₁ joins R across the cell */
 export const JOIN = 7;
 export const TOUCHES: Touch[] = [

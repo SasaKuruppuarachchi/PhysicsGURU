@@ -16,6 +16,7 @@ import { plannedTrials, useGame, type Seen } from './game';
 import { STAGES } from './stages';
 import { CONFIG, STAGE_IDS, TRIAL_FIRST, TRIAL_LAST } from './content';
 import { submitMeters } from './readings';
+import { listen } from './sounds';
 import './exp32.css';
 
 const Exp32Debug = DEBUG ? lazy(() => import('./debug')) : undefined;
@@ -109,6 +110,7 @@ export default function Exp32() {
       binding={binding}
       Scene={Scene}
       fov={FOV}
+      listen={listen}
       overlays={<Instruments />}
       DebugExtra={Exp32Debug}
       theory={theory}

@@ -4,7 +4,8 @@
  * same waveforms (src/sound/synth.ts) are mixed here at those times; a coloured flash at the start
  * ties the two clocks together.
  *   pnpm build && pnpm preview, then
- *   node scripts/sound-video.mjs <out-dir> [base-url=http://localhost:4173]
+ *   node scripts/sound-video.mjs <out-dir> [base-url=http://localhost:4173] [tour]
+ * `tour`: instead, the cross-section of 26 with the boiling, then the short films of six practicals.
  * Needs GStreamer (vp9/vp8dec, x264enc, avenc_aac, mp4mux). Prints the .mp4.
  */
 import { execFileSync } from 'node:child_process';
@@ -13,7 +14,7 @@ import { join } from 'node:path';
 import { startRecording } from './demo/lib.mjs';
 import { RATE, samplesOf } from '../src/sound/synth.ts';
 
-const [out, base = 'http://localhost:4173'] = process.argv.slice(2);
+const [out, base = 'http://localhost:4173', what = 'exp26'] = process.argv.slice(2);
 if (!out) throw new Error('usage: node scripts/sound-video.mjs <out-dir> [base-url]');
 const { p, finish, w, hideDebug, debugClick, tryDo, next, weigh, js, dbg, typeReading, skip } =
   await startRecording(out);
@@ -45,119 +46,164 @@ const flash = await p.evaluate(
     }),
 );
 await w(800);
-await p.getByTestId('open-lab').click();
-await w(900);
-await p.getByTestId('start-exp26').click();
-await tryDo('short film', async () => {
-  await p.getByTestId('guess-2').click({ timeout: 90_000 });
-  await p.getByTestId('stage-panel').waitFor({ timeout: 90_000 });
-});
-await hideDebug();
-await w(2200);
-for (;;) {
-  const btn = p.locator('[data-testid^="place-"]');
-  if ((await btn.count()) === 0) break;
-  await btn.first().click();
-  await w(900);
-}
-await w(600);
-await next();
-await tryDo('m1', () => weigh('m1'));
-await next();
-await tryDo('pour', async () => {
-  await w(1200);
-  await p.evaluate(() =>
-    document.querySelector('[data-testid="pour"]').scrollIntoView({ block: 'center' }),
-  );
-  await w(500);
-  const bb = await p.getByTestId('pour').boundingBox();
-  await p.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2);
-  await p.mouse.down();
-  for (let i = 0; i < 400; i++) {
-    const cm = parseFloat((await p.getByTestId('water-level').innerText()).match(/[\d.]+/)[0]);
-    if (cm <= 2.3) break;
-    await w(50);
-  }
-  await p.mouse.up();
-  await w(900);
-  await p.getByTestId('weigh').click();
-  await w(1200);
-});
-await tryDo('m2', () => weigh('m2'));
-await tryDo('to heat', next);
-await tryDo('burner', async () => {
+async function tour() {
+  // weighing (quiet riders), then the boiling behind the wall and in the cross-section
+  await p.getByTestId('open-lab').click();
+  await w(600);
+  await p.getByTestId('start-exp26').click();
+  await p.getByTestId('theory-skip').click({ timeout: 60_000 });
+  await p.getByTestId('stage-panel').waitFor({ timeout: 60_000 });
+  await skip('m1');
+  await tryDo('weigh', () => weigh('m1'));
+  await skip('heat');
+  await w(800);
   await p.getByTestId('light-burner').click();
-  await w(2500);
-  await p.getByTestId('cut-heater').click();
   await w(1500);
   await p.getByRole('button', { name: '×30', exact: true }).click();
-  await p.getByTestId('read-thermo').waitFor({ timeout: 120_000 });
-  await w(1500);
-});
-// the other readings of the heating step, as after a longer wait
-const ready = () => p.getByTestId('next-stage').isEnabled();
-for (let i = 0; i < 5 && !(await ready()); i++) {
-  await debugClick('debug-autofill');
-  await w(1500);
-}
-if (await ready()) await tryDo('to transfer', next);
-else await skip('transfer');
-await tryDo('transfer', async () => {
-  await w(800);
-  await typeReading((await dbg(/θ=\s*([\d.]+)/)).toFixed(1));
-  const lid = p.getByTestId('lid-off');
-  if (await lid.count()) await lid.click();
-  await w(1500);
-  await js('[data-testid="start-stopwatch"]');
-  await w(1200);
-  await p.evaluate(() =>
-    document.querySelector('[data-testid="hold-stopper"]').scrollIntoView({ block: 'center' }),
+  await p.waitForFunction(
+    () => window.__sounds.some((e) => e.bed === 'boil' && e.level > 0),
+    null,
+    { timeout: 120_000 },
   );
-  const hb = await p.getByTestId('hold-stopper').boundingBox();
-  await p.mouse.move(hb.x + hb.width / 2, hb.y + hb.height / 2);
-  await p.mouse.down();
-  await w(1800);
-  await p.mouse.up();
-  await w(3000);
-});
-await tryDo('to mix', next);
-await tryDo('stir', async () => {
-  await p.getByTestId('lid-on').click({ timeout: 4000 });
-  await w(900);
-  const bb = await p.getByTestId('stir').boundingBox();
-  await p.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2);
-  await p.mouse.down();
   await w(3500);
-  await p.mouse.up();
-  await w(1200);
-});
-// the longer film: its first two parts, opened from the home screen
-await tryDo('long film', async () => {
+  for (let i = 0; i < 3; i++) {
+    await p.getByTestId('cut-heater').click();
+    await w(3500);
+  }
   await p.getByTestId('leave').click();
   await p.locator('.confirm .btn.primary').click({ timeout: 4000 });
-  await p.getByTestId('lab-back').click();
-  await w(700);
-  await p.getByTestId('open-studies').click();
   await w(900);
-  await p.getByTestId('study-exp26').click();
-  await p.waitForFunction(() => window.__study?.ready(), null, { timeout: 60_000 });
-  for (let part = 1; part <= 2; part++) {
-    await p.getByRole('button', { name: /Next part/ }).waitFor({ timeout: 90_000 });
-    await p.waitForFunction(
-      () => document.querySelector('[data-testid="study-play"]')?.textContent.includes('↺'),
-      null,
-      { timeout: 90_000 },
-    );
-    await w(900);
-    const a = p.getByTestId('study-answer-1');
-    if (await a.count()) {
+  // each short film to its end
+  for (const id of ['exp28', 'exp29', 'exp34', 'exp33', 'exp21i', 'exp27'])
+    await tryDo(id, async () => {
+      await p.getByTestId('start-' + id).scrollIntoViewIfNeeded();
+      await w(500);
+      await p.getByTestId('start-' + id).click();
+      await p.getByTestId('stage-panel').waitFor({ timeout: 120_000 });
       await w(1500);
-      await a.click();
-      await w(3500);
-    }
-    if (part < 2) await p.getByTestId('study-next').click();
+      await p.getByTestId('leave').click();
+      await p.getByTestId('lab-list').waitFor();
+      await w(500);
+    });
+}
+
+async function whole() {
+  await p.getByTestId('open-lab').click();
+  await w(900);
+  await p.getByTestId('start-exp26').click();
+  await tryDo('short film', async () => {
+    await p.getByTestId('guess-2').click({ timeout: 90_000 });
+    await p.getByTestId('stage-panel').waitFor({ timeout: 90_000 });
+  });
+  await hideDebug();
+  await w(2200);
+  for (;;) {
+    const btn = p.locator('[data-testid^="place-"]');
+    if ((await btn.count()) === 0) break;
+    await btn.first().click();
+    await w(900);
   }
-});
+  await w(600);
+  await next();
+  await tryDo('m1', () => weigh('m1'));
+  await next();
+  await tryDo('pour', async () => {
+    await w(1200);
+    await p.evaluate(() =>
+      document.querySelector('[data-testid="pour"]').scrollIntoView({ block: 'center' }),
+    );
+    await w(500);
+    const bb = await p.getByTestId('pour').boundingBox();
+    await p.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2);
+    await p.mouse.down();
+    for (let i = 0; i < 400; i++) {
+      const cm = parseFloat((await p.getByTestId('water-level').innerText()).match(/[\d.]+/)[0]);
+      if (cm <= 2.3) break;
+      await w(50);
+    }
+    await p.mouse.up();
+    await w(900);
+    await p.getByTestId('weigh').click();
+    await w(1200);
+  });
+  await tryDo('m2', () => weigh('m2'));
+  await tryDo('to heat', next);
+  await tryDo('burner', async () => {
+    await p.getByTestId('light-burner').click();
+    await w(2500);
+    await p.getByTestId('cut-heater').click();
+    await w(1500);
+    await p.getByRole('button', { name: '×30', exact: true }).click();
+    await p.getByTestId('read-thermo').waitFor({ timeout: 120_000 });
+    await w(1500);
+  });
+  // the other readings of the heating step, as after a longer wait
+  const ready = () => p.getByTestId('next-stage').isEnabled();
+  for (let i = 0; i < 5 && !(await ready()); i++) {
+    await debugClick('debug-autofill');
+    await w(1500);
+  }
+  if (await ready()) await tryDo('to transfer', next);
+  else await skip('transfer');
+  await tryDo('transfer', async () => {
+    await w(800);
+    await typeReading((await dbg(/θ=\s*([\d.]+)/)).toFixed(1));
+    const lid = p.getByTestId('lid-off');
+    if (await lid.count()) await lid.click();
+    await w(1500);
+    await js('[data-testid="start-stopwatch"]');
+    await w(1200);
+    await p.evaluate(() =>
+      document.querySelector('[data-testid="hold-stopper"]').scrollIntoView({ block: 'center' }),
+    );
+    const hb = await p.getByTestId('hold-stopper').boundingBox();
+    await p.mouse.move(hb.x + hb.width / 2, hb.y + hb.height / 2);
+    await p.mouse.down();
+    await w(1800);
+    await p.mouse.up();
+    await w(3000);
+  });
+  await tryDo('to mix', next);
+  await tryDo('stir', async () => {
+    await p.getByTestId('lid-on').click({ timeout: 4000 });
+    await w(900);
+    const bb = await p.getByTestId('stir').boundingBox();
+    await p.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2);
+    await p.mouse.down();
+    await w(3500);
+    await p.mouse.up();
+    await w(1200);
+  });
+  // the longer film: its first two parts, opened from the home screen
+  await tryDo('long film', async () => {
+    await p.getByTestId('leave').click();
+    await p.locator('.confirm .btn.primary').click({ timeout: 4000 });
+    await p.getByTestId('lab-back').click();
+    await w(700);
+    await p.getByTestId('open-studies').click();
+    await w(900);
+    await p.getByTestId('study-exp26').click();
+    await p.waitForFunction(() => window.__study?.ready(), null, { timeout: 60_000 });
+    for (let part = 1; part <= 2; part++) {
+      await p.getByRole('button', { name: /Next part/ }).waitFor({ timeout: 90_000 });
+      await p.waitForFunction(
+        () => document.querySelector('[data-testid="study-play"]')?.textContent.includes('↺'),
+        null,
+        { timeout: 90_000 },
+      );
+      await w(900);
+      const a = p.getByTestId('study-answer-1');
+      if (await a.count()) {
+        await w(1500);
+        await a.click();
+        await w(3500);
+      }
+      if (part < 2) await p.getByTestId('study-next').click();
+    }
+  });
+}
+
+await (what === 'tour' ? tour() : whole());
 await w(500);
 const { events, end } = await p.evaluate(() => ({
   events: window.__sounds,
@@ -208,6 +254,20 @@ const add = (x, t, level) => {
   for (let i = 0; i < x.length; i++)
     if (o + i >= 0 && o + i < mix.length) mix[o + i] += x[i] * level;
 };
+// a closed wall, as src/sound/player.ts has it: a low-pass (two poles) and less loudness
+const cutoff = (clear) => 380 * (11000 / 380) ** clear;
+const loudness = (clear) => 0.45 + 0.55 * clear;
+const pole = (clear) => 1 - Math.exp((-2 * Math.PI * cutoff(clear)) / RATE);
+function dull(x, clear) {
+  if (clear >= 1) return x;
+  const k = pole(clear);
+  let a = 0;
+  let b = 0;
+  return x.map((s) => {
+    a += k * (s - a);
+    return (b += k * (a - b));
+  });
+}
 // the older cues, as src/ui/sound.ts plays them
 const CUES = {
   tap: [[880, 0, 0.04]],
@@ -225,7 +285,7 @@ const CUES = {
   ],
 };
 for (const e of events) {
-  if (e.hit) add(samplesOf(e.hit), at(e.ms), e.level * 0.9);
+  if (e.hit) add(dull(samplesOf(e.hit), e.clear), at(e.ms), e.level * loudness(e.clear) * 0.9);
   for (const [f, s, d] of CUES[e.cue] ?? []) {
     const x = Float32Array.from({ length: Math.round(d * RATE) }, (_, i) => {
       const t = i / RATE;
@@ -238,15 +298,34 @@ for (const e of events) {
 }
 for (const name of new Set(events.filter((e) => e.bed).map((e) => e.bed))) {
   const x = samplesOf(name);
-  const steps = events.filter((e) => e.bed === name).map((e) => ({ t: at(e.ms), v: e.level }));
+  const steps = events
+    .filter((e) => e.bed === name)
+    .map((e) => ({
+      t: at(e.ms),
+      v: e.level,
+      c: e.clear ?? 1,
+    }));
   let g = 0;
+  let open = steps[0].c;
+  let a = 0;
+  let b = 0;
   let k = -1;
   let n = 0;
   for (let i = 0; i < mix.length; i++) {
     while (k + 1 < steps.length && steps[k + 1].t <= i / RATE) k++;
-    const want = k < 0 ? 0 : steps[k].v;
-    g += (want - g) * (1 - Math.exp(-1 / (0.12 * RATE)));
-    if (g > 1e-4) mix[i] += x[n++ % x.length] * g * 0.9;
+    const slow = 1 - Math.exp(-1 / (0.12 * RATE));
+    if (k >= 0) open += (steps[k].c - open) * slow;
+    const want = k < 0 ? 0 : steps[k].v * loudness(steps[k].c);
+    g += (want - g) * slow;
+    if (g > 1e-4) {
+      let s = x[n++ % x.length];
+      if (open < 0.995) {
+        const p1 = pole(open);
+        a += p1 * (s - a);
+        s = b += p1 * (a - b);
+      }
+      mix[i] += s * g * 0.9;
+    }
   }
 }
 const wav = Buffer.alloc(44 + mix.length * 2);
@@ -267,13 +346,13 @@ mix.forEach((s, i) => {
   peak = Math.max(peak, Math.abs(s));
   wav.writeInt16LE(Math.round(Math.max(-1, Math.min(1, s)) * 32767), 44 + i * 2);
 });
-const wavFile = join(out, 'exp26-sound.wav');
+const wavFile = join(out, `${what}-sound.wav`);
 writeFileSync(wavFile, wav);
 writeFileSync(
-  join(out, 'exp26-sound.json'),
+  join(out, `${what}-sound.json`),
   JSON.stringify(events.map((e) => ({ ...e, t: +at(e.ms).toFixed(2) }))),
 );
-const mp4 = join(out, 'exp26-sound.mp4');
+const mp4 = join(out, `${what}-sound.mp4`);
 execFileSync('gst-launch-1.0', [
   '-q',
   'mp4mux',
@@ -308,7 +387,7 @@ execFileSync('gst-launch-1.0', [
   '!',
   'x264enc',
   'speed-preset=slow',
-  'bitrate=1100',
+  'bitrate=900',
   'key-int-max=50',
   '!',
   'video/x-h264,profile=main',

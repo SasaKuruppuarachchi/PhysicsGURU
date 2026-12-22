@@ -20,6 +20,7 @@ import {
   type Kind,
 } from './story';
 import { Stage } from './Stage';
+import { SOUNDS } from './sounds';
 
 /** a point in the contents, `y` above the outside bottom */
 const inside = (kind: Kind, t: number, y = 0.02) => calAt(kind, t).add(new THREE.Vector3(0, y, 0));
@@ -212,6 +213,7 @@ const theory: Theory = {
   dark: (t) => rig(t).dark,
   warmUp: [1.5, 4.5, 7, 14, DURATION, 0],
   Stage,
+  sounds: SOUNDS,
   labels,
   guess: (et) => ({
     at: GUESS_AT,

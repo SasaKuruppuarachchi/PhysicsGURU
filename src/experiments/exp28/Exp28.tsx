@@ -14,6 +14,7 @@ import { flow } from './flow';
 import { plannedTrials, useGame } from './game';
 import { STAGES } from './stages';
 import { CONFIG, STAGE_IDS, TRIAL_FIRST, TRIAL_LAST } from './content';
+import { listen } from './sounds';
 import './exp28.css';
 
 const Exp28Debug = DEBUG ? lazy(() => import('./debug')) : undefined;
@@ -61,6 +62,7 @@ export default function Exp28() {
       binding={binding}
       Scene={Scene}
       fov={FOV}
+      listen={listen}
       overlays={<Overlays />}
       DebugExtra={Exp28Debug}
       theory={theory}

@@ -6,6 +6,7 @@ import { Sym } from '../../../ui/Sym';
 import { BACK, BEATS, blocks, circuit, dark, DURATION, GUESS_AT, P, shotAt, TALL } from './story';
 import { CELL, FILM } from './loop';
 import { Stage } from './Stage';
+import { SOUNDS } from './sounds';
 
 const cell = new THREE.Vector3(0, CELL.y, CELL.z);
 const centre = new THREE.Vector3(0, 0.06, 0);
@@ -233,6 +234,7 @@ const theory: Theory = {
   dark,
   warmUp: [2, 5, 8.6, 12, 15, DURATION, 0],
   Stage,
+  sounds: SOUNDS,
   labels,
   guess: (et) => ({
     at: GUESS_AT,

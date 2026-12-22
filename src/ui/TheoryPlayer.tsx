@@ -14,7 +14,7 @@ import type { Theory } from '../engine/theory';
 import { pausesOf } from '../engine/theoryPauses';
 import { placeLabels, type LabelEls } from './theoryLabels';
 import { play as sound } from './sound';
-import { follow } from '../sound/film';
+import { follow, passed, wordHits } from '../sound/film';
 import { hit, quiet } from '../sound/player';
 import { SoundButton } from '../sound/SoundButton';
 import './theory.css';
@@ -73,6 +73,7 @@ export function TheoryPlayer({
   const guess = useMemo(() => film.guess?.(et), [film, et]);
   const clock = useMemo(() => ({ t: 0 }), []);
   const pauses = useMemo(() => pausesOf(labels, film.duration, guess?.at), [labels, film, guess]);
+  const words = useMemo(() => wordHits(labels, guess?.show[0]), [labels, guess]);
   const run = useRef({
     t: 0,
     playing: false,
@@ -152,7 +153,7 @@ export function TheoryPlayer({
       if (film.sounds && !done.current) {
         // the picture stands still to be read, for the guess, or under a finger
         follow(film.sounds, c.heard, c.t, c.playing && !c.held && c.rest <= 0);
-        if (labels.some((l) => l.cls === 'cap' && l.from > c.heard && l.from <= c.t)) hit('word');
+        for (const h of passed({ hits: words }, c.heard, c.t)) hit(h.hit);
         c.heard = c.t;
       }
       if (!c.dirty) return;
@@ -210,7 +211,7 @@ export function TheoryPlayer({
       window.removeEventListener('resize', redraw);
       delete window.__theory;
     };
-  }, [film, labels, guess, pauses, clock, els, reduced, finish]);
+  }, [film, labels, guess, pauses, words, clock, els, reduced, finish]);
 
   const onCreated = useCallback(
     (s: { gl: unknown; get: () => unknown }) => {

@@ -26,6 +26,7 @@ import { placeLabels, type LabelEls } from './theoryLabels';
 import { play as sound } from './sound';
 import { background, passed } from '../sound/film';
 import { hit, quiet } from '../sound/player';
+import { PAIR_VIEW } from '../apparatus/FilmHeat';
 import { SoundButton } from '../sound/SoundButton';
 import './theory.css';
 import './study.css';
@@ -217,16 +218,18 @@ export function StudyPlayer({
         if (i !== h.step) {
           heard.current = { step: i, t: at };
           if (c.playing) {
-            if (s.sound) hit(s.sound);
+            if (s.cam === PAIR_VIEW) hit('heat');
+            else if (s.sound) hit(s.sound);
             else if (s.eq?.includes('[')) hit('part');
           }
         } else if (at > h.t) {
           // the things themselves; the lesson has its own cues for the relation
           for (const x of passed(study.film.sounds, h.t, at))
-            if (x.hit !== 'part' && x.hit !== 'found') hit(x.hit, x.level);
+            hit(x.hit, x.level, study.film.sounds.open?.(at)[x.hit] ?? 1);
           h.t = at;
         }
-        background(s.quiet ? null : study.film.sounds, at, c.playing);
+        // two blocks in the dark: nothing of the bench is heard there
+        background(s.cam === PAIR_VIEW ? null : study.film.sounds, at, c.playing);
       }
       if (!c.dirty) return;
       c.dirty = false;

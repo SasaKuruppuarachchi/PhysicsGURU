@@ -19,6 +19,7 @@ import {
   waterTop,
 } from './story';
 import { Stage } from './Stage';
+import { SOUNDS } from './sounds';
 
 const hero = (t: number) => pieceAt(0, t, new THREE.Vector3());
 const water = new THREE.Vector3(0.023, FLOOR + 0.014, 0);
@@ -283,6 +284,7 @@ const theory: Theory = {
   dark: (t) => rig(t).dark,
   warmUp: [1.5, 3.9, 6, 9.4, DURATION, 0],
   Stage,
+  sounds: SOUNDS,
   labels,
   guess: (et) => ({
     at: GUESS_AT,

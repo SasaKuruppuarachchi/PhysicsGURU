@@ -43,13 +43,13 @@ export const L = (100 * R_BOX) / (R_BOX + R_COIL);
 /** the box's plug of 2 Ω */
 export const PLUG = BRIDGE_PARAMS.boxCoils.indexOf(2);
 
-const TOUCHES: Touch[] = [
+export const TOUCHES: Touch[] = [
   { x: 10, down: 3.6, up: 4.95 },
   { x: 85, down: 5.45, up: 7.1 },
   { x: L, down: 7.9, up: BACK - 0.1 },
 ];
 export const jockeyAt = jockey(TOUCHES, (x) => jockeyOnWire(x, 0));
-const KEY_IN = 0.45;
+export const KEY_IN = 0.45;
 
 const lab = new MetreBridgeLab({ seed: 1, unknownR: R_COIL });
 Object.assign(lab.hidden, { rhoPerCm: 0.03, endA: 0, endB: 0, E0: 1.5, r: 0.8 });
