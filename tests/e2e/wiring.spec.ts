@@ -48,17 +48,49 @@ for (const n of EXPS)
     expect(bad).toEqual([]);
   });
 
-test('exp35: rewiring opens on circuit (b), and the board keeps the wires of (a)', async ({
-  page,
-}) => {
-  await page.goto('/?debug=1&seed=7');
-  await page.getByTestId('open-lab').click();
-  await page.getByTestId('start-exp35').click();
-  await page.getByRole('button', { name: 'debug ▸' }).click();
-  await page.getByTestId('debug-skip-rewire').click();
-  await page.getByRole('button', { name: 'debug ▾' }).click();
-  await expect(page.getByTestId('stage-panel')).toHaveAttribute('data-stage', 'rewire');
-  await expect(page.getByTestId('circuit-diagram')).toBeVisible();
-  await page.getByTestId('diagram-close').click();
-  await expect(page.getByTestId('wire-pot.A-D.+')).toHaveCount(1);
-});
+for (const [w, h] of [
+  [360, 640],
+  [412, 860],
+  [760, 380],
+] as const)
+  test(`exp35: rewiring opens on circuit (b), its notice off the diagram, at ${w}x${h}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: w, height: h });
+    await page.goto('/?debug=1&seed=7');
+    await page.getByTestId('open-lab').click();
+    await page.getByTestId('start-exp35').click();
+    await page.getByRole('button', { name: 'debug ▸' }).click();
+    await page.getByTestId('debug-skip-rewire').click();
+    await expect(page.getByTestId('stage-panel')).toHaveAttribute('data-stage', 'rewire');
+    const diagram = page.getByTestId('circuit-diagram');
+    await expect(diagram).toBeVisible();
+    // the notice says the keys were opened; it covers neither the diagram nor the panel's buttons
+    const notice = page.getByTestId('notice');
+    await expect(notice).toBeVisible();
+    const clear = async () => {
+      const n = (await notice.boundingBox())!;
+      expect(n.x).toBeGreaterThanOrEqual(0);
+      expect(n.x + n.width).toBeLessThanOrEqual(w);
+      expect(n.y + n.height).toBeLessThanOrEqual(h);
+      for (const l of [
+        page.locator('.stage-overlay'),
+        page.getByTestId('show-diagram'),
+        page.getByTestId('check-wiring'),
+      ]) {
+        const b = (await l.boundingBox())!;
+        const apart =
+          n.x >= b.x + b.width - 1 ||
+          b.x >= n.x + n.width - 1 ||
+          n.y >= b.y + b.height - 1 ||
+          b.y >= n.y + n.height - 1;
+        expect(apart, `notice ${JSON.stringify(n)} over ${JSON.stringify(b)}`).toBe(true);
+      }
+    };
+    // (polled: the notice slides in and the sheet may still be moving)
+    await expect(clear).toPass({ timeout: 4000 });
+    // the board keeps the wires of (a), and the notice stays off it too
+    await page.getByTestId('diagram-close').dispatchEvent('click');
+    await expect(page.getByTestId('wire-pot.A-D.+')).toHaveCount(1);
+    if (await notice.count()) await clear();
+  });

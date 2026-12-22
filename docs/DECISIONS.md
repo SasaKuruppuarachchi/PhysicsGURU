@@ -1561,3 +1561,14 @@ they became (playbook T63–T68):
 - The boards of 35 and 37 are lower too, so all five fit a 360 × 640 screen without scrolling.
 - Not tried on a real phone.
 - Source: owner ("add the same diagram to 35 and 37 and push"), this session.
+
+## D76 — 2026-12-22 — In a wiring step the notices lie over the panel's foot
+
+- What: while the diagram or the wiring board is up and Next is not open yet, a notice lies over the
+  foot of the panel (in landscape, of the side panel) instead of the top of the overlay. It still
+  goes away after 4.5 s or on a tap. Once the circuit is right, notices are at the top again, so
+  they never cover a Next that can be used.
+- Why: in 35 the notice that k₁ and k₂ were opened covered the driver circuit in diagram (b), and
+  the terminals under it could not be touched meanwhile.
+- `tests/e2e/wiring.spec.ts` checks it at three sizes.
+- Source: owner ("move the 35 (b) notice off the diagram and push"), this session.

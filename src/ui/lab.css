@@ -1055,6 +1055,20 @@ body:has(.instruments) .view-hint {
     max-width: 58%;
   }
 }
+/* a wiring step: the diagram and the board need the top, so the notice lies over the panel's foot,
+   until the circuit is right and Next can be used (D76) */
+body:has(:is(.circuit-diagram, .wiring-board)):has([data-testid='next-stage']:disabled)
+  .toast.notice {
+  top: auto;
+  bottom: calc(8px + env(safe-area-inset-bottom));
+}
+@media (orientation: landscape) and (min-aspect-ratio: 115/100) {
+  body:has(:is(.circuit-diagram, .wiring-board)):has([data-testid='next-stage']:disabled)
+    .toast.notice {
+    left: 81%;
+    max-width: calc(38% - 16px);
+  }
+}
 .toast.notice .notice-dots {
   letter-spacing: 2px;
   font-size: 1.1rem;
