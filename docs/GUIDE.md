@@ -1,6 +1,6 @@
 # PhysicsGURU: a short guide
 
-For students, teachers, parents and the admin.
+For students, teachers, parents and the admin. සිංහලෙන්: [GUIDE.si.md](GUIDE.si.md) (a draft).
 
 PhysicsGURU is a free virtual lab for the G.C.E. A/L physics practicals. You do each practical in
 3D on a phone or computer: set up the apparatus, take readings, draw the graph and work out the

@@ -6,7 +6,7 @@ By default buttons and game words are in everyday English and all teaching is in
 All 16 practicals of the sheets are built, each with a short theory film and a longer animation. It is
 an installable PWA that works in airplane mode after one online visit.
 
-**Using the app, and how accounts work: [docs/GUIDE.md](docs/GUIDE.md).**
+**Using the app, and how accounts work: [docs/GUIDE.md](docs/GUIDE.md)** (සිංහල: [docs/GUIDE.si.md](docs/GUIDE.si.md)).
 
 ## Setup
 
