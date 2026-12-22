@@ -4,7 +4,7 @@
   "stage.setup.instr": "Put the cell, the plug key k₂, the galvanometer, the protective resistor and the jockey on the bench. Then choose what goes in the left gap of the metre bridge.",
   "stage.setup.hint": "The sheet puts the resistance box R′ in the left gap and the unknown resistance R in the right gap. Then 1/l = (R/100)(1/R′) + 1/100.",
   "stage.wire.title": "Connect the circuit",
-  "stage.wire.instr": "Join the terminals as in figure 33.1: tap one terminal, then another, to connect them with a wire. Then check the circuit.",
+  "stage.wire.instr": "Look at the circuit diagram and join the terminals the same way: tap one terminal, then another, to connect them with a wire. Then check the circuit.",
   "stage.wire.hint": "Cell + to end A, cell − through k₂ to end B. From O: the galvanometer, then the protective resistor (k₁ across it), then the jockey.",
   "stage.setR.title": "Set R′",
   "stage.setR.instr": "Pull plugs out of the resistance box to set R′: each plug pulled out adds its coil. Use a new value of R′ for each point.",

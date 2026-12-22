@@ -1,91 +1,86 @@
 /**
- * Sheet 32's parts as symbols on a board (as in figure 32.1, not yet joined): the cell, the tap
- * key k, the ammeter, R₁, the rheostat (two ends and the slider) and the voltmeter. Symbols only;
- * the terminal names come from the locale.
+ * Sheet 32's wiring step: the finished circuit (figure 32.1), and the board with its parts not yet
+ * joined: the cell, the tap key k, the ammeter, R₁, the rheostat (two ends and the slider) and the
+ * voltmeter. Symbols only; the terminal names come from the locale.
  */
 import { WiringBoard, type BoardTerminal } from '../../../ui/circuit';
+import { CircuitDiagram } from '../../../ui/CircuitDiagram';
+import {
+  CellSym,
+  MeterSym,
+  ResistorSym,
+  RheostatSym,
+  SymLabel,
+  TapKeySym,
+} from '../../../ui/circuitSymbols';
 import { useRun } from '../run';
 import { useExpT, type Exp32Key } from '../i18n';
 import { TERMINALS, type TerminalId } from '../wiring';
 import { tapTerminal } from '../stages/sWire';
+import { FIGURE_32 } from './figure';
 
 const POS: Record<TerminalId, [number, number, string?]> = {
-  'cell.+': [40, 52, '+'],
-  'cell.-': [140, 52, '−'],
-  'key.a': [220, 52],
-  'key.b': [320, 52],
-  'amm.+': [40, 142, '+'],
-  'amm.-': [140, 142, '−'],
-  'r1.a': [220, 142],
-  'r1.b': [320, 142],
-  'rh.A': [40, 236, 'A'],
-  'rh.B': [260, 236, 'B'],
-  'rh.C': [320, 196, 'C'],
-  'volt.+': [100, 296, '+'],
-  'volt.-': [200, 296, '−'],
+  'cell.+': [40, 42, '+'],
+  'cell.-': [140, 42, '−'],
+  'key.a': [220, 42],
+  'key.b': [320, 42],
+  'amm.+': [40, 116, '+'],
+  'amm.-': [140, 116, '−'],
+  'r1.a': [220, 116],
+  'r1.b': [320, 116],
+  'rh.A': [40, 206, 'A'],
+  'rh.B': [260, 206, 'B'],
+  'rh.C': [320, 166, 'C'],
+  'volt.+': [100, 254, '+'],
+  'volt.-': [200, 254, '−'],
 };
 
-const INK = '#33414f';
-
-function zigzag(x0: number, x1: number, y: number, n = 8, h = 8): string {
-  const w = (x1 - x0) / n;
-  let d = `M ${x0} ${y}`;
-  for (let i = 0; i < n; i++) d += ` L ${x0 + w * (i + 0.5)} ${y + (i % 2 ? h : -h)}`;
-  return d + ` L ${x1} ${y}`;
-}
-
-function Drawing() {
+function Board() {
   return (
     <g aria-hidden>
-      {/* cell: long plate +, short plate − */}
-      <line x1="40" y1="52" x2="84" y2="52" stroke={INK} strokeWidth="2" />
-      <line x1="84" y1="36" x2="84" y2="68" stroke={INK} strokeWidth="3" />
-      <line x1="96" y1="44" x2="96" y2="60" stroke={INK} strokeWidth="5" />
-      <line x1="96" y1="52" x2="140" y2="52" stroke={INK} strokeWidth="2" />
-      <text x="90" y="26" textAnchor="middle" className="sch-label">
+      <CellSym x0={40} x1={140} y={42} plus="left" />
+      <SymLabel x={90} y={18}>
         E, r
-      </text>
-      {/* tap key k */}
-      <line x1="220" y1="52" x2="250" y2="52" stroke={INK} strokeWidth="2" />
-      <line x1="250" y1="52" x2="286" y2="36" stroke={INK} strokeWidth="2" />
-      <line x1="290" y1="52" x2="320" y2="52" stroke={INK} strokeWidth="2" />
-      <text x="270" y="26" textAnchor="middle" className="sch-label">
+      </SymLabel>
+      <TapKeySym x0={220} x1={320} y={42} />
+      <SymLabel x={270} y={18}>
         k
-      </text>
-      {/* ammeter */}
-      <line x1="40" y1="142" x2="74" y2="142" stroke={INK} strokeWidth="2" />
-      <circle cx="90" cy="142" r="16" fill="#fff" stroke={INK} strokeWidth="2" />
-      <text x="90" y="148" textAnchor="middle" className="sch-label">
-        A
-      </text>
-      <line x1="106" y1="142" x2="140" y2="142" stroke={INK} strokeWidth="2" />
-      {/* R₁ */}
-      <line x1="220" y1="142" x2="238" y2="142" stroke={INK} strokeWidth="2" />
-      <path d={zigzag(238, 302, 142, 8, 7)} fill="none" stroke={INK} strokeWidth="2" />
-      <line x1="302" y1="142" x2="320" y2="142" stroke={INK} strokeWidth="2" />
-      <text x="270" y="122" textAnchor="middle" className="sch-label">
+      </SymLabel>
+      <MeterSym x0={40} y0={116} x1={140} y1={116} letter="A" />
+      <ResistorSym x0={220} x1={320} y={116} lead={18} teeth={8} />
+      <SymLabel x={270} y={98}>
         R₁ = 10 Ω
-      </text>
-      {/* rheostat: the coil from A to B, the slider bar to C with its arrow on the coil */}
-      <line x1="40" y1="236" x2="62" y2="236" stroke={INK} strokeWidth="2" />
-      <path d={zigzag(62, 238, 236, 14, 8)} fill="none" stroke={INK} strokeWidth="2" />
-      <line x1="238" y1="236" x2="260" y2="236" stroke={INK} strokeWidth="2" />
-      <path
-        d="M 320 196 L 150 196 L 150 222 m -6 -9 l 6 9 l 6 -9"
-        fill="none"
-        stroke={INK}
-        strokeWidth="2"
-      />
-      <text x="110" y="186" textAnchor="middle" className="sch-label">
+      </SymLabel>
+      <RheostatSym x0={40} x1={260} y={206} slider={150} cx={320} cy={166} />
+      <SymLabel x={110} y={176}>
         R
-      </text>
-      {/* voltmeter */}
-      <line x1="100" y1="296" x2="134" y2="296" stroke={INK} strokeWidth="2" />
-      <circle cx="150" cy="296" r="16" fill="#fff" stroke={INK} strokeWidth="2" />
-      <text x="150" y="302" textAnchor="middle" className="sch-label">
-        V
-      </text>
-      <line x1="166" y1="296" x2="200" y2="296" stroke={INK} strokeWidth="2" />
+      </SymLabel>
+      <MeterSym x0={100} y0={254} x1={200} y1={254} letter="V" />
+    </g>
+  );
+}
+
+function Diagram() {
+  return (
+    <g aria-hidden>
+      <TapKeySym x0={70} x1={142} y={40} />
+      <SymLabel x={106} y={18}>
+        k
+      </SymLabel>
+      <CellSym x0={196} x1={264} y={40} plus="right" />
+      <SymLabel x={230} y={16}>
+        E, r
+      </SymLabel>
+      <MeterSym x0={326} y0={68} x1={326} y1={124} letter="A" />
+      <ResistorSym x0={232} x1={302} y={152} lead={6} />
+      <SymLabel x={267} y={180}>
+        R₁ = 10 Ω
+      </SymLabel>
+      <RheostatSym x0={84} x1={202} y={152} slider={138} cx={60} cy={116} />
+      <SymLabel x={160} y={132}>
+        R
+      </SymLabel>
+      <MeterSym x0={104} y0={212} x1={164} y1={212} letter="V" />
     </g>
   );
 }
@@ -94,6 +89,18 @@ export function Schematic() {
   const et = useExpT();
   const wires = useRun((s) => s.wires);
   const from = useRun((s) => s.wireFrom);
+  const diagram = useRun((s) => s.diagram);
+  if (diagram)
+    return (
+      <CircuitDiagram
+        figure={FIGURE_32}
+        label={`${et('wire.diagram')}: ${et('stage.wire.hint')}`}
+        close={et('wire.start')}
+        onClose={() => useRun.setState({ diagram: false })}
+      >
+        <Diagram />
+      </CircuitDiagram>
+    );
   const terminals: BoardTerminal[] = TERMINALS.map((id) => {
     const [x, y, mark] = POS[id];
     return { id, x, y, mark, name: et(`term.${id}` as Exp32Key) };
@@ -102,14 +109,14 @@ export function Schematic() {
     <div className="schematic-wrap">
       <WiringBoard
         width={360}
-        height={330}
+        height={278}
         terminals={terminals}
         wires={wires}
         selected={from}
         onTap={(id) => tapTerminal(id as TerminalId)}
         label={et('wire.boardLabel')}
       >
-        <Drawing />
+        <Board />
       </WiringBoard>
     </div>
   );

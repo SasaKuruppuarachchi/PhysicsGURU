@@ -27,6 +27,8 @@ test('exp33: set-up refuses the coil in the left gap, then the circuit is wired 
   await page.getByTestId('next-stage').click();
   await expect(page.getByTestId('stage-panel')).toHaveAttribute('data-stage', 'wire');
 
+  // the step opens on the finished circuit diagram
+  await page.getByTestId('diagram-close').click();
   const wires: [string, string][] = [
     ['cell.+', 'bridge.A'],
     ['cell.-', 'k2.a'],

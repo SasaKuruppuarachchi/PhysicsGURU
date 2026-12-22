@@ -4,7 +4,7 @@
   "stage.setup.instr": "Place the dry cell, the tap key k, the milliammeter, the 10 Ω resistor R₁, the rheostat and the millivoltmeter. Tap an item to put it in place (you can also drag it).",
   "stage.setup.hint": "The cell, the key, the ammeter, R₁ and the rheostat go in one loop. The voltmeter goes beside the rheostat: it is joined across it, not in the loop.",
   "stage.wire.title": "Connect the circuit",
-  "stage.wire.instr": "Join the terminals as in the circuit diagram above: tap one terminal, then another, to connect them with a wire. Then check the circuit.",
+  "stage.wire.instr": "Look at the circuit diagram and join the terminals the same way: tap one terminal, then another, to connect them with a wire. Then check the circuit.",
   "stage.wire.hint": "One loop: cell + to the ammeter +, the ammeter − to R₁, R₁ to one end of the rheostat, its slider C through the key k back to cell −. The voltmeter across the rheostat (that end and C), + where the current goes in.",
   "stage.read.title": "Read V and I",
   "stage.read.instr": "Set the rheostat, hold the key k down just long enough for the needles to settle, and read the voltmeter V (mV) and the ammeter I (mA). Start with the most resistance, then raise I by about 25 mA each time.",

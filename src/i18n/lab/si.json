@@ -335,5 +335,13 @@
   "mistake.table_error.why": {
     "text": "තීරු ශීර්ෂයේ දී ඇති ඒකකයෙන්, ඔබේම පාඨාංක භාවිත කර තීරුව නැවත ගණනය කරන්න.",
     "_review": true
+  },
+  "wire.diagram": {
+    "text": "පරිපථ සටහන",
+    "_review": true
+  },
+  "wire.start": {
+    "text": "කම්බි සම්බන්ධ කරන්න",
+    "_review": true
   }
 }

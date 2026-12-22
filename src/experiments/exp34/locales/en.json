@@ -4,7 +4,7 @@
   "stage.setup.instr": "Put the cell, the plug key k₂, the galvanometer, the protective resistor, the jockey and the thermometer in place. The coil is in the water bath; choose which gap of the metre bridge its leads go to.",
   "stage.setup.hint": "The sheet puts the coil (Rθ) in the left gap and the resistance box R in the right gap. Then Rθ/l = R/(100 − l), so Rθ = R·l/(100 − l).",
   "stage.wire.title": "Connect the circuit",
-  "stage.wire.instr": "Join the terminals as in the circuit diagram above: tap one terminal, then another, to connect them with a wire. Then check the circuit.",
+  "stage.wire.instr": "Look at the circuit diagram and join the terminals the same way: tap one terminal, then another, to connect them with a wire. Then check the circuit.",
   "stage.wire.hint": "Cell + to end A, cell − through k₂ to end B. From O: the galvanometer, then the protective resistor (k₁ across it), then the jockey.",
   "stage.balance.title": "Find the balance point",
   "stage.balance.instr": "Close k₂. With k₁ open, tap the jockey on the wire and watch which way the needle moves; find where it changes side. Then close k₁ and tap near that place to find the balance. Read l and the thermometer.",

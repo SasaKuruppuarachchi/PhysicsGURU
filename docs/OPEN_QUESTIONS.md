@@ -243,6 +243,9 @@ Each choice is in `src/experiments/exp32/content.ts` `CONFIG` or `src/sim/viPara
    (a first current above 60 mA is `start_low_R`), to spare the cell. Which is meant?
 5. **Polarity:** the text says "cell + to ammeter +"; the arrows in figure 32.1 should be checked
    against it. A reversed meter is a mistake (the needle sits on its stop). Correct?
+   Checked on 2026-12-22: in the printed figure the cell's + leads to the key and the ammeter's +
+   to R₁. That is the same series circuit the other way round. The diagram in the wiring step puts
+   the parts where the figure has them, with the signs of the text. Both ways pass the check.
 6. **R₁ is taken as exactly 10 Ω.** Its tolerance would add to Δr. Should it?
 7. **Ranges:** the meter ranges (50/200 mA, 500/2000 mV) are not on the sheet [estimated].
 8. **Units:** E is entered in V; G in Ω⁻¹ from the graph in mA and mV.

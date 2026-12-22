@@ -84,5 +84,7 @@
   "mistake.error_calc_error.title": "Error calculation is wrong",
   "mistake.error_calc_error.why": "Work out each relative error separately and add them.",
   "mistake.table_error.title": "A value in the table is wrong",
-  "mistake.table_error.why": "Work out the column again from your own readings, in the unit the column heading gives."
+  "mistake.table_error.why": "Work out the column again from your own readings, in the unit the column heading gives.",
+  "wire.diagram": "Circuit diagram",
+  "wire.start": "Connect the wires"
 }

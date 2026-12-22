@@ -434,6 +434,8 @@ export function WiringBoard(props: {
     <svg
       className="wiring-board"
       viewBox={`0 0 ${props.width} ${props.height}`}
+      // never drawn so small that a terminal (46 units) is under 44 px: the overlay scrolls instead
+      style={{ minHeight: Math.ceil((props.height * 44) / 46) }}
       role="group"
       aria-label={props.label}
       data-testid="wiring-board"

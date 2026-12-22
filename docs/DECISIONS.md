@@ -1529,3 +1529,24 @@ they became (playbook T63–T68):
 - Not done: a real phone; the camera shifts a little at the handover in 31 and 21, whose first sheet
   opens taller than the film expects.
 - Source: owner, this session ("yes and keep iterating until all have this").
+
+## D74 — 2026-12-22 — The wiring steps of 32, 33 and 34 show the finished circuit diagram
+
+- What: the step opens on the finished diagram; "Connect the wires" goes to the board, and a
+  "Circuit diagram" button beside "Check" brings it back (free: the printed sheet shows it too).
+  The instruction no longer points to a figure that is not on the screen.
+- Why: the text said "as in the circuit diagram above" and only loose symbols were there (UI study
+  no. 13).
+- One source: the diagram draws the sheet's own wire list (`SHEET_WIRES`), which the check and
+  auto-fill use. `tests/unit/circuitFigure.test.ts` holds each to a circuit the check accepts.
+- Sheet 32: parts where figure 32.1 has them, signs as in step 1 of the method (cell + to ammeter +);
+  the printed figure has the cell the other way round (Q23.5).
+- Also fixed: on phones under 750 px tall the sheet (never under 300 px) covered the bottom row of
+  every wiring board and the foot of the graphs, because the overlay ended at 40 %. It now ends at
+  the sheet. The boards of 32–34 are lower, so they fit a 360 × 640 screen with 44 px terminals;
+  35 and 37 scroll there. `tests/e2e/wiring.spec.ts` checks all five.
+- Check and the diagram button sit above the wire list, so a long list does not push them away.
+- Shared: `src/ui/circuitSymbols.tsx`, `circuitFigure.ts`, `CircuitDiagram.tsx`, `WiringPanel.tsx`,
+  `BridgeWiring.tsx` (33 and 34 had the same drawing twice).
+- Not done: 35 and 37 still point to the 💡 hint instead of a diagram. Not tried on a real phone.
+- Source: owner ("Fix the 3 and then push"), this session.

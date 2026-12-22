@@ -619,11 +619,12 @@ body:has(.exp .toast) .toast[data-testid='offline-ready'] {
 @media (orientation: portrait), (max-aspect-ratio: 115/100) {
   .stage-overlay {
     right: 0;
-    bottom: 40%;
+    /* as tall as the low sheet: 40 %, never under 300 px, so nothing hides behind it */
+    bottom: max(40%, 300px);
   }
-  /* above the sheet pulled half way (62 %) */
+  /* above the sheet pulled half way (as tall as its content, up to 62 %) */
   .stage-overlay.over-mid {
-    bottom: 62%;
+    bottom: var(--panel-h, 62%);
   }
 }
 @media (orientation: landscape) and (min-aspect-ratio: 115/100) {
@@ -1379,6 +1380,30 @@ body:has(.instruments) .view-hint {
   flex: 1;
   min-height: 0;
   display: flex;
+}
+/* the finished circuit (src/ui/CircuitDiagram.tsx), in the board's place */
+.circuit-diagram {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  background: #fff;
+  border-radius: 12px;
+}
+.circuit-diagram svg {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+.circuit-diagram .btn {
+  align-self: center;
+}
+.wire-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
 }
 .wire-list {
   list-style: none;

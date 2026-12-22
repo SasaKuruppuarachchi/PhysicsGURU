@@ -20,6 +20,8 @@ export interface RunState {
   wires: Wire[];
   /** the first terminal of a wire being made */
   wireFrom: TerminalId | null;
+  /** the wiring step shows the finished circuit diagram instead of the board */
+  diagram: boolean;
   /** the needles at the last moment the key was down long enough to settle (null: not yet) */
   seen: Seen | null;
   /** meters seen reading backwards, until their leads are swapped */
@@ -42,6 +44,7 @@ function fresh(seed: number) {
     placed: Object.fromEntries(SETUP_ITEMS.map((k) => [k, false])) as Record<SetupItem, boolean>,
     wires: [] as Wire[],
     wireFrom: null,
+    diagram: false,
     seen: null,
     backwards: [] as ('amm' | 'volt')[],
     pressS: 0,

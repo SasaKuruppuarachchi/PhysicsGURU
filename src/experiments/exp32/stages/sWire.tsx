@@ -11,6 +11,7 @@ import {
   type TerminalId,
 } from '../wiring';
 import { Schematic } from '../ui/Schematic';
+import { WiringPanel } from '../../../ui/WiringPanel';
 import { exp32Translator } from '../i18n';
 import { useSettings } from '../../../app/settings';
 
@@ -41,7 +42,7 @@ export function tapTerminal(id: TerminalId): void {
 export function removeWire(i: number): void {
   const wires = useRun.getState().wires.slice();
   wires.splice(i, 1);
-  useRun.setState({ wires });
+  useRun.setState({ wires, diagram: false });
   setChanged();
 }
 
@@ -57,6 +58,8 @@ function setChanged(): void {
 
 /** Check the wires against the sheet's circuit and say the first problem in words. */
 export function checkCircuit(): void {
+  // what the check says is about the board
+  useRun.setState({ diagram: false });
   const wires = useRun.getState().wires;
   const g = useGame.getState();
   const checks = g.procedure.wiringChecks + 1;
@@ -102,34 +105,23 @@ function Panel() {
   const et = useExpT();
   const wires = useRun((s) => s.wires);
   const from = useRun((s) => s.wireFrom);
+  const diagram = useRun((s) => s.diagram);
+  const name = (id: string) => et(`term.${id}` as Exp32Key);
   return (
-    <div className="wire-panel">
-      <p className="muted small" data-testid="wire-from">
-        {from
-          ? et('wire.from', { a: et(`term.${from}` as Exp32Key) })
-          : et('wire.count', { n: wires.length })}
-      </p>
-      <ul className="wire-list">
-        {wires.map((w, i) => (
-          <li key={`${w.a}-${w.b}`}>
-            <span>
-              {et(`term.${w.a}` as Exp32Key)} — {et(`term.${w.b}` as Exp32Key)}
-            </span>
-            <button
-              className="btn small icon"
-              aria-label={et('wire.remove')}
-              data-testid={`remove-wire-${i}`}
-              onClick={() => removeWire(i)}
-            >
-              ✕
-            </button>
-          </li>
-        ))}
-      </ul>
-      <button className="btn primary" data-testid="check-wiring" onClick={checkCircuit}>
-        {et('wire.check')}
-      </button>
-    </div>
+    <WiringPanel
+      wires={wires}
+      name={name}
+      status={from ? et('wire.from', { a: name(from) }) : et('wire.count', { n: wires.length })}
+      diagram={diagram}
+      onDiagram={() => useRun.setState({ diagram: !diagram, wireFrom: null })}
+      onCheck={checkCircuit}
+      onRemove={removeWire}
+      words={{
+        check: et('wire.check'),
+        diagram: et('wire.diagram'),
+        remove: et('wire.remove'),
+      }}
+    />
   );
 }
 
@@ -140,8 +132,10 @@ export const wireStage: StageModule = {
   instrKey: 'stage.wire.instr',
   hintKey: 'stage.wire.hint',
   enter: () => {
-    wiringOk =
-      wiringProblem(useRun.getState().wires) === null && useRun.getState().wires.length > 0;
+    const wires = useRun.getState().wires;
+    wiringOk = wires.length > 0 && wiringProblem(wires) === null;
+    // the step opens on the circuit to build
+    useRun.setState({ diagram: wires.length === 0 });
   },
   useWaitingFor: () => {
     const et = useExpT();

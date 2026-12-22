@@ -26,6 +26,8 @@ test('exp32: set-up, then the circuit is wired by taps and checked', async ({ pa
   await page.getByTestId('next-stage').click();
   await expect(page.getByTestId('stage-panel')).toHaveAttribute('data-stage', 'wire');
 
+  // the step opens on the finished circuit diagram
+  await page.getByTestId('diagram-close').click();
   const wires: [string, string][] = [
     ['cell.+', 'amm.+'],
     ['amm.-', 'r1.a'],

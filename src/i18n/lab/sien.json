@@ -31,5 +31,6 @@
   "results.total": "Score {{p}} %",
   "results.noMistakes": "Perfect! No mistakes",
   "results.saved": "Saved ✓",
-  "results.again": "Try again"
+  "results.again": "Try again",
+  "wire.start": "Connect wires"
 }
