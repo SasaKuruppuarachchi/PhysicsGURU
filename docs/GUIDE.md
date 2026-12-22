@@ -1,0 +1,113 @@
+# PhysicsGURU: a short guide
+
+For students, teachers, parents and the admin.
+
+PhysicsGURU is a free virtual lab for the G.C.E. A/L physics practicals. You do each practical in
+3D on a phone or computer: set up the apparatus, take readings, draw the graph and work out the
+result.
+
+**Open it:** [physicsguru.pages.dev](https://physicsguru.pages.dev). After the first visit it also
+works without the internet. You can install it like an app.
+
+> **The class accounts and the question board are not open yet.** Everything else below works today,
+> with no account.
+
+## What you can do
+
+| Part                      | What it is for                                                                              |
+| ------------------------- | ------------------------------------------------------------------------------------------- |
+| **Virtual lab**           | 16 practicals in light, heat and electricity                                                |
+| **Short theory film**     | Plays before a practical: why it works. It pauses so you can read; tap to go on, or skip    |
+| **Theory animations**     | The same theory, slowly, in short parts with questions. For a topic you have not learned    |
+| **My results**            | Your finished practicals, and your level in each skill                                      |
+| **Practice or Exam mode** | Practice gives hints, Exam does not. Choose it in Settings, with the language and text size |
+
+### Your skill levels
+
+Each practical scores up to five skills: procedure, readings, graph, calculation and viva. Your
+level in each one is **Starting**, **Developing**, **Secure** or **Exam-ready**.
+
+- You are compared only with your own earlier work. There are no ranks.
+- Your last three results count, so one bad day does not matter.
+- For Exam-ready you need at least one good result in Exam mode.
+
+## Accounts
+
+You need an account only to **ask questions and get feedback from your teacher**. All practicals,
+films, results and published answers are open to everybody without one.
+
+| What you can do                           | No account | Student in a class | Teacher     | Admin         |
+| ----------------------------------------- | :--------: | :----------------: | ----------- | ------------- |
+| Practicals, films, your own results       |     ✓      |         ✓          | ✓           | ✓             |
+| Read questions and answers, report a post |     ✓      |         ✓          | ✓           | ✓             |
+| Ask, and "I have this doubt too"          |            |         ✓          |             |               |
+| Share results, get feedback               |            |   ✓ if you want    |             |               |
+| Answer questions, write feedback          |            |                    | ✓ own class |               |
+| Accept students                           |            |                    | ✓ own class |               |
+| Accept or block teachers                  |            |                    |             | ✓             |
+| Check reported posts                      |            |                    | ✓ own class | ✓ all classes |
+
+### Students: join a class
+
+1. Get the **class code** from your teacher.
+2. Tap **Ask a teacher**, then **Join a class**.
+3. Enter the code, a username and a 6-digit PIN. Do not use your full name.
+4. Tell your teacher in person which username is yours.
+5. When your teacher accepts you, you can ask.
+
+You can be in one class at a time. If you forget your PIN, your teacher can give you a new one.
+
+**Under 16?** A parent or guardian must agree first, in writing. Your teacher asks them.
+
+### Students: ask a question
+
+1. In a practical, tap 💬 at the top.
+2. Write what is not clear to you, and send it.
+3. Your teacher reads it. If it is published, everybody can see the question and the answer, but
+   **not your name**.
+4. Find your answer under **My questions**.
+
+### Students: share your results
+
+Sharing is **off** until you turn it on. Your teacher then sees which practicals you did, when, in
+which mode, and your score for each skill. Turn it off at any time, and your teacher's copy is
+deleted.
+
+### Teachers: start a class
+
+1. Tap **Ask a teacher**, then **I am a teacher**, and fill in the form.
+2. The admin checks with your school and accepts you.
+3. Give your class code to your students in class.
+4. Accept only students you know. For a student under 16, first get a parent's written consent.
+
+Look at the questions on most days: the app does not send you alerts yet. For each question, publish
+it with an answer, publish it now and answer later, or decline it with a reason. When a student
+shares results, tap **See progress** to see their levels and write what went well and what to do
+next.
+
+### The admin
+
+The admin accepts and blocks teachers, checks reported and urgent questions, can read all feedback,
+and sees a log of what teachers do. In the holidays, or when nobody can look at the questions, the
+admin can close asking for every class.
+
+## Safety and privacy
+
+- **No private chat.** A question is published for everybody or not at all. Only a teacher's
+  feedback goes to one student, and the admin can read it.
+- **Contact details are blocked.** The app looks for phone numbers, links and chat app names, and
+  the teacher checks every question before it is published.
+- **Report** a post that is unsafe or shows personal details, and it is hidden until an adult has
+  checked it. If a teacher's feedback feels wrong, tap **Show it to the admin**.
+- **What we keep about a student:** the username, the PIN in scrambled form, whether they are under
+  16 and a parent has agreed, their class, the day they last signed in, their questions and "I have
+  this doubt too" marks, any feedback, and results only if shared. No email, phone number or real
+  name is asked for.
+- **Delete my account** removes all of that. Published questions stay, without a name.
+- **Need help?** If something is wrong at home, at school or online, call **1929**, the child
+  helpline.
+
+---
+
+For setting up the server and the admin account, see [DEPLOY.md](DEPLOY.md). For developers, see the
+[README](../README.md).
