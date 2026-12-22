@@ -1,0 +1,49 @@
+/* Mastery levels (D79). One hue for "how far"; the level's name is always beside the bar. */
+.skills > h2 {
+  margin-top: 0;
+}
+.skills ul {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.skills li p {
+  margin: 4px 0 0;
+}
+.skill-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 12px;
+}
+.skill-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  margin-top: 4px;
+}
+.skill-bar i {
+  height: 12px;
+  border: 1px solid #8a9490;
+  background: var(--surface);
+}
+.skill-bar i.on {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+.skill-bar i:first-child {
+  border-radius: 6px 0 0 6px;
+}
+.skill-bar i:last-child {
+  border-radius: 0 6px 6px 0;
+}
+.skill-next {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.skill-next h3 {
+  margin-top: 0;
+}

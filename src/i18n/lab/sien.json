@@ -31,6 +31,10 @@
   "results.total": "Score {{p}} %",
   "results.noMistakes": "Perfect! No mistakes",
   "results.saved": "Saved ✓",
+  "results.notSaved": {
+    "text": "මෙම phone එකේ save කිරීමට නොහැකි විය.",
+    "_review": true
+  },
   "results.again": "Try again",
   "wire.start": "Connect wires"
 }

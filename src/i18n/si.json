@@ -317,6 +317,98 @@
     "text": "තවම සම්පූර්ණ කළ පරීක්ෂණ නැත.",
     "_review": true
   },
+  "skills.title": {
+    "text": "මගේ කුසලතා",
+    "_review": true
+  },
+  "skills.why": {
+    "text": "සැසඳෙන්නේ ඔබේම කලින් ප්‍රතිඵල සමඟ පමණි. සියලු පරීක්ෂණ එකට සලකයි. අවසන් ප්‍රතිඵල තුන ගන්නා නිසා එක් දිනක වැරදීමක් ගැටලුවක් නොවේ.",
+    "_review": true
+  },
+  "skills.procedure": {
+    "text": "ක්‍රියා පිළිවෙළ",
+    "_review": true
+  },
+  "skills.readings": {
+    "text": "පාඨාංක",
+    "_review": true
+  },
+  "skills.graph": {
+    "text": "ප්‍රස්තාරය",
+    "_review": true
+  },
+  "skills.calculation": {
+    "text": "ගණනය හා දෝෂය",
+    "_review": true
+  },
+  "skills.viva": {
+    "text": "වාචික ප්‍රශ්න",
+    "_review": true
+  },
+  "level.starting": {
+    "text": "ආරම්භක",
+    "_review": true
+  },
+  "level.developing": {
+    "text": "දියුණු වෙමින්",
+    "_review": true
+  },
+  "level.secure": {
+    "text": "ස්ථිරයි",
+    "_review": true
+  },
+  "level.examReady": {
+    "text": "විභාගයට සූදානම්",
+    "_review": true
+  },
+  "skills.same": {
+    "text": "කලින් තිබූ මට්ටමම",
+    "_review": true
+  },
+  "skills.down": {
+    "text": "පරිස්සමින් නැවත උත්සාහ කළොත් කලින් මට්ටම ලබාගත හැකිය.",
+    "_review": true
+  },
+  "skills.first": {
+    "text": "මෙය ඔබේ පළමු ප්‍රතිඵලයයි. වෙනස බැලීමට තවත් පරීක්ෂණයක් කරන්න.",
+    "_review": true
+  },
+  "skills.exam": {
+    "text": "ඉහළම මට්ටමට පැමිණීමට ඉඟි නැතිව විභාග ආකාරයෙන් එකක් කරන්න.",
+    "_review": true
+  },
+  "skills.next": {
+    "text": "ඊළඟ පියවර",
+    "_review": true
+  },
+  "skills.tip.procedure": {
+    "text": "පියවර හෙමින් කරන්න. එක් එක් පියවර අවශ්‍ය ඇයි දැයි කියවන්න.",
+    "_review": true
+  },
+  "skills.tip.readings": {
+    "text": "ඇස පරිමාණයේ මට්ටමට ගෙන එන්න. පාඨාංකය අනවරත වන තෙක් සිටින්න.",
+    "_review": true
+  },
+  "skills.tip.graph": {
+    "text": "සියලු ලක්ෂ්‍යවලට ආසන්නව රේඛාව අඳින්න. ඉන්පසු දුරින් පිහිටි ලක්ෂ්‍ය දෙකකින් අනුක්‍රමණය ගන්න.",
+    "_review": true
+  },
+  "skills.tip.calculation": {
+    "text": "සෑම පියවරකම ඒකක ලියන්න. පිළිතුරේ විශාලත්වය සාධාරණදැයි බලන්න.",
+    "_review": true
+  },
+  "skills.tip.viva": {
+    "text": "විකල්ප බැලීමට පෙර පිළිතුර ඔබේම වචනවලින් කියන්න.",
+    "_review": true
+  },
+  "skills.go": {
+    "text": "පුහුණු වන්න: {{exp}}",
+    "_review": true
+  },
+  "skills.allDone": {
+    "text": "සියලු කුසලතා ඉහළම මට්ටමේ. ඉතා හොඳයි!",
+    "_review": true
+  },
   "history.export": {
     "text": "මගේ ප්‍රතිඵල ගොනුවක් ලෙස සුරකින්න",
     "_review": true

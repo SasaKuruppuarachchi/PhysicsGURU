@@ -8,8 +8,9 @@
  * - a student in an accepted teacher's class: ask, "I have this doubt too";
  * - a teacher the admin accepted: their own class and its questions;
  * - the admin: teachers, reported and urgent questions of every class, the log.
- * There are no messages between people: a question is published for everyone or declined with a
- * fixed reason.
+ * There is no chat: a question is published for everyone or declined with a fixed reason. The one
+ * thing written to a single student is the teacher's feedback (D79): the student cannot be reached
+ * for a reply, and the admin reads all of it.
  */
 import {
   ASK_LIMITS,
@@ -21,8 +22,10 @@ import {
   looksUrgent,
   REPORT_REASONS,
   usernameKey,
+  type AdminFeedback,
   type AdminHome,
   type DeclineReason,
+  type Feedback,
   type LogRow,
   type Me,
   type MyQuestion,
@@ -31,10 +34,12 @@ import {
   type ReportReason,
   type Role,
   type StudentRow,
+  type StudentView,
   type TeacherHome,
   type TeacherQuestion,
   type TeacherRow,
 } from '../src/ask/shared.ts';
+import { SKILLS, type Result } from '../src/progress/levels.ts';
 
 /** The few D1 calls used here (kept local: no @cloudflare/workers-types dependency). */
 export interface Stmt {
@@ -80,6 +85,7 @@ interface UserRow {
   status: 'pending' | 'active' | 'blocked';
   teacher_id: string | null;
   class_status: 'pending' | 'active' | null;
+  share_from: string | null;
 }
 
 class Refused extends Error {
@@ -244,6 +250,15 @@ async function me(c: Call): Promise<{ me: Me | null }> {
       status: u.status,
       ...(u.class_status ? { classStatus: u.class_status } : {}),
       ...(teacher ? { teacherName: teacher.full_name } : {}),
+      ...(u.role === 'student'
+        ? {
+            shareFrom: u.share_from,
+            newFeedback: await c.count(
+              'SELECT COUNT(*) AS n FROM feedback WHERE student_id = ? AND seen = 0',
+              u.id,
+            ),
+          }
+        : {}),
       canAsk: u.role === 'student' && u.class_status === 'active' && teacher?.status === 'active',
     },
   };
@@ -261,6 +276,7 @@ async function addUser(c: Call, u: { role: Role; name: string; secret: string } 
     status: u.role === 'teacher' ? 'pending' : 'active',
     teacher_id: (u.teacherId as string) ?? null,
     class_status: u.teacherId ? 'pending' : null,
+    share_from: null,
   };
   await c
     .q(
@@ -437,7 +453,7 @@ const student: Record<string, (c: Call, b: Body) => Promise<unknown>> = {
   async leave(c) {
     const u = c.need('student');
     await c.db.batch(outOfClass(c, u.id));
-    c.user = { ...u, teacher_id: null, class_status: null };
+    c.user = { ...u, teacher_id: null, class_status: null, share_from: null };
     return me(c);
   },
   /** Everything about the student goes; published questions stay, with no author. */
@@ -451,6 +467,8 @@ const student: Record<string, (c: Call, b: Body) => Promise<unknown>> = {
       c.q("DELETE FROM questions WHERE author_id = ? AND status <> 'published'", u.id),
       // the student's own wording goes; the text the teacher published stays
       c.q('UPDATE questions SET author_id = NULL, text = public_text WHERE author_id = ?', u.id),
+      c.q('DELETE FROM results WHERE student_id = ?', u.id),
+      c.q('DELETE FROM feedback WHERE student_id = ?', u.id),
       c.q('DELETE FROM sessions WHERE user_id = ?', u.id),
       c.q('DELETE FROM tries WHERE key = ?', usernameKey(u.username)),
       c.q('DELETE FROM users WHERE id = ?', u.id),
@@ -515,14 +533,212 @@ const student: Record<string, (c: Call, b: Body) => Promise<unknown>> = {
   },
 };
 
-/** Out of the class: questions the old teacher has not answered go too. */
+/** Out of the class: unanswered questions and shared results go too; feedback stays the student's. */
 const outOfClass = (c: Call, id: string) => [
+  c.q('DELETE FROM results WHERE student_id = ?', id),
   c.q("DELETE FROM questions WHERE author_id = ? AND status = 'waiting'", id),
   c.q(
-    'UPDATE users SET teacher_id = NULL, class_status = NULL, consent_at = NULL WHERE id = ?',
+    `UPDATE users SET teacher_id = NULL, class_status = NULL, consent_at = NULL, share_from = NULL
+     WHERE id = ?`,
     id,
   ),
 ];
+
+// ---- shared results and feedback (D79) ----
+
+/** The results in the body: all of them well-formed, or none is taken. */
+function readResults(v: unknown): Result[] {
+  if (!Array.isArray(v) || v.length > ASK_LIMITS.resultsPerCall) return no(400, 'form');
+  return v.map((x: Body | null): Result => {
+    if (typeof x !== 'object' || x === null) return no(400, 'form');
+    const id = str(x, 'id', 64, 4);
+    const exp = str(x, 'exp', 12);
+    const at = new Date(str(x, 'finishedAt', 40));
+    if (!/^[\w-]+$/.test(id) || !/^exp\d{2}i{0,2}$/.test(exp) || Number.isNaN(at.getTime()))
+      no(400, 'form');
+    const given = (x.scores ?? {}) as Body;
+    const scores: Result['scores'] = {};
+    for (const s of SKILLS) {
+      const n = given[s];
+      if (n === undefined) continue;
+      if (typeof n !== 'number' || !(n >= 0 && n <= 1)) return no(400, 'form');
+      scores[s] = Math.round(n * 1000) / 1000;
+    }
+    return {
+      id,
+      exp,
+      finishedAt: at.toISOString(),
+      mode: oneOf(x.mode, ['practice', 'exam'] as const),
+      scores,
+    };
+  });
+}
+
+const sharing: Record<string, (c: Call, b: Body) => Promise<unknown>> = {
+  /** On: from now, or with the earlier results too. Off: what was shared is deleted. */
+  async share(c, b) {
+    if (b.on === true) {
+      const u = await needAsk(c);
+      const from = b.earlier === true ? new Date(0).toISOString() : c.now.toISOString();
+      await c.q('UPDATE users SET share_from = ? WHERE id = ?', from, u.id).run();
+      c.user = { ...u, share_from: from };
+    } else {
+      const u = c.need('student');
+      await c.db.batch([
+        c.q('UPDATE users SET share_from = NULL WHERE id = ?', u.id),
+        c.q('DELETE FROM results WHERE student_id = ?', u.id),
+      ]);
+      c.user = { ...u, share_from: null };
+    }
+    return me(c);
+  },
+  async results(c, b) {
+    const u = await needAsk(c);
+    if (!u.share_from) return no(403, 'share');
+    // nothing from before the student's own starting time, whatever the app sends
+    const list = readResults(b.results).filter((r) => r.finishedAt >= u.share_from!);
+    if (list.length)
+      await c.db.batch([
+        ...list.map((r) =>
+          c.q(
+            `INSERT OR IGNORE INTO results (student_id, id, exp, finished_at, mode, scores)
+             VALUES (?, ?, ?, ?, ?, ?)`,
+            u.id,
+            r.id,
+            r.exp,
+            r.finishedAt,
+            r.mode,
+            JSON.stringify(r.scores),
+          ),
+        ),
+        c.q(
+          `DELETE FROM results WHERE student_id = ? AND id NOT IN (
+             SELECT id FROM results WHERE student_id = ? ORDER BY finished_at DESC LIMIT ?)`,
+          u.id,
+          u.id,
+          ASK_LIMITS.results,
+        ),
+      ]);
+    return { ok: true };
+  },
+  async 'feedback/seen'(c) {
+    await c.q('UPDATE feedback SET seen = 1 WHERE student_id = ?', c.need('student').id).run();
+    return { ok: true };
+  },
+  /** The student shows a teacher's feedback to the admin. */
+  async 'feedback/report'(c, b) {
+    await c
+      .q(
+        'UPDATE feedback SET reported = 1 WHERE id = ? AND student_id = ?',
+        str(b, 'id', 40),
+        c.need('student').id,
+      )
+      .run();
+    return { ok: true };
+  },
+  async 'feedback/send'(c, b) {
+    const s = await theirStudent(c, b);
+    if (s.class_status !== 'active' || !s.share_from) no(403, 'share');
+    const good = str(b, 'good', ASK_LIMITS.feedback, 5);
+    const next = str(b, 'next', ASK_LIMITS.feedback, 5);
+    const found = findContact(good) ?? findContact(next);
+    if (found) no(422, found);
+    const id = randomHex(12);
+    await c.db.batch([
+      c.q(
+        `INSERT INTO feedback (id, student_id, teacher_id, good, next, created_at)
+         VALUES (?, ?, ?, ?, ?, ?)`,
+        id,
+        s.id,
+        c.user!.id,
+        good,
+        next,
+        c.now.toISOString(),
+      ),
+      c.log('feedback', s.id, id),
+    ]);
+    return { ok: true };
+  },
+  /** By the teacher who wrote it, or by the admin; or the admin has read it and it is fine. */
+  async 'feedback/settle'(c, b) {
+    const u = c.need('teacher', 'admin');
+    const id = str(b, 'id', 40);
+    const remove = b.remove === true;
+    const f = await c.one<{ teacher_id: string; reported: number }>(
+      'SELECT teacher_id, reported FROM feedback WHERE id = ?',
+      id,
+    );
+    if (!f || (u.role === 'teacher' && (f.teacher_id !== u.id || !remove))) return no(404, 'gone');
+    // a teacher cannot make a reported one disappear before the admin has read it
+    if (u.role === 'teacher' && f.reported) no(403, 'reported');
+    await c.db.batch([
+      c.q(
+        remove
+          ? 'DELETE FROM feedback WHERE id = ?'
+          : 'UPDATE feedback SET reported = 0 WHERE id = ?',
+        id,
+      ),
+      c.log(remove ? 'removeFeedback' : 'keepFeedback', null, id),
+    ]);
+    return { ok: true };
+  },
+};
+
+interface FRow {
+  id: string;
+  teacher: string;
+  student: string;
+  good: string;
+  next: string;
+  created_at: string;
+  seen: number;
+  reported: number;
+}
+const feedbackOf = (r: FRow): Feedback => ({
+  id: r.id,
+  teacher: r.teacher,
+  good: r.good,
+  next: r.next,
+  createdAt: r.created_at,
+  seen: !!r.seen,
+  reported: !!r.reported,
+});
+const FEEDBACK = `SELECT f.*, t.full_name AS teacher, s.username AS student FROM feedback f
+  JOIN users t ON t.id = f.teacher_id JOIN users s ON s.id = f.student_id`;
+
+/** One student's shared results and feedback, for the teacher of the class. */
+async function studentView(c: Call, id: string): Promise<StudentView> {
+  const s = await theirStudent(c, { id });
+  const results = s.share_from
+    ? await c.all<{ id: string; exp: string; finished_at: string; mode: string; scores: string }>(
+        'SELECT * FROM results WHERE student_id = ? ORDER BY finished_at DESC',
+        s.id,
+      )
+    : [];
+  const feedback = await c.all<FRow>(
+    `${FEEDBACK} WHERE f.student_id = ? AND f.teacher_id = ? ORDER BY f.created_at DESC LIMIT 50`,
+    s.id,
+    c.user!.id,
+  );
+  return {
+    results: results.map((r) => ({
+      id: r.id,
+      exp: r.exp,
+      finishedAt: r.finished_at,
+      mode: r.mode as Result['mode'],
+      scores: JSON.parse(r.scores) as Result['scores'],
+    })),
+    feedback: feedback.map(feedbackOf),
+  };
+}
+
+async function myFeedback(c: Call): Promise<{ feedback: Feedback[] }> {
+  const rows = await c.all<FRow>(
+    `${FEEDBACK} WHERE f.student_id = ? ORDER BY f.created_at DESC LIMIT 50`,
+    c.need('student').id,
+  );
+  return { feedback: rows.map(feedbackOf) };
+}
 
 // ---- the board ----
 
@@ -636,9 +852,14 @@ async function teacherHome(c: Call): Promise<TeacherHome> {
     username: string;
     class_status: StudentRow['classStatus'];
     under16: number;
+    share_from: string | null;
+    n: number;
+    last: string | null;
   }>(
-    `SELECT id, username, class_status, under16 FROM users WHERE teacher_id = ?
-     ORDER BY class_status DESC, username`,
+    `SELECT id, username, class_status, under16, share_from,
+       (SELECT COUNT(*) FROM results WHERE student_id = u.id) AS n,
+       (SELECT MAX(finished_at) FROM results WHERE student_id = u.id) AS last
+     FROM users u WHERE teacher_id = ? ORDER BY class_status DESC, username`,
     u.id,
   );
   const questions = await c.all<QRow>(
@@ -655,6 +876,8 @@ async function teacherHome(c: Call): Promise<TeacherHome> {
       username: s.username,
       classStatus: s.class_status,
       under16: !!s.under16,
+      results: s.share_from ? s.n : null,
+      last: s.last,
     })),
     questions: questions.map(forTeacher),
   };
@@ -678,7 +901,15 @@ async function adminHome(c: Call): Promise<AdminHome> {
      FROM audit a LEFT JOIN users u ON u.id = a.actor_id LEFT JOIN users t ON t.id = a.target_id
      ORDER BY a.n DESC LIMIT 200`,
   );
-  return { teachers, questions: questions.map(forTeacher), log };
+  const feedback = await c.all<FRow>(
+    `${FEEDBACK} ORDER BY f.reported DESC, f.created_at DESC LIMIT 100`,
+  );
+  return {
+    teachers,
+    questions: questions.map(forTeacher),
+    feedback: feedback.map((r): AdminFeedback => ({ ...feedbackOf(r), student: r.student })),
+    log,
+  };
 }
 
 /** A question this teacher (own class) or the admin (any class) may handle. */
@@ -694,8 +925,13 @@ async function theirQuestion(c: Call, b: Body) {
 
 async function theirStudent(c: Call, b: Body) {
   const u = c.need('teacher');
-  const s = await c.one<{ id: string; under16: number; class_status: string }>(
-    'SELECT id, under16, class_status FROM users WHERE id = ? AND teacher_id = ?',
+  const s = await c.one<{
+    id: string;
+    under16: number;
+    class_status: string;
+    share_from: string | null;
+  }>(
+    'SELECT id, under16, class_status, share_from FROM users WHERE id = ? AND teacher_id = ?',
     str(b, 'id', 40),
     u.id,
   );
@@ -856,11 +1092,14 @@ const GET: Record<string, (c: Call, q: URLSearchParams) => Promise<unknown>> = {
   mine,
   board: (c, q) => board(c, q.get('exp') ?? ''),
   teacher: teacherHome,
+  student: (c, q) => studentView(c, q.get('id') ?? ''),
+  feedback: myFeedback,
   admin: adminHome,
 };
 const POST: Record<string, (c: Call, b: Body) => Promise<unknown>> = {
   ...accounts,
   ...student,
+  ...sharing,
   ...staff,
   report,
 };

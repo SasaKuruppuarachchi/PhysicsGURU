@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { fmtDM } from '../sim/spectroCalc';
 import { useNav } from './nav';
 import { useSettings } from './settings';
@@ -9,6 +9,12 @@ import { downloadJson, exportFileName, exportPayload } from '../storage/export';
 import type { AttemptRecord } from '../storage/attempt';
 import { Stars, fmtSig } from '../ui/Stars';
 import { experimentById } from '../engine/registry';
+import { ASK_ON } from '../ask/flag';
+import { toResults } from '../progress/fromAttempt';
+import { SkillsCard } from '../progress/SkillsCard';
+
+// the teacher's words come before any score (D79)
+const MyFeedback = ASK_ON ? lazy(() => import('../ask/Feedback')) : null;
 
 const numberOf = (id: string) => experimentById(id)?.numberKey;
 /** a latent heat in units of 10⁵ J kg⁻¹, as students write it: 3.39 */
@@ -34,6 +40,12 @@ export function History() {
   return (
     <main className="screen" data-testid="history">
       <TopBar title={t('history.title')} onBack={() => up()} backLabel={t('nav.back')} />
+      {MyFeedback && (
+        <Suspense fallback={null}>
+          <MyFeedback quiet />
+        </Suspense>
+      )}
+      {list && <SkillsCard results={toResults(list)} own />}
       {list === null ? (
         <p className="muted">{t('history.loading')}</p>
       ) : list.length === 0 ? (

@@ -9,6 +9,7 @@ import { useT } from '../i18n';
 import { inHomeOrder } from '../engine/registry';
 import { ASK_SETUP } from './flag';
 import { apiMe, codeOf, useAsk } from './store';
+import { syncResults } from './sync';
 import { enLang, useAskT } from './i18n';
 import { Helpline, Loading } from './parts';
 import { Board } from './Board';
@@ -27,7 +28,10 @@ export default function AskScreen() {
   const [error, setError] = useState<string | null>(null);
   const load = useCallback(() => {
     apiMe('me').then(
-      () => setError(null),
+      () => {
+        setError(null);
+        void syncResults();
+      },
       (e: unknown) => setError(codeOf(e)),
     );
   }, []);

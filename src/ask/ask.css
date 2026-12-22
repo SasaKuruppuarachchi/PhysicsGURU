@@ -152,3 +152,15 @@
 .ask-sheet-head h2 {
   margin: 0;
 }
+.ask-more {
+  margin: 12px 0 0;
+}
+.ask-item .skills {
+  margin: 12px 0;
+  padding: 0;
+  box-shadow: none;
+}
+.ask-log li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}

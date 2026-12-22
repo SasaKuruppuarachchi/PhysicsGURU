@@ -11,9 +11,11 @@ import {
   findContact,
   looksUrgent,
   type AdminHome,
+  type Feedback,
   type Me,
   type MyQuestion,
   type PublicQuestion,
+  type StudentView,
   type TeacherHome,
 } from '../../src/ask/shared.ts';
 
@@ -366,6 +368,118 @@ describe('questions', () => {
       ['first', 'accept'],
       ['owner', 'acceptTeacher'],
     ]);
+  });
+});
+
+describe('shared results and feedback', () => {
+  let a: Browser, t: Awaited<ReturnType<typeof teacher>>, s: Browser, id: string;
+  beforeEach(async () => {
+    a = await admin();
+    t = await teacher(a, 'first');
+    s = await student(t.code, 'Nimali');
+    id = await accept(t.b, 'Nimali');
+  });
+  const result = (n: number, at = now) => ({
+    id: `attempt-${n}`,
+    exp: 'exp26',
+    finishedAt: at.toISOString(),
+    mode: 'practice',
+    scores: { readings: 0.5, viva: 1 },
+  });
+  const view = () => t.b.ok<StudentView>(`student?id=${id}`);
+  const earlier = () => new Date(now.getTime() - 86_400_000);
+  const comment = { good: 'Careful readings.', next: 'Now try the graph again.' };
+
+  it('nothing is kept unless the student switched sharing on', async () => {
+    await s.refused('results', { results: [result(1)] }, 403, 'share');
+    expect((await view()).results).toEqual([]);
+    expect((await t.b.ok<TeacherHome>('teacher')).students[0]!.results).toBeNull();
+    await t.b.refused('feedback/send', { id, ...comment }, 403, 'share');
+  });
+
+  it('shares from now on, and earlier results only when the student says so', async () => {
+    await s.ok('share', { on: true });
+    await s.ok('results', { results: [result(1), result(2, earlier())] });
+    await s.ok('results', { results: [result(1)] }); // sent twice, kept once
+    expect((await view()).results.map((r) => r.id)).toEqual(['attempt-1']);
+    await s.ok('share', { on: true, earlier: true });
+    await s.ok('results', { results: [result(2, earlier())] });
+    expect((await view()).results.map((r) => r.id)).toEqual(['attempt-1', 'attempt-2']);
+    expect((await t.b.ok<TeacherHome>('teacher')).students[0]!.results).toBe(2);
+  });
+
+  it('switching off, or leaving the class, deletes what was shared', async () => {
+    for (const stop of ['share', 'leave']) {
+      await s.ok('share', { on: true });
+      await s.ok('results', { results: [result(1)] });
+      expect(await rows('SELECT * FROM results')).toHaveLength(1);
+      await s.ok(stop, { on: false });
+      expect(await rows('SELECT * FROM results')).toEqual([]);
+    }
+    expect((await s.ok<{ me: Me }>('me')).me.shareFrom).toBeNull();
+  });
+
+  it('only the class teacher sees the results', async () => {
+    await s.ok('share', { on: true });
+    const other = await teacher(a, 'second');
+    expect((await other.b.send(`student?id=${id}`)).status).toBe(404);
+    expect((await s.send(`student?id=${id}`)).status).toBe(403);
+    expect((await new Browser().send(`student?id=${id}`)).status).toBe(401);
+    await other.b.refused('feedback/send', { id, ...comment }, 404, 'gone');
+  });
+
+  it('refuses results that are not well-formed', async () => {
+    await s.ok('share', { on: true });
+    for (const bad of [
+      { ...result(1), scores: { readings: 7 } },
+      { ...result(1), exp: '<b>' },
+      { ...result(1), mode: 'cheat' },
+      null,
+    ])
+      await s.refused('results', { results: [bad] }, 400, 'form');
+    await s.refused('results', { results: Array(26).fill(result(1)) }, 400, 'form');
+    expect(await rows('SELECT * FROM results')).toEqual([]);
+  });
+
+  it('feedback needs both halves, no contact details, and the admin can read it', async () => {
+    await s.ok('share', { on: true });
+    await t.b.refused('feedback/send', { id, good: comment.good, next: '' }, 400, 'form');
+    await t.b.refused(
+      'feedback/send',
+      { id, good: comment.good, next: 'Call me on 0771234567' },
+      422,
+      'phone',
+    );
+    await t.b.ok('feedback/send', { id, ...comment });
+    expect((await s.ok<{ me: Me }>('me')).me.newFeedback).toBe(1);
+    const { feedback } = await s.ok<{ feedback: Feedback[] }>('feedback');
+    expect(feedback).toMatchObject([{ ...comment, teacher: 'Teacher first', seen: false }]);
+    await s.ok('feedback/seen', {});
+    expect((await s.ok<{ me: Me }>('me')).me.newFeedback).toBe(0);
+    expect((await a.ok<AdminHome>('admin')).feedback).toMatchObject([
+      { ...comment, student: 'Nimali' },
+    ]);
+  });
+
+  it('a teacher cannot delete feedback the student has shown to the admin', async () => {
+    await s.ok('share', { on: true });
+    await t.b.ok('feedback/send', { id, ...comment });
+    const f = (await view()).feedback[0]!.id;
+    await s.ok('feedback/report', { id: f });
+    await t.b.refused('feedback/settle', { id: f, remove: true }, 403, 'reported');
+    await t.b.refused('feedback/settle', { id: f }, 404, 'gone');
+    expect((await a.ok<AdminHome>('admin')).feedback[0]!.reported).toBe(true);
+    await a.ok('feedback/settle', { id: f, remove: true });
+    expect((await s.ok<{ feedback: Feedback[] }>('feedback')).feedback).toEqual([]);
+  });
+
+  it('deleting the account deletes the results and the feedback', async () => {
+    await s.ok('share', { on: true });
+    await s.ok('results', { results: [result(1)] });
+    await t.b.ok('feedback/send', { id, ...comment });
+    await s.ok('delete', {});
+    expect(await rows('SELECT * FROM results')).toEqual([]);
+    expect(await rows('SELECT * FROM feedback')).toEqual([]);
   });
 });
 

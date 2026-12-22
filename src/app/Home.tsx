@@ -13,6 +13,7 @@ import { suggestNext, useProgress } from './progress';
 import { EXPERIMENTS, SECTIONS } from '../engine/registry';
 import { ASK_ON } from '../ask/flag';
 import { useAskT } from '../ask/i18n';
+import { useAsk } from '../ask/store';
 import './home.css';
 
 const OPEN_MS = 280;
@@ -21,6 +22,7 @@ export function Home() {
   const go = useNav((s) => s.go);
   const t = useT();
   const ask = useAskT();
+  const newFeedback = useAsk((s) => s.me?.newFeedback ?? 0);
   const progress = useProgress();
   const [opening, setOpening] = useState(false);
   const next = progress ? suggestNext(progress.last, progress.best) : undefined;
@@ -81,7 +83,7 @@ export function Home() {
           </span>
           <span>
             <strong {...enLang(ask('title'))}>{ask('title')}</strong>
-            {ask('door')}
+            {newFeedback > 0 ? `★ ${ask('fb.title')} (${newFeedback})` : ask('door')}
           </span>
           <span aria-hidden="true">→</span>
         </button>

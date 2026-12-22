@@ -186,6 +186,13 @@ function Shell({ binding, Scene, fov, overlays, DebugExtra, theory }: LabShellPr
       binding.session.subscribe((g, prev) => {
         if (g.feedback && g.feedback !== prev.feedback)
           play(g.feedback.tone === 'ok' ? 'ok' : 'warn');
+        // finished and saved: a student who shares results sends it now (D79)
+        if (
+          ASK_ON &&
+          (g as { saved?: boolean | null }).saved &&
+          !(prev as typeof g & { saved?: boolean | null }).saved
+        )
+          void import('../ask/sync').then((m) => m.syncIfSharing());
         if (g.stage !== prev.stage && g.stage !== first && !binding.stages[g.stage]?.fullScreen)
           play('stage');
       }),

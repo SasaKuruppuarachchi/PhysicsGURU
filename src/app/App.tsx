@@ -18,6 +18,9 @@ const LABS: Record<string, LazyExoticComponent<ComponentType>> = Object.fromEntr
   EXPERIMENTS.map((e) => [e.id, lazy(e.load)]),
 );
 
+// a student who chose to share results (D79): send what is waiting; for anybody else, nothing
+if (ASK_ON) void import('../ask/sync').then((m) => m.syncIfSharing());
+
 const AskScreen = ASK_ON ? lazy(() => import('../ask/AskScreen')) : null;
 
 function Lab({ id }: { id: string }) {

@@ -7,6 +7,8 @@ import { enLang, useAskT } from './i18n';
 import { useCall, useLoad } from './calls';
 import { ErrorLine, Loading, SureButton } from './parts';
 import { JoinClass } from './SignIn';
+import MyFeedback from './Feedback';
+import { Sharing } from './Sharing';
 
 export function StudentHome({ me }: { me: Me }) {
   const t = useAskT();
@@ -38,6 +40,8 @@ export function StudentHome({ me }: { me: Me }) {
           </>
         )}
       </section>
+      <MyFeedback />
+      {me.canAsk && <Sharing me={me} />}
       {/* leaving the class deletes its unanswered questions: load the list again */}
       <Mine key={me.classStatus ?? 'none'} />
     </>

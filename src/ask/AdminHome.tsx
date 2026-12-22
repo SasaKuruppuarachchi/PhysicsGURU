@@ -1,12 +1,13 @@
 /** The admin: who may teach here, reported and urgent questions of every class, and the log. */
 import { useState } from 'react';
 import { useSettings } from '../app/settings';
-import type { AdminHome, TeacherRow } from './shared';
+import type { AdminFeedback, AdminHome, TeacherRow } from './shared';
 import { api } from './store';
 import { enLang, useAskT } from './i18n';
 import { useCall, useLoad } from './calls';
-import { ErrorLine, Loading, SureButton } from './parts';
+import { ErrorLine, Loading, SureButton, T } from './parts';
 import { QuestionCard } from './QuestionCard';
+import { FeedbackText } from './Feedback';
 
 const loadHome = () => api<AdminHome>('admin');
 
@@ -37,6 +38,15 @@ export function AdminView() {
           ))}
         </ul>
       </section>
+      <section>
+        <h2 {...enLang(t('a.feedback'))}>{t('a.feedback')}</h2>
+        {!data.feedback.length && <p className="muted">{t('a.feedback.none')}</p>}
+        <ul className="ask-list">
+          {data.feedback.map((f) => (
+            <FeedbackItem key={f.id} f={f} again={again} />
+          ))}
+        </ul>
+      </section>
       <details className="card">
         <summary>{t('a.log')}</summary>
         {/* the action names are the server's own words, for the admin only */}
@@ -50,6 +60,39 @@ export function AdminView() {
         </ul>
       </details>
     </>
+  );
+}
+
+function FeedbackItem({ f, again }: { f: AdminFeedback; again: () => void }) {
+  const t = useAskT();
+  const { busy, error, run } = useCall();
+  const settle = (remove: boolean) =>
+    void run(() => api('feedback/settle', { id: f.id, remove })).then((ok) => ok && again());
+  return (
+    <li className="card ask-item" data-testid="ask-admin-feedback">
+      {f.reported && (
+        <p>
+          <strong>⚑ {t('a.feedback.reported')}</strong>
+        </p>
+      )}
+      <p>{t('a.feedback.to', { teacher: f.teacher, student: f.student })}</p>
+      <FeedbackText f={f} />
+      <ErrorLine code={error} />
+      <div className="row">
+        {f.reported && (
+          <button className="btn" disabled={busy} onClick={() => settle(false)}>
+            <T k="t.keep" />
+          </button>
+        )}
+        <SureButton
+          label="t.remove"
+          sure={t('t.fb.remove.sure')}
+          testId="ask-fb-remove"
+          disabled={busy}
+          onYes={() => settle(true)}
+        />
+      </div>
+    </li>
   );
 }
 

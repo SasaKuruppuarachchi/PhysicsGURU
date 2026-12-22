@@ -3,6 +3,8 @@
  * server (server/ask.ts), so both sides refuse the same things. Pure TypeScript.
  */
 
+import type { Result } from '../progress/levels.ts';
+
 export type Role = 'admin' | 'teacher' | 'student';
 export type QuestionStatus = 'waiting' | 'published' | 'declined' | 'hidden' | 'removed';
 export const DECLINE_REASONS = ['duplicate', 'unclear', 'personal', 'offtopic'] as const;
@@ -13,6 +15,10 @@ export type ReportReason = (typeof REPORT_REASONS)[number];
 export const ASK_LIMITS = {
   question: 500,
   answer: 1500,
+  feedback: 600,
+  /** results in one call, and kept for one student */
+  resultsPerCall: 25,
+  results: 500,
   username: 20,
   field: 80,
   password: 100,
@@ -35,6 +41,10 @@ export interface Me {
   /** student: the class, if any */
   classStatus?: 'pending' | 'active';
   teacherName?: string;
+  /** student: results finished from this time on go to the teacher; null: nothing is shared */
+  shareFrom?: string | null;
+  /** student: feedback not read yet */
+  newFeedback?: number;
   /** the one switch for asking and "I have this doubt too" */
   canAsk: boolean;
 }
@@ -76,6 +86,30 @@ export interface StudentRow {
   username: string;
   classStatus: 'pending' | 'active';
   under16: boolean;
+  /** shared results; null: the student does not share */
+  results: number | null;
+  /** when the latest one was finished */
+  last: string | null;
+}
+
+/** From the teacher to one student; the admin can read all of it. */
+export interface Feedback {
+  id: string;
+  teacher: string;
+  good: string;
+  next: string;
+  createdAt: string;
+  seen: boolean;
+  reported: boolean;
+}
+
+export interface StudentView {
+  results: Result[];
+  feedback: Feedback[];
+}
+
+export interface AdminFeedback extends Feedback {
+  student: string;
 }
 
 export interface TeacherHome {
@@ -106,6 +140,8 @@ export interface AdminHome {
   teachers: TeacherRow[];
   /** reported or urgent questions of every class */
   questions: TeacherQuestion[];
+  /** the latest feedback of every teacher, reported first */
+  feedback: AdminFeedback[];
   log: LogRow[];
 }
 

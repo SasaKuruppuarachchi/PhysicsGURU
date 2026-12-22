@@ -263,6 +263,146 @@
     "text": "මගේ ප්‍රශ්න",
     "_review": true
   },
+  "share.title": {
+    "text": "මගේ ප්‍රතිඵල බෙදාගන්න",
+    "_review": true
+  },
+  "share.what": {
+    "text": "ඔබ කැමති නම්, ඔබ කළ පරීක්ෂණ, දිනය, ආකාරය සහ කුසලතා ලකුණු ගුරුවරයාට පෙනේ. වෙන කිසිවක් හෝ වෙන සිසුන්ට කිසිවක් නොපෙනේ.",
+    "_review": true
+  },
+  "share.on": {
+    "text": "ගුරුවරයා සමඟ බෙදාගන්න",
+    "_review": true
+  },
+  "share.earlier": {
+    "text": "මෙම දුරකථනයේ ඇති කලින් ප්‍රතිඵලත්",
+    "_review": true
+  },
+  "share.earlier.help": {
+    "text": "මෙම දුරකථනය වෙනත් අයෙකුත් යොදාගත්තා නම් මෙය තෝරන්න එපා.",
+    "_review": true
+  },
+  "share.yes": {
+    "text": "ඔබේ ප්‍රතිඵල {{teacher}} ට පෙනේ.",
+    "_review": true
+  },
+  "share.off": {
+    "text": "බෙදාගැනීම නවත්වන්න",
+    "_review": true
+  },
+  "share.off.sure": {
+    "text": "බෙදාගැනීම නවත්වනවාද? දැනට ගුරුවරයාට පෙනෙන ප්‍රතිඵල මැකේ. ඔබේ ප්‍රතිඵල මෙම දුරකථනයේ ඉතිරි වේ.",
+    "_review": true
+  },
+  "share.see": {
+    "text": "මගේ ප්‍රතිඵල සහ කුසලතා",
+    "_review": true
+  },
+  "fb.title": {
+    "text": "ගුරුවරයාගෙන්",
+    "_review": true
+  },
+  "fb.new": {
+    "text": "අලුත්",
+    "_review": true
+  },
+  "fb.good": {
+    "text": "හොඳින් කළ දේ",
+    "_review": true
+  },
+  "fb.next": {
+    "text": "ඊළඟට කළ යුතු දේ",
+    "_review": true
+  },
+  "fb.report": {
+    "text": "පරිපාලකට පෙන්වන්න",
+    "_review": true
+  },
+  "fb.report.sure": {
+    "text": "මෙහි වැරදි දෙයක් තිබේද? පරිපාලක මෙය කියවනු ඇත. ගුරුවරයාට ඒ බව නොදන්වයි.",
+    "_review": true
+  },
+  "fb.reported": {
+    "text": "පරිපාලක මෙය බලනු ඇත.",
+    "_review": true
+  },
+  "t.shares": {
+    "text": "බෙදාගත් ප්‍රතිඵල: {{n}}",
+    "_review": true
+  },
+  "t.last": {
+    "text": "අවසන් දිනය {{d}}",
+    "_review": true
+  },
+  "t.noShare": {
+    "text": "ප්‍රතිඵල බෙදාගෙන නැත",
+    "_review": true
+  },
+  "t.see": {
+    "text": "දියුණුව බලන්න",
+    "_review": true
+  },
+  "t.noResults": {
+    "text": "තවම ප්‍රතිඵල නැත.",
+    "_review": true
+  },
+  "t.fb.write": {
+    "text": "අදහස් ලියන්න",
+    "_review": true
+  },
+  "t.fb.help": {
+    "text": "පුද්ගලයා ගැන නොව වැඩය ගැන ලියන්න. ඊළඟට කළ යුතු එක් දෙයක් කියන්න. පරිපාලකටත් මෙය කියවිය හැකිය.",
+    "_review": true
+  },
+  "t.fb.send": {
+    "text": "යවන්න",
+    "_review": true
+  },
+  "t.fb.sent": {
+    "text": "කලින් යැවූ ඒවා",
+    "_review": true
+  },
+  "t.fb.remove.sure": {
+    "text": "මෙම අදහස මකනවාද? සිසුවාට එය තවදුරටත් නොපෙනේ.",
+    "_review": true
+  },
+  "t.results": {
+    "text": "ප්‍රතිඵල",
+    "_review": true
+  },
+  "t.date": {
+    "text": "දිනය",
+    "_review": true
+  },
+  "t.exam": {
+    "text": "විභාග ආකාරය",
+    "_review": true
+  },
+  "a.feedback": {
+    "text": "සිසුන්ට දුන් අදහස්",
+    "_review": true
+  },
+  "a.feedback.none": {
+    "text": "තවම අදහස් නැත.",
+    "_review": true
+  },
+  "a.feedback.to": {
+    "text": "{{teacher}} විසින් {{student}} ට",
+    "_review": true
+  },
+  "a.feedback.reported": {
+    "text": "සිසුවා මෙය ඔබට පෙන්වා ඇත",
+    "_review": true
+  },
+  "err.share": {
+    "text": "මෙම සිසුවා දැනට ප්‍රතිඵල බෙදාගන්නේ නැත.",
+    "_review": true
+  },
+  "err.reported": {
+    "text": "පළමුව පරිපාලක මෙය කියවිය යුතුය.",
+    "_review": true
+  },
   "me.questions.none": {
     "text": "ඔබ තවම කිසිවක් අසා නැත. පරීක්ෂණයක් විවෘත කර ඉහළ ඇති ප්‍රශ්න බොත්තම තෝරන්න.",
     "_review": true
@@ -384,7 +524,7 @@
     "_review": true
   },
   "t.consent": {
-    "text": "දෙමාපියෙකු හෝ භාරකරුවෙකු එකඟ වී ඇත. එය ලිඛිතව මා සතුව තිබේ.",
+    "text": "දෙමාපියෙකු හෝ භාරකරුවෙකු පන්තියටත්, සිසුවා කැමති නම් ප්‍රතිඵල බෙදාගැනීමටත් එකඟ වී ඇත. එය ලිඛිතව මා සතුව තිබේ.",
     "_review": true
   },
   "t.reset": {

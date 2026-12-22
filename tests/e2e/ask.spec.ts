@@ -208,3 +208,151 @@ test('without an account every practical opens, and nothing is sent anywhere', a
   await expect(page.getByTestId('stage-panel')).toBeVisible();
   await expect(page.getByTestId('ask-open')).toHaveCount(0);
 });
+
+/** An account made without clicking through its form (the first test does that). */
+async function post(page: Page, path: string, data: object): Promise<void> {
+  await page.request.post(`${URL}/api/ask/${path}`, { data });
+}
+
+test('a student shares results by choice, and reads the teacher’s feedback before the scores', async ({
+  browser,
+}) => {
+  const admin = await open(browser);
+  await post(admin, 'setup', { code: 'setup', username: 'owner', password: PASS });
+  await post(admin, 'login', { username: 'owner', secret: PASS });
+  const teacher = await open(browser);
+  await post(teacher, 'signup/teacher', {
+    username: 'silva',
+    password: PASS,
+    fullName: 'S. Silva',
+    school: 'Central College',
+    contact: 'school office',
+  });
+  await admin.reload();
+  await admin.getByTestId('open-ask').click();
+  const row = admin.getByTestId('ask-teacher').filter({ hasText: 'silva' });
+  await row.getByTestId('ask-teacher-accept').click();
+  await row.getByTestId('ask-teacher-accept-yes').click();
+  await expect(row.getByTestId('ask-teacher-block')).toBeVisible();
+  await teacher.reload();
+  await teacher.getByTestId('open-ask').click();
+  const code = await teacher.getByTestId('ask-class-code').innerText();
+
+  // without an account: a finished practical gives the student their own skills page
+  const student = await (
+    await browser.newContext({ viewport: { width: 412, height: 860 }, hasTouch: true })
+  ).newPage();
+  const shared: string[] = [];
+  student.on('request', (r) => {
+    if (r.url().endsWith('/api/ask/results')) shared.push(r.postData() ?? '');
+  });
+  const finish = async () => {
+    await student.goto(`${URL}/?ask=1&debug=1&seed=7`);
+    await student.getByTestId('open-lab').click();
+    await student.getByTestId('start-exp26').click();
+    await student.getByRole('button', { name: 'debug ▸' }).click();
+    await student.getByTestId('debug-skip-results').click();
+    await expect(student.getByTestId('results-saved')).not.toBeEmpty({ timeout: 60_000 });
+  };
+  const results = async () => {
+    await student.goto(`${URL}/?ask=1`);
+    await student.getByTestId('home-xp').click();
+  };
+  await finish();
+  // an earlier, weaker day
+  await student.evaluate(
+    () =>
+      new Promise<void>((done, fail) => {
+        const req = indexedDB.open('physicsguru');
+        req.onerror = () => fail(req.error);
+        req.onsuccess = () => {
+          const s = req.result.transaction('attempts', 'readwrite').objectStore('attempts');
+          const all = s.getAll();
+          all.onsuccess = () => {
+            const at = new Date(Date.now() - 3 * 86_400_000).toISOString();
+            const old = {
+              ...all.result[0],
+              id: 'an-earlier-day',
+              startedAt: at,
+              finishedAt: at,
+              scores: { procedure: 0.5, readings: 0.2, graph: 0.5, calculation: 0.95, viva: 0.6 },
+            };
+            s.put(old).onsuccess = () => done();
+          };
+        };
+      }),
+  );
+  await results();
+  await expect(student.getByTestId('skill-readings')).toHaveAttribute('data-level', 'secure');
+  await expect(student.getByTestId('skill-readings')).toContainText('▲');
+  await expect(student.getByTestId('skill-next')).toBeVisible();
+  await look(student, 'skills', '.skills');
+  if (SHOTS) await student.screenshot({ path: `${SHOTS}/skills-full.png`, fullPage: true });
+
+  // in the class, but nothing is shared before the student says so
+  await post(student, 'signup/student', {
+    code,
+    username: 'Kasun',
+    pin: '402918',
+    under16: false,
+  });
+  await teacher.reload();
+  await teacher.getByTestId('open-ask').click();
+  await teacher.getByTestId('ask-accept').click();
+  await expect(teacher.getByTestId('ask-see')).toBeVisible();
+  await finish();
+  await student.goto(`${URL}/?ask=1`);
+  await student.getByTestId('open-ask').click();
+  await expect(student.getByTestId('ask-sharing')).toBeVisible();
+  expect(shared).toEqual([]);
+  await look(student, 'student-sharing');
+
+  // sharing from now on: the next practical goes by itself, the earlier ones do not
+  await student.getByTestId('ask-share-on').click();
+  await expect(student.getByTestId('ask-share-off')).toBeVisible();
+  await finish();
+  await expect.poll(() => shared.length).toBe(1);
+  expect(JSON.parse(shared[0]!).results).toHaveLength(1);
+  expect(shared[0]).not.toContain('an-earlier-day');
+
+  // the teacher sees the levels and writes
+  await teacher.reload();
+  await teacher.getByTestId('open-ask').click();
+  await teacher.getByTestId('ask-see').click();
+  await expect(teacher.getByTestId('ask-progress').getByTestId('skills')).toBeVisible();
+  await expect(teacher.getByTestId('ask-submit')).toBeDisabled();
+  await teacher.getByTestId('ask-fb-good').fill('You read the thermometer with care.');
+  await teacher.getByTestId('ask-fb-next').fill('Do the next one in exam mode.');
+  await look(teacher, 'teacher-progress');
+  await teacher.getByTestId('ask-submit').click();
+  await expect(teacher.getByTestId('ask-fb-good')).toHaveValue('');
+
+  // on "My results" the words stand above the levels
+  await results();
+  const words = student.getByTestId('ask-feedback');
+  await expect(words).toContainText('exam mode');
+  const top = async (id: string) => (await student.getByTestId(id).boundingBox())!.y;
+  expect(await top('ask-feedback')).toBeLessThan(await top('skills'));
+  if (SHOTS) await student.screenshot({ path: `${SHOTS}/results-full.png`, fullPage: true });
+  await words.getByTestId('ask-fb-report').click();
+  await words.getByTestId('ask-fb-report-yes').click();
+  await expect(words).toContainText('⚑');
+  await admin.reload();
+  await admin.getByTestId('open-ask').click();
+  await expect(admin.getByTestId('ask-admin-feedback')).toContainText('⚑');
+  await look(admin, 'admin-feedback');
+
+  // switched off: the teacher's copy is gone, the student's own page is not
+  await student.goto(`${URL}/?ask=1`);
+  await student.getByTestId('open-ask').click();
+  await student.getByTestId('ask-share-off').click();
+  await student.getByTestId('ask-share-off-yes').click();
+  await expect(student.getByTestId('ask-share-on')).toBeVisible();
+  await teacher.reload();
+  await teacher.getByTestId('open-ask').click();
+  await teacher.getByTestId('ask-see').click();
+  await expect(teacher.getByTestId('ask-progress')).toBeVisible();
+  await expect(teacher.getByTestId('skills')).toHaveCount(0);
+  await results();
+  await expect(student.getByTestId('skills')).toBeVisible();
+});

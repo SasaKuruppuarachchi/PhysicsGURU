@@ -1,5 +1,9 @@
 {
   "title": "Ask a teacher",
+  "door": {
+    "text": "Students ලාගේ ප්‍රශ්න, teachers ලාගේ පිළිතුරු",
+    "_review": true
+  },
   "close": "Close",
   "loading": "Loading…",
   "retry": "Try again",
@@ -7,56 +11,360 @@
   "no": "No",
   "save": "Save",
   "done": "Done",
+  "help": {
+    "text": "ගෙදරදී, පාසලේදී හෝ online ඔබට කරදරයක් වේ නම් {{n}} අමතන්න. ඒ ළමා උපකාරක සේවයයි.",
+    "_review": true
+  },
+  "help.urgent": {
+    "text": "ඔබ තනි වී නැත. දැන්ම ඔබ විශ්වාස කරන වැඩිහිටියෙකුට කියන්න, නැතහොත් {{n}} අමතන්න. Teacher ඔබේ ප්‍රශ්නය දකින්නට කලක් ගත විය හැකිය.",
+    "_review": true
+  },
   "board.title": "Questions & answers",
+  "board.saved": {
+    "text": "ඔබ offline. මේවා කලින් save කළ ඒවායි.",
+    "_review": true
+  },
+  "board.answer": {
+    "text": "Teacher ගේ පිළිතුර",
+    "_review": true
+  },
+  "board.noAnswer": {
+    "text": "Teacher ගේ පිළිතුර ලැබෙන තෙක් සිටී",
+    "_review": true
+  },
+  "board.votes": {
+    "text": "Students {{n}} දෙනෙකුට මෙම ගැටලුව තිබේ",
+    "_review": true
+  },
   "report": "Report",
+  "report.thanks": {
+    "text": "ස්තූතියි. Teacher කෙනෙක් මෙය බලනු ඇත.",
+    "_review": true
+  },
+  "ask.rules": {
+    "text": "නම්, phone numbers හෝ links ලියන්න එපා. පළමුව teacher ප්‍රශ්නය කියවයි. ඉන්පසු එය සැමට පෙනේ. ඔබේ නම නොපෙන්වයි.",
+    "_review": true
+  },
   "ask.send": "Send",
   "ask.sent": {
     "text": "යැවිණි. පිළිතුර \"My questions\" යටතේ බලන්න.",
+    "_review": true
+  },
+  "ask.join": {
+    "text": "ප්‍රශ්නයක් ඇසීමට ඔබේ teacher ගේ class එකට එක් වන්න. විද්‍යාගාරයේ අනෙක් සියල්ල class එකක් නැතිවත් ඔබට විවෘතයි.",
+    "_review": true
+  },
+  "ask.wait": {
+    "text": "{{teacher}} තවම ඔබව class එකට භාරගෙන නැත. ඉන්පසු ඔබට ප්‍රශ්න ඇසිය හැකිය.",
+    "_review": true
+  },
+  "out.open": {
+    "text": "සියලු පරීක්ෂණ සහ පිළිතුරු account එකක් නැතිවත් ඔබට විවෘතයි.",
+    "_review": true
+  },
+  "out.why": {
+    "text": "Class එකකට එක් වූ විට ඔබේම ප්‍රශ්නත් ඇසිය හැකිය.",
     "_review": true
   },
   "out.join": "Join a class",
   "out.login": "Sign in",
   "out.teacher": "I am a teacher",
   "f.username": "Username",
+  "f.username.help": {
+    "text": "ඔබේ සම්පූර්ණ නම යොදන්න එපා. ඔබේ username එක කුමක්දැයි teacher ට මුහුණට මුහුණ කියන්න.",
+    "_review": true
+  },
   "f.pin": "PIN (6 digits)",
   "f.secret": "PIN or password",
   "f.code": "Class code",
+  "f.code.help": {
+    "text": "මෙම code එක ඔබේ teacher ඔබට දෙයි.",
+    "_review": true
+  },
+  "f.age.help": {
+    "text": "ඔබේ වයස 16 ට අඩු නම් දෙමාපියෙකුගේ හෝ භාරකරුවෙකුගේ එකඟතාව අවශ්‍යයි. Teacher ඔවුන්ගෙන් අසනු ඇත.",
+    "_review": true
+  },
   "f.password": "Password (10 characters or more)",
+  "f.fullName": {
+    "text": "සම්පූර්ණ නම (ඔබේ class එකේ students ලාට පෙනේ)",
+    "_review": true
+  },
+  "f.contact": {
+    "text": "ඔබ කවුදැයි අප තහවුරු කරගන්නේ කෙසේද? (Phone හෝ email. Admin ට පමණක් පෙනේ)",
+    "_review": true
+  },
   "f.setup": "Setup code",
   "f.old": "Current PIN or password",
   "f.new": "New PIN or password",
   "admin.title": "Create the admin account",
   "teacher.apply": "Apply",
+  "teacher.wait": {
+    "text": "ඔබේ අයදුම්පත admin වෙත යැවිණි. එය අනුමත වූ පසු ඔබට class එක ආරම්භ කළ හැකිය.",
+    "_review": true
+  },
   "me.class": "Your class",
+  "me.class.wait": {
+    "text": "Teacher ඔබව භාරගන්නා තෙක් සිටී",
+    "_review": true
+  },
+  "me.class.none": {
+    "text": "ඔබ class එකක නැත.",
+    "_review": true
+  },
   "me.questions": "My questions",
+  "share.title": "Share my results",
+  "share.what": {
+    "text": "ඔබ කැමති නම්, ඔබ කළ පරීක්ෂණ, දිනය, mode එක සහ skills ලකුණු teacher ට පෙනේ. වෙන කිසිවක් නොපෙනේ. වෙන students ලාට කිසිවක් නොපෙනේ.",
+    "_review": true
+  },
+  "share.on": "Share with my teacher",
+  "share.earlier": {
+    "text": "මෙම phone එකේ ඇති කලින් results",
+    "_review": true
+  },
+  "share.earlier.help": {
+    "text": "මෙම phone එක වෙනත් අයෙකුත් යොදාගත්තා නම් මෙය තෝරන්න එපා.",
+    "_review": true
+  },
+  "share.yes": {
+    "text": "ඔබේ results {{teacher}} ට පෙනේ.",
+    "_review": true
+  },
+  "share.off": "Stop sharing",
+  "share.off.sure": {
+    "text": "Share කිරීම නවත්වනවාද? දැනට teacher ට පෙනෙන results මැකේ. ඔබේ results මෙම phone එකේ ඉතිරි වේ.",
+    "_review": true
+  },
+  "share.see": "My results and skills",
+  "fb.title": "From your teacher",
+  "fb.new": "New",
+  "fb.report": "Show it to the admin",
+  "fb.report.sure": {
+    "text": "මෙහි වැරදි දෙයක් තිබේද? Admin මෙය කියවනු ඇත. Teacher ට ඒ බව නොදන්වයි.",
+    "_review": true
+  },
+  "fb.reported": {
+    "text": "Admin මෙය බලනු ඇත.",
+    "_review": true
+  },
+  "t.shares": "Shared results: {{n}}",
+  "t.last": "last: {{d}}",
+  "t.noShare": {
+    "text": "Results share කරන්නේ නැත",
+    "_review": true
+  },
+  "t.see": "See progress",
+  "t.noResults": {
+    "text": "තවම results නැත.",
+    "_review": true
+  },
+  "t.fb.write": "Write feedback",
+  "t.fb.help": {
+    "text": "පුද්ගලයා ගැන නොව වැඩය ගැන ලියන්න. ඊළඟට කළ යුතු එක් දෙයක් කියන්න. Admin ටත් මෙය කියවිය හැකිය.",
+    "_review": true
+  },
+  "t.fb.send": "Send",
+  "t.fb.sent": "Sent earlier",
+  "t.fb.remove.sure": {
+    "text": "මෙම feedback එක මකනවාද? Student ට එය තවදුරටත් නොපෙනේ.",
+    "_review": true
+  },
+  "t.results": "Results",
+  "t.date": "Date",
+  "t.exam": "Exam mode",
+  "a.feedback": "Feedback to students",
+  "a.feedback.none": {
+    "text": "තවම feedback නැත.",
+    "_review": true
+  },
+  "a.feedback.to": "{{teacher}} → {{student}}",
+  "a.feedback.reported": {
+    "text": "Student මෙය ඔබට පෙන්වා ඇත",
+    "_review": true
+  },
+  "err.share": {
+    "text": "මෙම student දැනට results share කරන්නේ නැත.",
+    "_review": true
+  },
+  "err.reported": {
+    "text": "පළමුව admin මෙය කියවිය යුතුය.",
+    "_review": true
+  },
+  "me.status.waiting": {
+    "text": "Teacher මෙය ළඟදීම කියවයි",
+    "_review": true
+  },
   "me.status.answered": "Answered",
+  "reason.unclear": {
+    "text": "Teacher ට ප්‍රශ්නය පැහැදිලි නැත. වැඩි විස්තර සමඟ නැවත ලියන්න.",
+    "_review": true
+  },
   "me.account": "Account",
   "me.logout": "Sign out",
   "me.password": "Change PIN or password",
   "me.leave": "Leave the class",
+  "me.leave.sure": {
+    "text": "Class එකෙන් ඉවත් වනවාද? පිළිතුරු නොලැබුණු ඔබේ ප්‍රශ්න මැකී යයි.",
+    "_review": true
+  },
   "me.delete": "Delete my account",
+  "me.delete.sure": {
+    "text": "ඔබේ account එක සදහටම මකනවාද? පළ කළ ප්‍රශ්න ඔබේ නම නැතිව ඉතිරි වේ.",
+    "_review": true
+  },
   "t.code": "Class code",
+  "t.code.help": {
+    "text": "මෙම code එක class එකේදී ඔබේ students ලාට දෙන්න.",
+    "_review": true
+  },
   "t.code.new": "New code",
+  "t.code.sure": {
+    "text": "අලුත් code එකක් සාදනවාද? පරණ code එක තවදුරටත් ක්‍රියා නොකරයි. Class එකේ සිටින students ලාට බලපෑමක් නැත.",
+    "_review": true
+  },
   "t.students": "Students",
+  "t.students.none": {
+    "text": "තවම students ලා නැත.",
+    "_review": true
+  },
+  "t.new": {
+    "text": "එක් වීමට කැමතියි",
+    "_review": true
+  },
   "t.accept": "Accept",
+  "t.accept.help": {
+    "text": "ඔබ දන්නා students ලා පමණක් භාරගන්න. ඔවුන්ගේ username එක කුමක්දැයි මුහුණට මුහුණ අසන්න.",
+    "_review": true
+  },
   "t.remove": "Remove",
+  "t.remove.sure": {
+    "text": "{{name}} class එකෙන් ඉවත් කරනවාද?",
+    "_review": true
+  },
+  "t.consent": {
+    "text": "දෙමාපියෙකු හෝ භාරකරුවෙකු class එකටත්, student කැමති නම් results share කිරීමටත් එකඟ වී ඇත. එය ලිඛිතව මා සතුව තිබේ.",
+    "_review": true
+  },
   "t.reset": "New PIN",
   "t.reset.sure": {
-    "text": "{{name}} සඳහා අලුත් අංකයක් සාදනවාද?",
+    "text": "{{name}} සඳහා අලුත් PIN එකක් සාදනවාද?",
+    "_review": true
+  },
+  "t.reset.done": {
+    "text": "{{name}} සඳහා අලුත් එක: {{secret}}. එය මුහුණට මුහුණ දෙන්න. මෙය පෙන්වන්නේ එක් වරක් පමණි.",
     "_review": true
   },
   "t.queue": "Questions",
   "t.waiting": "New",
+  "t.hidden": {
+    "text": "Report එකක් නිසා සඟවා ඇත",
+    "_review": true
+  },
   "t.answered": "Answered",
+  "t.urgent": {
+    "text": "මෙම student ට උපකාර අවශ්‍ය විය හැකිය. අදම student සමඟ හෝ දෙමාපියන් සමඟ කතා කරන්න. ළමා උපකාරක සේවය {{n}}.",
+    "_review": true
+  },
+  "t.gone": "Deleted account",
+  "t.answer.help": {
+    "text": "දැන් පළ කර පසුව පිළිතුරු දිය හැකිය. එවිට එම ගැටලුවම ඇති අනෙක් students ලාටත් එය දැන්විය හැකිය.",
+    "_review": true
+  },
   "t.publish": "Publish",
   "t.edit": "Answer or edit",
   "t.decline": "Do not publish",
+  "t.decline.why": {
+    "text": "ඇයි? Student ට හේතුව පෙනේ.",
+    "_review": true
+  },
   "t.keep": "It is fine, keep it",
   "t.take": "Take it off",
   "a.teachers": "Teachers",
+  "a.teachers.none": {
+    "text": "තවම teachers ලා නැත.",
+    "_review": true
+  },
   "a.accept": "Accept",
+  "a.accept.sure": {
+    "text": "{{name}} teacher කෙනෙකු ලෙස අනුමත කරනවාද?",
+    "_review": true
+  },
   "a.reject": "Reject",
   "a.block": "Block",
+  "a.block.sure": {
+    "text": "{{name}} block කරනවාද? නැවත අනුමත කරන තෙක් එම class එකට ප්‍රශ්න ඇසිය නොහැකිය.",
+    "_review": true
+  },
   "a.blocked": "Blocked",
-  "a.reset": "New password"
+  "a.reset": "New password",
+  "a.count": "Students: {{n}}",
+  "a.watch": {
+    "text": "Reports ලැබූ හෝ හදිසි ප්‍රශ්න",
+    "_review": true
+  },
+  "a.log": {
+    "text": "Teachers ලා සහ admin කළ දේ",
+    "_review": true
+  },
+  "err.offline": {
+    "text": "ඔබ offline. ඔබ ලියූ දේ මෙහි තිබේ. Online වූ පසු නැවත උත්සාහ කරන්න.",
+    "_review": true
+  },
+  "err.signin": {
+    "text": "පළමුව sign in වන්න.",
+    "_review": true
+  },
+  "err.role": {
+    "text": "ඔබේ account එකෙන් මෙය කළ නොහැකිය.",
+    "_review": true
+  },
+  "err.pending": {
+    "text": "Admin තවම ඔබේ account එක අනුමත කර නැත.",
+    "_review": true
+  },
+  "err.blocked": {
+    "text": "මෙම account එක block කර ඇත. Admin සමඟ කතා කරන්න.",
+    "_review": true
+  },
+  "err.username": {
+    "text": "අකුරු හෝ ඉලක්කම් 3 ත් 20 ත් අතර ගණනක් යොදන්න. Phone numbers යොදන්න එපා.",
+    "_review": true
+  },
+  "err.taken": {
+    "text": "මෙම username එක දැනටමත් යොදාගෙන ඇත. වෙනත් එකක් තෝරන්න.",
+    "_review": true
+  },
+  "err.code": {
+    "text": "මෙම code එක වැරදියි. Teacher ගෙන් අසා නැවත බලන්න.",
+    "_review": true
+  },
+  "err.login": {
+    "text": "Username එක හෝ PIN එක වැරදියි.",
+    "_review": true
+  },
+  "err.locked": {
+    "text": "වැරදි උත්සාහයන් වැඩියි. මිනිත්තු 15 ක් රැඳී සිටින්න. Teacher ටත් ඔබට අලුත් PIN එකක් දිය හැකිය.",
+    "_review": true
+  },
+  "err.oneclass": {
+    "text": "ඔබ දැනටමත් class එකක සිටී. පළමුව එයින් ඉවත් වන්න.",
+    "_review": true
+  },
+  "err.class": {
+    "text": "Teacher තවම ඔබව class එකට භාරගෙන නැත.",
+    "_review": true
+  },
+  "err.phone": {
+    "text": "Phone number එක ඉවත් කරන්න. එය මෙහි දැමීම ආරක්ෂිත නැත.",
+    "_review": true
+  },
+  "err.link": {
+    "text": "Link එක හෝ ලිපිනය ඉවත් කරන්න.",
+    "_review": true
+  },
+  "err.social": {
+    "text": "Chat app එකේ නම ඉවත් කරන්න. ප්‍රශ්න සහ පිළිතුරු මෙහි පමණක් තබන්න.",
+    "_review": true
+  }
 }

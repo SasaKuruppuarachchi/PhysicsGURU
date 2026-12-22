@@ -20,9 +20,13 @@ language: A/L physics is examined in Sinhala terminology.
 
 ## Rules
 
-1. **One script per string.** A string is a short English label or a whole Sinhala sentence.
-   Never put an English word inside a Sinhala sentence, except a quoted on-screen button name
-   (`"Check" ඔබන්න`). The unit test `tests/unit/sien.test.ts` enforces this.
+1. **Everyday words in English, also inside a sentence** (D80, the owner's rule). What students say
+   in English stays English: admin, teacher, student, class, account, username, PIN, code, phone,
+   online, offline, results, share, feedback … The list is `src/i18n/everyday.json`; add a word
+   there when it is one that a student would say in English. Write the ending apart: `teacher ට`,
+   `teacher ගේ`, `class එකට`, `students ලා`. No other English word goes inside a Sinhala sentence,
+   except a quoted on-screen button name (`"Check" ඔබන්න`), and never a physics or apparatus word.
+   The full Sinhala mode (`si`) keeps the Sinhala words. `tests/unit/sien.test.ts` enforces this.
 2. **Never transliterate** English into Sinhala letters (no සෙටින්ග්ස්). If a word is not
    everyday English, it stays Sinhala.
 3. **Label + sentence** is allowed when a game word introduces a Sinhala explanation: use two

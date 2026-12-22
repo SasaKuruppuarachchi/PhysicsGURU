@@ -6,6 +6,7 @@ import {
   entryText,
   htmlLang,
   type Bundles,
+  type Entry,
 } from '../../src/i18n/translator';
 import si from '../../src/i18n/si.json';
 import sien from '../../src/i18n/sien.json';
@@ -19,10 +20,13 @@ import lsi from '../../src/i18n/lab/si.json';
 import lsien from '../../src/i18n/lab/sien.json';
 import asi from '../../src/ask/locales/si.json';
 import asien from '../../src/ask/locales/sien.json';
+import everyday from '../../src/i18n/everyday.json';
 import { migrateSettings, useSettings } from '../../src/app/settings';
 import { exp26Translator } from '../../src/experiments/exp26/i18n';
 
 const SINHALA = /[඀-෿]/;
+/** docs/LANGUAGE.md rule 1: words students say in English inside a Sinhala sentence */
+const EVERYDAY = new RegExp(`\\b(${everyday.words.join('|')})\\b`, 'gi');
 const BUNDLES = [
   { name: 'common', si, sien },
   { name: 'exp26', si: xsi, sien: xsien },
@@ -68,16 +72,28 @@ describe('සිංහල + English (sien) mode', () => {
       }
     });
 
-    it(`${b.name}: each entry is an English label or a Sinhala sentence, not a mix`, () => {
+    it(`${b.name}: each entry is an English label, or Sinhala with everyday English words only`, () => {
       for (const [k, e] of Object.entries(b.sien)) {
         const text = entryText(e)!;
         if (!SINHALA.test(text)) continue; // an English label
-        // Sinhala: Latin words only inside quotes, naming an on-screen button ("Check")
-        const outside = text.replace(/"[^"]*"/g, '').replace(/\{\{\w+\}\}/g, '');
+        // besides the everyday words, Latin only inside quotes, naming an on-screen button ("Check")
+        const outside = text
+          .replace(/"[^"]*"/g, '')
+          .replace(/\{\{\w+\}\}/g, '')
+          .replace(EVERYDAY, '');
         expect(outside, k).not.toMatch(/[A-Za-z]{2}/);
       }
     });
   }
+
+  it('says admin, teacher, class and account in English on the "Ask a teacher" screens', () => {
+    const formal = /පරිපාලක|ගුරුවර|පන්ති|ගිණුම|මුරපද|සිසු|අන්තර්ජාල/;
+    const shown = Object.entries(asi).map(([k, e]) => [
+      k,
+      entryText((asien as Record<string, Entry>)[k] ?? e)!,
+    ]);
+    expect(shown.filter(([, text]) => formal.test(text!))).toEqual([]);
+  });
 
   it('marks Latin-only labels as English for screen readers', () => {
     expect(enLang('Next →')).toEqual({ lang: 'en' });

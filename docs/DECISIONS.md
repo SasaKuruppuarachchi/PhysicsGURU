@@ -1602,3 +1602,36 @@ they became (playbook T63–T68):
   a question has arrived (they see it when they open the app). Before it opens: `docs/DEPLOY.md`.
 - Source: owner ("yes, build the question board … admin, student and teacher accounts"; "any student
   should be able to test and view the experiments without a class code"), this session.
+
+## D79 — 2026-12-22 — Mastery levels, sharing by choice, and teacher feedback
+
+- What: "My results" opens with the student's skills (procedure, readings, graph, calculation, viva),
+  each on one of four steps: Starting, Developing (40 %), Secure (70 %), Exam-ready (90 %, with at
+  least one result in exam mode). Under it, the change from the student's own earlier results and
+  one next step. It needs no account and stays on the device. No ranks, no class averages.
+- A level is the middle one of the last three results, over all practicals together, so one bad day
+  does not count. Practicals differ in difficulty, so a change can partly come from the practical.
+- Sharing: off until a student in a class switches it on, from that moment (earlier results on the
+  phone only with a second tick, because a phone may be shared). What goes: which practical, when,
+  mode, and the skill scores. Switching off or leaving the class deletes the teacher's copy.
+- Feedback: the teacher must write both what went well and what to do next. It stands above the
+  scores. The admin can read all of it, and a student can point the admin to one; the teacher can
+  then not delete it.
+- Why these rules: feedback helps by the information in it (Wisniewski, Zierer & Hattie 2020, 435
+  studies, d = 0.48), and more than a third of feedback interventions made performance worse (Kluger
+  & DeNisi 1996), mainly when it points at the person. Mastery programmes raised exam scores in 108
+  evaluations (Kulik, Kulik & Bangert-Drowns 1990; disputed by Slavin). Comparing with oneself is
+  well argued (Hughes 2011), but no strong proof that it raises marks was found.
+- Behind `?ask=1` like D77, except the skills card, which is part of "My results" for everybody.
+- Source: owner ("yes, build the dashboard with students choosing to share"), this session.
+
+## D80 — 2026-12-22 — Everyday English words inside sentences in the mixed mode (amends D20)
+
+- What: in `sien`, words such as admin, teacher, student, class, account, PIN, phone, online and
+  results are in English inside Sinhala sentences too, not only in short labels. The allowed words
+  are in `src/i18n/everyday.json`; the test refuses any other. Physics and apparatus words stay
+  Sinhala, and the full Sinhala mode is unchanged.
+- Why: the old rule, one script per string, left "පරිපාලක" and "ගුරුවරයා" in the sentences, which
+  students do not say.
+- Source: owner ("words like admin, teacher are commonly used and should be in the sinhala english
+  mode in english"), this session.

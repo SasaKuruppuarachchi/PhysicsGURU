@@ -5,9 +5,13 @@
   "home.loading": "Loading…",
   "nav.about": "About",
   "about.createdBy": "Created by",
+  "about.portfolio": "Portfolio ↗",
   "about.concept": "Concept & Educational Content",
   "about.facebook": "Facebook ↗",
-  "about.portfolio": "Portfolio ↗",
+  "about.free": {
+    "text": "නොමිලේ · Offline ක්‍රියා කරයි · ඔබ 🐞 report එකක් යැව්වොත් මිස කිසිවක් නොයවයි",
+    "_review": true
+  },
   "nav.home": "Home",
   "nav.history": "My results",
   "nav.settings": "Settings",
@@ -19,8 +23,20 @@
   "settings.mode.practice": "Practice (with hints)",
   "settings.mode.exam": "Exam (no hints)",
   "settings.lite": "Lite mode (for older phones)",
+  "settings.lite.help": {
+    "text": "සෙවණැලි සහ අමතර effects අක්‍රිය කරයි; එවිට පැරණි phones වලත් සුමටව ක්‍රියා කරයි.",
+    "_review": true
+  },
   "settings.sound": "Sound",
   "settings.storage": "Saved data",
+  "settings.storage.persisted": {
+    "text": "ඔබේ results මෙම phone එකේ ස්ථිරව save වේ.",
+    "_review": true
+  },
+  "settings.storage.notPersisted": {
+    "text": "Browser එකෙන් ඔබේ results මැකී යාමට ඉඩ ඇත. App එක install කළ විට ඒවා ආරක්ෂා වේ.",
+    "_review": true
+  },
   "settings.version": "Version",
   "on.on": "On",
   "on.off": "Off",
@@ -29,14 +45,53 @@
   "update.later": "Later",
   "offline.ready": "Ready offline ✓",
   "install.title": "Install {{app}}",
+  "install.why": {
+    "text": "Install කළ විට offline ක්‍රියා කරන අතර ඔබේ results ආරක්ෂිතව save වේ.",
+    "_review": true
+  },
   "install.button": "Install",
   "install.dismiss": "Not now",
   "install.ios.title": "Install on iPhone / iPad",
+  "install.ios.why": {
+    "text": "Install නොකළහොත්, ටික කලක් app එක විවෘත නොකළ විට Safari ඔබේ results මකා දැමීමට ඉඩ ඇත.",
+    "_review": true
+  },
   "history.title": "My results",
   "history.empty": "No results yet",
+  "skills.title": "My skills",
+  "skills.why": {
+    "text": "සැසඳෙන්නේ ඔබේම කලින් results සමඟ පමණි. සියලු පරීක්ෂණ එකට සලකයි. අවසන් results තුන ගන්නා නිසා එක් දිනක වැරදීමක් ගැටලුවක් නොවේ.",
+    "_review": true
+  },
+  "skills.viva": "Viva",
+  "level.starting": "Starting",
+  "level.developing": "Developing",
+  "level.secure": "Secure",
+  "level.examReady": "Exam-ready",
+  "skills.same": {
+    "text": "කලින් තිබූ level එකමයි",
+    "_review": true
+  },
+  "skills.down": {
+    "text": "පරිස්සමින් නැවත උත්සාහ කළොත් කලින් level එක ලබාගත හැකිය.",
+    "_review": true
+  },
+  "skills.first": {
+    "text": "මෙය ඔබේ පළමු result එකයි. වෙනස බැලීමට තවත් පරීක්ෂණයක් කරන්න.",
+    "_review": true
+  },
+  "skills.exam": {
+    "text": "ඉහළම level එකට පැමිණීමට hints නැතිව exam mode එකෙන් එකක් කරන්න.",
+    "_review": true
+  },
+  "skills.next": "Next step",
   "history.export": "Save my results as a file",
   "history.true": "true value {{v}}",
   "results.nextExp": "Next: {{name}}",
+  "lite.suggest": {
+    "text": "මෙම phone එකේ ත්‍රිමාණ දර්ශන සෙමින් ක්‍රියා කරයි. Lite mode එකට මාරු වෙනවාද?",
+    "_review": true
+  },
   "lite.enable": "Turn on",
   "common.ok": "OK",
   "common.cancel": "Cancel",
@@ -68,12 +123,20 @@
   "fb.name": "Your name or nickname (optional)",
   "fb.where": "{{exp}} · step {{n}} of {{m}}",
   "fb.send": "Send",
+  "fb.queued": {
+    "text": "මෙම phone එකේ save විය. ඔබ online වූ විට එය ඉබේම යැවේ.",
+    "_review": true
+  },
   "fb.close": "Close",
   "settings.font": "Text size",
   "home.lab": "Virtual lab",
   "home.open": "Open",
   "home.next": "Next",
   "home.done": "{{n}} of {{total}} done",
+  "panel.hintCost": {
+    "text": "(එක් hint එකකට −2 %)",
+    "_review": true
+  },
   "panel.more": "More",
   "theory.skip": "Skip",
   "theory.next": "Next",

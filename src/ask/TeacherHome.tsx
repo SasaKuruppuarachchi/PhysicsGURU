@@ -6,6 +6,7 @@ import { enLang, useAskT, type AskKey } from './i18n';
 import { useCall, useLoad } from './calls';
 import { ErrorLine, Loading, SureButton, T } from './parts';
 import { QuestionCard } from './QuestionCard';
+import { StudentProgress } from './StudentProgress';
 
 const GROUPS: { k: AskKey; has: (q: TeacherQuestion) => boolean }[] = [
   { k: 't.hidden', has: (q) => q.status === 'hidden' },
@@ -85,6 +86,7 @@ function Student({ s, again }: { s: StudentRow; again: () => void }) {
   const { busy, error, run } = useCall();
   const [consent, setConsent] = useState(false);
   const [secret, setSecret] = useState<string | null>(null);
+  const [open, setOpen] = useState(false);
   const pending = s.classStatus === 'pending';
   const act = (path: string, extra: object = {}) =>
     void run(() => api(`student/${path}`, { id: s.id, ...extra })).then((ok) => ok && again());
@@ -95,6 +97,12 @@ function Student({ s, again }: { s: StudentRow; again: () => void }) {
         {pending && <> · {t('t.new')}</>}
         {s.under16 && <> · {t('t.under16')}</>}
       </p>
+      {!pending && (
+        <p className="muted">
+          {s.results === null ? t('t.noShare') : t('t.shares', { n: s.results })}
+          {s.last && <> · {t('t.last', { d: new Date(s.last).toLocaleDateString('en-GB') })}</>}
+        </p>
+      )}
       {pending && s.under16 && (
         <label className="ask-check">
           <input
@@ -123,17 +131,27 @@ function Student({ s, again }: { s: StudentRow; again: () => void }) {
             <T k="t.accept" />
           </button>
         ) : (
-          <SureButton
-            label="t.reset"
-            sure={t('t.reset.sure', { name: s.username })}
-            testId="ask-reset"
-            disabled={busy}
-            onYes={() =>
-              void run(async () => {
-                setSecret((await api<{ secret: string }>('student/reset', { id: s.id })).secret);
-              })
-            }
-          />
+          <>
+            <button
+              className={'btn' + (open ? ' selected' : '')}
+              aria-expanded={open}
+              data-testid="ask-see"
+              onClick={() => setOpen(!open)}
+            >
+              <T k="t.see" />
+            </button>
+            <SureButton
+              label="t.reset"
+              sure={t('t.reset.sure', { name: s.username })}
+              testId="ask-reset"
+              disabled={busy}
+              onYes={() =>
+                void run(async () => {
+                  setSecret((await api<{ secret: string }>('student/reset', { id: s.id })).secret);
+                })
+              }
+            />
+          </>
         )}
         <SureButton
           label="t.remove"
@@ -143,6 +161,7 @@ function Student({ s, again }: { s: StudentRow; again: () => void }) {
           onYes={() => act('remove')}
         />
       </div>
+      {open && <StudentProgress id={s.id} shares={s.results !== null} />}
     </li>
   );
 }
