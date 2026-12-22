@@ -6,6 +6,7 @@
  */
 import type { ComponentType, ReactNode } from 'react';
 import type * as THREE from 'three';
+import type { FilmSounds } from '../sound/film';
 
 export interface Shot {
   position: THREE.Vector3;
@@ -76,5 +77,7 @@ export interface Theory {
   Stage: ComponentType<{ lite: boolean; clock: { t: number } }>;
   /** the words, in the student's language (`et`: the experiment's translator) */
   labels: (et: (key: string) => string) => LabelSpec[];
+  /** what is heard, by story time (D83); a film without it shows no loudspeaker */
+  sounds?: FilmSounds;
   guess?: (et: (key: string, vars?: Record<string, string | number>) => string) => Guess;
 }

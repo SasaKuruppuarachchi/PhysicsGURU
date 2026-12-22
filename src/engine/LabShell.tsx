@@ -33,6 +33,8 @@ import { resetLabView, useLabView } from './labView';
 import { ASK_ON } from '../ask/flag';
 import { useAsk } from '../ask/store';
 import { useAskT } from '../ask/i18n';
+import { quiet } from '../sound/player';
+import { SoundButton } from '../sound/SoundButton';
 import '../ui/lab.css';
 
 const DebugPanel = DEBUG ? lazy(() => import('../debug/ScenePanel')) : null;
@@ -71,6 +73,8 @@ export interface LabShellProps {
   overlays?: ReactNode;
   /** experiment rows in the ?debug=1 panel (lazy, loaded only with the flag) */
   DebugExtra?: ComponentType;
+  /** starts the practical's effect sounds and returns the stop (D83); shows the loudspeaker */
+  listen?: () => () => void;
   /** the theory intro (lazy): plays by itself the first time, later from its button in step 1 */
   theory?: () => Promise<{ default: Theory }>;
 }
@@ -89,7 +93,7 @@ export function LabShell(props: LabShellProps) {
   );
 }
 
-function Shell({ binding, Scene, fov, overlays, DebugExtra, theory }: LabShellProps) {
+function Shell({ binding, Scene, fov, overlays, DebugExtra, theory, listen }: LabShellProps) {
   const t = useT();
   const et = binding.useExpT();
   const up = useNav((s) => s.up);
@@ -158,6 +162,12 @@ function Shell({ binding, Scene, fov, overlays, DebugExtra, theory }: LabShellPr
   const askOpen = useAsk((s) => s.sheet);
   useEffect(() => () => useAsk.setState({ sheet: false }), []);
   const paused = !!mod.Overlay || !!mod.fullScreen || fbOpen || askOpen || studying;
+
+  // the practical is heard once its film is over, and not under a graph, a sheet or a lesson
+  useEffect(() => (showLab ? listen?.() : undefined), [listen, showLab]);
+  useEffect(() => {
+    if (listen && paused) quiet();
+  }, [listen, paused]);
 
   // Where the tester is, for the 🐞 report (taken when the panel opens).
   const title = et('title');
@@ -292,6 +302,7 @@ function Shell({ binding, Scene, fov, overlays, DebugExtra, theory }: LabShellPr
             ⟲
           </button>
         )}
+        {listen && showLab && <SoundButton className="btn icon" />}
         {AskSheet && (
           <button
             className="btn icon ask-open"

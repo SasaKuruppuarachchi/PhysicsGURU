@@ -1693,3 +1693,19 @@ they became (playbook T63–T68):
   so a new film has them without adding anything. `tests/unit/theory.test.ts` holds every film to it.
 - Why: a teacher liked the short films, but wanted a pause when text appears, to read and understand.
 - Source: a teacher's feedback, passed on by the owner, this session.
+
+## D83 — 2026-12-22 — Effect sounds, tried in practical 26 and its films
+
+- What: short sounds with what is seen (a stand put down, a rider on the beam, the burner catching,
+  the cork, the pieces sliding and splashing, a part of the relation appearing) and quiet
+  backgrounds while something goes on (flame, boiling, pouring, stirring). In a still picture only
+  the flame and the boiling go on, softly.
+- Calculated in the app (`src/sound/synth.ts`): no audio files, so nothing to download, no licence,
+  and it works offline. All of them take about 0.13 s of calculation on a PC, spread out beforehand.
+- The switch is Settings → Sounds, still off by default, now also a loudspeaker on the films and in
+  the lab. Every sound goes with something visible; no background music, which can distract.
+- A practical only listens to its own stores (`sounds.ts`), so no step knows about sound.
+- `scripts/sound-video.mjs` records a run and mixes in the same waveforms at the logged times.
+- Not done: the other 15 practicals; a listening test on a phone's loudspeaker.
+- Source: a tester's feedback passed on by the owner ("accent sounds like in games when animation
+  happens"), this session.

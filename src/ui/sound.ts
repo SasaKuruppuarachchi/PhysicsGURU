@@ -4,12 +4,14 @@
  * student turned sounds on (a user gesture has happened by then).
  */
 import { useSettings } from '../app/settings';
+import type {} from '../sound/player'; // window.__sounds
 
 export type Cue = 'tap' | 'ok' | 'warn' | 'stage' | 'star' | 'done';
 
 type Note = [freq: number, start: number, dur: number, type?: OscillatorType];
 
-const CUES: Record<Cue, Note[]> = {
+/** exported for scripts/sound-video.mjs */
+export const CUES: Record<Cue, Note[]> = {
   tap: [[880, 0, 0.04, 'triangle']],
   ok: [
     [660, 0, 0.09],
@@ -39,6 +41,7 @@ let ctx: AudioContext | null = null;
 
 export function play(cue: Cue): void {
   if (!useSettings.getState().sound) return;
+  window.__sounds?.push({ ms: performance.now(), cue, level: 1 });
   try {
     ctx ??= new AudioContext();
     if (ctx.state === 'suspended') void ctx.resume();

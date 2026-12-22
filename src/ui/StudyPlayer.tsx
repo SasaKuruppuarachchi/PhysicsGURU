@@ -24,6 +24,9 @@ import type { Shot } from '../engine/theory';
 import { Eq, eqText, Say } from './Eq';
 import { placeLabels, type LabelEls } from './theoryLabels';
 import { play as sound } from './sound';
+import { background, passed } from '../sound/film';
+import { hit, quiet } from '../sound/player';
+import { SoundButton } from '../sound/SoundButton';
 import './theory.css';
 import './study.css';
 
@@ -123,6 +126,8 @@ export function StudyPlayer({
   const total = plan[plan.length - 1]!.end;
   const clock = useMemo<StudyClock>(() => ({ t: 0, part: 0, step: 0, u: 0 }), []);
   const run = useRef({ T: 0, playing: false, dirty: true });
+  /** what has been heard: the step, and the story up to this time */
+  const heard = useRef({ step: -1, t: 0 });
   const view = useRef<View | null>(null);
   const els = useMemo<LabelEls>(() => ({ labels: new Map(), lines: new Map() }), []);
   const panel = useRef<HTMLElement>(null);
@@ -203,6 +208,26 @@ export function StudyPlayer({
           setOver(true);
         }
       }
+      if (study.film.sounds) {
+        const i = stepAt(plan, c.T);
+        const p = plan[i]!;
+        const s = study.parts[p.part]!.steps[p.step]!;
+        const at = storyTime(plan, c.T);
+        const h = heard.current;
+        if (i !== h.step) {
+          heard.current = { step: i, t: at };
+          if (c.playing) {
+            if (s.sound) hit(s.sound);
+            else if (s.eq?.includes('[')) hit('part');
+          }
+        } else if (at > h.t) {
+          // the things themselves; the lesson has its own cues for the relation
+          for (const x of passed(study.film.sounds, h.t, at))
+            if (x.hit !== 'part' && x.hit !== 'found') hit(x.hit, x.level);
+          h.t = at;
+        }
+        background(s.quiet ? null : study.film.sounds, at, c.playing);
+      }
       if (!c.dirty) return;
       c.dirty = false;
       const { width: w, height: h } = v.size;
@@ -265,6 +290,7 @@ export function StudyPlayer({
     };
     return () => {
       cancelAnimationFrame(raf);
+      quiet();
       window.removeEventListener('resize', redraw);
       delete window.__study;
     };
@@ -483,6 +509,7 @@ export function StudyPlayer({
               <span aria-hidden="true">{over ? '↺' : playing ? '⏸' : '▶'}</span>
             </button>
           )}
+          {study.film.sounds && <SoundButton />}
           {done ? (
             <button className="primary" data-testid="study-done" onClick={onPractical ?? onClose}>
               {label(onPractical ? 'study.practical' : 'study.done')} →

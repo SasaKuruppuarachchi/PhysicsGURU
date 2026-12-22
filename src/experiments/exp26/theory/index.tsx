@@ -8,6 +8,7 @@ import { BEATS, DURATION, GUESS_AT, P, rig, shotAt, T_END, temps, WATER_TOP } fr
 import { ramp } from '../../../apparatus/film';
 import { Sym } from '../../../ui/Sym';
 import { Stage } from './Stage';
+import { SOUNDS } from './sounds';
 
 const pieces = STEAM_THERMO_POS.clone().add(new THREE.Vector3(0.012, -0.002, 0));
 const chuteMid = LAYOUT.heater.clone().add(HEATER.chuteStart).lerp(CHUTE_OUTLET_WORLD, 0.5);
@@ -225,6 +226,7 @@ const theory: Theory = {
   warmUp: [2, 4.1, 5.8, 11, 17.3, 0],
   Stage,
   labels,
+  sounds: SOUNDS,
   guess: (et) => ({
     at: GUESS_AT,
     wait: 4,

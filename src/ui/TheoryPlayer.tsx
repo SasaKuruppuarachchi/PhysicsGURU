@@ -14,6 +14,9 @@ import type { Theory } from '../engine/theory';
 import { pausesOf } from '../engine/theoryPauses';
 import { placeLabels, type LabelEls } from './theoryLabels';
 import { play as sound } from './sound';
+import { follow } from '../sound/film';
+import { hit, quiet } from '../sound/player';
+import { SoundButton } from '../sound/SoundButton';
 import './theory.css';
 
 interface Gl {
@@ -82,6 +85,8 @@ export function TheoryPlayer({
     /** still to stand, s; and the first pause that has not been taken */
     rest: 0,
     pause: 0,
+    /** story time up to which the sounds have been played */
+    heard: 0,
   });
   const pressed = useRef(0);
   const view = useRef<View | null>(null);
@@ -98,6 +103,7 @@ export function TheoryPlayer({
   const finish = useCallback(() => {
     if (done.current) return;
     done.current = true;
+    quiet();
     run.current.playing = false;
     run.current.t = film.duration;
     run.current.dirty = true;
@@ -143,6 +149,12 @@ export function TheoryPlayer({
           setAsking(false);
         }
       }
+      if (film.sounds && !done.current) {
+        // the picture stands still to be read, for the guess, or under a finger
+        follow(film.sounds, c.heard, c.t, c.playing && !c.held && c.rest <= 0);
+        if (labels.some((l) => l.cls === 'cap' && l.from > c.heard && l.from <= c.t)) hit('word');
+        c.heard = c.t;
+      }
       if (!c.dirty) return;
       c.dirty = false;
       const b = film.beats.reduce((k, x, i) => (c.t >= x.at ? i : k), 0);
@@ -182,6 +194,7 @@ export function TheoryPlayer({
           rate: 1,
           rest: 0,
           pause,
+          heard: x,
         });
         setAsking(false);
       },
@@ -193,6 +206,7 @@ export function TheoryPlayer({
     };
     return () => {
       cancelAnimationFrame(raf);
+      quiet();
       window.removeEventListener('resize', redraw);
       delete window.__theory;
     };
@@ -349,6 +363,7 @@ export function TheoryPlayer({
         </div>
         <div className="theory-buttons">
           {held && <span className="theory-paused">⏸</span>}
+          {film.sounds && <SoundButton className="theory-sound" />}
           {reduced && (
             <button data-testid="theory-next" onClick={next} {...enLang(t('theory.next'))}>
               {t('theory.next')} ›

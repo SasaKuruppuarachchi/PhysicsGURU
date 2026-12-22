@@ -25,6 +25,9 @@ teacher" board when somebody opens it (D77); fonts are self-hosted via @fontsour
 - `src/ui/` — shared HTML UI (panels, number pad, SVG graph, toasts, theory intro player).
 - `src/experiments/<id>/theory/` — the 3D theory intro (D72; exp26 is the example) and its detailed,
   self-paced version `study.tsx` (D78), listed in `src/engine/studies.ts`.
+- `src/sound/` — effect sounds calculated in code (D83): `synth.ts` (waveforms, pure), `player.ts`,
+  `film.ts`. A practical's cues are in its `sounds.ts` and `theory/sounds.ts`; exp26 is the example.
+  Nothing is told by sound alone.
 - `src/storage/` — typed, versioned attempt record (= future sync payload), IndexedDB, export.
   Add fields only; bump `ATTEMPT_SCHEMA` and extend `migrate()` for a change of meaning.
 - `src/i18n/` — tiny typed translator; `si.json` is the master key set.

@@ -16,6 +16,7 @@ import { flow } from './flow';
 import { useGame } from './game';
 import { STAGES } from './stages';
 import { STAGE_IDS } from './content';
+import { listen } from './sounds';
 import './exp26.css';
 
 const Exp26Debug = DEBUG ? lazy(() => import('./debug')) : undefined;
@@ -48,6 +49,7 @@ export default function Exp26() {
       overlays={<Overlays />}
       DebugExtra={Exp26Debug}
       theory={theory}
+      listen={listen}
     />
   );
 }

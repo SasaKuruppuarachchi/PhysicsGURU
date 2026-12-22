@@ -10,6 +10,7 @@ import type { ComponentType } from 'react';
 import type { CameraPreset } from '../apparatus/cameraPresets';
 import type { LabelSpec, Theory } from './theory';
 import type { ExpTranslator } from './lab';
+import type { Hit } from '../sound/synth';
 
 /** Own words in the scene; `at`, `off`, `text` and `grow` get the intro's story time. */
 export type StudyTag = Omit<LabelSpec, 'from' | 'to' | 'words' | 'focus' | 'settle'>;
@@ -32,6 +33,10 @@ export interface StudyStep {
   tags?: readonly string[];
   /** the relation so far (markup of src/ui/Eq.tsx); stays until the next one in the part ('' = none) */
   eq?: string;
+  /** heard as the step begins; a new part of the relation has its own sound anyway */
+  sound?: Hit;
+  /** nothing of the intro's background is heard: the step shows something else */
+  quiet?: boolean;
   /** another view than the intro has at this moment */
   cam?: StudyView;
 }
