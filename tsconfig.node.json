@@ -20,6 +20,8 @@
     "playwright.config.ts",
     "pwa-assets.config.ts",
     "tests/e2e",
+    "tests/server",
+    "server",
     "scripts"
   ]
 }

@@ -1,0 +1,928 @@
+/**
+ * The "Ask a teacher" API (D77), behind functions/api/ask/[[path]].ts. Web-standard code only
+ * (Request, Response, crypto.subtle), so the same file runs on Cloudflare, in the tests and in
+ * scripts/ask-dev.mjs.
+ *
+ * Who may do what:
+ * - anyone, signed in or not: read published questions, report one;
+ * - a student in an accepted teacher's class: ask, "I have this doubt too";
+ * - a teacher the admin accepted: their own class and its questions;
+ * - the admin: teachers, reported and urgent questions of every class, the log.
+ * There are no messages between people: a question is published for everyone or declined with a
+ * fixed reason.
+ */
+import {
+  ASK_LIMITS,
+  badPin,
+  badUsername,
+  classCodeKey,
+  DECLINE_REASONS,
+  findContact,
+  looksUrgent,
+  REPORT_REASONS,
+  usernameKey,
+  type AdminHome,
+  type DeclineReason,
+  type LogRow,
+  type Me,
+  type MyQuestion,
+  type PublicQuestion,
+  type QuestionStatus,
+  type ReportReason,
+  type Role,
+  type StudentRow,
+  type TeacherHome,
+  type TeacherQuestion,
+  type TeacherRow,
+} from '../src/ask/shared.ts';
+
+/** The few D1 calls used here (kept local: no @cloudflare/workers-types dependency). */
+export interface Stmt {
+  bind(...values: unknown[]): Stmt;
+  run(): Promise<{ meta: { changes: number } }>;
+  first<T>(): Promise<T | null>;
+  all<T>(): Promise<{ results: T[] }>;
+}
+export interface Db {
+  prepare(sql: string): Stmt;
+  batch(list: Stmt[]): Promise<unknown>;
+}
+export interface AskEnv {
+  ASK_DB?: Db;
+  /** secret mixed into every password hash: the table alone cannot be used to guess PINs */
+  ASK_PEPPER?: string;
+  /** one-time code that lets the owner create the admin account */
+  ASK_SETUP_CODE?: string;
+}
+
+const MINUTE = 60_000;
+const DAY = 24 * 60 * MINUTE;
+const SESSION_DAYS: Record<Role, number> = { admin: 1, teacher: 14, student: 60 };
+const TRIES = 5;
+const LOCK_MIN = 15;
+/** across everybody: keeps a flood away without storing who sent it */
+const SIGNUPS_PER_HOUR = 200;
+const REPORTS_PER_HOUR = 60;
+/**
+ * PBKDF2 rounds, stored with each hash. Low on purpose: Cloudflare's free plan stops a request at
+ * 10 ms of CPU, and 50 000 rounds took 14 ms on a PC. A six-digit PIN is protected by ASK_PEPPER
+ * and the lock after five tries, not by the rounds. Measure on Cloudflare before going live.
+ */
+const ROUNDS = 20_000;
+const COOKIE = 'pg_ask';
+const CODE_LETTERS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+
+interface UserRow {
+  id: string;
+  role: Role;
+  username: string;
+  secret: string;
+  status: 'pending' | 'active' | 'blocked';
+  teacher_id: string | null;
+  class_status: 'pending' | 'active' | null;
+}
+
+class Refused extends Error {
+  status: number;
+  constructor(status: number, code: string) {
+    super(code);
+    this.status = status;
+  }
+}
+const no = (status: number, code: string): never => {
+  throw new Refused(status, code);
+};
+
+const enc = new TextEncoder();
+const hex = (b: ArrayBuffer | Uint8Array) =>
+  [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
+const randomHex = (bytes: number) => hex(crypto.getRandomValues(new Uint8Array(bytes)));
+const sha256 = async (s: string) => hex(await crypto.subtle.digest('SHA-256', enc.encode(s)));
+
+/** `n` symbols of `alphabet`, each equally likely. */
+function randomOf(alphabet: string, n: number): string {
+  let out = '';
+  const limit = 256 - (256 % alphabet.length);
+  while (out.length < n)
+    for (const b of crypto.getRandomValues(new Uint8Array(n * 2)))
+      if (b < limit && out.length < n) out += alphabet[b % alphabet.length];
+  return out;
+}
+
+async function derive(secret: string, salt: string, rounds: number, pepper: string) {
+  const key = await crypto.subtle.importKey(
+    'raw',
+    enc.encode(pepper),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign'],
+  );
+  const mixed = await crypto.subtle.sign('HMAC', key, enc.encode(secret.normalize('NFKC')));
+  const base = await crypto.subtle.importKey('raw', mixed, 'PBKDF2', false, ['deriveBits']);
+  return hex(
+    await crypto.subtle.deriveBits(
+      { name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode(salt), iterations: rounds },
+      base,
+      256,
+    ),
+  );
+}
+async function hashSecret(secret: string, pepper: string) {
+  const salt = randomHex(16);
+  return `${ROUNDS}$${salt}$${await derive(secret, salt, ROUNDS, pepper)}`;
+}
+function same(a: string, b: string): boolean {
+  let d = a.length ^ b.length;
+  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ (b.charCodeAt(i) || 0);
+  return d === 0;
+}
+async function secretOk(secret: string, stored: string, pepper: string) {
+  const [rounds, salt, want] = stored.split('$');
+  return same(await derive(secret, salt!, Number(rounds), pepper), want!);
+}
+/** A hash nobody's password has: an unknown username takes as long as a known one. */
+const NOBODY = `${ROUNDS}$${'0'.repeat(32)}$${'0'.repeat(64)}`;
+
+type Body = Record<string, unknown>;
+const str = (b: Body, k: string, max: number, min = 1): string => {
+  const v = b[k];
+  if (typeof v !== 'string') return no(400, 'form');
+  const s = v.trim();
+  return s.length < min || s.length > max ? no(400, 'form') : s;
+};
+const oneOf = <T extends string>(v: unknown, list: readonly T[]): T =>
+  list.includes(v as T) ? (v as T) : no(400, 'form');
+
+/** One request: the database, the time, and who is asking. */
+class Call {
+  db: Db;
+  env: AskEnv;
+  now: Date;
+  user: UserRow | null = null;
+  cookie: string | null = null;
+  setCookie: string | null = null;
+  https: boolean;
+  constructor(db: Db, env: AskEnv, now: Date, https: boolean) {
+    this.db = db;
+    this.env = env;
+    this.now = now;
+    this.https = https;
+  }
+  get pepper(): string {
+    return this.env.ASK_PEPPER ?? no(503, 'off');
+  }
+  ago(ms: number) {
+    return new Date(this.now.getTime() - ms).toISOString();
+  }
+  q(sql: string, ...v: unknown[]) {
+    return this.db.prepare(sql).bind(...v);
+  }
+  one<T>(sql: string, ...v: unknown[]) {
+    return this.q(sql, ...v).first<T>();
+  }
+  async all<T>(sql: string, ...v: unknown[]) {
+    return (await this.q(sql, ...v).all<T>()).results;
+  }
+  async count(sql: string, ...v: unknown[]) {
+    return (await this.one<{ n: number }>(sql, ...v))?.n ?? 0;
+  }
+  log(action: string, target: string | null, detail: string | null = null) {
+    return this.q(
+      'INSERT INTO audit (at, actor_id, action, target_id, detail) VALUES (?, ?, ?, ?, ?)',
+      this.now.toISOString(),
+      this.user!.id,
+      action,
+      target,
+      detail,
+    );
+  }
+  /** The signed-in user in one of these roles, accepted and not blocked. */
+  need(...roles: Role[]): UserRow {
+    if (!this.user) return no(401, 'signin');
+    if (!roles.includes(this.user.role)) return no(403, 'role');
+    if (this.user.status !== 'active') return no(403, 'pending');
+    return this.user;
+  }
+  async open(user: UserRow) {
+    const token = randomHex(32);
+    const days = SESSION_DAYS[user.role];
+    await this.db.batch([
+      this.q('DELETE FROM sessions WHERE expires_at < ?', this.now.toISOString()),
+      this.q(
+        'INSERT INTO sessions (token_hash, user_id, expires_at) VALUES (?, ?, ?)',
+        await sha256(token),
+        user.id,
+        this.ago(-days * DAY),
+      ),
+    ]);
+    this.user = user;
+    this.bake(token, days * 86400);
+  }
+  bake(token: string, maxAge: number) {
+    this.setCookie =
+      `${COOKIE}=${token}; Path=/api/ask; HttpOnly; SameSite=Strict; Max-Age=${maxAge}` +
+      (this.https ? '; Secure' : '');
+  }
+}
+
+// ---- accounts ----
+
+async function me(c: Call): Promise<{ me: Me | null }> {
+  const u = c.user;
+  if (!u) return { me: null };
+  const teacher = u.teacher_id
+    ? await c.one<{ full_name: string; status: string }>(
+        'SELECT full_name, status FROM users WHERE id = ?',
+        u.teacher_id,
+      )
+    : null;
+  return {
+    me: {
+      id: u.id,
+      role: u.role,
+      username: u.username,
+      status: u.status,
+      ...(u.class_status ? { classStatus: u.class_status } : {}),
+      ...(teacher ? { teacherName: teacher.full_name } : {}),
+      canAsk: u.role === 'student' && u.class_status === 'active' && teacher?.status === 'active',
+    },
+  };
+}
+
+async function addUser(c: Call, u: { role: Role; name: string; secret: string } & Body) {
+  if (badUsername(u.name)) no(400, 'username');
+  const key = usernameKey(u.name);
+  if (await c.one('SELECT id FROM users WHERE username_key = ?', key)) no(409, 'taken');
+  const row: UserRow = {
+    id: randomHex(12),
+    role: u.role,
+    username: u.name,
+    secret: await hashSecret(u.secret, c.pepper),
+    status: u.role === 'teacher' ? 'pending' : 'active',
+    teacher_id: (u.teacherId as string) ?? null,
+    class_status: u.teacherId ? 'pending' : null,
+  };
+  await c
+    .q(
+      `INSERT INTO users (id, role, username, username_key, secret, status, created_at,
+         full_name, school, contact, teacher_id, class_status, under16)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      row.id,
+      row.role,
+      row.username,
+      key,
+      row.secret,
+      row.status,
+      c.now.toISOString(),
+      u.fullName ?? null,
+      u.school ?? null,
+      u.contact ?? null,
+      row.teacher_id,
+      row.class_status,
+      u.under16 ? 1 : 0,
+    )
+    .run();
+  await c.open(row);
+}
+
+async function roomForSignup(c: Call) {
+  const n = await c.count(
+    'SELECT COUNT(*) AS n FROM users WHERE created_at > ?',
+    c.ago(60 * MINUTE),
+  );
+  if (n >= SIGNUPS_PER_HOUR) no(429, 'busy');
+}
+
+async function tooMany(c: Call, key: string) {
+  const t = await c.one<{ n: number; until: string }>(
+    'SELECT n, until FROM tries WHERE key = ?',
+    key,
+  );
+  if (t && t.n >= TRIES && t.until > c.now.toISOString()) no(429, 'locked');
+}
+/** Count a wrong attempt; the count starts again LOCK_MIN after the last one. */
+const wrongTry = (c: Call, key: string) =>
+  c
+    .q(
+      `INSERT INTO tries (key, n, until) VALUES (?, 1, ?)
+       ON CONFLICT (key) DO UPDATE SET
+         n = CASE WHEN until < ? THEN 1 ELSE n + 1 END, until = excluded.until`,
+      key,
+      c.ago(-LOCK_MIN * MINUTE),
+      c.now.toISOString(),
+    )
+    .run();
+
+const password = (b: Body, k = 'password') =>
+  str(b, k, ASK_LIMITS.password, ASK_LIMITS.passwordMin);
+
+/** The teacher whose class has this code. */
+async function classOf(c: Call, b: Body): Promise<string> {
+  const row = await c.one<{ teacher_id: string }>(
+    `SELECT k.teacher_id FROM classes k JOIN users u ON u.id = k.teacher_id
+     WHERE k.code = ? AND u.status = 'active'`,
+    classCodeKey(str(b, 'code', 20)),
+  );
+  return row ? row.teacher_id : no(404, 'code');
+}
+
+async function newCode(c: Call): Promise<string> {
+  for (;;) {
+    const code = randomOf(CODE_LETTERS, 6);
+    if (!(await c.one('SELECT code FROM classes WHERE code = ?', code))) return code;
+  }
+}
+
+const accounts: Record<string, (c: Call, b: Body) => Promise<unknown>> = {
+  async setup(c, b) {
+    await tooMany(c, 'setup');
+    if (await c.one("SELECT id FROM users WHERE role = 'admin'")) no(409, 'taken');
+    const want = c.env.ASK_SETUP_CODE;
+    if (!want || !same(str(b, 'code', 100), want)) {
+      await wrongTry(c, 'setup');
+      no(403, 'code');
+    }
+    await addUser(c, { role: 'admin', name: str(b, 'username', 40), secret: password(b) });
+    return me(c);
+  },
+  async login(c, b) {
+    const key = usernameKey(str(b, 'username', 40));
+    await tooMany(c, key);
+    const u = await c.one<UserRow>('SELECT * FROM users WHERE username_key = ?', key);
+    const ok = await secretOk(str(b, 'secret', ASK_LIMITS.password), u?.secret ?? NOBODY, c.pepper);
+    if (!u || !ok) {
+      await wrongTry(c, key);
+      return no(403, 'login');
+    }
+    if (u.status === 'blocked') no(403, 'blocked');
+    await c.q('DELETE FROM tries WHERE key = ?', key).run();
+    await c.open(u);
+    return me(c);
+  },
+  async logout(c) {
+    if (c.cookie) await c.q('DELETE FROM sessions WHERE token_hash = ?', c.cookie).run();
+    c.user = null;
+    c.bake('', 0);
+    return { me: null };
+  },
+  async 'signup/teacher'(c, b) {
+    await roomForSignup(c);
+    await addUser(c, {
+      role: 'teacher',
+      name: str(b, 'username', 40),
+      secret: password(b),
+      fullName: str(b, 'fullName', ASK_LIMITS.field, 3),
+      school: str(b, 'school', ASK_LIMITS.field, 2),
+      contact: str(b, 'contact', ASK_LIMITS.field, 5),
+    });
+    return me(c);
+  },
+  async 'signup/student'(c, b) {
+    await roomForSignup(c);
+    if (typeof b.under16 !== 'boolean') no(400, 'form');
+    const pin = str(b, 'pin', 10);
+    if (badPin(pin)) no(400, 'pin');
+    const teacherId = await classOf(c, b);
+    await addUser(c, {
+      role: 'student',
+      name: str(b, 'username', 40),
+      secret: pin,
+      teacherId,
+      under16: b.under16,
+    });
+    return me(c);
+  },
+  async password(c, b) {
+    const u = c.user ?? no(401, 'signin');
+    await tooMany(c, usernameKey(u.username));
+    if (!(await secretOk(str(b, 'old', ASK_LIMITS.password), u.secret, c.pepper))) {
+      await wrongTry(c, usernameKey(u.username));
+      no(403, 'login');
+    }
+    const next = u.role === 'student' ? str(b, 'secret', 10) : password(b, 'secret');
+    if (u.role === 'student' && badPin(next)) no(400, 'pin');
+    await c.db.batch([
+      c.q('UPDATE users SET secret = ? WHERE id = ?', await hashSecret(next, c.pepper), u.id),
+      // signs out every other device
+      c.q('DELETE FROM sessions WHERE user_id = ? AND token_hash <> ?', u.id, c.cookie),
+    ]);
+    return { ok: true };
+  },
+};
+
+// ---- students ----
+
+/** The student may ask: in an active class of an active teacher. */
+async function needAsk(c: Call): Promise<UserRow & { teacher_id: string }> {
+  const u = c.need('student');
+  if (!(await me(c)).me!.canAsk) no(403, 'class');
+  return u as UserRow & { teacher_id: string };
+}
+
+const student: Record<string, (c: Call, b: Body) => Promise<unknown>> = {
+  async join(c, b) {
+    const u = c.need('student');
+    if (u.teacher_id) no(409, 'oneclass');
+    const teacherId = await classOf(c, b);
+    await c
+      .q(
+        "UPDATE users SET teacher_id = ?, class_status = 'pending', consent_at = NULL WHERE id = ?",
+        teacherId,
+        u.id,
+      )
+      .run();
+    c.user = { ...u, teacher_id: teacherId, class_status: 'pending' };
+    return me(c);
+  },
+  async leave(c) {
+    const u = c.need('student');
+    await c.db.batch(outOfClass(c, u.id));
+    c.user = { ...u, teacher_id: null, class_status: null };
+    return me(c);
+  },
+  /** Everything about the student goes; published questions stay, with no author. */
+  async delete(c) {
+    const u = c.need('student');
+    const own = "SELECT id FROM questions WHERE author_id = ? AND status <> 'published'";
+    await c.db.batch([
+      c.q('DELETE FROM votes WHERE user_id = ?', u.id),
+      c.q(`DELETE FROM votes WHERE question_id IN (${own})`, u.id),
+      c.q(`DELETE FROM reports WHERE question_id IN (${own})`, u.id),
+      c.q("DELETE FROM questions WHERE author_id = ? AND status <> 'published'", u.id),
+      // the student's own wording goes; the text the teacher published stays
+      c.q('UPDATE questions SET author_id = NULL, text = public_text WHERE author_id = ?', u.id),
+      c.q('DELETE FROM sessions WHERE user_id = ?', u.id),
+      c.q('DELETE FROM tries WHERE key = ?', usernameKey(u.username)),
+      c.q('DELETE FROM users WHERE id = ?', u.id),
+    ]);
+    c.user = null;
+    c.bake('', 0);
+    return { me: null };
+  },
+  async ask(c, b) {
+    const u = await needAsk(c);
+    const text = str(b, 'text', ASK_LIMITS.question, 8);
+    const exp = str(b, 'exp', 12);
+    if (!/^exp\d{2}i{0,2}$/.test(exp)) no(400, 'form');
+    const found = findContact(text);
+    if (found) no(422, found);
+    const waiting = await c.count(
+      "SELECT COUNT(*) AS n FROM questions WHERE author_id = ? AND status = 'waiting'",
+      u.id,
+    );
+    if (waiting >= ASK_LIMITS.waiting) no(429, 'waiting');
+    const today = await c.count(
+      'SELECT COUNT(*) AS n FROM questions WHERE author_id = ? AND created_at > ?',
+      u.id,
+      c.ago(DAY),
+    );
+    if (today >= ASK_LIMITS.daily) no(429, 'daily');
+    const urgent = looksUrgent(text);
+    await c
+      .q(
+        `INSERT INTO questions (id, author_id, teacher_id, exp, stage, step, text, status, urgent,
+           created_at) VALUES (?, ?, ?, ?, ?, ?, ?, 'waiting', ?, ?)`,
+        randomHex(12),
+        u.id,
+        u.teacher_id,
+        exp,
+        typeof b.stage === 'string' && /^\w{1,40}$/.test(b.stage) ? b.stage : null,
+        Number.isInteger(b.step) && (b.step as number) > 0 && (b.step as number) < 50
+          ? b.step
+          : null,
+        text,
+        urgent ? 1 : 0,
+        c.now.toISOString(),
+      )
+      .run();
+    return { ok: true, urgent };
+  },
+  async vote(c, b) {
+    const u = await needAsk(c);
+    const id = str(b, 'id', 40);
+    if (!(await c.one("SELECT id FROM questions WHERE id = ? AND status = 'published'", id)))
+      no(404, 'gone');
+    await c
+      .q(
+        b.on === false
+          ? 'DELETE FROM votes WHERE question_id = ? AND user_id = ?'
+          : 'INSERT OR IGNORE INTO votes (question_id, user_id) VALUES (?, ?)',
+        id,
+        u.id,
+      )
+      .run();
+    return { ok: true };
+  },
+};
+
+/** Out of the class: questions the old teacher has not answered go too. */
+const outOfClass = (c: Call, id: string) => [
+  c.q("DELETE FROM questions WHERE author_id = ? AND status = 'waiting'", id),
+  c.q(
+    'UPDATE users SET teacher_id = NULL, class_status = NULL, consent_at = NULL WHERE id = ?',
+    id,
+  ),
+];
+
+// ---- the board ----
+
+interface QRow {
+  id: string;
+  exp: string;
+  stage: string | null;
+  step: number | null;
+  text: string;
+  public_text: string | null;
+  answer: string | null;
+  status: QuestionStatus;
+  decline_reason: DeclineReason | null;
+  urgent: number;
+  created_at: string;
+  votes: number;
+  voted: number;
+  student: string | null;
+  reports: string | null;
+}
+const VOTES = '(SELECT COUNT(*) FROM votes WHERE question_id = q.id) AS votes';
+
+async function board(c: Call, exp: string): Promise<{ questions: PublicQuestion[] }> {
+  const rows = await c.all<QRow>(
+    `SELECT q.*, ${VOTES},
+       EXISTS (SELECT 1 FROM votes WHERE question_id = q.id AND user_id = ?) AS voted
+     FROM questions q WHERE exp = ? AND status = 'published'
+     ORDER BY votes DESC, created_at DESC LIMIT 100`,
+    c.user?.id ?? '',
+    exp,
+  );
+  return {
+    questions: rows.map((r) => ({
+      id: r.id,
+      exp: r.exp,
+      stage: r.stage,
+      step: r.step,
+      text: r.public_text ?? '',
+      answer: r.answer,
+      votes: r.votes,
+      voted: !!r.voted,
+    })),
+  };
+}
+
+const mineOf = (r: QRow): MyQuestion => ({
+  id: r.id,
+  exp: r.exp,
+  step: r.step,
+  text: r.text,
+  status: r.status,
+  publicText: r.public_text,
+  answer: r.answer,
+  reason: r.decline_reason,
+  votes: r.votes,
+  createdAt: r.created_at,
+});
+
+async function mine(c: Call): Promise<{ questions: MyQuestion[] }> {
+  const rows = await c.all<QRow>(
+    `SELECT q.*, ${VOTES} FROM questions q WHERE author_id = ?
+     ORDER BY created_at DESC LIMIT 100`,
+    c.need('student').id,
+  );
+  return { questions: rows.map(mineOf) };
+}
+
+/** Anyone may report. An unsafe or personal post is hidden at once, unless already rechecked. */
+async function report(c: Call, b: Body) {
+  const id = str(b, 'id', 40);
+  const reason = oneOf<ReportReason>(b.reason, REPORT_REASONS);
+  if (
+    (await c.count('SELECT COUNT(*) AS n FROM reports WHERE created_at > ?', c.ago(60 * MINUTE))) >=
+    REPORTS_PER_HOUR
+  )
+    no(429, 'busy');
+  if (!(await c.one("SELECT id FROM questions WHERE id = ? AND status = 'published'", id)))
+    no(404, 'gone');
+  await c.db.batch([
+    c.q(
+      'INSERT INTO reports (id, question_id, reason, created_at) VALUES (?, ?, ?, ?)',
+      randomHex(12),
+      id,
+      reason,
+      c.now.toISOString(),
+    ),
+    ...(reason === 'wrong'
+      ? []
+      : [c.q("UPDATE questions SET status = 'hidden' WHERE id = ? AND checked = 0", id)]),
+  ]);
+  return { ok: true };
+}
+
+// ---- teacher and admin ----
+
+const forTeacher = (r: QRow): TeacherQuestion => ({
+  ...mineOf(r),
+  student: r.student,
+  urgent: !!r.urgent,
+  reports: r.reports ? (r.reports.split(',') as ReportReason[]) : [],
+});
+const TEACHER_SELECT = `SELECT q.*, ${VOTES}, u.username AS student,
+    (SELECT GROUP_CONCAT(DISTINCT reason) FROM reports WHERE question_id = q.id AND open = 1)
+      AS reports
+  FROM questions q LEFT JOIN users u ON u.id = q.author_id`;
+
+async function teacherHome(c: Call): Promise<TeacherHome> {
+  const u = c.need('teacher');
+  const students = await c.all<{
+    id: string;
+    username: string;
+    class_status: StudentRow['classStatus'];
+    under16: number;
+  }>(
+    `SELECT id, username, class_status, under16 FROM users WHERE teacher_id = ?
+     ORDER BY class_status DESC, username`,
+    u.id,
+  );
+  const questions = await c.all<QRow>(
+    `${TEACHER_SELECT} WHERE q.teacher_id = ? AND q.status IN ('waiting', 'published', 'hidden')
+     ORDER BY q.status = 'hidden' DESC, q.status = 'waiting' DESC, q.urgent DESC,
+       q.answer IS NULL DESC, votes DESC, q.created_at LIMIT 200`,
+    u.id,
+  );
+  return {
+    code: (await c.one<{ code: string }>('SELECT code FROM classes WHERE teacher_id = ?', u.id))!
+      .code,
+    students: students.map((s) => ({
+      id: s.id,
+      username: s.username,
+      classStatus: s.class_status,
+      under16: !!s.under16,
+    })),
+    questions: questions.map(forTeacher),
+  };
+}
+
+async function adminHome(c: Call): Promise<AdminHome> {
+  c.need('admin');
+  const teachers = await c.all<TeacherRow>(
+    `SELECT id, username, status, full_name AS fullName, school, contact,
+       (SELECT COUNT(*) FROM users s WHERE s.teacher_id = t.id AND s.class_status = 'active')
+         AS students
+     FROM users t WHERE role = 'teacher' ORDER BY status = 'pending' DESC, created_at DESC`,
+  );
+  const questions = await c.all<QRow>(
+    `${TEACHER_SELECT} WHERE q.status = 'hidden' OR (q.urgent = 1 AND q.status = 'waiting')
+       OR EXISTS (SELECT 1 FROM reports WHERE question_id = q.id AND open = 1)
+     ORDER BY q.urgent DESC, q.created_at LIMIT 200`,
+  );
+  const log = await c.all<LogRow>(
+    `SELECT a.at, a.action, a.detail, COALESCE(u.username, '–') AS actor, t.username AS target
+     FROM audit a LEFT JOIN users u ON u.id = a.actor_id LEFT JOIN users t ON t.id = a.target_id
+     ORDER BY a.n DESC LIMIT 200`,
+  );
+  return { teachers, questions: questions.map(forTeacher), log };
+}
+
+/** A question this teacher (own class) or the admin (any class) may handle. */
+async function theirQuestion(c: Call, b: Body) {
+  const u = c.need('teacher', 'admin');
+  const q = await c.one<{ id: string; teacher_id: string; status: QuestionStatus }>(
+    'SELECT id, teacher_id, status FROM questions WHERE id = ?',
+    str(b, 'id', 40),
+  );
+  if (!q || (u.role === 'teacher' && q.teacher_id !== u.id)) return no(404, 'gone');
+  return q;
+}
+
+async function theirStudent(c: Call, b: Body) {
+  const u = c.need('teacher');
+  const s = await c.one<{ id: string; under16: number; class_status: string }>(
+    'SELECT id, under16, class_status FROM users WHERE id = ? AND teacher_id = ?',
+    str(b, 'id', 40),
+    u.id,
+  );
+  return s ?? no(404, 'gone');
+}
+
+/** A new secret the adult passes on in person; it is shown once and signs out every device. */
+async function resetSecret(c: Call, id: string, secret: string) {
+  const key = (await c.one<{ username_key: string }>(
+    'SELECT username_key FROM users WHERE id = ?',
+    id,
+  ))!.username_key;
+  await c.db.batch([
+    c.q('UPDATE users SET secret = ? WHERE id = ?', await hashSecret(secret, c.pepper), id),
+    c.q('DELETE FROM sessions WHERE user_id = ?', id),
+    c.q('DELETE FROM tries WHERE key = ?', key),
+    c.log('reset', id),
+  ]);
+  return { secret };
+}
+
+const staff: Record<string, (c: Call, b: Body) => Promise<unknown>> = {
+  /** Publish (again): the question as everyone may read it, with the answer or for now without. */
+  async 'question/publish'(c, b) {
+    const q = await theirQuestion(c, b);
+    if (!['waiting', 'published', 'hidden'].includes(q.status)) no(409, 'gone');
+    const text = str(b, 'text', ASK_LIMITS.question, 5);
+    const answer = b.answer === '' ? null : str(b, 'answer', ASK_LIMITS.answer, 2);
+    const found = findContact(text) ?? (answer && findContact(answer));
+    if (found) no(422, found);
+    await c.db.batch([
+      c.q(
+        `UPDATE questions SET checked = CASE WHEN status = 'hidden' THEN 1 ELSE checked END,
+           status = 'published', public_text = ?, answer = ?, urgent = 0, answered_at = ?
+         WHERE id = ?`,
+        text,
+        answer,
+        answer ? c.now.toISOString() : null,
+        q.id,
+      ),
+      // a corrected answer settles "this is wrong"
+      c.q('UPDATE reports SET open = 0 WHERE question_id = ?', q.id),
+      c.log(answer ? 'answer' : 'publish', null, q.id),
+    ]);
+    return { ok: true };
+  },
+  async 'question/decline'(c, b) {
+    const q = await theirQuestion(c, b);
+    if (q.status !== 'waiting') no(409, 'gone');
+    const reason = oneOf<DeclineReason>(b.reason, DECLINE_REASONS);
+    await c.db.batch([
+      c.q(
+        "UPDATE questions SET status = 'declined', decline_reason = ?, urgent = 0 WHERE id = ?",
+        reason,
+        q.id,
+      ),
+      c.log('decline', null, `${q.id} ${reason}`),
+    ]);
+    return { ok: true };
+  },
+  /** Off the board: at any time, and after a report. */
+  async 'question/remove'(c, b) {
+    const q = await theirQuestion(c, b);
+    await c.db.batch([
+      c.q("UPDATE questions SET status = 'removed' WHERE id = ?", q.id),
+      c.q('UPDATE reports SET open = 0 WHERE question_id = ?', q.id),
+      c.log('remove', null, q.id),
+    ]);
+    return { ok: true };
+  },
+  /** Looked at after a report and fine: back on the board, and reports no longer hide it. */
+  async 'question/keep'(c, b) {
+    const q = await theirQuestion(c, b);
+    if (q.status !== 'hidden' && q.status !== 'published') no(409, 'gone');
+    await c.db.batch([
+      c.q("UPDATE questions SET status = 'published', checked = 1 WHERE id = ?", q.id),
+      c.q('UPDATE reports SET open = 0 WHERE question_id = ?', q.id),
+      c.log('keep', null, q.id),
+    ]);
+    return { ok: true };
+  },
+  async 'student/accept'(c, b) {
+    const s = await theirStudent(c, b);
+    if (s.under16 && b.consent !== true) no(400, 'consent');
+    await c.db.batch([
+      c.q(
+        "UPDATE users SET class_status = 'active', consent_at = ? WHERE id = ?",
+        s.under16 ? c.now.toISOString() : null,
+        s.id,
+      ),
+      c.log('accept', s.id, s.under16 ? 'consent' : null),
+    ]);
+    return { ok: true };
+  },
+  async 'student/remove'(c, b) {
+    const s = await theirStudent(c, b);
+    await c.db.batch([...outOfClass(c, s.id), c.log('removeStudent', s.id)]);
+    return { ok: true };
+  },
+  async 'student/reset'(c, b) {
+    const s = await theirStudent(c, b);
+    let pin = randomOf('0123456789', ASK_LIMITS.pin);
+    while (badPin(pin)) pin = randomOf('0123456789', ASK_LIMITS.pin);
+    return resetSecret(c, s.id, pin);
+  },
+  async 'class/code'(c) {
+    const u = c.need('teacher');
+    const code = await newCode(c);
+    await c.db.batch([
+      c.q('UPDATE classes SET code = ? WHERE teacher_id = ?', code, u.id),
+      c.log('newCode', null),
+    ]);
+    return { code };
+  },
+  async 'teacher/set'(c, b) {
+    c.need('admin');
+    const to = oneOf(b.to, ['accept', 'reject', 'block', 'reset'] as const);
+    const t = await c.one<{ id: string; status: string }>(
+      "SELECT id, status FROM users WHERE id = ? AND role = 'teacher'",
+      str(b, 'id', 40),
+    );
+    if (!t) return no(404, 'gone');
+    if (to === 'reset') return resetSecret(c, t.id, randomOf(CODE_LETTERS, 12));
+    if (to === 'reject') {
+      if (t.status !== 'pending') no(409, 'gone');
+      await c.db.batch([
+        c.q('DELETE FROM sessions WHERE user_id = ?', t.id),
+        c.q('DELETE FROM users WHERE id = ?', t.id),
+        c.log('reject', t.id),
+      ]);
+      return { ok: true };
+    }
+    await c.db.batch(
+      to === 'accept'
+        ? [
+            c.q("UPDATE users SET status = 'active' WHERE id = ?", t.id),
+            c.q(
+              'INSERT OR IGNORE INTO classes (teacher_id, code) VALUES (?, ?)',
+              t.id,
+              await newCode(c),
+            ),
+            c.log('acceptTeacher', t.id),
+          ]
+        : [
+            c.q("UPDATE users SET status = 'blocked' WHERE id = ?", t.id),
+            c.q('DELETE FROM sessions WHERE user_id = ?', t.id),
+            c.log('blockTeacher', t.id),
+          ],
+    );
+    return { ok: true };
+  },
+};
+
+// ---- routing ----
+
+const GET: Record<string, (c: Call, q: URLSearchParams) => Promise<unknown>> = {
+  me,
+  mine,
+  board: (c, q) => board(c, q.get('exp') ?? ''),
+  teacher: teacherHome,
+  admin: adminHome,
+};
+const POST: Record<string, (c: Call, b: Body) => Promise<unknown>> = {
+  ...accounts,
+  ...student,
+  ...staff,
+  report,
+};
+
+async function signedIn(c: Call, header: string | null) {
+  const token = new RegExp(`(?:^|;\\s*)${COOKIE}=([0-9a-f]{64})`).exec(header ?? '')?.[1];
+  if (!token) return;
+  c.cookie = await sha256(token);
+  c.user = await c.one<UserRow>(
+    `SELECT u.* FROM sessions s JOIN users u ON u.id = s.user_id
+     WHERE s.token_hash = ? AND s.expires_at > ? AND u.status <> 'blocked'`,
+    c.cookie,
+    c.now.toISOString(),
+  );
+}
+
+export async function handleAsk(
+  request: Request,
+  env: AskEnv,
+  now = new Date(),
+): Promise<Response> {
+  const url = new URL(request.url);
+  const path = url.pathname.replace(/^\/api\/ask\/?/, '');
+  let c: Call | null = null;
+  const reply = (status: number, body: unknown) =>
+    new Response(JSON.stringify(body), {
+      status,
+      headers: {
+        'content-type': 'application/json',
+        'cache-control': 'no-store',
+        ...(c?.setCookie ? { 'set-cookie': c.setCookie } : {}),
+      },
+    });
+  try {
+    if (!env.ASK_DB || !env.ASK_PEPPER) return reply(503, { error: 'off' });
+    c = new Call(env.ASK_DB, env, now, url.protocol === 'https:');
+    if (request.method === 'GET') {
+      if (!Object.hasOwn(GET, path)) return reply(404, { error: 'gone' });
+      await signedIn(c, request.headers.get('cookie'));
+      return reply(200, await GET[path]!(c, url.searchParams));
+    }
+    if (request.method !== 'POST' || !Object.hasOwn(POST, path))
+      return reply(404, { error: 'gone' });
+    // another site cannot post in a signed-in user's name (besides the SameSite cookie)
+    const origin = request.headers.get('origin');
+    if (origin && new URL(origin).host !== url.host) return reply(403, { error: 'origin' });
+    if (!(request.headers.get('content-type') ?? '').includes('application/json'))
+      return reply(415, { error: 'form' });
+    const raw = await request.text();
+    if (raw.length > ASK_LIMITS.body) return reply(413, { error: 'form' });
+    let body: unknown;
+    try {
+      body = JSON.parse(raw);
+    } catch {
+      return reply(400, { error: 'form' });
+    }
+    if (typeof body !== 'object' || body === null) return reply(400, { error: 'form' });
+    await signedIn(c, request.headers.get('cookie'));
+    return reply(200, await POST[path]!(c, body as Body));
+  } catch (e) {
+    if (e instanceof Refused) return reply(e.status, { error: e.message });
+    console.error('ask', path, e);
+    return reply(500, { error: 'server' });
+  }
+}

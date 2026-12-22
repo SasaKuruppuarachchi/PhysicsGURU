@@ -1,0 +1,405 @@
+/**
+ * The "Ask a teacher" server (server/ask.ts, D77) against a real SQLite database with the real
+ * migration: who may do what, what everybody can see, and what is kept about a student.
+ */
+import { beforeEach, describe, expect, it } from 'vitest';
+import { handleAsk, type AskEnv, type Db } from '../../server/ask.ts';
+import { openDb } from '../../server/sqlite.ts';
+import {
+  badPin,
+  badUsername,
+  findContact,
+  looksUrgent,
+  type AdminHome,
+  type Me,
+  type MyQuestion,
+  type PublicQuestion,
+  type TeacherHome,
+} from '../../src/ask/shared.ts';
+
+let db: Db;
+let env: AskEnv;
+let now: Date;
+type Reply = { status: number; body: Record<string, unknown> };
+
+/** One browser: keeps its cookie. */
+class Browser {
+  cookie = '';
+  async send(path: string, body?: unknown, headers: Record<string, string> = {}): Promise<Reply> {
+    const res = await handleAsk(
+      new Request(`https://lab.test/api/ask/${path}`, {
+        method: body === undefined ? 'GET' : 'POST',
+        headers: {
+          ...(body === undefined ? {} : { 'content-type': 'application/json' }),
+          cookie: this.cookie,
+          ...headers,
+        },
+        ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+      }),
+      env,
+      now,
+    );
+    const set = res.headers.get('set-cookie');
+    if (set) this.cookie = set.split(';')[0]!;
+    return { status: res.status, body: (await res.json()) as Record<string, unknown> };
+  }
+  async ok<T = Record<string, unknown>>(path: string, body?: unknown): Promise<T> {
+    const r = await this.send(path, body);
+    expect(r, path).toMatchObject({ status: 200 });
+    return r.body as T;
+  }
+  async refused(path: string, body: unknown, status: number, error: string) {
+    expect(await this.send(path, body), path).toEqual({ status, body: { error } });
+  }
+}
+
+const PASS = 'a long password';
+const rows = async <T>(sql: string) => (await db.prepare(sql).all<T>()).results;
+
+async function admin() {
+  const b = new Browser();
+  await b.ok('setup', { code: 'setup-code', username: 'owner', password: PASS });
+  return b;
+}
+async function teacher(a: Browser, username: string) {
+  const b = new Browser();
+  await b.ok('signup/teacher', {
+    username,
+    password: PASS,
+    fullName: `Teacher ${username}`,
+    school: 'A school',
+    contact: 'staff room, extension 4',
+  });
+  const t = (await a.ok<AdminHome>('admin')).teachers.find((x) => x.username === username)!;
+  await a.ok('teacher/set', { id: t.id, to: 'accept' });
+  return { b, id: t.id, code: (await b.ok<TeacherHome>('teacher')).code };
+}
+async function student(code: string, username: string, under16 = false) {
+  const b = new Browser();
+  await b.ok('signup/student', { username, pin: '402918', code, under16 });
+  return b;
+}
+async function accept(t: Browser, username: string, consent?: boolean) {
+  const s = (await t.ok<TeacherHome>('teacher')).students.find((x) => x.username === username)!;
+  await t.ok('student/accept', { id: s.id, ...(consent ? { consent } : {}) });
+  return s.id;
+}
+const Q = { exp: 'exp26', stage: 'heat', step: 3, text: 'Why must the water boil first?' };
+const board = async (b = new Browser()) =>
+  (await b.ok<{ questions: PublicQuestion[] }>('board?exp=exp26')).questions;
+
+beforeEach(() => {
+  db = openDb();
+  now = new Date('2026-12-22T08:00:00Z');
+  env = { ASK_DB: db, ASK_PEPPER: 'pepper', ASK_SETUP_CODE: 'setup-code' };
+});
+
+describe('accounts', () => {
+  it('is off without its database or secret', async () => {
+    env = {};
+    await new Browser().refused('login', {}, 503, 'off');
+    env = { ASK_DB: db };
+    await new Browser().refused('login', {}, 503, 'off');
+  });
+
+  it('makes one admin, with the setup code only', async () => {
+    const b = new Browser();
+    const form = { username: 'owner', password: PASS };
+    await b.refused('setup', { ...form, code: 'wrong' }, 403, 'code');
+    await admin();
+    await b.refused('setup', { ...form, username: 'second', code: 'setup-code' }, 409, 'taken');
+  });
+
+  it('only the admin can accept a teacher, who can do nothing before that', async () => {
+    const a = await admin();
+    const { b: t } = await teacher(a, 'first');
+    const p = new Browser();
+    await p.ok('signup/teacher', {
+      username: 'newcomer',
+      password: PASS,
+      fullName: 'New Comer',
+      school: 'A school',
+      contact: 'staff room',
+    });
+    expect((await p.send('teacher')).body).toEqual({ error: 'pending' });
+    const id = (await p.ok<{ me: Me }>('me')).me.id;
+    await p.refused('teacher/set', { id, to: 'accept' }, 403, 'role');
+    await t.refused('teacher/set', { id, to: 'accept' }, 403, 'role');
+    await new Browser().refused('teacher/set', { id, to: 'accept' }, 401, 'signin');
+  });
+
+  it('a student joins one class at most, and asks only after the teacher accepts', async () => {
+    const a = await admin();
+    const t = await teacher(a, 'first');
+    const t2 = await teacher(a, 'second');
+    const s = await student(`${t.code.slice(0, 3)}-${t.code.slice(3).toLowerCase()}`, 'Nimali');
+    expect((await s.ok<{ me: Me }>('me')).me).toMatchObject({
+      classStatus: 'pending',
+      canAsk: false,
+    });
+    await s.refused('ask', Q, 403, 'class');
+    await s.refused('join', { code: t2.code }, 409, 'oneclass');
+    // another teacher cannot accept them
+    const id = (await s.ok<{ me: Me }>('me')).me.id;
+    await t2.b.refused('student/accept', { id }, 404, 'gone');
+    await accept(t.b, 'Nimali');
+    expect((await s.ok<{ me: Me }>('me')).me).toMatchObject({
+      canAsk: true,
+      teacherName: 'Teacher first',
+    });
+    await s.ok('leave', {});
+    await s.refused('ask', Q, 403, 'class');
+    await s.ok('join', { code: t2.code });
+    expect((await t.b.ok<TeacherHome>('teacher')).students).toEqual([]);
+  });
+
+  it('a student under 16 needs a confirmed consent', async () => {
+    const t = await teacher(await admin(), 'first');
+    await student(t.code, 'Kasun', true);
+    const id = (await t.b.ok<TeacherHome>('teacher')).students[0]!.id;
+    await t.b.refused('student/accept', { id }, 400, 'consent');
+    await accept(t.b, 'Kasun', true);
+    expect(await rows('SELECT consent_at FROM users WHERE consent_at IS NOT NULL')).toHaveLength(1);
+  });
+
+  it('five wrong PINs lock the name for 15 minutes, for the right PIN too', async () => {
+    const t = await teacher(await admin(), 'first');
+    await student(t.code, 'Nimali');
+    const b = new Browser();
+    for (let i = 0; i < 5; i++)
+      await b.refused('login', { username: 'nimali', secret: '111222' }, 403, 'login');
+    await b.refused('login', { username: 'Nimali', secret: '402918' }, 429, 'locked');
+    now = new Date(now.getTime() + 16 * 60_000);
+    await b.ok('login', { username: 'NIMALI', secret: '402918' });
+  });
+
+  it('a PIN reset and a blocked teacher sign every device out', async () => {
+    const a = await admin();
+    const t = await teacher(a, 'first');
+    const s = await student(t.code, 'Nimali');
+    const id = await accept(t.b, 'Nimali');
+    const { secret } = await t.b.ok<{ secret: string }>('student/reset', { id });
+    expect((await s.ok<{ me: Me | null }>('me')).me).toBeNull();
+    await s.ok('login', { username: 'Nimali', secret });
+    await a.ok('teacher/set', { id: t.id, to: 'block' });
+    expect((await t.b.ok<{ me: Me | null }>('me')).me).toBeNull();
+    await t.b.refused('login', { username: 'first', secret: PASS }, 403, 'blocked');
+    await s.refused('ask', Q, 403, 'class');
+  });
+
+  it('stores no PIN, password or session in the clear', async () => {
+    const t = await teacher(await admin(), 'first');
+    const s = await student(t.code, 'Nimali');
+    const all = JSON.stringify([
+      await rows('SELECT * FROM users'),
+      await rows('SELECT * FROM sessions'),
+    ]);
+    expect(all).not.toContain('402918');
+    expect(all).not.toContain(PASS);
+    expect(all).not.toContain(s.cookie.split('=')[1]);
+  });
+
+  it('refuses a post from another site, and unknown paths', async () => {
+    const b = new Browser();
+    const r = await b.send('logout', {}, { origin: 'https://evil.test' });
+    expect(r.status).toBe(403);
+    expect((await b.send('constructor', {})).status).toBe(404);
+    expect((await b.send('toString')).status).toBe(404);
+  });
+});
+
+describe('questions', () => {
+  let a: Browser, t: Awaited<ReturnType<typeof teacher>>, s: Browser;
+  const queue = async () => (await t.b.ok<TeacherHome>('teacher')).questions;
+  beforeEach(async () => {
+    a = await admin();
+    t = await teacher(a, 'first');
+    s = await student(t.code, 'Nimali');
+    await accept(t.b, 'Nimali');
+  });
+  const publish = async (answer = 'So that its temperature stays the same.') => {
+    await s.ok('ask', Q);
+    const id = (await queue()).find((x) => x.status === 'waiting')!.id;
+    await t.b.ok('question/publish', { id, text: Q.text, answer });
+    return id;
+  };
+
+  it('nothing is public before the teacher publishes it; then anyone reads it, without a name', async () => {
+    await s.ok('ask', Q);
+    expect(await board()).toEqual([]);
+    const id = (await queue())[0]!.id;
+    await t.b.ok('question/publish', {
+      id,
+      text: 'Why boil the water?',
+      answer: 'To keep θ steady.',
+    });
+    const got = await board(); // a browser that never signed in
+    expect(got).toEqual([
+      {
+        id,
+        exp: 'exp26',
+        stage: 'heat',
+        step: 3,
+        text: 'Why boil the water?',
+        answer: 'To keep θ steady.',
+        votes: 0,
+        voted: false,
+      },
+    ]);
+    expect(JSON.stringify(got)).not.toContain('Nimali');
+  });
+
+  it('another class’s teacher cannot see or touch the question', async () => {
+    const other = await teacher(a, 'second');
+    await s.ok('ask', Q);
+    const id = (await queue())[0]!.id;
+    expect((await other.b.ok<TeacherHome>('teacher')).questions).toEqual([]);
+    await other.b.refused('question/publish', { id, text: 'Hello there', answer: '' }, 404, 'gone');
+    await s.refused('question/publish', { id, text: 'Hello there', answer: '' }, 403, 'role');
+  });
+
+  it('one doubt counts once per student, and orders the unanswered ones', async () => {
+    const s2 = await student(t.code, 'Kasun');
+    await accept(t.b, 'Kasun');
+    const first = await publish('');
+    now = new Date(now.getTime() + 1000);
+    const second = await publish('');
+    await s2.ok('vote', { id: second });
+    await s2.ok('vote', { id: second });
+    expect((await board(s2)).map((q) => [q.id, q.votes, q.voted])).toEqual([
+      [second, 1, true],
+      [first, 0, false],
+    ]);
+    expect((await queue()).map((q) => q.id)).toEqual([second, first]);
+    await new Browser().refused('vote', { id: first }, 401, 'signin');
+    await s2.ok('vote', { id: second, on: false });
+    expect((await board(s2))[0]!.votes).toBe(0);
+  });
+
+  it('a report hides a post until an adult has looked, once', async () => {
+    const id = await publish();
+    const anyone = new Browser();
+    await anyone.ok('report', { id, reason: 'unsafe' });
+    expect(await board()).toEqual([]);
+    expect((await a.ok<AdminHome>('admin')).questions.map((q) => q.reports)).toEqual([['unsafe']]);
+    await t.b.ok('question/keep', { id });
+    expect(await board()).toHaveLength(1);
+    await anyone.ok('report', { id, reason: 'unsafe' });
+    expect(await board()).toHaveLength(1); // seen again by the teacher, but it stays up
+    expect((await queue())[0]!.reports).toEqual(['unsafe']);
+    await t.b.ok('question/remove', { id });
+    expect(await board()).toEqual([]);
+  });
+
+  it('"this is wrong" does not hide the answer, and a correction settles it', async () => {
+    const id = await publish();
+    await s.ok('report', { id, reason: 'wrong' });
+    expect(await board()).toHaveLength(1);
+    await t.b.ok('question/publish', { id, text: Q.text, answer: 'A better answer.' });
+    expect((await queue())[0]!.reports).toEqual([]);
+    expect((await board())[0]!.answer).toBe('A better answer.');
+  });
+
+  it('refuses contact details from students and teachers alike', async () => {
+    await s.refused('ask', { ...Q, text: 'Call me on 077 123 4567 please' }, 422, 'phone');
+    await s.ok('ask', Q);
+    const id = (await queue())[0]!.id;
+    await t.b.refused(
+      'question/publish',
+      { id, text: Q.text, answer: 'Join my telegram class' },
+      422,
+      'social',
+    );
+  });
+
+  it('limits how much one student can send', async () => {
+    for (let i = 0; i < 5; i++) await s.ok('ask', Q);
+    await s.refused('ask', Q, 429, 'waiting');
+  });
+
+  it('a worrying question goes first, and to the admin', async () => {
+    await s.ok('ask', Q);
+    now = new Date(now.getTime() + 1000);
+    expect(await s.ok('ask', { ...Q, text: 'I want to die, nothing works' })).toMatchObject({
+      urgent: true,
+    });
+    expect((await queue())[0]!.urgent).toBe(true);
+    expect((await a.ok<AdminHome>('admin')).questions).toHaveLength(1);
+  });
+
+  it('a declined question tells the student why, and nobody else', async () => {
+    await s.ok('ask', Q);
+    const id = (await queue())[0]!.id;
+    await t.b.refused('question/decline', { id, reason: 'your fault' }, 400, 'form');
+    await t.b.ok('question/decline', { id, reason: 'duplicate' });
+    const { questions } = await s.ok<{ questions: MyQuestion[] }>('mine');
+    expect(questions[0]).toMatchObject({ status: 'declined', reason: 'duplicate' });
+    expect(await board()).toEqual([]);
+  });
+
+  it('deleting the account leaves no trace of the student', async () => {
+    const id = await publish();
+    await s.ok('ask', { ...Q, text: 'My own words, not published' });
+    await s.ok('vote', { id });
+    const uid = (await s.ok<{ me: Me }>('me')).me.id;
+    await s.ok('delete', {});
+    expect((await s.ok<{ me: Me | null }>('me')).me).toBeNull();
+    expect(await board()).toHaveLength(1);
+    const left = JSON.stringify([
+      await rows('SELECT * FROM users'),
+      await rows('SELECT * FROM questions'),
+      await rows('SELECT * FROM votes'),
+      await rows('SELECT * FROM sessions'),
+    ]);
+    expect(left).not.toContain(uid);
+    expect(left).not.toContain('Nimali');
+    expect(left).not.toContain('My own words');
+  });
+
+  it('writes down what teachers and the admin do', async () => {
+    const id = await publish();
+    await t.b.ok('question/remove', { id });
+    const { log } = await a.ok<AdminHome>('admin');
+    expect(log.map((l) => [l.actor, l.action])).toEqual([
+      ['first', 'remove'],
+      ['first', 'answer'],
+      ['first', 'accept'],
+      ['owner', 'acceptTeacher'],
+    ]);
+  });
+});
+
+describe('safety checks', () => {
+  it('finds ways to reach somebody', () => {
+    for (const s of ['0771234567', '077 123 4567', '077-1234567', '+94 77 123 4567', '94771234567'])
+      expect(findContact(`my number ${s}`), s).toBe('phone');
+    for (const s of ['see www.x.y', 'https://a.b', 'tuition.lk', 'me@mail.com', 'I am @nimali_99'])
+      expect(findContact(s), s).toBe('link');
+    for (const s of ['add me on WhatsApp', 'my insta', 'වට්ස්ඇප් කරන්න', 'ටෙලිග්‍රෑම් එකට එන්න'])
+      expect(findContact(s), s).toBe('social');
+  });
+
+  it('leaves physics alone', () => {
+    for (const s of [
+      'L = 3.39 × 10⁵ J kg⁻¹, so why is mine 3.12?',
+      'I read 28.0, 31.5, 34.0, 36.5 and 38.0 °C',
+      'n = 1.5168 at 38.6° and A = 60°',
+      'E = 1.0832 V and 0.0012345 A',
+      'Readings: 10 20 30 40 50 60 70 80 90 100',
+      'S = 385 J kg-1 K-1. Is it copper?',
+      'θ₁ සහ θ₂ අතර වෙනස අඩු වන්නේ ඇයි?',
+    ])
+      expect(findContact(s), s).toBeNull();
+  });
+
+  it('knows a weak PIN, a phone number as a name, and a Sinhala name', () => {
+    expect(['000000', '123456', '987654', '12345', 'abcdef'].every(badPin)).toBe(true);
+    expect(badPin('402918')).toBe(false);
+    expect(['ab', '0771234567', 'a@b.com', 'x'.repeat(21), '<b>hi</b>'].every(badUsername)).toBe(
+      true,
+    );
+    expect(['නිමාලි', 'ශ්‍රී', 'Kasun 07', 'star_girl'].some(badUsername)).toBe(false);
+    expect(looksUrgent('මට මැරෙන්න හිතෙනවා')).toBe(true);
+    expect(looksUrgent('Why does the current die away?')).toBe(false);
+  });
+});

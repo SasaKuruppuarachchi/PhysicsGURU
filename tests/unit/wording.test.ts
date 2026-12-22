@@ -11,6 +11,7 @@ const files = import.meta.glob<{ default: Bundle }>(
     '../../src/i18n/{si,sien,en}.json',
     '../../src/i18n/lab/*.json',
     '../../src/experiments/*/locales/*.json',
+    '../../src/ask/locales/*.json',
   ],
   { eager: true },
 );

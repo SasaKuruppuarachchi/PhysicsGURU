@@ -1572,3 +1572,33 @@ they became (playbook T63–T68):
   the terminals under it could not be touched meanwhile.
 - `tests/e2e/wiring.spec.ts` checks it at three sizes.
 - Source: owner ("move the 35 (b) notice off the diagram and push"), this session.
+
+## D77 — 2026-12-22 — "Ask a teacher": accounts and a moderated question board (amends D64's network rule)
+
+- What: a student asks about the step they are on; the class teacher publishes the question for
+  everybody (with an answer, or first without one) or declines it with a fixed reason. "I have this
+  doubt too" orders the unanswered ones. Not a chat: a chat needs somebody watching all the time,
+  and private messages are how strangers reach children.
+- **Open to all without an account:** every practical, the results and every published answer (the
+  owner's rule). A class only adds asking and "I have this doubt too".
+- Roles: one admin (made once with a setup code), teachers (only the admin accepts them), students
+  (one class at most, joined with a class code, and accepted by the teacher).
+- Student data: a username, a hashed 6-digit PIN, "under 16" yes or no, and the class. No email,
+  phone or real name is asked for. Under 16, the teacher must confirm a parent's written consent
+  (Personal Data Protection Act No. 9 of 2022: a child is under 16, and a child's data needs the
+  parent's consent; its main duties start on 1 January 2027). A student can delete the account:
+  published questions stay without an author, everything else goes.
+- Safety: phone numbers, links and chat-app names are refused from students and teachers; anybody's
+  report hides a post until an adult has looked (once; "the physics is wrong" only flags it); words
+  that suggest danger put a question first, show it to the admin and show the child helpline 1929;
+  every action of a teacher or the admin is logged.
+- Server: `server/ask.ts` in web-standard code, so Cloudflare, the tests and `scripts/ask-dev.mjs`
+  run the same file. Hashing is 20 000 PBKDF2 rounds, because 50 000 took 14 ms on a PC and the
+  free plan allows 10 ms; the secret `ASK_PEPPER` and a 15-minute lock after five wrong tries
+  protect the short PIN.
+- Switch: only with `?ask=1` in the address (`src/ask/flag.ts`). Without its database and secret the
+  server answers "not open yet". Nothing is deployed.
+- Not done: peer answers, the progress dashboard and teacher feedback on it, telling a teacher that
+  a question has arrived (they see it when they open the app). Before it opens: `docs/DEPLOY.md`.
+- Source: owner ("yes, build the question board … admin, student and teacher accounts"; "any student
+  should be able to test and view the experiments without a class code"), this session.

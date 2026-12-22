@@ -9,8 +9,8 @@ Phase 0 = Experiment 26 (specific heat capacity of a solid, method of mixtures).
 pnpm · Vite · React 19 · TypeScript (strict, 6.0.x — typescript-eslint does not support TS 7 yet) ·
 three + @react-three/fiber + drei · zustand · idb · vite-plugin-pwa (Workbox) · Vitest · Playwright ·
 ESLint + Prettier. Ask before adding any other major dependency. No analytics, trackers or runtime
-network calls, except the 🐞 tester report sent when the tester taps Send (D64); fonts are
-self-hosted via @fontsource.
+network calls, except the 🐞 tester report sent when the tester taps Send (D64) and the "Ask a
+teacher" board when somebody opens it (D77); fonts are self-hosted via @fontsource.
 
 ## Folder rules
 
@@ -30,7 +30,11 @@ self-hosted via @fontsource.
 - `src/debug/` — `?debug=1` tools, loaded only when the flag is set.
 - `src/feedback/` + `functions/api/feedback.ts` + `migrations/` — the 🐞 tester report (D64): panel,
   offline outbox, shared payload checks, the Pages Function and its D1 table.
-- Tests: `tests/unit` (Vitest), `tests/e2e` (Playwright, runs against `pnpm build` output).
+- `src/ask/` + `server/ask.ts` + `functions/api/ask/` + `migrations-ask/` — "Ask a teacher" (D77):
+  accounts and the moderated question board, behind `?ask=1` until it is opened. Checks that both
+  sides need are in `src/ask/shared.ts`. **Every practical, its results and all answers stay open
+  without an account**; no messages between people; no email or real name of a student.
+- Tests: `tests/server` (the server on real SQLite), `tests/unit` (Vitest), `tests/e2e` (Playwright, runs against `pnpm build` output).
 
 ## Hard rules
 
@@ -56,7 +60,8 @@ self-hosted via @fontsource.
 `pnpm test:e2e` (after `pnpm build`) · `pnpm icons` (regenerate PWA icons from branding/logo.png) ·
 `node scripts/demo/exp26.mjs <dir>` + `scripts/video.sh <in.webm> <out.mp4>` (demo video) ·
 `node scripts/screenshot.mjs <url> <out.png> [w h]` · `node scripts/scene-shots.mjs <url> <dir> [w h]
-[click:<text>|tid:<testid>|wait:<ms>|shot:<name>]…` · `node scripts/perf.mjs <url>`.
+[click:<text>|tid:<testid>|wait:<ms>|shot:<name>]…` · `node scripts/perf.mjs <url>` ·
+`node scripts/ask-dev.mjs` (after `pnpm build`: the app with the "Ask a teacher" server, locally).
 `?debug=1` (+ `&seed=N`, `&theory=1` plays the intro) shows fps and the dev panel (skip to stage, auto-fill); it is a lazy chunk.
 Stop only preview servers you started, by PID (a `pkill -f` pattern also matches your own shell).
 

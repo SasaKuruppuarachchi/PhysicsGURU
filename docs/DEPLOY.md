@@ -182,3 +182,25 @@ When the domain is in the Cloudflare account:
 3. **SSL/TLS → Edge Certificates**: turn on _Always Use HTTPS_.
 4. Buying through Cloudflare Registrar: give a truthful registrant contact (it is redacted from
    the public WHOIS) and keep **auto-renew** on.
+
+## Before "Ask a teacher" (D77) is opened
+
+It is not deployed. Try it on one computer: `pnpm build && node scripts/ask-dev.mjs`.
+
+People and law first:
+
+1. Two adults you trust: the admin and at least one teacher, who look most days. Check each teacher
+   with the school before accepting.
+2. Ask the Data Protection Authority or a lawyer about the consent form for under-16s, the privacy
+   notice and storing the data on Cloudflare, outside Sri Lanka. Add the privacy notice to the app.
+3. The teacher's review of the Sinhala in `src/ask/locales/si.json`.
+
+Then the server:
+
+1. `npx wrangler d1 create physicsguru-ask`; bind it as `ASK_DB` in `wrangler.toml` with
+   `migrations_dir = "migrations-ask"`, and apply the migrations.
+2. Two Pages secrets: `ASK_PEPPER` (32 random bytes; if it is lost, every PIN and password stops
+   working) and `ASK_SETUP_CODE` (delete it once the admin account exists).
+3. On a preview deployment, sign in several times and check in the Cloudflare log that the CPU time
+   stays under 10 ms (`ROUNDS` in `server/ask.ts`).
+4. Set `ASK_ON` to true in `src/ask/flag.ts`.

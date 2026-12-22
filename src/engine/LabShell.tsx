@@ -29,9 +29,14 @@ import type { Theory } from './theory';
 import { TheoryPlayer } from '../ui/TheoryPlayer';
 import { LabContext, type LabBinding } from './lab';
 import { resetLabView, useLabView } from './labView';
+import { ASK_ON } from '../ask/flag';
+import { useAsk } from '../ask/store';
+import { useAskT } from '../ask/i18n';
 import '../ui/lab.css';
 
 const DebugPanel = DEBUG ? lazy(() => import('../debug/ScenePanel')) : null;
+
+const AskSheet = ASK_ON ? lazy(() => import('../ask/AskSheet')) : null;
 
 let webgl: boolean | undefined;
 
@@ -135,7 +140,10 @@ function Shell({ binding, Scene, fov, overlays, DebugExtra, theory }: LabShellPr
   // The graph, notebook and results cover the 3D view: stop rendering (and the sim) meanwhile.
   // An open report panel pauses too, so nothing runs on while the tester writes.
   const fbOpen = useFeedback((s) => s.open);
-  const paused = !!mod.Overlay || !!mod.fullScreen || fbOpen;
+  const askT = useAskT();
+  const askOpen = useAsk((s) => s.sheet);
+  useEffect(() => () => useAsk.setState({ sheet: false }), []);
+  const paused = !!mod.Overlay || !!mod.fullScreen || fbOpen || askOpen;
 
   // Where the tester is, for the 🐞 report (taken when the panel opens).
   const title = et('title');
@@ -258,6 +266,17 @@ function Shell({ binding, Scene, fov, overlays, DebugExtra, theory }: LabShellPr
             ⟲
           </button>
         )}
+        {AskSheet && (
+          <button
+            className="btn icon ask-open"
+            data-testid="ask-open"
+            aria-label={askT('open.lab')}
+            title={askT('open.lab')}
+            onClick={() => useAsk.setState({ sheet: true })}
+          >
+            <span aria-hidden="true">💬</span>
+          </button>
+        )}
       </header>
 
       {!showLab ? null : mod.fullScreen ? (
@@ -304,6 +323,14 @@ function Shell({ binding, Scene, fov, overlays, DebugExtra, theory }: LabShellPr
       )}
 
       <NoticeToast binding={binding} />
+
+      {AskSheet && askOpen && (
+        <Suspense fallback={null}>
+          <AskSheet
+            place={{ exp: binding.id, title, stage, step: binding.ids.indexOf(stage) + 1 }}
+          />
+        </Suspense>
+      )}
 
       {suggestLite && !padOpen && !lite && !liteSuggested && stage !== 'results' && (
         <div className="toast" role="status">

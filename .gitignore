@@ -9,3 +9,5 @@ playwright-report/
 *.tsbuildinfo
 .wrangler/
 /feedback/
+.ask-dev/
+.claude/worktrees/

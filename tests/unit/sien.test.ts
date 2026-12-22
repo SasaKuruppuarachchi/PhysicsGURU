@@ -17,6 +17,8 @@ import xen from '../../src/experiments/exp26/locales/en.json';
 import xta from '../../src/experiments/exp26/locales/ta.json';
 import lsi from '../../src/i18n/lab/si.json';
 import lsien from '../../src/i18n/lab/sien.json';
+import asi from '../../src/ask/locales/si.json';
+import asien from '../../src/ask/locales/sien.json';
 import { migrateSettings, useSettings } from '../../src/app/settings';
 import { exp26Translator } from '../../src/experiments/exp26/i18n';
 
@@ -25,6 +27,7 @@ const BUNDLES = [
   { name: 'common', si, sien },
   { name: 'exp26', si: xsi, sien: xsien },
   { name: 'lab', si: lsi, sien: lsien },
+  { name: 'ask', si: asi, sien: asien },
 ] as const;
 
 /** Keys that carry the lesson or the practical work: they must stay Sinhala in the mixed mode. */

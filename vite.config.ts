@@ -72,7 +72,7 @@ export default defineConfig({
   server: { host: true },
   preview: { host: true, port: 4173 },
   test: {
-    include: ['tests/unit/**/*.test.ts'],
+    include: ['tests/unit/**/*.test.ts', 'tests/server/**/*.test.ts'],
     environment: 'node',
   },
 });

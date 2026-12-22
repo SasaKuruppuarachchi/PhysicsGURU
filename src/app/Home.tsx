@@ -11,6 +11,8 @@ import { InstallCard } from './InstallCard';
 import { PracticalCard, SectionIcon } from './PracticalCard';
 import { suggestNext, useProgress } from './progress';
 import { EXPERIMENTS, SECTIONS } from '../engine/registry';
+import { ASK_ON } from '../ask/flag';
+import { useAskT } from '../ask/i18n';
 import './home.css';
 
 const OPEN_MS = 280;
@@ -18,6 +20,7 @@ const OPEN_MS = 280;
 export function Home() {
   const go = useNav((s) => s.go);
   const t = useT();
+  const ask = useAskT();
   const progress = useProgress();
   const [opening, setOpening] = useState(false);
   const next = progress ? suggestNext(progress.last, progress.best) : undefined;
@@ -70,6 +73,19 @@ export function Home() {
           </span>
         </span>
       </button>
+
+      {ASK_ON && (
+        <button className="door-ask" data-testid="open-ask" onClick={() => go({ name: 'ask' })}>
+          <span className="door-ask-icon" aria-hidden="true">
+            💬
+          </span>
+          <span>
+            <strong {...enLang(ask('title'))}>{ask('title')}</strong>
+            {ask('door')}
+          </span>
+          <span aria-hidden="true">→</span>
+        </button>
+      )}
 
       {progress && (
         <section className="home-next" aria-label={t('home.next')}>

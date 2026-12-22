@@ -1,0 +1,658 @@
+{
+  "title": {
+    "text": "ගුරුවරයාගෙන් අසන්න",
+    "_review": true
+  },
+  "door": {
+    "text": "සිසුන්ගේ ප්‍රශ්න සහ ගුරුවරුන්ගේ පිළිතුරු",
+    "_review": true
+  },
+  "open.lab": {
+    "text": "මෙම පියවර ගැන ප්‍රශ්නයක් අසන්න",
+    "_review": true
+  },
+  "close": {
+    "text": "වසන්න",
+    "_review": true
+  },
+  "loading": {
+    "text": "පූරණය වෙමින්…",
+    "_review": true
+  },
+  "retry": {
+    "text": "නැවත උත්සාහ කරන්න",
+    "_review": true
+  },
+  "yes": {
+    "text": "ඔව්",
+    "_review": true
+  },
+  "no": {
+    "text": "නැත",
+    "_review": true
+  },
+  "save": {
+    "text": "සුරකින්න",
+    "_review": true
+  },
+  "done": {
+    "text": "හරි",
+    "_review": true
+  },
+  "help": {
+    "text": "ගෙදරදී, පාසලේදී හෝ අන්තර්ජාලයේදී ඔබට කරදරයක් වේ නම් {{n}} අමතන්න. ඒ ළමා උපකාරක සේවයයි.",
+    "_review": true
+  },
+  "help.urgent": {
+    "text": "ඔබ තනි වී නැත. දැන්ම ඔබ විශ්වාස කරන වැඩිහිටියෙකුට කියන්න, නැතහොත් {{n}} අමතන්න. ගුරුවරයා ඔබේ ප්‍රශ්නය දකින්නට කලක් ගත විය හැකිය.",
+    "_review": true
+  },
+  "board.title": {
+    "text": "ප්‍රශ්න සහ පිළිතුරු",
+    "_review": true
+  },
+  "board.pick": {
+    "text": "පරීක්ෂණයක් තෝරන්න",
+    "_review": true
+  },
+  "board.empty": {
+    "text": "මෙම පරීක්ෂණය ගැන තවම ප්‍රශ්න නැත.",
+    "_review": true
+  },
+  "board.here": {
+    "text": "මෙම පියවර ගැන",
+    "_review": true
+  },
+  "board.others": {
+    "text": "අනෙක් පියවර ගැන",
+    "_review": true
+  },
+  "board.saved": {
+    "text": "ඔබ අන්තර්ජාලයට සම්බන්ධ වී නැත. මේවා කලින් සුරැකි ඒවායි.",
+    "_review": true
+  },
+  "board.step": {
+    "text": "පියවර {{n}}",
+    "_review": true
+  },
+  "board.answer": {
+    "text": "ගුරුවරයාගේ පිළිතුර",
+    "_review": true
+  },
+  "board.noAnswer": {
+    "text": "ගුරුවරයාගේ පිළිතුර ලැබෙන තෙක් සිටී",
+    "_review": true
+  },
+  "board.me2": {
+    "text": "මටත් මේ ගැටලුව තිබේ",
+    "_review": true
+  },
+  "board.votes": {
+    "text": "සිසුන් {{n}} දෙනෙකුට මෙම ගැටලුව තිබේ",
+    "_review": true
+  },
+  "report": {
+    "text": "පැමිණිලි කරන්න",
+    "_review": true
+  },
+  "report.why": {
+    "text": "මෙහි ඇති වරද කුමක්ද?",
+    "_review": true
+  },
+  "report.unsafe": {
+    "text": "රිදවන හෝ අනතුරුදායක දෙයක්",
+    "_review": true
+  },
+  "report.personal": {
+    "text": "පෞද්ගලික තොරතුරු පෙන්වයි",
+    "_review": true
+  },
+  "report.wrong": {
+    "text": "භෞතික විද්‍යාව වැරදියි",
+    "_review": true
+  },
+  "report.thanks": {
+    "text": "ස්තූතියි. ගුරුවරයෙක් මෙය බලනු ඇත.",
+    "_review": true
+  },
+  "ask.text": {
+    "text": "ඔබට පැහැදිලි නැත්තේ කුමක්ද?",
+    "_review": true
+  },
+  "ask.placeholder": {
+    "text": "උදා: උෂ්ණත්වය අනවරත වන තෙක් අප බලා සිටින්නේ ඇයි?",
+    "_review": true
+  },
+  "ask.rules": {
+    "text": "නම්, දුරකථන අංක හෝ සබැඳි ලියන්න එපා. පළමුව ගුරුවරයා ප්‍රශ්නය කියවයි. ඉන්පසු එය සැමට පෙනේ. ඔබේ නම නොපෙන්වයි.",
+    "_review": true
+  },
+  "ask.send": {
+    "text": "යවන්න",
+    "_review": true
+  },
+  "ask.sent": {
+    "text": "යැවිණි. පිළිතුර \"මගේ ප්‍රශ්න\" යටතේ බලන්න.",
+    "_review": true
+  },
+  "ask.join": {
+    "text": "ප්‍රශ්නයක් ඇසීමට ඔබේ ගුරුවරයාගේ පන්තියට එක් වන්න. විද්‍යාගාරයේ අනෙක් සියල්ල පන්තියක් නැතිවත් ඔබට විවෘතයි.",
+    "_review": true
+  },
+  "ask.wait": {
+    "text": "{{teacher}} තවම ඔබව පන්තියට භාරගෙන නැත. ඉන්පසු ඔබට ප්‍රශ්න ඇසිය හැකිය.",
+    "_review": true
+  },
+  "out.open": {
+    "text": "සියලු පරීක්ෂණ සහ පිළිතුරු ගිණුමක් නැතිවත් ඔබට විවෘතයි.",
+    "_review": true
+  },
+  "out.why": {
+    "text": "පන්තියකට එක් වූ විට ඔබේම ප්‍රශ්නත් ඇසිය හැකිය.",
+    "_review": true
+  },
+  "out.join": {
+    "text": "පන්තියකට එක් වන්න",
+    "_review": true
+  },
+  "out.login": {
+    "text": "පිවිසෙන්න",
+    "_review": true
+  },
+  "out.teacher": {
+    "text": "මම ගුරුවරයෙක්",
+    "_review": true
+  },
+  "f.username": {
+    "text": "පරිශීලක නාමය",
+    "_review": true
+  },
+  "f.username.help": {
+    "text": "ඔබේ සම්පූර්ණ නම යොදන්න එපා. ඔබේ නාමය කුමක්දැයි ගුරුවරයාට මුහුණට මුහුණ කියන්න.",
+    "_review": true
+  },
+  "f.pin": {
+    "text": "PIN අංකය (ඉලක්කම් 6)",
+    "_review": true
+  },
+  "f.pin.help": {
+    "text": "අනුමාන කිරීමට අපහසු ඉලක්කම් හයක් තෝරන්න. කිසිවෙකුට කියන්න එපා.",
+    "_review": true
+  },
+  "f.secret": {
+    "text": "PIN අංකය හෝ මුරපදය",
+    "_review": true
+  },
+  "f.code": {
+    "text": "පන්ති කේතය",
+    "_review": true
+  },
+  "f.code.help": {
+    "text": "මෙම කේතය ඔබේ ගුරුවරයා ඔබට දෙයි.",
+    "_review": true
+  },
+  "f.age": {
+    "text": "ඔබේ වයස කීයද?",
+    "_review": true
+  },
+  "f.age.over": {
+    "text": "16 හෝ ඊට වැඩි",
+    "_review": true
+  },
+  "f.age.under": {
+    "text": "16 ට අඩු",
+    "_review": true
+  },
+  "f.age.help": {
+    "text": "ඔබේ වයස 16 ට අඩු නම් දෙමාපියෙකුගේ හෝ භාරකරුවෙකුගේ එකඟතාව අවශ්‍යයි. ගුරුවරයා ඔවුන්ගෙන් අසනු ඇත.",
+    "_review": true
+  },
+  "f.password": {
+    "text": "මුරපදය (අවම වශයෙන් අකුරු 10)",
+    "_review": true
+  },
+  "f.fullName": {
+    "text": "සම්පූර්ණ නම (ඔබේ පන්තියේ සිසුන්ට පෙනේ)",
+    "_review": true
+  },
+  "f.school": {
+    "text": "පාසල හෝ ආයතනය",
+    "_review": true
+  },
+  "f.contact": {
+    "text": "ඔබ කවුදැයි අප තහවුරු කරගන්නේ කෙසේද? (දුරකථනය හෝ ඊමේල්. පරිපාලකට පමණක් පෙනේ)",
+    "_review": true
+  },
+  "f.setup": {
+    "text": "සැකසුම් කේතය",
+    "_review": true
+  },
+  "f.old": {
+    "text": "දැනට ඇති PIN අංකය හෝ මුරපදය",
+    "_review": true
+  },
+  "f.new": {
+    "text": "අලුත් PIN අංකය හෝ මුරපදය",
+    "_review": true
+  },
+  "admin.title": {
+    "text": "පරිපාලක ගිණුම සාදන්න",
+    "_review": true
+  },
+  "teacher.apply": {
+    "text": "අයදුම් කරන්න",
+    "_review": true
+  },
+  "teacher.wait": {
+    "text": "ඔබේ අයදුම්පත පරිපාලක වෙත යැවිණි. එය අනුමත වූ පසු ඔබට පන්තිය ආරම්භ කළ හැකිය.",
+    "_review": true
+  },
+  "me.class": {
+    "text": "ඔබේ පන්තිය",
+    "_review": true
+  },
+  "me.class.wait": {
+    "text": "ගුරුවරයා ඔබව භාරගන්නා තෙක් සිටී",
+    "_review": true
+  },
+  "me.class.none": {
+    "text": "ඔබ පන්තියක නැත.",
+    "_review": true
+  },
+  "me.questions": {
+    "text": "මගේ ප්‍රශ්න",
+    "_review": true
+  },
+  "me.questions.none": {
+    "text": "ඔබ තවම කිසිවක් අසා නැත. පරීක්ෂණයක් විවෘත කර ඉහළ ඇති ප්‍රශ්න බොත්තම තෝරන්න.",
+    "_review": true
+  },
+  "me.status.waiting": {
+    "text": "ගුරුවරයා මෙය ළඟදීම කියවයි",
+    "_review": true
+  },
+  "me.status.published": {
+    "text": "ප්‍රශ්නය සැමට පෙනේ. පිළිතුර තවම නැත",
+    "_review": true
+  },
+  "me.status.answered": {
+    "text": "පිළිතුර ලැබී ඇත",
+    "_review": true
+  },
+  "me.status.hidden": {
+    "text": "නැවත පරීක්ෂා කරමින් සිටී",
+    "_review": true
+  },
+  "me.status.removed": {
+    "text": "ඉවත් කර ඇත",
+    "_review": true
+  },
+  "me.status.declined": {
+    "text": "පළ කළේ නැත",
+    "_review": true
+  },
+  "reason.duplicate": {
+    "text": "මෙම ප්‍රශ්නයට දැනටමත් පිළිතුරක් තිබේ. ප්‍රශ්න සහ පිළිතුරු බලන්න.",
+    "_review": true
+  },
+  "reason.unclear": {
+    "text": "ගුරුවරයාට ප්‍රශ්නය පැහැදිලි නැත. වැඩි විස්තර සමඟ නැවත ලියන්න.",
+    "_review": true
+  },
+  "reason.personal": {
+    "text": "එහි පෞද්ගලික තොරතුරු තිබිණි. ඒවා නැතිව නැවත අසන්න.",
+    "_review": true
+  },
+  "reason.offtopic": {
+    "text": "එය භෞතික විද්‍යා පරීක්ෂණයක් ගැන නොවේ.",
+    "_review": true
+  },
+  "me.account": {
+    "text": "ගිණුම",
+    "_review": true
+  },
+  "me.logout": {
+    "text": "ඉවත් වන්න",
+    "_review": true
+  },
+  "me.password": {
+    "text": "PIN අංකය හෝ මුරපදය වෙනස් කරන්න",
+    "_review": true
+  },
+  "me.leave": {
+    "text": "පන්තියෙන් ඉවත් වන්න",
+    "_review": true
+  },
+  "me.leave.sure": {
+    "text": "පන්තියෙන් ඉවත් වනවාද? පිළිතුරු නොලැබුණු ඔබේ ප්‍රශ්න මැකී යයි.",
+    "_review": true
+  },
+  "me.delete": {
+    "text": "මගේ ගිණුම මකන්න",
+    "_review": true
+  },
+  "me.delete.sure": {
+    "text": "ඔබේ ගිණුම සදහටම මකනවාද? පළ කළ ප්‍රශ්න ඔබේ නම නැතිව ඉතිරි වේ.",
+    "_review": true
+  },
+  "t.code": {
+    "text": "පන්ති කේතය",
+    "_review": true
+  },
+  "t.code.help": {
+    "text": "මෙම කේතය පන්තියේදී ඔබේ සිසුන්ට දෙන්න.",
+    "_review": true
+  },
+  "t.code.new": {
+    "text": "අලුත් කේතයක්",
+    "_review": true
+  },
+  "t.code.sure": {
+    "text": "අලුත් කේතයක් සාදනවාද? පරණ කේතය තවදුරටත් ක්‍රියා නොකරයි. පන්තියේ සිටින සිසුන්ට බලපෑමක් නැත.",
+    "_review": true
+  },
+  "t.students": {
+    "text": "සිසුන්",
+    "_review": true
+  },
+  "t.students.none": {
+    "text": "තවම සිසුන් නැත.",
+    "_review": true
+  },
+  "t.new": {
+    "text": "එක් වීමට කැමතියි",
+    "_review": true
+  },
+  "t.accept": {
+    "text": "භාරගන්න",
+    "_review": true
+  },
+  "t.accept.help": {
+    "text": "ඔබ දන්නා සිසුන් පමණක් භාරගන්න. ඔවුන්ගේ නාමය කුමක්දැයි මුහුණට මුහුණ අසන්න.",
+    "_review": true
+  },
+  "t.remove": {
+    "text": "ඉවත් කරන්න",
+    "_review": true
+  },
+  "t.remove.sure": {
+    "text": "{{name}} පන්තියෙන් ඉවත් කරනවාද?",
+    "_review": true
+  },
+  "t.under16": {
+    "text": "වයස 16 ට අඩුයි",
+    "_review": true
+  },
+  "t.consent": {
+    "text": "දෙමාපියෙකු හෝ භාරකරුවෙකු එකඟ වී ඇත. එය ලිඛිතව මා සතුව තිබේ.",
+    "_review": true
+  },
+  "t.reset": {
+    "text": "අලුත් PIN අංකයක්",
+    "_review": true
+  },
+  "t.reset.sure": {
+    "text": "{{name}} සඳහා අලුත් PIN අංකයක් සාදනවාද?",
+    "_review": true
+  },
+  "t.reset.done": {
+    "text": "{{name}} සඳහා අලුත් අංකය: {{secret}}. එය මුහුණට මුහුණ දෙන්න. මෙය පෙන්වන්නේ එක් වරක් පමණි.",
+    "_review": true
+  },
+  "t.queue": {
+    "text": "ප්‍රශ්න",
+    "_review": true
+  },
+  "t.queue.none": {
+    "text": "පිළිතුරු දීමට ප්‍රශ්න නැත.",
+    "_review": true
+  },
+  "t.waiting": {
+    "text": "අලුත්",
+    "_review": true
+  },
+  "t.unanswered": {
+    "text": "පළ කර ඇත, පිළිතුරක් නැත",
+    "_review": true
+  },
+  "t.hidden": {
+    "text": "පැමිණිල්ලක් නිසා සඟවා ඇත",
+    "_review": true
+  },
+  "t.answered": {
+    "text": "පිළිතුරු දී ඇත",
+    "_review": true
+  },
+  "t.urgent": {
+    "text": "මෙම සිසුවාට උපකාර අවශ්‍ය විය හැකිය. අදම සිසුවා සමඟ හෝ දෙමාපියන් සමඟ කතා කරන්න. ළමා උපකාරක සේවය {{n}}.",
+    "_review": true
+  },
+  "t.from": {
+    "text": "{{name}} ගෙන්",
+    "_review": true
+  },
+  "t.gone": {
+    "text": "මැකූ ගිණුමක්",
+    "_review": true
+  },
+  "t.public": {
+    "text": "සැමට පෙනෙන ලෙස ප්‍රශ්නය",
+    "_review": true
+  },
+  "t.public.help": {
+    "text": "ඇසුවේ කවුදැයි හෙළි වන කිසිවක් තබන්න එපා.",
+    "_review": true
+  },
+  "t.answer": {
+    "text": "ඔබේ පිළිතුර",
+    "_review": true
+  },
+  "t.answer.help": {
+    "text": "දැන් පළ කර පසුව පිළිතුරු දිය හැකිය. එවිට එම ගැටලුවම ඇති අනෙක් සිසුන්ටත් එය දැන්විය හැකිය.",
+    "_review": true
+  },
+  "t.publish": {
+    "text": "පළ කරන්න",
+    "_review": true
+  },
+  "t.edit": {
+    "text": "පිළිතුරු දෙන්න හෝ වෙනස් කරන්න",
+    "_review": true
+  },
+  "t.decline": {
+    "text": "පළ නොකරන්න",
+    "_review": true
+  },
+  "t.decline.why": {
+    "text": "ඇයි? සිසුවාට හේතුව පෙනේ.",
+    "_review": true
+  },
+  "t.decline.duplicate": {
+    "text": "දැනටමත් පිළිතුරක් ඇත",
+    "_review": true
+  },
+  "t.decline.unclear": {
+    "text": "පැහැදිලි නැත",
+    "_review": true
+  },
+  "t.decline.personal": {
+    "text": "පෞද්ගලික තොරතුරු ඇත",
+    "_review": true
+  },
+  "t.decline.offtopic": {
+    "text": "පරීක්ෂණයක් ගැන නොවේ",
+    "_review": true
+  },
+  "t.keep": {
+    "text": "වරදක් නැත, තබන්න",
+    "_review": true
+  },
+  "t.take": {
+    "text": "ඉවත් කරන්න",
+    "_review": true
+  },
+  "t.take.sure": {
+    "text": "මෙම ප්‍රශ්නය සැමට නොපෙනෙන සේ ඉවත් කරනවාද?",
+    "_review": true
+  },
+  "a.teachers": {
+    "text": "ගුරුවරු",
+    "_review": true
+  },
+  "a.teachers.none": {
+    "text": "තවම ගුරුවරු නැත.",
+    "_review": true
+  },
+  "a.pending": {
+    "text": "අනුමැතිය බලාපොරොත්තුවෙන්",
+    "_review": true
+  },
+  "a.check": {
+    "text": "අනුමත කිරීමට පෙර පාසල අමතා මෙම පුද්ගලයා එහි උගන්වන බව තහවුරු කරගන්න.",
+    "_review": true
+  },
+  "a.accept": {
+    "text": "අනුමත කරන්න",
+    "_review": true
+  },
+  "a.accept.sure": {
+    "text": "{{name}} ගුරුවරයෙකු ලෙස අනුමත කරනවාද?",
+    "_review": true
+  },
+  "a.reject": {
+    "text": "ප්‍රතික්ෂේප කරන්න",
+    "_review": true
+  },
+  "a.reject.sure": {
+    "text": "මෙම අයදුම්පත ප්‍රතික්ෂේප කර මකනවාද?",
+    "_review": true
+  },
+  "a.block": {
+    "text": "අවහිර කරන්න",
+    "_review": true
+  },
+  "a.block.sure": {
+    "text": "{{name}} අවහිර කරනවාද? නැවත අනුමත කරන තෙක් එම පන්තියට ප්‍රශ්න ඇසිය නොහැකිය.",
+    "_review": true
+  },
+  "a.blocked": {
+    "text": "අවහිර කර ඇත",
+    "_review": true
+  },
+  "a.reset": {
+    "text": "අලුත් මුරපදයක්",
+    "_review": true
+  },
+  "a.count": {
+    "text": "සිසුන් {{n}}",
+    "_review": true
+  },
+  "a.watch": {
+    "text": "පැමිණිලි ලැබූ හෝ හදිසි ප්‍රශ්න",
+    "_review": true
+  },
+  "a.watch.none": {
+    "text": "බැලීමට කිසිවක් නැත.",
+    "_review": true
+  },
+  "a.log": {
+    "text": "ගුරුවරුන් සහ පරිපාලක කළ දේ",
+    "_review": true
+  },
+  "err.offline": {
+    "text": "අන්තර්ජාල සම්බන්ධතාව නැත. ඔබ ලියූ දේ මෙහි තිබේ. සම්බන්ධ වූ පසු නැවත උත්සාහ කරන්න.",
+    "_review": true
+  },
+  "err.off": {
+    "text": "මෙම කොටස තවම විවෘත නැත.",
+    "_review": true
+  },
+  "err.server": {
+    "text": "අපගේ පැත්තේ ගැටලුවක් ඇති විය. මඳ වේලාවකින් නැවත උත්සාහ කරන්න.",
+    "_review": true
+  },
+  "err.form": {
+    "text": "යමක් අඩුයි, නැතහොත් කෙටි වැඩියි.",
+    "_review": true
+  },
+  "err.signin": {
+    "text": "පළමුව පිවිසෙන්න.",
+    "_review": true
+  },
+  "err.role": {
+    "text": "ඔබේ ගිණුමෙන් මෙය කළ නොහැකිය.",
+    "_review": true
+  },
+  "err.pending": {
+    "text": "පරිපාලක තවම ඔබේ ගිණුම අනුමත කර නැත.",
+    "_review": true
+  },
+  "err.blocked": {
+    "text": "මෙම ගිණුම අවහිර කර ඇත. පරිපාලක සමඟ කතා කරන්න.",
+    "_review": true
+  },
+  "err.username": {
+    "text": "අකුරු හෝ ඉලක්කම් 3 ත් 20 ත් අතර ගණනක් යොදන්න. දුරකථන අංක යොදන්න එපා.",
+    "_review": true
+  },
+  "err.taken": {
+    "text": "මෙම නාමය දැනටමත් යොදාගෙන ඇත. වෙනත් එකක් තෝරන්න.",
+    "_review": true
+  },
+  "err.code": {
+    "text": "මෙම කේතය වැරදියි. ගුරුවරයාගෙන් අසා නැවත බලන්න.",
+    "_review": true
+  },
+  "err.login": {
+    "text": "නාමය හෝ අංකය වැරදියි.",
+    "_review": true
+  },
+  "err.locked": {
+    "text": "වැරදි උත්සාහයන් වැඩියි. මිනිත්තු 15 ක් රැඳී සිටින්න. ගුරුවරයාටත් ඔබට අලුත් අංකයක් දිය හැකිය.",
+    "_review": true
+  },
+  "err.busy": {
+    "text": "එකවර බොහෝ දෙනෙක් සිටී. පැයකින් නැවත උත්සාහ කරන්න.",
+    "_review": true
+  },
+  "err.pin": {
+    "text": "එකම ඉලක්කම හෝ පිළිවෙළට ඇති ඉලක්කම් නොවන හයක් තෝරන්න.",
+    "_review": true
+  },
+  "err.oneclass": {
+    "text": "ඔබ දැනටමත් පන්තියක සිටී. පළමුව එයින් ඉවත් වන්න.",
+    "_review": true
+  },
+  "err.class": {
+    "text": "ගුරුවරයා තවම ඔබව පන්තියට භාරගෙන නැත.",
+    "_review": true
+  },
+  "err.gone": {
+    "text": "මෙය තවදුරටත් මෙහි නැත. පිටුව නැවත විවෘත කරන්න.",
+    "_review": true
+  },
+  "err.consent": {
+    "text": "පළමුව දෙමාපියෙකු හෝ භාරකරුවෙකු එකඟ විය යුතුය.",
+    "_review": true
+  },
+  "err.phone": {
+    "text": "දුරකථන අංකය ඉවත් කරන්න. එය මෙහි දැමීම ආරක්ෂිත නැත.",
+    "_review": true
+  },
+  "err.link": {
+    "text": "සබැඳිය හෝ ලිපිනය ඉවත් කරන්න.",
+    "_review": true
+  },
+  "err.social": {
+    "text": "කතාබස් යෙදුමේ නම ඉවත් කරන්න. ප්‍රශ්න සහ පිළිතුරු මෙහි පමණක් තබන්න.",
+    "_review": true
+  },
+  "err.waiting": {
+    "text": "පිළිතුරු නොලැබුණු ප්‍රශ්න පහක් ඔබට තිබේ. පළමුව පිළිතුරක් ලැබෙන තෙක් සිටින්න.",
+    "_review": true
+  },
+  "err.daily": {
+    "text": "අදට ප්‍රශ්න ප්‍රමාණවත්. හෙට නැවත එන්න.",
+    "_review": true
+  }
+}

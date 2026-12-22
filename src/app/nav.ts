@@ -8,6 +8,8 @@ export type Screen =
   | { name: 'settings' }
   | { name: 'about' }
   | { name: 'history' }
+  /** "Ask a teacher" (src/ask, D77) */
+  | { name: 'ask' }
   | { name: 'experiment'; id: string };
 
 interface NavState {

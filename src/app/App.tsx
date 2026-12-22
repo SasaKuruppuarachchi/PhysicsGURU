@@ -11,11 +11,14 @@ import { UpdateToast } from './UpdateToast';
 import { FeedbackButton } from '../feedback/FeedbackButton';
 import { useT } from '../i18n';
 import { htmlLang } from '../i18n/translator';
+import { ASK_ON } from '../ask/flag';
 
 // Each experiment (three.js, R3F, scene, stages) is a separate chunk, loaded from the home screen.
 const LABS: Record<string, LazyExoticComponent<ComponentType>> = Object.fromEntries(
   EXPERIMENTS.map((e) => [e.id, lazy(e.load)]),
 );
+
+const AskScreen = ASK_ON ? lazy(() => import('../ask/AskScreen')) : null;
 
 function Lab({ id }: { id: string }) {
   const t = useT();
@@ -45,6 +48,11 @@ export function App() {
       {screen.name === 'settings' && <Settings />}
       {screen.name === 'about' && <About />}
       {screen.name === 'history' && <History />}
+      {screen.name === 'ask' && AskScreen && (
+        <Suspense fallback={<div className="loading">{t('home.loading')}</div>}>
+          <AskScreen />
+        </Suspense>
+      )}
       {screen.name === 'experiment' && <Lab id={screen.id} key={screen.id} />}
       <UpdateToast />
       <FeedbackButton />

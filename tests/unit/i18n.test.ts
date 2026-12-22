@@ -3,11 +3,14 @@ import { createTranslator, entryText, reviewKeys, type Bundles } from '../../src
 import si from '../../src/i18n/si.json';
 import en from '../../src/i18n/en.json';
 import ta from '../../src/i18n/ta.json';
+import asi from '../../src/ask/locales/si.json';
+import aen from '../../src/ask/locales/en.json';
 import glossary from '../../src/i18n/glossary.json';
 
 describe('i18n', () => {
   it('English has every Sinhala key and no extra keys', () => {
     expect(Object.keys(en).sort()).toEqual(Object.keys(si).sort());
+    expect(Object.keys(aen).sort()).toEqual(Object.keys(asi).sort());
   });
 
   it('every Sinhala entry is non-empty', () => {
