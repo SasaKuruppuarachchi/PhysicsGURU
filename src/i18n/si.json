@@ -933,5 +933,57 @@
   "study.practical": {
     "text": "පරීක්ෂණය කරමු",
     "_review": true
+  },
+  "reward.streak": {
+    "text": "Streak (සති)",
+    "_review": true
+  },
+  "reward.passes": {
+    "text": "Free passes",
+    "_review": true
+  },
+  "reward.bonus": {
+    "text": "{{k}}× XP bonus: +{{xp}} XP",
+    "_review": true
+  },
+  "reward.gotPass": {
+    "text": "+{{n}} free pass",
+    "_review": true
+  },
+  "reward.why.x2": {
+    "text": "මෙම පරීක්ෂණයේ 70 % හෝ ඊට වැඩි පළමු විභාගය",
+    "_review": true
+  },
+  "reward.why.x3": {
+    "text": "විභාගයක සියල්ලටම තරු තුන",
+    "_review": true
+  },
+  "reward.how": {
+    "text": "තව ලබා ගන්නේ කෙසේද?",
+    "_review": true
+  },
+  "reward.how.x2": {
+    "text": "2× XP: පරීක්ෂණයක විභාගයෙන් පළමු වරට 70 % හෝ ඊට වැඩියෙන් ලබා ගත් විට.",
+    "_review": true
+  },
+  "reward.how.x3": {
+    "text": "3× XP: පරීක්ෂණයක විභාගයකින් පළමු වරට සියල්ලටම තරු තුන ලබා ගත් විට.",
+    "_review": true
+  },
+  "reward.how.pass": {
+    "text": "Free pass එකක්: විභාගයෙන් 70 % හෝ ඊට වැඩියෙන් ලබන සෑම නව පරීක්ෂණයකටම. එකවර 3 ක් තබා ගත හැක.",
+    "_review": true
+  },
+  "reward.how.streak": {
+    "text": "Streak: සතියකට එක් පරීක්ෂණයක් අවසන් කරන්න. එක දිගට සෑම තුන්වන සතියකදීම free pass එකක් ලැබේ.",
+    "_review": true
+  },
+  "reward.how.use": {
+    "text": "Free pass එකකින් පුහුණුවේදී එක් පිළිතුරක් XP අඩු නොවී unlock කළ හැක.",
+    "_review": true
+  },
+  "reward.fair": {
+    "text": "Bonus සහ free passes වලින් වෙනස් වන්නේ XP පමණි; තරු හෝ කුසලතා මට්ටම් නොවේ.",
+    "_review": true
   }
 }

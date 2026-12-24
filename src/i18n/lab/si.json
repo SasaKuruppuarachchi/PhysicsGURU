@@ -343,5 +343,57 @@
   "wire.start": {
     "text": "කම්බි සම්බන්ධ කරන්න",
     "_review": true
+  },
+  "help.look": {
+    "text": "තවම සියල්ල නිවැරදි නැත. ✗ ලකුණ යට ඇති ඉඟිය කියවා, පිළිතුර වෙනස් කර නැවත පරීක්ෂා කරන්න.",
+    "_review": true
+  },
+  "help.hint": {
+    "text": "ඉඟිය {{k}}/{{n}}",
+    "_review": true
+  },
+  "help.worth": {
+    "text": "දැන් නිවැරදි කළොත්: ලකුණු {{p}} %",
+    "_review": true
+  },
+  "help.numbers": {
+    "text": "ඔබේ අගයන්: {{x}}",
+    "_review": true
+  },
+  "help.same": {
+    "text": "මෙය කලින් දුන් පිළිතුරමයි. එය වෙනස් කර \"{{check}}\" ඔබන්න.",
+    "_review": true
+  },
+  "help.stale": {
+    "text": "පෙර පියවරක් වෙනස් විය: මෙය නැවත ගණනය කරන්න. මෙයට ලකුණු අඩු නොවේ.",
+    "_review": true
+  },
+  "help.unlock": {
+    "text": "පිළිතුර unlock කරන්න",
+    "_review": true
+  },
+  "help.pass": {
+    "text": "Free pass එකක් යොදන්න ({{n}} ක් ඇත)",
+    "_review": true
+  },
+  "help.order": {
+    "text": "මීට පෙර පියවර නිවැරදි වූ පසු මෙම පිළිතුර unlock කළ හැක.",
+    "_review": true
+  },
+  "help.sure": {
+    "text": "පිළිතුර unlock කරනවාද? එවිට මෙම පියවරට ලකුණු නැත; XP ද අඩු වේ.",
+    "_review": true
+  },
+  "help.surePass": {
+    "text": "Free pass එකක් යොදනවාද? XP අඩු නොවේ, නමුත් මෙම පියවරට ලකුණු නැත.",
+    "_review": true
+  },
+  "help.unlocked": {
+    "text": "Unlock කළා: {{x}}. ඉදිරියට යාමට පෙර එය සමීකරණය සමඟ සසඳා බලන්න.",
+    "_review": true
+  },
+  "help.noMarks": {
+    "text": "Unlock කළා: මෙම පියවරට ලකුණු නැත",
+    "_review": true
   }
 }

@@ -7,6 +7,8 @@ import { reviewSteps } from '../../../engine/review';
 import { CalcSteps } from '../../../ui/CalcSteps';
 import { fmtDM } from '../../../sim/spectroCalc';
 import { addMistake, askConfirm, useGame } from '../game';
+import { helpAfter, ladderOn, marksOf, unchecked } from '../help';
+import { useHelpProps } from '../ui/useHelpProps';
 import { useExpT, type Exp21Key } from '../i18n';
 import { FORMULA, variant, type Position } from '../content';
 import { checkCalc, expectedCalc, resultOf, steps } from '../analysis';
@@ -37,12 +39,15 @@ export function checkNow(): void {
       checks: g.calc.checks + 1,
       firstWrong: first ? res.firstWrong : g.calc.firstWrong,
       firstCorrect: first ? res.correct : g.calc.firstCorrect,
+      help: helpAfter('calc', steps(), res.ok),
       result: r === null ? null : Number(r.toFixed(variant() === 'i' ? 2 : 5)),
     },
     feedback:
       res.firstWrong < 0
         ? { key: 'calc.allRight', tone: 'ok' }
-        : { key: `calc.wrong.${wrong}`, tone: 'warn', vars: { n: res.firstWrong + 1 } },
+        : ladderOn(g)
+          ? { key: 'help.look', tone: 'warn' }
+          : { key: `calc.wrong.${wrong}`, tone: 'warn', vars: { n: res.firstWrong + 1 } },
   });
 }
 
@@ -61,14 +66,19 @@ function Panel() {
   const mode = useGame((s) => s.mode);
   const exp = calc.checks > 0 ? expectedCalc() : null;
   const res = exp ? checkCalc(calc.entered, exp) : null;
+  const ladder = ladderOn();
+  const helpProps = useHelpProps();
   return (
     <CalcSteps
       steps={specs(et)}
       entered={calc.entered}
-      marks={res && mode === 'practice' ? res.ok : null}
+      marks={
+        res && mode === 'practice' ? (ladder ? marksOf(calc.help, calc.entered) : res.ok) : null
+      }
       locked={mode === 'exam' && calc.checks > 0}
       onEnter={setCalc}
       onCheck={checkNow}
+      {...(ladder && helpProps('calc', steps(), (s) => Math.round(expectedCalc()![s]!)))}
     />
   );
 }
@@ -147,6 +157,7 @@ export const calcStage: StageModule = {
   instrKey: 'stage.calc.instr',
   hintKey: 'stage.calc.hint',
   beforeNext: async () => {
+    if (unchecked('calc')) checkNow();
     const g = useGame.getState();
     const exp = expectedCalc(g);
     const wrong = exp !== null && checkCalc(g.calc.entered, exp).firstWrong >= 0;

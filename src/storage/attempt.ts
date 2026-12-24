@@ -10,6 +10,7 @@
 import type { MaterialId } from '../sim/materials';
 import type { Category, MistakeTag } from '../sim/mistakes';
 import type { ErrorFormula } from '../sim/calc';
+import type { HelpMap } from '../engine/ladder';
 import type { Lang } from '../i18n/translator';
 
 export const ATTEMPT_SCHEMA = 1 as const;
@@ -52,6 +53,8 @@ export interface AttemptBase {
   precisionBadge: boolean;
   mistakes: { tag: string; stage: string; detail?: number }[];
   hintsUsed: number;
+  /** free passes spent on unlocking answers (D87); missing = none */
+  passesUsed?: number;
   restarts: number;
   startedAt: string;
   finishedAt: string | null;
@@ -322,7 +325,13 @@ export interface Exp21Attempt extends AttemptBase {
     givenA: number | null;
   };
   /** 21(i): the scale's main division, the vernier's divisions and span, the least count */
-  count: { entered: Record<string, number>; checks: number; firstCorrect: number };
+  count: {
+    entered: Record<string, number>;
+    checks: number;
+    firstCorrect: number;
+    /** practice in 21(i): wrong tries and unlocked answers per step (D87) */
+    help?: HelpMap;
+  };
   calc: {
     entered: Record<string, number>;
     firstWrong: number;
@@ -330,6 +339,8 @@ export interface Exp21Attempt extends AttemptBase {
     checks: number;
     /** the result from the student's own readings: A (arc-minutes) or n */
     result: number | null;
+    /** practice in 21(i), as for `count` */
+    help?: HelpMap;
   };
   viva: { ids: string[]; answers: number[]; correct: number };
   mistakes: { tag: MistakeTag; stage: string; detail?: number }[];

@@ -98,12 +98,15 @@ export function Home() {
               className="xp-chip"
               data-testid="home-xp"
               onClick={() => go({ name: 'history' })}
-              aria-label={`${t('history.totalXp', { xp: progress.xp })}, ${t('home.done', {
+              aria-label={`${t('history.totalXp', { xp: progress.xp })}, ${
+                progress.streak > 1 ? `${t('reward.streak')} ${progress.streak}, ` : ''
+              }${t('home.done', {
                 n: progress.done,
                 total: EXPERIMENTS.length,
               })}`}
             >
-              ⭐ {progress.xp} XP · {progress.done}/{EXPERIMENTS.length}
+              ⭐ {progress.xp} XP{progress.streak > 1 && ` · 🔥 ${progress.streak}`} ·{' '}
+              {progress.done}/{EXPERIMENTS.length}
             </button>
           </div>
           {next && <PracticalCard e={next} best={progress.best[next.id]} testId="next" />}

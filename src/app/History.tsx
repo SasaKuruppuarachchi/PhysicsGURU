@@ -11,6 +11,8 @@ import { Stars, fmtSig } from '../ui/Stars';
 import { experimentById } from '../engine/registry';
 import { ASK_ON } from '../ask/flag';
 import { toResults } from '../progress/fromAttempt';
+import { rewards } from '../progress/rewards';
+import { RewardsCard } from '../progress/RewardsCard';
 import { SkillsCard } from '../progress/SkillsCard';
 
 // the teacher's words come before any score (D79)
@@ -35,7 +37,7 @@ export function History() {
     };
   }, []);
   const locale = lang === 'si' ? 'si-LK' : lang === 'ta' ? 'ta-LK' : 'en-GB';
-  const totalXp = list?.reduce((a, r) => a + r.xp, 0) ?? 0;
+  const got = list && rewards(list);
 
   return (
     <main className="screen" data-testid="history">
@@ -53,8 +55,9 @@ export function History() {
       ) : (
         <>
           <p className="history-xp">
-            <strong>{t('history.totalXp', { xp: totalXp })}</strong>
+            <strong>{t('history.totalXp', { xp: got!.xp })}</strong>
           </p>
+          <RewardsCard r={got!} />
           <ul className="history-list">
             {list.map((r) => {
               const starList = Object.values(r.stars);
@@ -232,7 +235,9 @@ export function History() {
                       n={Math.round(starSum / Math.max(1, starList.length))}
                       label={t('history.stars', { n: starSum })}
                     />{' '}
-                    {t('history.stars', { n: starSum })} · +{r.xp} XP ·{' '}
+                    {t('history.stars', { n: starSum })} · +{r.xp + (got!.byId[r.id]?.bonusXp ?? 0)}{' '}
+                    XP
+                    {(got!.byId[r.id]?.times ?? 1) > 1 && ` (${got!.byId[r.id]!.times}×)`} ·{' '}
                     {t(`history.mode.${r.mode}` as CommonKey)}
                   </p>
                 </li>

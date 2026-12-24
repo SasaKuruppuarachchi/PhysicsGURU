@@ -1748,3 +1748,28 @@ they became (playbook T63–T68):
 - Open: help after wrong tries in practice (graded hints, unlocking an answer) waits for the owner's
   decision on the design.
 - Source: tester reports; the owner approved these parts, this session.
+
+## D87 — 2026-12-24 — Hints that cost marks, unlocking, and game rewards (first in 21(i))
+
+- Why: a tester asked for the right values after a wrong one; the owner does not want answers given
+  away. In tutoring programs, clicking through hints to the answer goes with poorer learning (Baker,
+  Corbett & Koedinger 2004).
+- Practice, count and calculation of 21(i) only: each new wrong answer opens the next hint: a nudge,
+  the relation, the student's own numbers. Right after 0, 1, 2, 3 wrong tries: 100, 80, 60, 40 % of
+  the step. A fourth: the detailed film ("Ask a teacher" once the board is open), or unlocking the
+  answer, asked about first, which gives no marks. Steps before it must be right, and are then fixed.
+- The same answer checked again opens no hint. A step made wrong by a corrected earlier one costs
+  nothing. A changed answer has no ✓ or ✗ until it is checked, and "Next" checks it first. "Restart
+  this step" keeps the tries. These replace "the first check counts" (practice, 21(i) only).
+- Exam: no hints, nothing unlocked, as before.
+- Rewards, all practicals, worked out from the saved attempts and never stored (`rewards.ts`): 2× XP
+  for the first exam of a practical with 70 % or more; 3× for the first with three stars for
+  everything; a free pass for each practical first passed so, and for every third week in a row (at
+  most 3 in hand). A pass unlocks one answer without losing XP.
+- **They change XP only**: never marks, stars, skill levels or what a teacher sees.
+- The streak counts weeks, not days: exams and days without internet must not break it.
+- Game words are English in both Sinhala modes (streak, bonus, free pass, unlock, XP).
+- Open: the other practicals (six tables there still open after two wrong checks), after the owner and
+  a tester have tried 21(i); the guide; the teacher's check of the hints.
+- Source: owner ("3 levels of hints … unlock answer that will penalise", "free passes or 2x 3x
+  bonuses", "build it in 21(i)", "use english words for gaming stuff"), this session.

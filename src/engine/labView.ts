@@ -14,6 +14,8 @@ export interface LabViewState {
   padOpen: boolean;
   /** where the student looks from: the bench from outside, or close up (the eye, the eyepiece) */
   look: 'bench' | 'close';
+  /** the detailed theory film is open over the lab */
+  studying: boolean;
 }
 
 export const useLabView = create<LabViewState>()(() => ({
@@ -22,6 +24,7 @@ export const useLabView = create<LabViewState>()(() => ({
   sheet: 'low',
   padOpen: false,
   look: 'bench',
+  studying: false,
 }));
 
 export function resetLabView(): void {
@@ -32,6 +35,7 @@ export function resetLabView(): void {
     sheet: 'low',
     padOpen: false,
     look: 'bench',
+    studying: false,
   });
 }
 

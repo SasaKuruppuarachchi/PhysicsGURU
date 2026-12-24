@@ -365,5 +365,21 @@
   "study.ii.5.title": "In the practical",
   "study.ii.5.1": "You follow the image in the telescope while you turn the table. Where the image stops and turns back is d_m.",
   "study.ii.5.2": "Read the telescope there, and again on the direct image without the prism. The difference is d_m.",
-  "study.ii.5.3": "Remember: this relation is true only at minimum deviation, where the ray is symmetrical."
+  "study.ii.5.3": "Remember: this relation is true only at minimum deviation, where the ray is symmetrical.",
+  "hint.mainDiv.1": "Look between two degrees with numbers next to each other. Into how many parts is one degree cut?",
+  "hint.mainDiv.2": "One division = 1° ÷ the number of parts in one degree.",
+  "hint.divs.1": "Count the spaces between the vernier’s lines, not the lines.",
+  "hint.divs.2": "The numbers under the vernier count its divisions from 0. Add up the parts between them.",
+  "hint.span.1": "The vernier’s 0 stands on a line of the main scale. On which line does its last line stand?",
+  "hint.span.2": "The vernier covers one main division fewer than the number of its own divisions.",
+  "hint.lc.1": "How much shorter is one vernier division than one main division?",
+  "hint.lc.2": "Least count = one main division − one vernier division. Use minutes: 1° = 60′.",
+  "hint.t1.1": "Which two readings show how far V₁ turned? Did V₁ pass 0° on the way?",
+  "hint.t1.2": "θ′ = θ₁ − θ₃. If V₁ passed 0°, add 360° to θ₁ first.",
+  "hint.t2.1": "Which two readings show how far V₂ turned? Did V₂ pass 0° on the way?",
+  "hint.t2.2": "θ″ = θ₂ − θ₄. If V₂ passed 0°, add 360° to θ₂ first.",
+  "hint.twoA.1": "Both verniers measured the same turn. How do you get one value from two?",
+  "hint.twoA.2": "2A is the mean: add θ′ and θ″, then divide by 2.",
+  "hint.A.1": "The telescope turned through twice the angle of the prism. What is the angle itself?",
+  "hint.A.2": "A = 2A ÷ 2: half of the step before."
 }

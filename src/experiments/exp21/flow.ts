@@ -63,9 +63,16 @@ function make<S extends StageId>(ids: readonly S[], all: typeof STAGES): Flow<S>
     session: useGame as never,
     take: takeSnapshot,
     restore: (snap) => {
+      // the wrong tries stay: starting a step again does not win back its marks (D87)
+      const { count, calc } = useGame.getState();
       useRun.getState().spectro.restore(snap.spectro);
       useRun.setState({ ...(structuredClone(snap.run) as object) });
       useGame.setState(structuredClone(snap.game));
+      const back = useGame.getState();
+      useGame.setState({
+        count: { ...back.count, help: count.help },
+        calc: { ...back.calc, help: calc.help },
+      });
       useRun.getState().set({ ver: useRun.getState().ver + 1 });
     },
     onEnter: (mod) => {

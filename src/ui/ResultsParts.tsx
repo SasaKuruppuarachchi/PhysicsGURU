@@ -11,6 +11,8 @@ import { downloadJson, exportFileName, exportPayload } from '../storage/export';
 import type { AttemptRecord } from '../storage/attempt';
 import { inHomeOrder } from '../engine/registry';
 import type { Category } from '../sim/mistakes';
+import { PASS_MAX } from '../progress/rewards';
+import { useRewards } from '../progress/useRewards';
 import { Stars, useCountUp } from './Stars';
 import { InstallCard } from '../app/InstallCard';
 import { play } from './sound';
@@ -24,7 +26,10 @@ export function StarsCard({
   categories: readonly Category[];
 }) {
   const et = useLab().useExpT();
+  const t = useT();
   const xp = useCountUp(rec.xp, 1200, 900);
+  const got = useRewards(rec);
+  const r = got?.byId[rec.id];
   useEffect(() => {
     play('done');
   }, [rec]);
@@ -56,6 +61,29 @@ export function StarsCard({
           {et('results.xp', { xp })}
         </strong>
       </p>
+      {got && r && (r.times > 1 || r.passes > 0 || got.streak > 1) && (
+        <ul className="reward-list" data-testid="results-rewards">
+          {r.times > 1 && (
+            <li>
+              🎁 <strong>{t('reward.bonus', { k: r.times, xp: r.bonusXp })}</strong>
+              <span className="muted">{t(r.times === 3 ? 'reward.why.x3' : 'reward.why.x2')}</span>
+            </li>
+          )}
+          {r.passes > 0 && (
+            <li>
+              🎟️ <strong>{t('reward.gotPass', { n: r.passes })}</strong>
+              <span className="muted">
+                {got.passes}/{PASS_MAX}
+              </span>
+            </li>
+          )}
+          {got.streak > 1 && (
+            <li>
+              🔥 {t('reward.streak')}: <strong>{got.streak}</strong>
+            </li>
+          )}
+        </ul>
+      )}
     </section>
   );
 }

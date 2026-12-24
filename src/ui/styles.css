@@ -367,6 +367,23 @@ small {
 .toast.passive {
   pointer-events: none;
 }
+.reward-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0;
+}
+.rewards summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 700;
+}
+.rewards ul {
+  margin: 0;
+  padding-left: 1.2em;
+}
 .xp-chip {
   margin-left: auto;
   flex: none;

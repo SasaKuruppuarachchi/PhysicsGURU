@@ -142,13 +142,13 @@ function Shell({ binding, Scene, fov, overlays, DebugExtra, theory, listen }: La
     return () => window.clearTimeout(id);
   }, [phase]);
   const showLab = phase !== 'film';
-  const [studying, setStudying] = useState(false);
+  const studying = useLabView((s) => s.studying);
   const study = STUDIES[binding.id] && (
     <button
       type="button"
       className="btn study-open"
       data-testid="study-open"
-      onClick={() => setStudying(true)}
+      onClick={() => useLabView.setState({ studying: true })}
     >
       🎓 <span {...enLang(t('study.open'))}>{t('study.open')}</span>
     </button>
@@ -233,7 +233,7 @@ function Shell({ binding, Scene, fov, overlays, DebugExtra, theory, listen }: La
   // leaving an unfinished practical is asked about, by the button and by the phone's Back
   const mayLeave = useCallback(async () => {
     if (studying) {
-      setStudying(false);
+      useLabView.setState({ studying: false });
       return false;
     }
     const s = binding.session.getState().stage;
@@ -348,7 +348,7 @@ function Shell({ binding, Scene, fov, overlays, DebugExtra, theory, listen }: La
       )}
       {studying && (
         <Suspense fallback={<div className="theory" />}>
-          <StudyView id={binding.id} onClose={() => setStudying(false)} />
+          <StudyView id={binding.id} onClose={() => useLabView.setState({ studying: false })} />
         </Suspense>
       )}
       {phase !== 'lab' && !film && <div className="theory" />}

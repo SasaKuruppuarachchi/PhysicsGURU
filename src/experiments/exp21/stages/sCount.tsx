@@ -7,6 +7,8 @@ import { reviewSteps } from '../../../engine/review';
 import { CalcSteps } from '../../../ui/CalcSteps';
 import { addMistake, askConfirm, useGame } from '../game';
 import { useExpT, type Exp21Key } from '../i18n';
+import { helpAfter, ladderOn, marksOf, unchecked } from '../help';
+import { useHelpProps } from '../ui/useHelpProps';
 import { CONFIG, COUNT_STEPS, type CountStep } from '../content';
 
 const UNIT: Record<CountStep, string> = { mainDiv: '°', divs: '', span: '', lc: '′' };
@@ -46,15 +48,17 @@ export function checkCount(): void {
   const right = COUNT_STEPS.filter((s) => ok[s]).length;
   const first = g.count.checks === 0;
   const wrong = COUNT_STEPS.find((s) => !ok[s]);
+  const ladder = ladderOn(g);
   if (first && wrong) addMistake('calc_error');
   useGame.setState({
     count: {
       ...g.count,
       checks: g.count.checks + 1,
       firstCorrect: first ? right : g.count.firstCorrect,
+      help: helpAfter('count', COUNT_STEPS, ok),
     },
     feedback: wrong
-      ? { key: `count.wrong.${wrong}`, tone: 'warn' }
+      ? { key: ladder ? 'help.look' : `count.wrong.${wrong}`, tone: 'warn' }
       : { key: 'count.allRight', tone: 'ok' },
   });
 }
@@ -71,7 +75,14 @@ function Panel() {
   const et = useExpT();
   const count = useGame((s) => s.count);
   const mode = useGame((s) => s.mode);
-  const marks = count.checks > 0 && mode === 'practice' ? countOk(count.entered) : null;
+  const ladder = ladderOn();
+  const helpProps = useHelpProps();
+  const marks =
+    count.checks === 0 || mode !== 'practice'
+      ? null
+      : ladder
+        ? marksOf(count.help, count.entered)
+        : countOk(count.entered);
   return (
     <CalcSteps
       steps={specs(et)}
@@ -80,6 +91,7 @@ function Panel() {
       locked={mode === 'exam' && count.checks > 0}
       onEnter={setCount}
       onCheck={checkCount}
+      {...(ladder && helpProps('count', COUNT_STEPS, (s) => CONFIG.count[s as CountStep]))}
     />
   );
 }
@@ -98,6 +110,7 @@ export const countStage: StageModule = {
   },
   // practice: a step still marked wrong asks before moving on (the stage note: tester round 13)
   beforeNext: async () => {
+    if (unchecked('count')) checkCount();
     const g = useGame.getState();
     const wrong = COUNT_STEPS.some((s) => !countOk(g.count.entered)[s]);
     return !wrong || g.mode !== 'practice' || askConfirm('calc.stillWrong');

@@ -86,5 +86,18 @@
   "mistake.table_error.title": "A value in the table is wrong",
   "mistake.table_error.why": "Work out the column again from your own readings, in the unit the column heading gives.",
   "wire.diagram": "Circuit diagram",
-  "wire.start": "Connect the wires"
+  "wire.start": "Connect the wires",
+  "help.look": "Not all right yet. Read the hint under each ✗, change that answer and check again.",
+  "help.hint": "Hint {{k}} of {{n}}",
+  "help.worth": "Right now: {{p}} % of the marks",
+  "help.numbers": "Your numbers: {{x}}",
+  "help.same": "That is the same answer as before. Change it, then press {{check}}.",
+  "help.stale": "An earlier step has changed: work this one out again. It costs no marks.",
+  "help.unlock": "Unlock the answer",
+  "help.pass": "Use a free pass ({{n}} left)",
+  "help.order": "You can unlock this answer once the steps before it are right.",
+  "help.sure": "Unlock the answer? This step then gives no marks, and you get less XP.",
+  "help.surePass": "Use one free pass? You keep the XP, but this step still gives no marks.",
+  "help.unlocked": "Unlocked: {{x}}. Compare it with the relation before you go on.",
+  "help.noMarks": "Unlocked: no marks for this step"
 }

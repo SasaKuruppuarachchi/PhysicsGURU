@@ -27,6 +27,8 @@ language: A/L physics is examined in Sinhala terminology.
    `teacher ගේ`, `class එකට`, `students ලා`. No other English word goes inside a Sinhala sentence,
    except a quoted on-screen button name (`"Check" ඔබන්න`), and never a physics or apparatus word.
    The full Sinhala mode (`si`) keeps the Sinhala words. `tests/unit/sien.test.ts` enforces this.
+   **Game words** (streak, bonus, free pass, unlock, XP) are English in the full Sinhala mode too
+   (the owner's rule, D87): they have no everyday Sinhala word.
 2. **Never transliterate** English into Sinhala letters (no සෙටින්ග්ස්). If a word is not
    everyday English, it stays Sinhala.
 3. **Label + sentence** is allowed when a game word introduces a Sinhala explanation: use two

@@ -36,5 +36,9 @@
     "_review": true
   },
   "results.again": "Try again",
-  "wire.start": "Connect wires"
+  "wire.start": "Connect wires",
+  "help.look": "තවම සියල්ල නිවැරදි නැත. ✗ ලකුණ යට ඇති hint එක කියවා, පිළිතුර වෙනස් කර නැවත \"Check\" ඔබන්න.",
+  "help.hint": "Hint {{k}}/{{n}}",
+  "help.unlock": "Unlock the answer",
+  "help.pass": "Use a free pass ({{n}} left)"
 }

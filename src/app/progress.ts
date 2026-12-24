@@ -1,10 +1,14 @@
 /** What the student has done so far, from the stored attempts: XP and each practical's best. */
 import { useEffect, useState } from 'react';
 import { listAttempts } from '../storage/db';
+import { rewards } from '../progress/rewards';
 import { EXPERIMENTS, inHomeOrder, type ExperimentEntry } from '../engine/registry';
 
 export interface Progress {
+  /** with the bonuses (D87) */
   xp: number;
+  /** weeks in a row */
+  streak: number;
   /** best total (0..1) by experiment id */
   best: Record<string, number>;
   done: number;
@@ -20,11 +24,13 @@ export function useProgress(): Progress | null {
       if (!live || !l.length) return;
       const best: Record<string, number> = {};
       for (const r of l) best[r.experimentId] = Math.max(best[r.experimentId] ?? 0, r.total);
-      const last = l.reduce((a, r) =>
-        (r.finishedAt ?? r.startedAt) > (a.finishedAt ?? a.startedAt) ? r : a,
+      const r = rewards(l);
+      const last = l.reduce((a, b) =>
+        (b.finishedAt ?? b.startedAt) > (a.finishedAt ?? a.startedAt) ? b : a,
       ).experimentId;
       setP({
-        xp: l.reduce((a, r) => a + r.xp, 0),
+        xp: r.xp,
+        streak: r.streak,
         best,
         done: EXPERIMENTS.filter((e) => best[e.id] !== undefined).length,
         last,

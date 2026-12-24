@@ -233,5 +233,18 @@
   "study.next": "Next",
   "study.nextPart": "Next part",
   "study.done": "Done",
-  "study.practical": "Do the practical"
+  "study.practical": "Do the practical",
+  "reward.streak": "Weekly streak",
+  "reward.passes": "Free passes",
+  "reward.bonus": "{{k}}× XP bonus: +{{xp}} XP",
+  "reward.gotPass": "+{{n}} free pass",
+  "reward.why.x2": "First exam of this practical with 70 % or more",
+  "reward.why.x3": "Three stars for everything in an exam",
+  "reward.how": "How to earn more",
+  "reward.how.x2": "2× XP: the first time you get 70 % or more in the exam of a practical.",
+  "reward.how.x3": "3× XP: the first exam of a practical with three stars for everything.",
+  "reward.how.pass": "A free pass: for each new practical with 70 % or more in the exam. You can hold 3.",
+  "reward.how.streak": "Streak: finish one practical a week. Every third week in a row brings a free pass.",
+  "reward.how.use": "A free pass unlocks one answer in practice without losing XP.",
+  "reward.fair": "Bonuses and passes change XP only, never your stars or skill levels."
 }

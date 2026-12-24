@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useT } from '../i18n';
 import { useLab } from '../engine/lab';
 import { enLang } from '../i18n/translator';
@@ -27,15 +27,21 @@ export function CalcSteps({
   locked,
   onEnter,
   onCheck,
+  fixed,
+  below,
 }: {
   steps: readonly CalcStepSpec[];
   entered: Readonly<Record<string, number | undefined>>;
-  /** right/wrong per step to show, or null */
-  marks: Readonly<Record<string, boolean>> | null;
+  /** right/wrong per step to show, or null (undefined: not checked yet) */
+  marks: Readonly<Record<string, boolean | undefined>> | null;
   /** exam mode after the check */
   locked: boolean;
   onEnter: (id: string, v: number) => void;
   onCheck: () => void;
+  /** steps that cannot be changed any more (an answer was unlocked) */
+  fixed?: Readonly<Record<string, boolean>>;
+  /** drawn under a step: its hints (D87) */
+  below?: (id: string) => ReactNode;
 }) {
   const et = useLab().useExpT();
   const [active, setActive] = useState<CalcStepSpec | null>(null);
@@ -92,7 +98,8 @@ export function CalcSteps({
     <div className="stack">
       <ol className="calc-steps">
         {steps.map((s, i) => {
-          const mark = marks ? (marks[s.id] ? '✓' : '✗') : null;
+          const m = marks?.[s.id];
+          const mark = !marks || (below && m === undefined) ? null : m ? '✓' : '✗';
           const v = entered[s.id];
           return (
             <li key={s.id} className={mark ? (mark === '✓' ? 'ok' : 'bad') : undefined}>
@@ -100,7 +107,7 @@ export function CalcSteps({
               <button
                 className="btn small calc-value"
                 data-testid={`calc-${s.id}`}
-                disabled={locked}
+                disabled={locked || fixed?.[s.id]}
                 aria-label={`${i + 1}. ${s.label}`}
                 onClick={() => {
                   setValue(v !== undefined ? (s.angle ? angleText(v) : String(v)) : '');
@@ -123,6 +130,7 @@ export function CalcSteps({
                   {mark}
                 </span>
               )}
+              {below?.(s.id)}
             </li>
           );
         })}

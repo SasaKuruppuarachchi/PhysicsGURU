@@ -155,5 +155,13 @@
   "study.next": "Next",
   "study.nextPart": "Next part",
   "study.done": "Done",
-  "study.practical": "Do the practical"
+  "study.practical": "Do the practical",
+  "reward.why.x2": "මෙම පරීක්ෂණයේ 70 % හෝ ඊට වැඩි පළමු exam එක",
+  "reward.why.x3": "Exam එකක සියල්ලටම තරු තුන",
+  "reward.how": "How to earn more",
+  "reward.how.x2": "2× XP: පරීක්ෂණයක exam එකෙන් පළමු වරට 70 % හෝ ඊට වැඩියෙන් ලබා ගත් විට.",
+  "reward.how.x3": "3× XP: පරීක්ෂණයක exam එකකින් පළමු වරට සියල්ලටම තරු තුන ලබා ගත් විට.",
+  "reward.how.pass": "Free pass එකක්: exam එකෙන් 70 % හෝ ඊට වැඩියෙන් ලබන සෑම නව පරීක්ෂණයකටම. එකවර 3 ක් තබා ගත හැක.",
+  "reward.fair": "Bonus සහ free passes වලින් වෙනස් වන්නේ XP පමණි; තරු හෝ skills level නොවේ.",
+  "reward.streak": "Weekly streak"
 }

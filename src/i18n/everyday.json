@@ -5,6 +5,7 @@
     "admin",
     "app",
     "block",
+    "bonus",
     "browser",
     "chat",
     "class",
@@ -14,6 +15,8 @@
     "email",
     "exam",
     "feedback",
+    "free pass",
+    "free passes",
     "hint",
     "hints",
     "install",
@@ -43,10 +46,13 @@
     "share",
     "sign in",
     "skills",
+    "streak",
     "student",
     "students",
     "teacher",
     "teachers",
-    "username"
+    "unlock",
+    "username",
+    "XP"
   ]
 }
