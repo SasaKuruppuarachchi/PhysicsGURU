@@ -1,5 +1,6 @@
 /** Sheet 32 category scores. Weights and penalties live in content.ts CONFIG. */
 import type { Exp32Attempt } from '../../storage/attempt';
+import { ladderScore } from '../../engine/ladder';
 import { clamp01, type CategoryScores } from '../../sim/scoring';
 import type { MistakeTag } from '../../sim/mistakes';
 import { CALC_STEPS, CONFIG } from './content';
@@ -30,7 +31,9 @@ export function readingsScore(r: Exp32Attempt['readings'], mistakes: Mistakes): 
 }
 
 /** The first check counts. */
-export function calcScore(calc: Exp32Attempt['calc']): number {
+export function calcScore(calc: Exp32Attempt['calc'], freePass = false): number {
+  const hinted = ladderScore([calc.help], freePass);
+  if (hinted !== null && calc.checks > 0) return hinted;
   if (calc.checks === 0) return 0;
   return clamp01(calc.firstCorrect / CALC_STEPS.length);
 }
@@ -39,19 +42,22 @@ export function vivaScore(viva: Exp32Attempt['viva'], config = CONFIG): number {
   return clamp01(viva.correct / config.vivaCount);
 }
 
-export function scoresOf(g: {
-  mistakes: Mistakes;
-  hintsUsed: number;
-  readings: Exp32Attempt['readings'];
-  graph: Exp32Attempt['graph'];
-  calc: Exp32Attempt['calc'];
-  viva: Exp32Attempt['viva'];
-}): Partial<CategoryScores> {
+export function scoresOf(
+  g: {
+    mistakes: Mistakes;
+    hintsUsed: number;
+    readings: Exp32Attempt['readings'];
+    graph: Exp32Attempt['graph'];
+    calc: Exp32Attempt['calc'];
+    viva: Exp32Attempt['viva'];
+  },
+  freePass = false,
+): Partial<CategoryScores> {
   return {
     procedure: procedureScore(g.mistakes, g.hintsUsed),
     readings: readingsScore(g.readings, g.mistakes),
     graph: lineScore(g.graph.gradientError),
-    calculation: calcScore(g.calc),
+    calculation: calcScore(g.calc, freePass),
     viva: vivaScore(g.viva),
   };
 }

@@ -134,8 +134,8 @@
   "table.cwBig": "Table clockwise, a lot",
   "table.clamp": "Clamp the table",
   "table.clamped": "Table clamped",
-  "stage.calc.hint": "θ′ and θ″ are the angles each vernier turned between the two reflections; each is 2A. So A = (θ′ + θ″)/4.",
-  "stage.calc.hint@ii": "d₁ and d₂ are the angles each vernier turned between minimum deviation and the direct image. n = sin((A + d_m)/2) ÷ sin(A/2).",
+  "stage.calc.hint": "θ′ and θ″ are the angles each vernier turned between the two reflections. The telescope turned through twice the angle of the prism.",
+  "stage.calc.hint@ii": "d₁ and d₂ are the angles each vernier turned between minimum deviation and the direct image. For n you need d_m and the given angle A.",
   "calc.t1": "θ′ = θ₁ − θ₃ (V₁)",
   "calc.t2": "θ″ = θ₂ − θ₄ (V₂)",
   "calc.twoA": "2A = (θ′ + θ″)/2",
@@ -161,7 +161,6 @@
   "calc.crossedV2": "V₂ passed 0° between the two positions: add 360° to its difference.",
   "calc.givenA": "Given: the angle of this prism, A = {{a}} (a prism of its own, not the one from 21(i))",
   "calc.angleNote": "Type angles as degrees ° minutes: 60°22 means 60°22′. The ° key is next to 0.",
-  "calc.stillWrong": "Some steps are still marked ✗. Go on anyway? (They count as mistakes.)",
   "calc.allRight": "All steps right!",
   "stage.viva.instr": "Answer five questions about adjusting and reading the spectrometer.",
   "stage.viva.hint": "Think about parallel light, and about what each vernier measures.",
@@ -381,5 +380,9 @@
   "hint.twoA.1": "Both verniers measured the same turn. How do you get one value from two?",
   "hint.twoA.2": "2A is the mean: add θ′ and θ″, then divide by 2.",
   "hint.A.1": "The telescope turned through twice the angle of the prism. What is the angle itself?",
-  "hint.A.2": "A = 2A ÷ 2: half of the step before."
+  "hint.A.2": "A = 2A ÷ 2: half of the step before.",
+  "hint.d1.1": "Which two readings show how far V₁ turned? Did V₁ pass 0° on the way?",
+  "hint.d2.1": "Which two readings show how far V₂ turned? Did V₂ pass 0° on the way?",
+  "hint.dm.1": "Both verniers measured the same turn. How do you get one value from two?",
+  "hint.n.1": "n is the ratio of two sines. They are worked from the given angle A and from d_m."
 }

@@ -22,6 +22,16 @@ works without the internet. You can install it like an app.
 | **My results**            | Your finished practicals, and your level in each skill                                      |
 | **Practice or Exam mode** | Practice gives hints, Exam does not. Choose it in Settings, with the language and text size |
 
+### Hints in Practice mode
+
+When a value in a table or a calculation is wrong, you get a hint. Each new wrong answer opens the next
+one: an idea, then the relation, then your own numbers in it. A right answer gives 100 % of the marks at
+once, then 80, 60 and 40 %. After the third hint you can watch the detailed film, or unlock the answer.
+An unlocked answer gives no marks. A **free pass** unlocks one without losing XP. You earn passes with
+good exams and with practice in weeks that follow each other.
+
+In Exam mode there are no hints. After the exam you see every answer, the right one and why.
+
 ### Your skill levels
 
 Each practical scores up to five skills: procedure, readings, graph, calculation and viva. Your

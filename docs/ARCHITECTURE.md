@@ -137,6 +137,10 @@ On entry a snapshot of lab + run + game state is stored; practice-mode "restart 
 it. `nextStage()` runs `beforeNext`, tags reading mistakes (outside one division, parallax eye
 angle) and collects the lab's own mistake tags (splash, spill, early transfer, …), once per tag.
 
+Hints after a wrong step (practice only, D87, D88): `ladder.ts` (tries, marks, unlocking), `stepHelp.ts`
+(`createHelp`, one `help.ts` per practical), drawn by `ui/HelpedSteps.tsx`; `ui/Formulas.tsx` shows a
+relation from its step's second hint on. The tries are kept when a step is started again (`flow.ts`).
+
 Scores (`exp26/scoring.ts`, weights in `content.ts`): procedure = 1 − tag penalties − hints;
 readings = share within tolerance; graph = 1 − graph tag penalties − wrong first θm;
 calculation = share of the six steps right at the first check; viva = right answers / 5.

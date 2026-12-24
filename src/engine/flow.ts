@@ -5,6 +5,7 @@
  */
 import type { StageModule } from './stages';
 import { askConfirmIn, type SessionStore } from './session';
+import { keepHelp } from './ladder';
 import type { Mode } from '../app/settings';
 
 export interface FlowConfig<S extends string, Snap> {
@@ -75,10 +76,16 @@ export function createFlow<S extends string, Snap>(cfg: FlowConfig<S, Snap>): Fl
     if (next) enterStage(next);
   };
 
+  const restore = (snap: Snap, how: 'restart' | 'redo'): void => {
+    const before = get();
+    cfg.restore(snap, how);
+    session.setState(keepHelp(before, get()));
+  };
+
   const restartStage = (): void => {
     const g = get();
     if (!g.snapshot) return;
-    cfg.restore(g.snapshot, 'restart');
+    restore(g.snapshot, 'restart');
     session.setState({ restarts: g.restarts + 1 });
     enterStage(g.stage, false);
   };
@@ -87,7 +94,7 @@ export function createFlow<S extends string, Snap>(cfg: FlowConfig<S, Snap>): Fl
     const g = get();
     const snap = g.snapshots[id];
     if (snap === undefined) return;
-    cfg.restore(snap, 'redo');
+    restore(snap, 'redo');
     const keep = ids.indexOf(id);
     session.setState({
       restarts: g.restarts + 1,

@@ -89,7 +89,7 @@
   "wait.collectStart": "Start collecting the water",
   "wait.collectStop": "Stop after about two minutes",
   "wait.t": "Enter the time t from the stopwatch",
-  "stage.calc.hint": "In the steady state the heat crossing the rod each second equals the heat the water carries away: k·A·(θ₁ − θ₂)/d = (m/t)·Sw·(θ₃ − θ₄). Lengths in metres, masses in kg.",
+  "stage.calc.hint": "In the steady state the heat crossing the rod each second equals the heat the water carries away. Lengths in metres, masses in kg.",
   "calc.D": "Mean diameter D",
   "calc.area": "Cross-section area A = πD²/4",
   "calc.flow": "Rate of flow, trial 1: (m₂ − m₁)/t",
@@ -242,5 +242,8 @@
   "study.6.q": "The reading of D is 2 % wrong. How wrong is the area A?",
   "study.6.a1": "2 %",
   "study.6.a2": "4 %",
-  "study.6.why": "A depends on D × D, so the error counts twice."
+  "study.6.why": "A depends on D × D, so the error counts twice.",
+  "hint.area.1": "The rod is cut across in a circle. Is D its radius or its diameter?",
+  "hint.flow.1": "How many grams of water ran out, and in how many seconds?",
+  "hint.ki.1": "In the steady state, the heat through the rod in each second equals the heat the water carries away. Which readings belong to each side?"
 }

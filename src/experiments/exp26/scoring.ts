@@ -3,6 +3,7 @@
  * scores come from their own stages. All weights and penalties live in content.ts CONFIG.
  */
 import type { Exp26Attempt } from '../../storage/attempt';
+import { ladderScore } from '../../engine/ladder';
 import { clamp01 } from '../../sim/scoring';
 import { CALC_STEPS, CONFIG } from './content';
 import { massReadingOk, thermoReadingOk } from './truth';
@@ -72,7 +73,9 @@ export function graphScore(
 }
 
 /** Share of calculation steps right at the first check. */
-export function calcScore(calc: Exp26Attempt['calc']): number {
+export function calcScore(calc: Exp26Attempt['calc'], freePass = false): number {
+  const hinted = ladderScore([calc.help], freePass);
+  if (hinted !== null && calc.checks > 0) return hinted;
   return calc.checks > 0 ? clamp01(calc.firstCorrect / CALC_STEPS.length) : 0;
 }
 

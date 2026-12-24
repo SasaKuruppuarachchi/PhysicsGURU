@@ -1,11 +1,13 @@
-import { Fragment, useState, type MouseEvent } from 'react';
+import { useState, type MouseEvent } from 'react';
 import type { StageModule } from '../../../engine/stages';
 import { reviewSteps } from '../../../engine/review';
 import { addMistake, useGame } from '../game';
 import { useExpT, type Exp30Key } from '../i18n';
 import { CALC_STEPS, FORMULA, stepKind, type CalcStep } from '../content';
-import { checkCalc, expectedSteps } from '../analysis';
-import { CalcSteps } from '../../../ui/CalcSteps';
+import { checkCalc } from '../analysis';
+import { HelpedSteps } from '../../../ui/HelpedSteps';
+import { Formulas } from '../../../ui/Formulas';
+import { expected, help, hintOf, round } from '../help';
 import { TABLE_DECIMALS, TABLE_RANGE, svpTable, toTableTemp } from '../../../sim/vapour';
 import { CONFIG } from '../content';
 
@@ -19,13 +21,12 @@ const UNIT = { temp: '°C', pressure: 'kPa', rh: '%' } as const;
 /** the first part of the sheet: the dew point, the room temperature and R_H itself */
 const MAIN: readonly CalcStep[] = ['T', 'theta', 'Pd', 'Ps', 'RH'];
 
-function expected() {
-  return expectedSteps(useGame.getState().readings);
-}
-
 export function setEntry(step: string, v: number): void {
   const g = useGame.getState();
-  useGame.setState({ calc: { ...g.calc, entered: { ...g.calc.entered, [step]: v } } });
+  useGame.setState({
+    calc: { ...g.calc, entered: { ...g.calc.entered, [step]: v } },
+    feedback: null,
+  });
 }
 
 /** Check all steps; the first check is what counts for the score. */
@@ -39,7 +40,6 @@ export function checkNow(): void {
     if (MAIN.some((s) => !res.ok[s])) addMistake('calc_error');
     if (CALC_STEPS.some((s) => !MAIN.includes(s) && !res.ok[s])) addMistake('error_calc_error');
   }
-  const wrong = CALC_STEPS[res.firstWrong];
   const r = exp.result;
   useGame.setState({
     calc: {
@@ -47,24 +47,12 @@ export function checkNow(): void {
       checks: g.calc.checks + 1,
       firstWrong: first ? res.firstWrong : g.calc.firstWrong,
       firstCorrect: first ? res.correct : g.calc.firstCorrect,
+      help: help.after('calc', res.ok),
       T: Math.round(r.T * 100) / 100,
       RH: Math.round(r.RH * 100) / 100,
       dRH: Math.round(r.dRH * 100) / 100,
     },
-    feedback:
-      res.firstWrong < 0
-        ? { key: 'calc.allRight', tone: 'ok' }
-        : {
-            key: `calc.wrong.${stepKind(wrong!)}`,
-            tone: 'warn',
-            vars: {
-              n: res.firstWrong + 1,
-              t:
-                exp.lookupAt[wrong!] !== undefined
-                  ? toTableTemp(exp.lookupAt[wrong!]!).toFixed(1)
-                  : '',
-            },
-          },
+    feedback: help.feedback(res.firstWrong < 0, 'calc.allRight'),
   });
 }
 
@@ -78,20 +66,13 @@ function specs(et: ReturnType<typeof useExpT>) {
 
 function Panel() {
   const et = useExpT();
-  const calc = useGame((s) => s.calc);
-  const mode = useGame((s) => s.mode);
-  const exp = calc.checks > 0 ? expected() : null;
-  const res = exp ? checkCalc(calc.entered, exp) : null;
   return (
-    <CalcSteps
+    <HelpedSteps
+      help={help}
+      part="calc"
       steps={specs(et)}
-      entered={calc.entered}
-      marks={res && mode === 'practice' ? res.ok : null}
-      locked={mode === 'exam' && calc.checks > 0}
-      onEnter={(id, v) => {
-        setEntry(id, v);
-        useGame.setState({ feedback: null });
-      }}
+      relation={(id) => et(`hint.${hintOf(id)}.2` as Exp30Key)}
+      onEnter={setEntry}
       onCheck={checkNow}
     />
   );
@@ -201,21 +182,32 @@ function Notebook() {
       </table>
       {r.trials.length > 1 && <p className="muted small">{et('calc.meanNote')}</p>}
       <h3>{et('calc.formulaTitle')}</h3>
-      <p className="formula">{FORMULA.dew}</p>
-      <p className="formula">{FORMULA.rh}</p>
+      <Formulas
+        help={help}
+        part="calc"
+        lines={[
+          [FORMULA.T, 'T'],
+          [FORMULA.theta, 'theta'],
+          [FORMULA.rh, 'RH', 'RH1', 'RH2'],
+        ]}
+      />
       <h3>{et('calc.errorTitle')}</h3>
-      {FORMULA.error.map((l) => (
-        <Fragment key={l}>
-          <p className="formula small">{l}</p>
-        </Fragment>
-      ))}
+      <Formulas
+        help={help}
+        part="calc"
+        small
+        lines={[
+          [FORMULA.error[0]!, 'dT'],
+          [FORMULA.error[1]!, 'dTheta'],
+          [FORMULA.error[2]!, 'RH1', 'RH2'],
+          [FORMULA.error[3]!, 'dRH'],
+        ]}
+      />
       <h3>{et('calc.tableTitle')}</h3>
       <VapourTable />
     </div>
   );
 }
-
-const ROUND = (s: CalcStep) => (stepKind(s) === 'pressure' ? 1000 : 100);
 
 export const calcStage: StageModule = {
   id: 'calc',
@@ -223,6 +215,7 @@ export const calcStage: StageModule = {
   titleKey: 'stage.calc.title',
   instrKey: 'stage.calc.instr',
   hintKey: 'stage.calc.hint',
+  beforeNext: () => help.next('calc', checkNow),
   useWaitingFor: () => {
     const et = useExpT();
     const checked = useGame((s) => s.calc.checks > 0);
@@ -231,7 +224,7 @@ export const calcStage: StageModule = {
   autoFill: () => {
     const exp = expected();
     if (!exp) return;
-    for (const s of CALC_STEPS) setEntry(s, Math.round(exp.steps[s] * ROUND(s)) / ROUND(s));
+    for (const s of CALC_STEPS) setEntry(s, round(s, exp.steps[s]));
     checkNow();
   },
   review: (et) => {
@@ -242,7 +235,7 @@ export const calcStage: StageModule = {
       entered: g.calc.entered,
       ok: checkCalc(g.calc.entered, exp).ok,
       right: exp.steps,
-      round: (id, v) => Math.round(v * ROUND(id as CalcStep)) / ROUND(id as CalcStep),
+      round,
       why: (id, n) => {
         const at = exp.lookupAt[id as CalcStep];
         return et(`calc.wrong.${stepKind(id as CalcStep)}`, {

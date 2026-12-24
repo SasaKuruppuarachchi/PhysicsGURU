@@ -7,7 +7,7 @@ import { useGame } from './game';
 import { useRun } from './run';
 import { CONFIG, EXP21_IDS, EXP21_VERSION, variant } from './content';
 import { scoresOf } from './scoring';
-import { passesUsed } from './help';
+import { passesField } from '../../engine/ladder';
 
 const r4 = (x: number) => Math.round(x * 10000) / 10000;
 
@@ -27,7 +27,6 @@ export function buildAttempt(now = new Date()): Exp21Attempt {
   const total = weightedTotalOf(scores, CONFIG.weights, CONFIG.categories);
   // a free pass saves the XP of an unlocked answer, never its marks (D87)
   const xpTotal = weightedTotalOf(scoresOf(g, v, true), CONFIG.weights, CONFIG.categories);
-  const passes = passesUsed(g);
   const badge = badgeFor(g.calc.result, h);
   return structuredClone({
     schema: ATTEMPT_SCHEMA,
@@ -59,7 +58,7 @@ export function buildAttempt(now = new Date()): Exp21Attempt {
     precisionBadge: badge,
     mistakes: g.mistakes,
     hintsUsed: g.hintsUsed,
-    ...(passes ? { passesUsed: passes } : {}),
+    ...passesField(g),
     restarts: g.restarts,
     startedAt: g.startedAt,
     finishedAt: now.toISOString(),

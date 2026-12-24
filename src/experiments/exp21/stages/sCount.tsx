@@ -4,11 +4,10 @@
  */
 import type { StageModule } from '../../../engine/stages';
 import { reviewSteps } from '../../../engine/review';
-import { CalcSteps } from '../../../ui/CalcSteps';
-import { addMistake, askConfirm, useGame } from '../game';
+import { HelpedSteps } from '../../../ui/HelpedSteps';
+import { addMistake, useGame } from '../game';
 import { useExpT, type Exp21Key } from '../i18n';
-import { helpAfter, ladderOn, marksOf, unchecked } from '../help';
-import { useHelpProps } from '../ui/useHelpProps';
+import { help } from '../help';
 import { CONFIG, COUNT_STEPS, type CountStep } from '../content';
 
 const UNIT: Record<CountStep, string> = { mainDiv: '°', divs: '', span: '', lc: '′' };
@@ -48,18 +47,15 @@ export function checkCount(): void {
   const right = COUNT_STEPS.filter((s) => ok[s]).length;
   const first = g.count.checks === 0;
   const wrong = COUNT_STEPS.find((s) => !ok[s]);
-  const ladder = ladderOn(g);
   if (first && wrong) addMistake('calc_error');
   useGame.setState({
     count: {
       ...g.count,
       checks: g.count.checks + 1,
       firstCorrect: first ? right : g.count.firstCorrect,
-      help: helpAfter('count', COUNT_STEPS, ok),
+      help: help.after('count', ok),
     },
-    feedback: wrong
-      ? { key: ladder ? 'help.look' : `count.wrong.${wrong}`, tone: 'warn' }
-      : { key: 'count.allRight', tone: 'ok' },
+    feedback: help.feedback(!wrong, 'count.allRight'),
   });
 }
 
@@ -73,25 +69,14 @@ function specs(et: ReturnType<typeof useExpT>) {
 
 function Panel() {
   const et = useExpT();
-  const count = useGame((s) => s.count);
-  const mode = useGame((s) => s.mode);
-  const ladder = ladderOn();
-  const helpProps = useHelpProps();
-  const marks =
-    count.checks === 0 || mode !== 'practice'
-      ? null
-      : ladder
-        ? marksOf(count.help, count.entered)
-        : countOk(count.entered);
   return (
-    <CalcSteps
+    <HelpedSteps
+      help={help}
+      part="count"
       steps={specs(et)}
-      entered={count.entered}
-      marks={marks}
-      locked={mode === 'exam' && count.checks > 0}
+      relation={(id) => et(`hint.${id}.2` as Exp21Key)}
       onEnter={setCount}
       onCheck={checkCount}
-      {...(ladder && helpProps('count', COUNT_STEPS, (s) => CONFIG.count[s as CountStep]))}
     />
   );
 }
@@ -109,12 +94,7 @@ export const countStage: StageModule = {
     return checked ? null : { key: 'wait.calc', vars: { check: et('calc.check') } };
   },
   // practice: a step still marked wrong asks before moving on (the stage note: tester round 13)
-  beforeNext: async () => {
-    if (unchecked('count')) checkCount();
-    const g = useGame.getState();
-    const wrong = COUNT_STEPS.some((s) => !countOk(g.count.entered)[s]);
-    return !wrong || g.mode !== 'practice' || askConfirm('calc.stillWrong');
-  },
+  beforeNext: () => help.next('count', checkCount),
   autoFill: () => {
     const w = CONFIG.count;
     setCount('mainDiv', w.mainDiv);

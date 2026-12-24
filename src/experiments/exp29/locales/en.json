@@ -273,5 +273,6 @@
   "study.6.title": "Now find L",
   "study.6.1": "From the heat gained, take away the part from cooling. Divide the rest by the mass of the steam. L = {{L}} J kg⁻¹.",
   "study.6.2": "Start about 5 °C below room temperature and stop about 5 °C above it. Then the heat exchanged with the room cancels.",
-  "study.6.3": "Remember: heat from condensing + heat from cooling = heat gained by water and calorimeter."
+  "study.6.3": "Remember: heat from condensing + heat from cooling = heat gained by water and calorimeter.",
+  "hint.Li.1": "The steam gives out heat in two parts: first as it condenses, and then as what happens? The calorimeter and its water take it in."
 }

@@ -90,6 +90,6 @@ export const VIVA: readonly VivaQuestion[] = [
 export const FORMULA = {
   balance: 'V = E·R/(R + r) = k·l',
   line: '1/l = (kr/E)·(1/R) + k/E   →   y = G x + C',
-  r: 'r = G/C  ·  Δr = r(ΔG/G + ΔC/C)',
+  calc: ['G = (y₂ − y₁)/(x₂ − x₁)', 'C = y₁ − G x₁', 'r = G/C', 'Δr = r(ΔG/G + ΔC/C)'],
   dl: 'Δl = 0.05 cm',
 };

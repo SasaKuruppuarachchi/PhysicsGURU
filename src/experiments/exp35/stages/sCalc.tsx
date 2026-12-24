@@ -4,7 +4,10 @@ import { addMistake, useGame } from '../game';
 import { useExpT, type Exp35Key } from '../i18n';
 import { CALC_STEPS, FORMULA, type CalcStep } from '../content';
 import { checkCalc, expectedCalc, lineCalc } from '../analysis';
-import { CalcSteps } from '../../../ui/CalcSteps';
+import { HelpedSteps } from '../../../ui/HelpedSteps';
+import { Formulas, type FormulaLine } from '../../../ui/Formulas';
+import { relationOf } from '../../../engine/relation';
+import { help, round } from '../help';
 
 const UNIT: Record<CalcStep, string> = { G: '', ratio: '', dRatio: '' };
 
@@ -28,21 +31,18 @@ export function checkNow(): void {
     if (!res.ok.G || !res.ok.ratio) addMistake('calc_error');
     if (!res.ok.dRatio) addMistake('error_calc_error');
   }
-  const wrong = CALC_STEPS[res.firstWrong];
   useGame.setState({
     calc: {
       ...g.calc,
       checks: g.calc.checks + 1,
       firstWrong: first ? res.firstWrong : g.calc.firstWrong,
       firstCorrect: first ? res.correct : g.calc.firstCorrect,
+      help: help.after('calc', res.ok),
       // the result from the student's own line
       ratio: Number(line.ratio.toPrecision(4)),
       dRatio: Number(line.dRatio.toPrecision(2)),
     },
-    feedback:
-      res.firstWrong < 0
-        ? { key: 'calc.allRight', tone: 'ok' }
-        : { key: `calc.wrong.${wrong}`, tone: 'warn', vars: { n: res.firstWrong + 1 } },
+    feedback: help.feedback(res.firstWrong < 0, 'calc.allRight'),
   });
 }
 
@@ -52,16 +52,12 @@ function specs(et: ReturnType<typeof useExpT>) {
 
 function Panel() {
   const et = useExpT();
-  const calc = useGame((s) => s.calc);
-  const mode = useGame((s) => s.mode);
-  const exp = calc.checks > 0 ? expectedCalc() : null;
-  const res = exp ? checkCalc(calc.entered, exp, lineCalc()) : null;
   return (
-    <CalcSteps
+    <HelpedSteps
+      help={help}
+      part="calc"
       steps={specs(et)}
-      entered={calc.entered}
-      marks={res && mode === 'practice' ? res.ok : null}
-      locked={mode === 'exam' && calc.checks > 0}
+      relation={(id, n) => relationOf(et(`calc.wrong.${id}` as Exp35Key, { n }))}
       onEnter={setEntry}
       onCheck={checkNow}
     />
@@ -107,17 +103,14 @@ function Notebook() {
       </dl>
       <p className="muted small">{et('calc.dGNote')}</p>
       <h3>{et('calc.formulaTitle')}</h3>
-      <p className="formula">G = (y₂ − y₁)/(x₂ − x₁)</p>
-      {FORMULA.g.map((l) => (
-        <p className="formula" key={l}>
-          {l}
-        </p>
-      ))}
+      <Formulas
+        help={help}
+        part="calc"
+        lines={[[FORMULA.line], ...FORMULA.g.map((l, i): FormulaLine => [l, CALC_STEPS[i]!])]}
+      />
     </div>
   );
 }
-
-const ROUND: Record<CalcStep, number> = { G: 4, ratio: 4, dRatio: 2 };
 
 export const calcStage: StageModule = {
   id: 'calc',
@@ -125,6 +118,7 @@ export const calcStage: StageModule = {
   titleKey: 'stage.calc.title',
   instrKey: 'stage.calc.instr',
   hintKey: 'stage.calc.hint',
+  beforeNext: () => help.next('calc', checkNow),
   useWaitingFor: () => {
     const et = useExpT();
     const checked = useGame((s) => s.calc.checks > 0);
@@ -134,7 +128,7 @@ export const calcStage: StageModule = {
     for (const s of CALC_STEPS) {
       const exp = expectedCalc();
       if (!exp) return;
-      setEntry(s, Number(exp[s].toPrecision(ROUND[s])));
+      setEntry(s, round(s, exp[s]));
     }
     checkNow();
   },
@@ -147,7 +141,7 @@ export const calcStage: StageModule = {
       entered: g.calc.entered,
       ok: checkCalc(g.calc.entered, exp, right).ok,
       right,
-      round: (id, v) => Number(v.toPrecision(ROUND[id as CalcStep])),
+      round,
       why: (id, n) => et(`calc.wrong.${id}`, { n }),
     });
   },

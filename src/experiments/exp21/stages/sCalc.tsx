@@ -4,11 +4,12 @@
  */
 import type { StageModule } from '../../../engine/stages';
 import { reviewSteps } from '../../../engine/review';
-import { CalcSteps } from '../../../ui/CalcSteps';
+import { HelpedSteps } from '../../../ui/HelpedSteps';
+import { Formulas } from '../../../ui/Formulas';
+import { relationOf } from '../../../engine/relation';
 import { fmtDM } from '../../../sim/spectroCalc';
-import { addMistake, askConfirm, useGame } from '../game';
-import { helpAfter, ladderOn, marksOf, unchecked } from '../help';
-import { useHelpProps } from '../ui/useHelpProps';
+import { addMistake, useGame } from '../game';
+import { help, round } from '../help';
 import { useExpT, type Exp21Key } from '../i18n';
 import { FORMULA, variant, type Position } from '../content';
 import { checkCalc, expectedCalc, resultOf, steps } from '../analysis';
@@ -31,7 +32,6 @@ export function checkNow(): void {
   const res = checkCalc(g.calc.entered, exp);
   const first = g.calc.checks === 0;
   if (first && res.firstWrong >= 0) addMistake('calc_error');
-  const wrong = steps()[res.firstWrong];
   const r = resultOf(g);
   useGame.setState({
     calc: {
@@ -39,15 +39,10 @@ export function checkNow(): void {
       checks: g.calc.checks + 1,
       firstWrong: first ? res.firstWrong : g.calc.firstWrong,
       firstCorrect: first ? res.correct : g.calc.firstCorrect,
-      help: helpAfter('calc', steps(), res.ok),
+      help: help.after('calc', res.ok),
       result: r === null ? null : Number(r.toFixed(variant() === 'i' ? 2 : 5)),
     },
-    feedback:
-      res.firstWrong < 0
-        ? { key: 'calc.allRight', tone: 'ok' }
-        : ladderOn(g)
-          ? { key: 'help.look', tone: 'warn' }
-          : { key: `calc.wrong.${wrong}`, tone: 'warn', vars: { n: res.firstWrong + 1 } },
+    feedback: help.feedback(res.firstWrong < 0, 'calc.allRight'),
   });
 }
 
@@ -62,23 +57,18 @@ function specs(et: ReturnType<typeof useExpT>) {
 
 function Panel() {
   const et = useExpT();
-  const calc = useGame((s) => s.calc);
-  const mode = useGame((s) => s.mode);
-  const exp = calc.checks > 0 ? expectedCalc() : null;
-  const res = exp ? checkCalc(calc.entered, exp) : null;
-  const ladder = ladderOn();
-  const helpProps = useHelpProps();
   return (
-    <CalcSteps
+    <HelpedSteps
+      help={help}
+      part="calc"
       steps={specs(et)}
-      entered={calc.entered}
-      marks={
-        res && mode === 'practice' ? (ladder ? marksOf(calc.help, calc.entered) : res.ok) : null
+      relation={(id, n) =>
+        variant() === 'i'
+          ? et(`hint.${id}.2` as Exp21Key)
+          : relationOf(et(`calc.wrong.${id}` as Exp21Key, { n }))
       }
-      locked={mode === 'exam' && calc.checks > 0}
       onEnter={setCalc}
       onCheck={checkNow}
-      {...(ladder && helpProps('calc', steps(), (s) => Math.round(expectedCalc()![s]!)))}
     />
   );
 }
@@ -88,8 +78,10 @@ const NAMES: Record<Position, [string, string]> = { Q: ['θ₁', 'θ₂'], P: ['
 function Notebook() {
   const et = useExpT();
   const r = useGame((s) => s.readings);
-  // practice only: the exam leaves the 360° to the student
+  // practice only, with the relation (the second hint): the exam leaves the 360° to the student
   const practice = useGame((s) => s.mode === 'practice');
+  useGame((s) => s.calc.help);
+  const told = (...ids: string[]) => practice && ids.some((s) => help.open('calc', s));
   const givenA = useGame((s) => s.procedure.givenA);
   const v = variant();
   const cell = (min: number | undefined) => (min === undefined ? '—' : fmtDM(min));
@@ -121,30 +113,37 @@ function Notebook() {
           ))}
         </tbody>
       </table>
-      {practice && crossed(r.P.v1?.value, r.Q.v1?.value) && (
+      {told('t1', 'd1') && crossed(r.P.v1?.value, r.Q.v1?.value) && (
         <p className="muted small" data-testid="nb-crossed">
           {et('calc.crossedV1')}
         </p>
       )}
-      {practice && crossed(r.P.v2?.value, r.Q.v2?.value) && (
+      {told('t2', 'd2') && crossed(r.P.v2?.value, r.Q.v2?.value) && (
         <p className="muted small">{et('calc.crossedV2')}</p>
       )}
       {v === 'ii' && givenA !== null && (
         <p data-testid="nb-givenA">{et('calc.givenA', { a: fmtDM(givenA) })}</p>
       )}
       <h3>{et('calc.formulaTitle')}</h3>
-      {v === 'i' ? (
-        <>
-          <p className="formula">{FORMULA.turned}</p>
-          <p className="formula">{FORMULA.turned2}</p>
-          <p className="formula">{FORMULA.A}</p>
-        </>
-      ) : (
-        <>
-          <p className="formula">{FORMULA.d}</p>
-          <p className="formula">{FORMULA.n}</p>
-        </>
-      )}
+      <Formulas
+        help={help}
+        part="calc"
+        lines={
+          v === 'i'
+            ? [
+                [FORMULA.turned, 't1'],
+                [FORMULA.turned2, 't2'],
+                [FORMULA.twoA, 'twoA'],
+                [FORMULA.A, 'A'],
+              ]
+            : [
+                [FORMULA.d1, 'd1'],
+                [FORMULA.d2, 'd2'],
+                [FORMULA.dm, 'dm'],
+                [FORMULA.n, 'n'],
+              ]
+        }
+      />
       <p className="muted small">{et('calc.angleNote')}</p>
     </div>
   );
@@ -156,13 +155,7 @@ export const calcStage: StageModule = {
   titleKey: 'stage.calc.title',
   instrKey: 'stage.calc.instr',
   hintKey: 'stage.calc.hint',
-  beforeNext: async () => {
-    if (unchecked('calc')) checkNow();
-    const g = useGame.getState();
-    const exp = expectedCalc(g);
-    const wrong = exp !== null && checkCalc(g.calc.entered, exp).firstWrong >= 0;
-    return !wrong || g.mode !== 'practice' || askConfirm('calc.stillWrong');
-  },
+  beforeNext: () => help.next('calc', checkNow),
   useWaitingFor: () => {
     const et = useExpT();
     const checked = useGame((s) => s.calc.checks > 0);
@@ -173,7 +166,7 @@ export const calcStage: StageModule = {
       const exp = expectedCalc();
       if (!exp) return;
       const x = exp[s]!;
-      setCalc(s, s === 'n' ? Number(x.toFixed(4)) : Math.round(x));
+      setCalc(s, round(s, x));
     }
     checkNow();
   },
@@ -186,7 +179,7 @@ export const calcStage: StageModule = {
       entered: g.calc.entered,
       ok: checkCalc(g.calc.entered, exp).ok,
       right,
-      round: (id, v) => (id === 'n' ? Number(v.toFixed(4)) : Math.round(v)),
+      round,
       why: (id, n) => et(`calc.wrong.${id}`, { n }),
     });
   },

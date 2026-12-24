@@ -101,5 +101,5 @@ export const VIVA: readonly VivaQuestion[] = [
 export const FORMULA = {
   bridge: 'Rθ/l = R/(100 − l)   →   Rθ = R·l/(100 − l)',
   line: 'Rθ = R₀(1 + αθ) = (αR₀)·θ + R₀   →   y = G x + C',
-  calc: ['G = (y₂ − y₁)/(x₂ − x₁)  ·  C = y₁ − G x₁', 'α = G/C  ·  Δα = α(ΔG/G + ΔC/C)'],
+  calc: ['G = (y₂ − y₁)/(x₂ − x₁)', 'C = y₁ − G x₁', 'α = G/C', 'Δα = α(ΔG/G + ΔC/C)'],
 };

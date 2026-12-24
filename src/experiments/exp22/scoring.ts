@@ -1,5 +1,6 @@
 /** Sheet 22 category scores. Weights and penalties live in content.ts CONFIG. */
 import type { Exp22Attempt } from '../../storage/attempt';
+import { ladderScore } from '../../engine/ladder';
 import { clamp01, type CategoryScores } from '../../sim/scoring';
 import type { MistakeTag } from '../../sim/mistakes';
 import { CALC_STEPS, CONFIG, TABLE_STEPS } from './content';
@@ -33,7 +34,13 @@ export function readingsScore(r: Exp22Attempt['readings'], rough: Exp22Attempt['
 }
 
 /** The first check counts: the table's column and the calculation's steps. */
-export function calcScore(table: Exp22Attempt['table'], calc: Exp22Attempt['calc']): number {
+export function calcScore(
+  table: Exp22Attempt['table'],
+  calc: Exp22Attempt['calc'],
+  freePass = false,
+): number {
+  const hinted = ladderScore([table.help, calc.help], freePass);
+  if (hinted !== null && calc.checks > 0) return hinted;
   if (calc.checks === 0) return 0;
   const tableRight = table.firstOk ? TABLE_STEPS.length : 0;
   return clamp01((tableRight + calc.firstCorrect) / (TABLE_STEPS.length + CALC_STEPS.length));
@@ -43,21 +50,24 @@ export function vivaScore(viva: Exp22Attempt['viva'], config = CONFIG): number {
   return clamp01(viva.correct / config.vivaCount);
 }
 
-export function scoresOf(g: {
-  mistakes: Mistakes;
-  hintsUsed: number;
-  rough: Exp22Attempt['rough'];
-  readings: Exp22Attempt['readings'];
-  table: Exp22Attempt['table'];
-  graph: Exp22Attempt['graph'];
-  calc: Exp22Attempt['calc'];
-  viva: Exp22Attempt['viva'];
-}): Partial<CategoryScores> {
+export function scoresOf(
+  g: {
+    mistakes: Mistakes;
+    hintsUsed: number;
+    rough: Exp22Attempt['rough'];
+    readings: Exp22Attempt['readings'];
+    table: Exp22Attempt['table'];
+    graph: Exp22Attempt['graph'];
+    calc: Exp22Attempt['calc'];
+    viva: Exp22Attempt['viva'];
+  },
+  freePass = false,
+): Partial<CategoryScores> {
   return {
     procedure: procedureScore(g.mistakes, g.hintsUsed),
     readings: readingsScore(g.readings, g.rough),
     graph: lineScore(g.graph.gradientError),
-    calculation: calcScore(g.table, g.calc),
+    calculation: calcScore(g.table, g.calc, freePass),
     viva: vivaScore(g.viva),
   };
 }

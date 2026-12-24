@@ -155,7 +155,7 @@ describe('exp21: teen tester round 13', () => {
     expect(tags()).toEqual(['calc_error']);
     const next = flow.nextStage();
     await Promise.resolve();
-    expect(useGame.getState().confirm?.key).toBe('calc.stillWrong');
+    expect(useGame.getState().confirm?.key).toBe('help.stillWrong');
     useGame.getState().confirm!.resolve(false);
     await next;
     expect(useGame.getState().stage).toBe('count');

@@ -237,5 +237,7 @@
   "study.6.q": "Why must both tangents be drawn at the same temperature?",
   "study.6.a1": "Only then are the rates of heat loss equal",
   "study.6.a2": "It makes the graph look better",
-  "study.6.why": "The rate of heat loss depends on how much hotter the calorimeter is than the room."
+  "study.6.why": "The rate of heat loss depends on how much hotter the calorimeter is than the room.",
+  "hint.ratio.1": "Take both times from the first row of the table. Which one do you divide by?",
+  "hint.s1.1": "At the same temperature the water and the liquid lose heat at the same rate. In both runs the calorimeter cools too. Which times go with each?"
 }

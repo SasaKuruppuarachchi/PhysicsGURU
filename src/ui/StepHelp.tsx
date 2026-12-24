@@ -55,7 +55,7 @@ export function StepHelp(props: {
   );
 }
 
-function WaysOn({ id, ready, passesUsed, onUnlock }: Parameters<typeof StepHelp>[0]) {
+function WaysOn({ id, help, ready, passesUsed, onUnlock }: Parameters<typeof StepHelp>[0]) {
   const lab = useLab();
   const et = lab.useExpT();
   const t = useT();
@@ -85,7 +85,7 @@ function WaysOn({ id, ready, passesUsed, onUnlock }: Parameters<typeof StepHelp>
       )}
       {ready ? (
         <>
-          {passes > 0 && (
+          {passes > 0 && !help.unlocked && (
             <button className="btn" data-testid={`pass-${id}`} onClick={() => onUnlock('pass')}>
               🎟️ <span {...enLang(et('help.pass'))}>{et('help.pass', { n: passes })}</span>
             </button>

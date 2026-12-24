@@ -110,10 +110,12 @@ export const VIVA: readonly VivaQuestion[] = [
 
 /** Maths shown in the notebook (symbols only, not translated). */
 export const FORMULA = {
-  dew: 'T = (T₁ + T₂)/2  ·  θ = (θ₁ + θ₂)/2',
+  T: 'T = (T₁ + T₂)/2',
+  theta: 'θ = (θ₁ + θ₂)/2',
   rh: 'R_H = P_d/P_s × 100 %',
   error: [
-    'ΔT = (ΔT₁/T₁ + ΔT₂/T₂)·T  ·  Δθ = (Δθ₁/θ₁ + Δθ₂/θ₂)·θ  (Δ = 0.5 °C)',
+    'ΔT = (ΔT₁/T₁ + ΔT₂/T₂)·T  (ΔT₁ = ΔT₂ = 0.5 °C)',
+    'Δθ = (Δθ₁/θ₁ + Δθ₂/θ₂)·θ  (Δθ₁ = Δθ₂ = 0.5 °C)',
     'R_H1: P(T + ΔT)/P(θ + Δθ)  ·  R_H2: P(T − ΔT)/P(θ − Δθ)',
     'ΔR_H = (|R_H − R_H1| + |R_H − R_H2|)/2',
   ],

@@ -221,5 +221,6 @@
   "study.6.1": "In our example the calorimeter and water lost {{Q}} J. Take away {{Qw}} J for warming, and divide by the mass of ice.",
   "study.6.2": "In the practical, dry each piece with filter paper. Then put it in gently, without a splash.",
   "study.6.3": "Start about 5 °C above room temperature and stop about 5 °C below it. Then the heat exchanged with the room cancels.",
-  "study.6.4": "Remember: heat lost by water and calorimeter = heat to melt the ice + heat to warm its water."
+  "study.6.4": "Remember: heat lost by water and calorimeter = heat to melt the ice + heat to warm its water.",
+  "hint.Li.1": "The water and the calorimeter give out heat. The ice takes it in two parts: first to melt, and then for what?"
 }

@@ -74,8 +74,11 @@ export const FORMULA = {
   circuit: 'E = I r + I R₁ + V',
   line: 'I = −(1/(r + R₁))·V + E/(r + R₁)   →   y = −G x + C',
   calc: [
-    'G = (y₁ − y₂)/(x₂ − x₁)  ·  C = y₁ + G x₁',
-    'r = 1/G − R₁  ·  E = C/G',
-    'Δr = ΔG/G²  ·  ΔE = (ΔC/C + ΔG/G)·E',
+    'G = (y₁ − y₂)/(x₂ − x₁)',
+    'C = y₁ + G x₁',
+    'r = 1/G − R₁',
+    'E = C/G',
+    'Δr = ΔG/G²',
+    'ΔE = (ΔC/C + ΔG/G)·E',
   ],
 };

@@ -5,7 +5,10 @@ import { addMistake, useGame } from '../game';
 import { useExpT, type Exp27Key } from '../i18n';
 import { CALC_STEPS, CONFIG, FORMULA, type CalcStep } from '../content';
 import { checkCalc, expectedCalc, massesOf, sValues, tangentMinutes } from '../analysis';
-import { CalcSteps } from '../../../ui/CalcSteps';
+import { HelpedSteps } from '../../../ui/HelpedSteps';
+import { Formulas } from '../../../ui/Formulas';
+import { relationOf } from '../../../engine/relation';
+import { help, round } from '../help';
 
 const UNIT: Record<CalcStep, string> = {
   mw: 'g',
@@ -44,18 +47,12 @@ export function checkNow(): void {
       checks: g.calc.checks + 1,
       firstWrong: first ? firstWrong : g.calc.firstWrong,
       firstCorrect: first ? correct : g.calc.firstCorrect,
+      help: help.after('calc', ok),
       Ss: sValues(g).map((x) => (x === null ? 0 : Math.round(x))),
       S: md ? Math.round(md.mean) : null,
       dS: md ? Math.round(md.meanDeviation) : null,
     },
-    feedback:
-      firstWrong < 0
-        ? { key: 'calc.allRight', tone: 'ok' }
-        : {
-            key: `calc.wrong.${CALC_STEPS[firstWrong]}`,
-            tone: 'warn',
-            vars: { n: firstWrong + 1 },
-          },
+    feedback: help.feedback(firstWrong < 0, 'calc.allRight'),
   });
 }
 
@@ -65,15 +62,12 @@ function specs(et: ReturnType<typeof useExpT>) {
 
 function Panel() {
   const et = useExpT();
-  const calc = useGame((s) => s.calc);
-  const mode = useGame((s) => s.mode);
-  const res = calc.checks > 0 ? checkCalc(calc.entered) : null;
   return (
-    <CalcSteps
+    <HelpedSteps
+      help={help}
+      part="calc"
       steps={specs(et)}
-      entered={calc.entered}
-      marks={res && mode === 'practice' ? res : null}
-      locked={mode === 'exam' && calc.checks > 0}
+      relation={(id, n) => relationOf(et(`calc.wrong.${id}` as Exp27Key, { n }))}
       onEnter={setEntry}
       onCheck={checkNow}
     />
@@ -124,11 +118,18 @@ function Notebook() {
         {et('calc.othersNote', { h: 2 * CONFIG.halfRange, first: CONFIG.thetas[0]! })}
       </p>
       <h3>{et('calc.formulaTitle')}</h3>
-      <p className="formula">{FORMULA.main}</p>
-      <p className="formula">{FORMULA.tangent}</p>
-      <p className="formula">{FORMULA.solved}</p>
-      <p className="formula">{FORMULA.mean}</p>
-      <p className="formula">{FORMULA.error}</p>
+      <Formulas
+        help={help}
+        part="calc"
+        lines={[
+          [FORMULA.rate],
+          [FORMULA.tangent],
+          [FORMULA.main, 's1'],
+          [FORMULA.solved, 's1'],
+          [FORMULA.mean, 'mean'],
+          [FORMULA.error, 'dS'],
+        ]}
+      />
       <p className="muted small">{FORMULA.constants}</p>
     </div>
   );
@@ -140,6 +141,7 @@ export const calcStage: StageModule = {
   titleKey: 'stage.calc.title',
   instrKey: 'stage.calc.instr',
   hintKey: 'stage.calc.hint',
+  beforeNext: () => help.next('calc', checkNow),
   useWaitingFor: () => {
     const et = useExpT();
     const checked = useGame((s) => s.calc.checks > 0);
@@ -148,7 +150,7 @@ export const calcStage: StageModule = {
   autoFill: () => {
     const exp = expectedCalc();
     if (!exp) return;
-    for (const s of CALC_STEPS) setEntry(s, Number(exp[s].toPrecision(5)));
+    for (const s of CALC_STEPS) setEntry(s, round(s, exp[s]));
     checkNow();
   },
   review: (et) => {
@@ -159,7 +161,7 @@ export const calcStage: StageModule = {
       entered: g.calc.entered,
       ok: checkCalc(g.calc.entered),
       right,
-      round: (_, v) => Number(v.toPrecision(5)),
+      round,
       why: (id, n) => et(`calc.wrong.${id}`, { n }),
     });
   },

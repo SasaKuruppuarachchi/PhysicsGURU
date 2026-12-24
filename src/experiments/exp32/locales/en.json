@@ -12,8 +12,8 @@
   "stage.graph.title": "Draw the graph of I against V",
   "stage.graph.instr": "Your points of I against V are plotted. Drag the two handles P₁ and P₂ to draw the best straight line through them.",
   "stage.graph.hint": "A best line leaves about as many points above it as below it. Put P₁ and P₂ far apart on the line, for example where it meets the two axes.",
-  "stage.calc.instr": "From your line: the size of the gradient G and the intercept C on the I axis, then r = 1/G − R₁, E = C/G, and their errors.",
-  "stage.calc.hint": "G = (y₁ − y₂)/(x₂ − x₁) is in mA per mV, which is Ω⁻¹. C/G comes out in mV: divide by 1000 for E in volts.",
+  "stage.calc.instr": "From your line: the size of the gradient G and the intercept C on the I axis, then r, E and their errors.",
+  "stage.calc.hint": "G is in mA per mV, which is Ω⁻¹. E comes out in mV first: change it to volts.",
   "stage.viva.instr": "Answer the questions about the experiment.",
   "stage.viva.hint": "Think about what each part of the circuit is for.",
   "item.cell": "Dry cell",
@@ -225,5 +225,7 @@
   "study.5.4": "The intercept C on the I axis is E/(r + R_1). So E is C divided by G.",
   "study.6.title": "Before you start",
   "study.6.1": "Press the tap key only while you read. A long current tires the cell: E falls and r rises.",
-  "study.6.2": "Remember: the current goes through the cell too. So a part of E is always spent inside it."
+  "study.6.2": "Remember: the current goes through the cell too. So a part of E is always spent inside it.",
+  "hint.G.1": "The line falls, and only the size of its gradient is asked. How much does I fall from P₁ to P₂, and how much does V grow?",
+  "hint.C.1": "C is I where your line meets V = 0. Go back along the line from P₁ to V = 0: does I grow or fall, and by how much?"
 }

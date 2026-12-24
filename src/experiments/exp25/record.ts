@@ -1,6 +1,7 @@
 /** Build the attempt record (the future sync payload) from the finished run. */
 import { ATTEMPT_SCHEMA, newAttemptId, type Exp25Attempt } from '../../storage/attempt';
 import { precisionBadge, stars, weightedTotalOf, xpFor } from '../../sim/scoring';
+import { passesField } from '../../engine/ladder';
 import { gammaFromPoints } from '../../sim/gasCalc';
 import { useSettings } from '../../app/settings';
 import { useGame } from './game';
@@ -16,6 +17,8 @@ export function buildAttempt(now = new Date()): Exp25Attempt {
   const h = run.lab.hidden;
   const scores = scoresOf(g);
   const total = weightedTotalOf(scores, CONFIG.weights, CONFIG.categories);
+  // a free pass saves the XP of an unlocked answer, never its marks (D87)
+  const xpTotal = weightedTotalOf(scoresOf(g, true), CONFIG.weights, CONFIG.categories);
   const apparatus = run.lab.apparatusGamma();
   const badge =
     g.calc.gamma !== null &&
@@ -54,10 +57,11 @@ export function buildAttempt(now = new Date()): Exp25Attempt {
     ),
     stars: Object.fromEntries(CONFIG.categories.map((c) => [c, stars(scores[c] ?? 0)])),
     total: Math.round(total * 1000) / 1000,
-    xp: xpFor(total, badge),
+    xp: xpFor(xpTotal, badge),
     precisionBadge: badge,
     mistakes: g.mistakes,
     hintsUsed: g.hintsUsed,
+    ...passesField(g),
     restarts: g.restarts,
     startedAt: g.startedAt,
     finishedAt: now.toISOString(),

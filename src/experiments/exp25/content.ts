@@ -108,7 +108,8 @@ export const FORMULA = {
   pressure: 'Pθ = h + hθ  ·  P₀ = h + h₀',
   line: 'hθ = (h + h₀)γV·θ + h₀   →   y = G x + C',
   calc: [
-    'G = (y₂ − y₁)/(x₂ − x₁)  ·  C = y₁ − G x₁',
+    'G = (y₂ − y₁)/(x₂ − x₁)',
+    'C = y₁ − G x₁',
     'γV = G/(h + C)',
     'ΔγV = γV(ΔG/G + Δh/(h + C) + ΔC/(h + C))',
   ],

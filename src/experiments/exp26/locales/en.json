@@ -122,7 +122,7 @@
   "graph.thetaMOk": "Right: θm is the corrected final temperature.",
   "graph.noCorrection": "That is θ₁ itself. Apply the cooling correction: θm = (θ₁ + θ₂)/2.",
   "graph.thetaMWrong": "Not right. Add θ₁ and θ₂ and divide by 2.",
-  "stage.calc.hint": "Heat lost by the sample = heat gained by the water and the calorimeter, so S = [(m₂ − m₁)·Sw + m₁·Sc]·(θm − θR) / [(m₃ − m₂)·(θs − θm)].",
+  "stage.calc.hint": "Heat lost by the sample = heat gained by the water and the calorimeter. Write each side with your readings.",
   "calc.sampleMass": "Mass of sample (m₃ − m₂)",
   "calc.waterMass": "Mass of water (m₂ − m₁)",
   "calc.sampleFall": "Fall in temperature of the sample (θs − θm)",
@@ -256,5 +256,8 @@
   "study.6.2": "In our example the metal cooled by {{dHot}} °C and the water warmed by {{dCold}} °C. S is {{S}} J kg⁻¹ K⁻¹: it is copper.",
   "study.6.3": "In the practical you measure three masses and three temperatures: the sample, the calorimeter, the water; θ_s, θ_R and θ_m.",
   "study.6.4": "Remember one thing: heat lost by the hot body = heat gained by the cold bodies.",
-  "study.copper": "copper"
+  "study.copper": "copper",
+  "hint.sampleFall.1": "The sample was hot at first. From which temperature did it cool, and down to which?",
+  "hint.waterRise.1": "The water and the calorimeter began at the temperature of the room. Up to which temperature did they warm?",
+  "hint.S.1": "Write the heat the sample gave out. Write the heat the water and the calorimeter took in. What do you know about the two?"
 }

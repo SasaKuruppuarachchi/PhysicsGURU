@@ -1,9 +1,9 @@
-import { roundedTooFar } from '../../../engine/rounding';
 import type { StageModule } from '../../../engine/stages';
 import { reviewSteps } from '../../../engine/review';
 import { addMistake, useGame } from '../game';
 import { useExpT } from '../i18n';
-import { CalcSteps } from '../../../ui/CalcSteps';
+import { HelpedSteps } from '../../../ui/HelpedSteps';
+import { relationOf } from '../../../engine/relation';
 import {
   checkTable,
   columns,
@@ -14,9 +14,7 @@ import {
   vSigned,
 } from '../analysis';
 import { TABLE_STEPS } from '../content';
-
-/** Practice mode may move on after this many checks even if the row is still wrong. */
-const GIVE_AFTER = 2;
+import { help, round } from '../help';
 
 export function setTableEntry(step: string, v: number): void {
   const t = useGame.getState().table;
@@ -29,31 +27,20 @@ export function checkTableNow(): void {
   const all = ok.invU && ok.invV;
   const first = g.table.checks === 0;
   if (first && !all) addMistake('table_error');
-  const exp = tableExpected(g);
-  const wrong = ok.invU ? 'invV' : 'invU';
-  const v = g.table.entered[wrong];
-  const want = exp?.[wrong];
-  const rounded = roundedTooFar(v, want);
   useGame.setState({
-    table: { ...g.table, checks: g.table.checks + 1, firstOk: first ? all : g.table.firstOk },
-    feedback: all
-      ? { key: g.table.firstOk === false ? 'table.rightLate' : 'table.right', tone: 'ok' }
-      : !ok.invV && ok.invU && signSlip(g.table.entered, g)
-        ? { key: 'table.sign', tone: 'warn' }
-        : rounded
-          ? { key: 'table.moreFigures', tone: 'warn', vars: { v: v! } }
-          : { key: ok.invU ? 'table.wrongV' : 'table.wrongU', tone: 'warn' },
+    table: {
+      ...g.table,
+      checks: g.table.checks + 1,
+      firstOk: first ? all : g.table.firstOk,
+      help: help.after('table', ok),
+    },
+    feedback: help.feedback(all, 'table.right'),
   });
 }
 
-/** The table is filled (and Next opens) once the row is right, or after GIVE_AFTER tries. */
+/** The table is filled (and Next opens) once the row is right or unlocked; in an exam once checked. */
 export function tableFilled(g = useGame.getState()): boolean {
-  const ok = checkTable(g.table.entered, g);
-  return (
-    (ok.invU && ok.invV) ||
-    g.table.checks >= GIVE_AFTER ||
-    (g.mode === 'exam' && g.table.checks > 0)
-  );
+  return help.on(g) ? help.filled('table', g) : g.table.checks > 0;
 }
 
 function specs(et: ReturnType<typeof useExpT>) {
@@ -67,32 +54,16 @@ function specs(et: ReturnType<typeof useExpT>) {
 
 function Panel() {
   const et = useExpT();
-  const table = useGame((s) => s.table);
-  const mode = useGame((s) => s.mode);
-  const res = table.checks > 0 ? checkTable(table.entered) : null;
-  const locked = tableFilled() && table.checks > 0;
-  const exp = tableExpected();
-  // locked with a value still wrong: the right values (T27)
-  const missed =
-    locked && res && exp && mode === 'practice' ? TABLE_STEPS.filter((s) => !res[s]) : [];
   return (
-    <>
-      <CalcSteps
-        steps={specs(et)}
-        entered={table.entered}
-        marks={res && mode === 'practice' ? res : null}
-        locked={locked}
-        onEnter={setTableEntry}
-        onCheck={checkTableNow}
-      />
-      {missed.length > 0 && (
-        <p className="muted" data-testid="table-answers">
-          {et('table.answers', {
-            list: missed.map((s) => `${et(`table.${s}`)} = ${exp![s].toPrecision(4)}`).join(' · '),
-          })}
-        </p>
-      )}
-    </>
+    <HelpedSteps
+      help={help}
+      part="table"
+      steps={specs(et)}
+      relation={(id) => relationOf(et(id === 'invU' ? 'table.wrongU' : 'table.wrongV'))}
+      lockRight
+      onEnter={setTableEntry}
+      onCheck={checkTableNow}
+    />
   );
 }
 
@@ -122,7 +93,7 @@ export function Notebook() {
           </thead>
           <tbody>
             {cols.map((c, i) => {
-              const mine = c === hand && !filled;
+              const mine = c === hand;
               const show = c === hand || filled;
               const p = pointOf(c);
               return (
@@ -163,13 +134,15 @@ export const tableStage: StageModule = {
   useWaitingFor: () => {
     const et = useExpT();
     const filled = useGame((s) => tableFilled(s));
-    return filled ? null : { key: 'wait.table', vars: { check: et('calc.check') } };
+    const checked = useGame((s) => s.table.checks > 0);
+    if (filled) return null;
+    return checked ? 'help.waitRight' : { key: 'wait.table', vars: { check: et('calc.check') } };
   },
   autoFill: () => {
     const exp = tableExpected();
     if (!exp) return;
-    setTableEntry('invU', Number(exp.invU.toPrecision(4)));
-    setTableEntry('invV', Number(exp.invV.toPrecision(4)));
+    setTableEntry('invU', round('invU', exp.invU));
+    setTableEntry('invV', round('invV', exp.invV));
     checkTableNow();
   },
   review: (et) => {
@@ -180,7 +153,7 @@ export const tableStage: StageModule = {
       entered: g.table.entered,
       ok: checkTable(g.table.entered, g),
       right,
-      round: (_, v) => Number(v.toPrecision(4)),
+      round,
       why: (id) =>
         et(
           id === 'invU'

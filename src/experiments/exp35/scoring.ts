@@ -1,5 +1,6 @@
 /** Sheet 35 category scores. Weights and penalties live in content.ts CONFIG. */
 import type { Exp35Attempt } from '../../storage/attempt';
+import { ladderScore } from '../../engine/ladder';
 import { clamp01, type CategoryScores } from '../../sim/scoring';
 import type { MistakeTag } from '../../sim/mistakes';
 import { CALC_STEPS, CONFIG, RATIO_STEPS } from './content';
@@ -29,7 +30,13 @@ export function readingsScore(r: Exp35Attempt['readings']): number {
 }
 
 /** The first check counts: the four ratio steps and the graph method's steps. */
-export function calcScore(ratios: Exp35Attempt['ratios'], calc: Exp35Attempt['calc']): number {
+export function calcScore(
+  ratios: Exp35Attempt['ratios'],
+  calc: Exp35Attempt['calc'],
+  freePass = false,
+): number {
+  const hinted = ladderScore([ratios.help, calc.help], freePass);
+  if (hinted !== null && calc.checks > 0) return hinted;
   if (calc.checks === 0 && ratios.checks === 0) return 0;
   return clamp01(
     (ratios.firstCorrect + calc.firstCorrect) / (RATIO_STEPS.length + CALC_STEPS.length),
@@ -40,20 +47,23 @@ export function vivaScore(viva: Exp35Attempt['viva'], config = CONFIG): number {
   return clamp01(viva.correct / config.vivaCount);
 }
 
-export function scoresOf(g: {
-  mistakes: Mistakes;
-  hintsUsed: number;
-  readings: Exp35Attempt['readings'];
-  ratios: Exp35Attempt['ratios'];
-  graph: Exp35Attempt['graph'];
-  calc: Exp35Attempt['calc'];
-  viva: Exp35Attempt['viva'];
-}): Partial<CategoryScores> {
+export function scoresOf(
+  g: {
+    mistakes: Mistakes;
+    hintsUsed: number;
+    readings: Exp35Attempt['readings'];
+    ratios: Exp35Attempt['ratios'];
+    graph: Exp35Attempt['graph'];
+    calc: Exp35Attempt['calc'];
+    viva: Exp35Attempt['viva'];
+  },
+  freePass = false,
+): Partial<CategoryScores> {
   return {
     procedure: procedureScore(g.mistakes, g.hintsUsed),
     readings: readingsScore(g.readings),
     graph: lineScore(g.graph.gradientError),
-    calculation: calcScore(g.ratios, g.calc),
+    calculation: calcScore(g.ratios, g.calc, freePass),
     viva: vivaScore(g.viva),
   };
 }

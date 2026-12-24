@@ -100,6 +100,7 @@ export interface Exp26Attempt extends AttemptBase {
     thetaMFirstOk: boolean | null;
   };
   calc: {
+    help?: HelpMap;
     errorFormula: ErrorFormula;
     /** the student's final entries per step */
     entered: Record<string, number>;
@@ -156,6 +157,7 @@ export interface Exp28Attempt extends AttemptBase {
     trialsChoice: 'all' | 'stop' | null;
   };
   calc: {
+    help?: HelpMap;
     errorMethod: 'meanDeviation' | 'sheet';
     entered: Record<string, number>;
     firstWrong: number;
@@ -208,6 +210,7 @@ export interface Exp29Attempt extends AttemptBase {
     trialsChoice: 'all' | 'stop' | null;
   };
   calc: {
+    help?: HelpMap;
     errorMethod: 'meanDeviation' | 'sheet';
     entered: Record<string, number>;
     firstWrong: number;
@@ -266,6 +269,7 @@ export interface Exp31Attempt extends AttemptBase {
     mercury: boolean;
   };
   calc: {
+    help?: HelpMap;
     errorMethod: 'meanDeviation' | 'sheet';
     entered: Record<string, number>;
     firstWrong: number;
@@ -326,13 +330,14 @@ export interface Exp21Attempt extends AttemptBase {
   };
   /** 21(i): the scale's main division, the vernier's divisions and span, the least count */
   count: {
+    help?: HelpMap;
     entered: Record<string, number>;
     checks: number;
     firstCorrect: number;
     /** practice in 21(i): wrong tries and unlocked answers per step (D87) */
-    help?: HelpMap;
   };
   calc: {
+    help?: HelpMap;
     entered: Record<string, number>;
     firstWrong: number;
     firstCorrect: number;
@@ -340,7 +345,6 @@ export interface Exp21Attempt extends AttemptBase {
     /** the result from the student's own readings: A (arc-minutes) or n */
     result: number | null;
     /** practice in 21(i), as for `count` */
-    help?: HelpMap;
   };
   viva: { ids: string[]; answers: number[]; correct: number };
   mistakes: { tag: MistakeTag; stage: string; detail?: number }[];
@@ -382,6 +386,7 @@ export interface Exp30Attempt extends AttemptBase {
     reference: boolean;
   };
   calc: {
+    help?: HelpMap;
     pairing: 'sheet' | 'extreme';
     entered: Record<string, number>;
     firstWrong: number;
@@ -422,7 +427,12 @@ export interface Exp33Attempt extends AttemptBase {
     wires: number;
   };
   /** the first row worked by hand: 1/R′ and 1/l */
-  table: { entered: Record<string, number>; checks: number; firstOk: boolean | null };
+  table: {
+    help?: HelpMap;
+    entered: Record<string, number>;
+    checks: number;
+    firstOk: boolean | null;
+  };
   graph: {
     /** the two handles of the student's line (x = 1/R′ in Ω⁻¹, y = 1/l in cm⁻¹) */
     p1: { x: number; y: number } | null;
@@ -436,6 +446,7 @@ export interface Exp33Attempt extends AttemptBase {
     gradientError: number | null;
   };
   calc: {
+    help?: HelpMap;
     entered: Record<string, number>;
     firstWrong: number;
     firstCorrect: number;
@@ -492,7 +503,12 @@ export interface Exp25Attempt extends AttemptBase {
     stirs: number;
   };
   /** the first column worked by hand: hθ = (h + h′)/2 */
-  table: { entered: Record<string, number>; checks: number; firstOk: boolean | null };
+  table: {
+    help?: HelpMap;
+    entered: Record<string, number>;
+    checks: number;
+    firstOk: boolean | null;
+  };
   graph: {
     /** the two handles of the student's line (x = θ in °C, y = hθ in mm) */
     p1: { x: number; y: number } | null;
@@ -506,6 +522,7 @@ export interface Exp25Attempt extends AttemptBase {
     gradientError: number | null;
   };
   calc: {
+    help?: HelpMap;
     entered: Record<string, number>;
     firstWrong: number;
     firstCorrect: number;
@@ -550,7 +567,12 @@ export interface Exp34Attempt extends AttemptBase {
     stirs: number;
   };
   /** the first column worked by hand: the mean l and Rθ */
-  table: { entered: Record<string, number>; checks: number; firstOk: boolean | null };
+  table: {
+    help?: HelpMap;
+    entered: Record<string, number>;
+    checks: number;
+    firstOk: boolean | null;
+  };
   graph: {
     /** the two handles of the student's line (x = θ in °C, y = Rθ in Ω) */
     p1: { x: number; y: number } | null;
@@ -564,6 +586,7 @@ export interface Exp34Attempt extends AttemptBase {
     gradientError: number | null;
   };
   calc: {
+    help?: HelpMap;
     entered: Record<string, number>;
     firstWrong: number;
     firstCorrect: number;
@@ -607,6 +630,7 @@ export interface Exp35Attempt extends AttemptBase {
   };
   /** circuits (a) and (b): E₁/E₂ and its error, worked by hand */
   ratios: {
+    help?: HelpMap;
     entered: Record<string, number>;
     checks: number;
     firstCorrect: number;
@@ -628,6 +652,7 @@ export interface Exp35Attempt extends AttemptBase {
     gradientError: number | null;
   };
   calc: {
+    help?: HelpMap;
     entered: Record<string, number>;
     firstWrong: number;
     firstCorrect: number;
@@ -670,6 +695,7 @@ export interface Exp37Attempt extends AttemptBase {
   };
   /** one column of 1/R and 1/l (10⁻³ cm⁻¹) worked by hand */
   table: {
+    help?: HelpMap;
     entered: Record<string, number>;
     checks: number;
     firstOk: boolean | null;
@@ -687,6 +713,7 @@ export interface Exp37Attempt extends AttemptBase {
     gradientError: number | null;
   };
   calc: {
+    help?: HelpMap;
     entered: Record<string, number>;
     firstWrong: number;
     firstCorrect: number;
@@ -747,6 +774,7 @@ export interface Exp32Attempt extends AttemptBase {
     gradientError: number | null;
   };
   calc: {
+    help?: HelpMap;
     entered: Record<string, number>;
     firstWrong: number;
     firstCorrect: number;
@@ -836,6 +864,7 @@ export interface Exp27Attempt extends AttemptBase {
     gradientError: number | null;
   };
   calc: {
+    help?: HelpMap;
     entered: Record<string, number>;
     firstWrong: number;
     firstCorrect: number;
@@ -869,6 +898,7 @@ export interface Exp22Attempt extends AttemptBase {
   };
   /** one column of 1/u and 1/v (10⁻² cm⁻¹, signed) worked by hand */
   table: {
+    help?: HelpMap;
     entered: Record<string, number>;
     checks: number;
     firstOk: boolean | null;
@@ -886,6 +916,7 @@ export interface Exp22Attempt extends AttemptBase {
     gradientError: number | null;
   };
   calc: {
+    help?: HelpMap;
     entered: Record<string, number>;
     firstWrong: number;
     firstCorrect: number;

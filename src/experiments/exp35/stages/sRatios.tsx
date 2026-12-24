@@ -1,14 +1,13 @@
 import type { StageModule } from '../../../engine/stages';
 import { reviewSteps } from '../../../engine/review';
 import { addMistake, useGame } from '../game';
-import { useExpT } from '../i18n';
-import { CalcSteps } from '../../../ui/CalcSteps';
+import { useExpT, type Exp35Key } from '../i18n';
+import { HelpedSteps } from '../../../ui/HelpedSteps';
+import { Formulas } from '../../../ui/Formulas';
+import { relationOf } from '../../../engine/relation';
+import { help, round } from '../help';
 import { FORMULA, RATIO_STEPS, type RatioStep } from '../content';
 import { abLengths, checkRatios, ratiosExpected } from '../analysis';
-import { roundedTooFar } from '../../../engine/rounding';
-
-/** Practice mode may move on after this many checks even if a step is still wrong. */
-const GIVE_AFTER = 2;
 
 export function setRatioEntry(step: string, v: number): void {
   const r = useGame.getState().ratios;
@@ -24,34 +23,24 @@ export function checkRatiosNow(): void {
     if (!res.ok.a || !res.ok.b) addMistake('calc_error');
     if (!res.ok.dA || !res.ok.dB) addMistake('error_calc_error');
   }
-  const wrong = RATIO_STEPS.find((s) => !res.ok[s]);
-  const v = wrong ? g.ratios.entered[wrong] : undefined;
-  const rounded = wrong && exp ? roundedTooFar(v, exp[wrong]) : false;
   useGame.setState({
     ratios: {
       ...g.ratios,
       checks: g.ratios.checks + 1,
       firstCorrect: first ? res.correct : g.ratios.firstCorrect,
+      help: help.after('ratios', res.ok),
       a: exp ? Number(exp.a.toPrecision(4)) : null,
       dA: exp ? Number(exp.dA.toPrecision(2)) : null,
       b: exp ? Number(exp.b.toPrecision(4)) : null,
       dB: exp ? Number(exp.dB.toPrecision(2)) : null,
     },
-    feedback: !wrong
-      ? { key: 'ratios.right', tone: 'ok' }
-      : rounded
-        ? { key: 'table.moreFigures', tone: 'warn', vars: { v: v! } }
-        : { key: `ratios.wrong.${wrong}`, tone: 'warn' },
+    feedback: help.feedback(res.correct === RATIO_STEPS.length, 'ratios.right'),
   });
 }
 
+/** Next opens once every step is right or unlocked; in an exam once checked. */
 export function ratiosFilled(g = useGame.getState()): boolean {
-  const res = checkRatios(g.ratios.entered, g);
-  return (
-    RATIO_STEPS.every((s) => res.ok[s]) ||
-    g.ratios.checks >= GIVE_AFTER ||
-    (g.mode === 'exam' && g.ratios.checks > 0)
-  );
+  return help.on(g) ? help.filled('ratios', g) : g.ratios.checks > 0;
 }
 
 const UNIT: Record<RatioStep, string> = { a: '', dA: '', b: '', dB: '' };
@@ -62,33 +51,16 @@ function specs(et: ReturnType<typeof useExpT>) {
 
 function Panel() {
   const et = useExpT();
-  const ratios = useGame((s) => s.ratios);
-  const mode = useGame((s) => s.mode);
-  const res = ratios.checks > 0 ? checkRatios(ratios.entered) : null;
-  const locked = ratiosFilled() && ratios.checks > 0;
-  // locked with a step still wrong: the right values, so the student can see what they were (T27)
-  const right = ratiosExpected({ ...useGame.getState(), ratios: { ...ratios, entered: {} } });
-  const missed =
-    locked && res && right && mode === 'practice' ? RATIO_STEPS.filter((s) => !res.ok[s]) : [];
-  const fig = (s: RatioStep) => right![s].toPrecision(s === 'a' || s === 'b' ? 4 : 2);
   return (
-    <>
-      <CalcSteps
-        steps={specs(et)}
-        entered={ratios.entered}
-        marks={res && mode === 'practice' ? res.ok : null}
-        locked={locked}
-        onEnter={setRatioEntry}
-        onCheck={checkRatiosNow}
-      />
-      {missed.length > 0 && (
-        <p className="muted" data-testid="ratios-answers">
-          {et('ratios.answers', {
-            list: missed.map((s) => `${et(`ratios.${s}`)} = ${fig(s)}`).join(' · '),
-          })}
-        </p>
-      )}
-    </>
+    <HelpedSteps
+      help={help}
+      part="ratios"
+      steps={specs(et)}
+      relation={(id) => relationOf(et(`ratios.wrong.${id}` as Exp35Key))}
+      lockRight
+      onEnter={setRatioEntry}
+      onCheck={checkRatiosNow}
+    />
   );
 }
 
@@ -118,6 +90,17 @@ function Notebook() {
       <h3>{et('calc.formulaTitle')}</h3>
       <p className="formula">{FORMULA.balance}</p>
       <p className="muted">{et('formula.k')}</p>
+      <Formulas
+        help={help}
+        part="ratios"
+        lines={[
+          [FORMULA.a[0]!, 'a'],
+          [FORMULA.a[1]!, 'dA'],
+          [FORMULA.b[0]!, 'b'],
+          [FORMULA.b[1]!, 'dB'],
+          [FORMULA.dl],
+        ]}
+      />
       {[...FORMULA.a, ...FORMULA.b, FORMULA.dl].map((l) => (
         <p className="formula" key={l}>
           {l}
@@ -136,13 +119,15 @@ export const ratiosStage: StageModule = {
   useWaitingFor: () => {
     const et = useExpT();
     const filled = useGame((s) => ratiosFilled(s));
-    return filled ? null : { key: 'wait.ratios', vars: { check: et('calc.check') } };
+    const checked = useGame((s) => s.ratios.checks > 0);
+    if (filled) return null;
+    return checked ? 'help.waitRight' : { key: 'wait.ratios', vars: { check: et('calc.check') } };
   },
   autoFill: () => {
     for (const s of RATIO_STEPS) {
       const exp = ratiosExpected();
       if (!exp) return;
-      setRatioEntry(s, Number(exp[s].toPrecision(s === 'a' || s === 'b' ? 4 : 2)));
+      setRatioEntry(s, round(s, exp[s]));
     }
     checkRatiosNow();
   },
@@ -154,7 +139,7 @@ export const ratiosStage: StageModule = {
       entered: g.ratios.entered,
       ok: checkRatios(g.ratios.entered, g).ok,
       right,
-      round: (id, v) => Number(v.toPrecision(id === 'a' || id === 'b' ? 4 : 2)),
+      round,
       why: (id) => et(`ratios.wrong.${id}`),
     });
   },

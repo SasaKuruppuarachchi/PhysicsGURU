@@ -1773,3 +1773,30 @@ they became (playbook T63–T68):
   a tester have tried 21(i); the guide; the teacher's check of the hints.
 - Source: owner ("3 levels of hints … unlock answer that will penalise", "free passes or 2x 3x
   bonuses", "build it in 21(i)", "use english words for gaming stuff"), this session.
+
+## D88 — 2026-12-24 — The hints in all 16 practicals; the relation is told by the second one
+
+Extends D87 (which was 21(i) only) and replaces the part of T27 that showed right values.
+
+- Every table and calculation in practice has the three hints and the unlock. One shared part
+  (`src/engine/stepHelp.ts`, `HelpedSteps`, `Formulas`); a practical adds `help.ts` and the texts
+  `hint.<step>.1`. The second hint is the reason the review already gives (`calc.wrong.*`), without
+  its "Step 3 is wrong:". The third is made from the student's own values.
+- **Relations are hidden in practice until the second hint of their step, or until it is right**: in the
+  notebook, in the step's name and in the instruction. The law, the line's equation and the constants
+  stay, because the thinking is to get from them to the relation. The 💡 of these stages gives units
+  and ideas only.
+- The tables of 22, 25, 33, 34, 35 and 37 no longer open after two wrong checks: they open when right or
+  unlocked.
+- No try is counted for a step worked from an earlier wrong one where the check does not follow the slip
+  through (`needs`), nor for the right value rounded too far. A step of the first kind has no ✗.
+- **An exam says nothing after "Check"**: it used to name the first wrong step and its relation, and to
+  put right values into the table. Now: "Your answers are in". Its formulas stay as on the sheet (open
+  question to the owner).
+- Fixed: after unlocking in 21(i) and "Restart this step", the empty fields stayed locked. An answer
+  that was unlocked before can be unlocked again without a question or a second free pass.
+- Checked by `tests/unit/hints.test.ts` for all 16: it reads the drawn panels, works out every third
+  hint and checks that the result is accepted.
+- Open: the teacher's check of the new Sinhala; a teen tester on the hints.
+- Source: owner ("hints, not answers", D87; "yes proceed" to both the other practicals and hiding the
+  formulas), this session.

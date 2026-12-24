@@ -99,5 +99,19 @@
   "help.sure": "Unlock the answer? This step then gives no marks, and you get less XP.",
   "help.surePass": "Use one free pass? You keep the XP, but this step still gives no marks.",
   "help.unlocked": "Unlocked: {{x}}. Compare it with the relation before you go on.",
-  "help.noMarks": "Unlocked: no marks for this step"
+  "help.noMarks": "Unlocked: no marks for this step",
+  "help.stillWrong": "Some steps are still marked ✗. Go on anyway? (They count as mistakes.)",
+  "help.examSaved": "Your answers are in. After the exam you will see each one, and why.",
+  "help.earlier": "This step is worked from an earlier one that is still wrong. Put that right first: you lose no marks here.",
+  "help.rounded": "Nearly: this is rounded too far. Keep more figures. You lose no marks.",
+  "help.formulas": "The relation of a step opens here with its second hint.",
+  "hint.G.1": "The gradient tells how much y changes when x grows by 1. Which two points of your line can you use?",
+  "hint.C.1": "C is y where your line meets x = 0. Go back along the line from P₁ to x = 0: how much does y change?",
+  "hint.mean.1": "You have more than one value for the same thing. How do you make one value from them?",
+  "hint.spread.1": "How far is each value from the mean? The error comes from those differences.",
+  "hint.relErr.1": "Which values is this worked from, and how large is the error of each? When values are multiplied or divided, think of their relative errors.",
+  "hint.recip.1": "Look at the name of the column and its unit. What do you do with the reading to get it?",
+  "hint.fromLine.1": "Compare the line's equation in the notebook with y = G x + C. What stands in the place of G, and what in the place of C?",
+  "hint.massDiff.1": "One of the masses includes this substance, another does not. Which two are they?",
+  "help.waitRight": "Next opens when every value is right. Read the hints under the ✗."
 }

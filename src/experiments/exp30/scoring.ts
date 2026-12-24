@@ -1,5 +1,6 @@
 /** Sheet 30 category scores. Weights and penalties live in content.ts CONFIG. */
 import type { Exp30Attempt } from '../../storage/attempt';
+import { ladderScore } from '../../engine/ladder';
 import { clamp01, type CategoryScores } from '../../sim/scoring';
 import type { MistakeTag } from '../../sim/mistakes';
 import { CALC_STEPS, CONFIG } from './content';
@@ -48,7 +49,9 @@ export function readingsScore(r: Readings): number {
   return total > 0 ? ok / total : 0;
 }
 
-export function calcScore(calc: Exp30Attempt['calc']): number {
+export function calcScore(calc: Exp30Attempt['calc'], freePass = false): number {
+  const hinted = ladderScore([calc.help], freePass);
+  if (hinted !== null && calc.checks > 0) return hinted;
   return calc.checks > 0 ? clamp01(calc.firstCorrect / CALC_STEPS.length) : 0;
 }
 
@@ -56,17 +59,20 @@ export function vivaScore(viva: Exp30Attempt['viva'], config = CONFIG): number {
   return clamp01(viva.correct / config.vivaCount);
 }
 
-export function scoresOf(g: {
-  mistakes: Mistakes;
-  hintsUsed: number;
-  readings: Readings;
-  calc: Exp30Attempt['calc'];
-  viva: Exp30Attempt['viva'];
-}): Partial<CategoryScores> {
+export function scoresOf(
+  g: {
+    mistakes: Mistakes;
+    hintsUsed: number;
+    readings: Readings;
+    calc: Exp30Attempt['calc'];
+    viva: Exp30Attempt['viva'];
+  },
+  freePass = false,
+): Partial<CategoryScores> {
   return {
     procedure: procedureScore(g.mistakes, g.hintsUsed),
     readings: readingsScore(g.readings),
-    calculation: calcScore(g.calc),
+    calculation: calcScore(g.calc, freePass),
     viva: vivaScore(g.viva),
   };
 }

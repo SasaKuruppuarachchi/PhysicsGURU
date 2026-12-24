@@ -8,6 +8,7 @@ import {
   xpFor,
   type CategoryScores,
 } from '../../sim/scoring';
+import { passesField } from '../../engine/ladder';
 import { useSettings } from '../../app/settings';
 import { useGame } from './game';
 import { useRun } from './run';
@@ -16,12 +17,12 @@ import { calcScore, graphScore, procedureScore, readingsScore, vivaScore } from 
 
 const r2 = (x: number) => Math.round(x * 100) / 100;
 
-export function scoresOf(g = useGame.getState()): CategoryScores {
+export function scoresOf(g = useGame.getState(), freePass = false): CategoryScores {
   return {
     procedure: procedureScore(g.mistakes, g.hintsUsed),
     readings: readingsScore(g.readings),
     graph: graphScore(g.mistakes, g.graph),
-    calculation: calcScore(g.calc),
+    calculation: calcScore(g.calc, freePass),
     viva: vivaScore(g.viva),
   };
 }
@@ -33,6 +34,8 @@ export function buildAttempt(now = new Date()): Exp26Attempt {
   const h = run.lab.hidden;
   const scores = scoresOf(g);
   const total = weightedTotal(scores, CONFIG.weights);
+  // a free pass saves the XP of an unlocked answer, never its marks (D87)
+  const xpTotal = weightedTotal(scoresOf(g, true), CONFIG.weights);
   const badge = g.calc.S !== null && g.calc.dS !== null && precisionBadge(g.calc.S, g.calc.dS, h.S);
   const starMap = Object.fromEntries(
     CATEGORIES.map((c) => [c, stars(scores[c])]),
@@ -65,10 +68,11 @@ export function buildAttempt(now = new Date()): Exp26Attempt {
     ) as CategoryScores,
     stars: starMap,
     total: Math.round(total * 1000) / 1000,
-    xp: xpFor(total, badge),
+    xp: xpFor(xpTotal, badge),
     precisionBadge: badge,
     mistakes: g.mistakes,
     hintsUsed: g.hintsUsed,
+    ...passesField(g),
     restarts: g.restarts,
     startedAt: g.startedAt,
     finishedAt: now.toISOString(),

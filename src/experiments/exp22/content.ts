@@ -124,7 +124,8 @@ export const VIVA: readonly VivaQuestion[] = [
 export const FORMULA = {
   lens: '1/f = 1/v − 1/u',
   line: '1/v = 1/u + 1/f   →   y = G x + C',
-  f: 'f = 1/C  ·  Δf = |f|·ΔC/|C|',
+  f: 'f = 1/C',
+  df: 'Δf = |f|·ΔC/|C|',
   virtual: 'v = y − x',
   dx: 'Δu = Δv = Δx = Δy = 1 mm',
 };

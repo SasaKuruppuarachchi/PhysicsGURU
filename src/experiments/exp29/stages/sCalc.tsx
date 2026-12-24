@@ -2,19 +2,21 @@ import type { StageModule } from '../../../engine/stages';
 import { reviewSteps } from '../../../engine/review';
 import { addMistake, plannedTrials, useGame } from '../game';
 import { useExpT, type Exp29Key } from '../i18n';
-import { CONFIG, FORMULA, calcSteps } from '../content';
-import { checkCalc, expectedSteps } from '../analysis';
-import { CalcSteps } from '../../../ui/CalcSteps';
+import { FORMULA, calcSteps } from '../content';
+import { checkCalc } from '../analysis';
+import { HelpedSteps } from '../../../ui/HelpedSteps';
+import { Formulas, type FormulaLine } from '../../../ui/Formulas';
+import { relationOf } from '../../../engine/relation';
+import { expected, help, round } from '../help';
 
 const unit = (id: string) => (id === 'waterMass' || id === 'steamMass' ? 'g' : 'J kg⁻¹');
 
-function expected() {
-  return expectedSteps(useGame.getState().readings, plannedTrials(), CONFIG.errorMethod);
-}
-
 export function setEntry(step: string, v: number): void {
   const g = useGame.getState();
-  useGame.setState({ calc: { ...g.calc, entered: { ...g.calc.entered, [step]: v } } });
+  useGame.setState({
+    calc: { ...g.calc, entered: { ...g.calc.entered, [step]: v } },
+    feedback: null,
+  });
 }
 
 /** Check all steps; the first check is what counts for the score. */
@@ -29,25 +31,18 @@ export function checkNow(): void {
     if (steps.some((s) => s !== 'dL' && !res.ok[s])) addMistake('calc_error');
     if (!res.ok.dL) addMistake('error_calc_error');
   }
-  const wrong = steps[res.firstWrong];
   useGame.setState({
     calc: {
       ...g.calc,
       checks: g.calc.checks + 1,
       firstWrong: first ? res.firstWrong : g.calc.firstWrong,
       firstCorrect: first ? res.correct : g.calc.firstCorrect,
+      help: help.after('calc', res.ok),
       Ls: exp.Ls,
       L: exp.L,
       dL: exp.dL,
     },
-    feedback:
-      res.firstWrong < 0
-        ? { key: 'calc.allRight', tone: 'ok' }
-        : {
-            key: wrong && /^L\d$/.test(wrong) ? 'calc.wrong.Li' : `calc.wrong.${wrong}`,
-            tone: 'warn',
-            vars: { n: res.firstWrong + 1, i: wrong?.slice(1) ?? '' },
-          },
+    feedback: help.feedback(res.firstWrong < 0, 'calc.allRight'),
   });
 }
 
@@ -61,21 +56,19 @@ function specs(et: ReturnType<typeof useExpT>) {
 
 function Panel() {
   const et = useExpT();
-  const calc = useGame((s) => s.calc);
-  const mode = useGame((s) => s.mode);
-  const steps = calcSteps(plannedTrials());
-  const exp = calc.checks > 0 ? expected() : null;
-  const res = exp ? checkCalc(calc.entered, exp, steps) : null;
   return (
-    <CalcSteps
+    <HelpedSteps
+      help={help}
+      part="calc"
       steps={specs(et)}
-      entered={calc.entered}
-      marks={res && mode === 'practice' ? res.ok : null}
-      locked={mode === 'exam' && calc.checks > 0}
-      onEnter={(id, v) => {
-        setEntry(id, v);
-        useGame.setState({ feedback: null });
-      }}
+      relation={(id, n) =>
+        relationOf(
+          /^L\d$/.test(id)
+            ? et('calc.wrong.Li', { n, i: id.slice(1) })
+            : et(`calc.wrong.${id}` as Exp29Key, { n }),
+        )
+      }
+      onEnter={setEntry}
       onCheck={checkNow}
     />
   );
@@ -84,6 +77,9 @@ function Panel() {
 function Notebook() {
   const et = useExpT();
   const r = useGame((s) => s.readings);
+  const steps = calcSteps(plannedTrials());
+  // the equation is one for every trial
+  const each = steps.filter((s) => /^L\d$/.test(s));
   const f = (v: number | undefined, d = 2) => (v === undefined ? '—' : v.toFixed(d));
   return (
     <div className="notebook" data-testid="notebook">
@@ -121,22 +117,32 @@ function Notebook() {
         </tbody>
       </table>
       <h3>{et('calc.formulaTitle')}</h3>
-      <p className="formula">{FORMULA.main}</p>
-      <p className="formula small">{FORMULA.solved}</p>
+      <Formulas
+        help={help}
+        part="calc"
+        lines={[
+          [FORMULA.main, ...each],
+          [FORMULA.solved, ...each],
+        ]}
+      />
       <p className="formula small">{FORMULA.constants}</p>
       <h3>{et('calc.errorTitle')}</h3>
-      {(calcSteps(plannedTrials()).includes('meanL') ? FORMULA.meanDeviation : FORMULA.sheet).map(
-        (l) => (
-          <p className="formula small" key={l}>
-            {l}
-          </p>
-        ),
-      )}
+      <Formulas
+        help={help}
+        part="calc"
+        small
+        lines={
+          steps.includes('meanL')
+            ? [
+                [FORMULA.meanDeviation[0]!, 'meanL'],
+                [FORMULA.meanDeviation[1]!, 'dL'],
+              ]
+            : FORMULA.sheet.map((l): FormulaLine => [l, 'dL'])
+        }
+      />
     </div>
   );
 }
-
-const ROUND = (id: string) => (id === 'waterMass' || id === 'steamMass' ? 100 : 1);
 
 export const calcStage: StageModule = {
   id: 'calc',
@@ -144,6 +150,7 @@ export const calcStage: StageModule = {
   titleKey: 'stage.calc.title',
   instrKey: 'stage.calc.instr',
   hintKey: 'stage.calc.hint',
+  beforeNext: () => help.next('calc', checkNow),
   useWaitingFor: () => {
     const et = useExpT();
     const checked = useGame((s) => s.calc.checks > 0);
@@ -152,8 +159,7 @@ export const calcStage: StageModule = {
   autoFill: () => {
     const exp = expected();
     if (!exp) return;
-    for (const s of calcSteps(plannedTrials()))
-      setEntry(s, Math.round(exp.steps[s]! * ROUND(s)) / ROUND(s));
+    for (const s of calcSteps(plannedTrials())) setEntry(s, round(s, exp.steps[s]!));
     checkNow();
   },
   review: (et) => {
@@ -164,7 +170,7 @@ export const calcStage: StageModule = {
       entered: g.calc.entered,
       ok: checkCalc(g.calc.entered, exp, calcSteps(plannedTrials())).ok,
       right: exp.steps,
-      round: (id, v) => Math.round(v * ROUND(id)) / ROUND(id),
+      round,
       why: (id, n) =>
         /^L\d$/.test(id)
           ? et('calc.wrong.Li', { n, i: id.slice(1) })

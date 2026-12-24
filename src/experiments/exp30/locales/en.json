@@ -228,5 +228,20 @@
   "study.5.a1": "nearer to room temperature",
   "study.5.a2": "further below it",
   "study.5.a3": "the same",
-  "study.5.why": "More places are already taken, so a little cooling is enough to saturate the air."
+  "study.5.why": "More places are already taken, so a little cooling is enough to saturate the air.",
+  "hint.mean.2": "Add the two readings, then divide by 2.",
+  "hint.dT.1": "Each reading of the thermometer can be wrong by 0.5 °C. How large is that beside the reading itself?",
+  "hint.dTheta.1": "Each reading of the thermometer can be wrong by 0.5 °C. How large is that beside the reading itself?",
+  "hint.dT.2": "Add the relative errors of the two readings, then multiply by T: ΔT = (0.5/T₁ + 0.5/T₂) × T.",
+  "hint.dTheta.2": "Add the relative errors of the two readings, then multiply by θ: Δθ = (0.5/θ₁ + 0.5/θ₂) × θ.",
+  "hint.Pd.1": "At the dew point the vapour in the air is just saturated. Which temperature do you look up, then?",
+  "hint.Pd.2": "Look up T in the table: the row is the whole degrees, the column the tenths.",
+  "hint.Ps.1": "P_s is the vapour pressure if the air of the room were saturated. Which temperature does that air have?",
+  "hint.Ps.2": "Look up θ in the table: the row is the whole degrees, the column the tenths.",
+  "hint.shift.1": "The step's name says which temperature you need. Work that out before you go to the table.",
+  "hint.shift.2": "Add or subtract your own error first, and round to 0.1 °C. In the table the row is the whole degrees, the column the tenths.",
+  "hint.RH.1": "How much of the vapour pressure that it could have does the air really have?",
+  "hint.RH.2": "Divide the vapour pressure for the dew point by the one for the room temperature, then multiply by 100.",
+  "hint.dRH.1": "How far is R_H1 from R_H? And R_H2?",
+  "hint.dRH.2": "Take the mean of the two differences, without their signs: ΔR_H = (|R_H − R_H1| + |R_H − R_H2|)/2."
 }

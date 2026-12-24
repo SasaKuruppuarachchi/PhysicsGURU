@@ -13,7 +13,7 @@ import { useGame } from '../../src/experiments/exp21/game';
 import { setVariant } from '../../src/experiments/exp21/content';
 import { checkNow, setCalc } from '../../src/experiments/exp21/stages/sCalc';
 import { checkCount, setCount } from '../../src/experiments/exp21/stages/sCount';
-import { marksOf, ownNumbers, unlock } from '../../src/experiments/exp21/help';
+import { help } from '../../src/experiments/exp21/help';
 import { expectedCalc } from '../../src/experiments/exp21/analysis';
 
 // Hints after wrong tries in practice (D87).
@@ -100,11 +100,10 @@ describe('21(i) in practice', () => {
     checkNow();
     const g = useGame.getState();
     expect(g.feedback?.key).toBe('help.look');
-    expect(marksOf(g.calc.help, g.calc.entered)).toMatchObject({ t1: false, twoA: true });
+    expect(help.marks('calc')).toMatchObject({ t1: false, twoA: true });
     // changed but not checked: no mark either way, so typing cannot be used to search
     setCalc('t1', t1);
-    const h = useGame.getState().calc;
-    expect(marksOf(h.help, h.entered).t1).toBeUndefined();
+    expect(help.marks('calc').t1).toBeUndefined();
     checkNow();
     // the mean came from the old θ′: work it out again, at no cost
     expect(useGame.getState().calc.help!.twoA).toMatchObject({ tries: 0, note: 'stale' });
@@ -129,7 +128,7 @@ describe('21(i) in practice', () => {
   it('hint 3 shows the student’s own numbers, never the answer', () => {
     fill();
     for (const s of ['t1', 't2', 'twoA', 'A']) {
-      const x = ownNumbers(s);
+      const x = help.spec('calc').numbers(s);
       expect(x).toMatch(/\d+°\d+′.* = \?$/);
       const a = right(s);
       expect(x).not.toContain(`= ${Math.floor(a / 60)}°`);
@@ -144,7 +143,7 @@ describe('21(i) in practice', () => {
       }
       expect(canUnlock(useGame.getState().calc.help!.A!)).toBe(true);
       const want = right('A');
-      await yes(unlock('calc', 'A', want, how));
+      await yes(help.unlock('calc', 'A', how));
       expect(useGame.getState().calc.entered.A).toBe(want);
       // starting the step again does not win the marks back
       flowOf('i').restartStage();
@@ -171,21 +170,14 @@ describe('21(i) in practice', () => {
     // a hint of one step gives no other away
     setCount('divs', 20);
     checkCount();
-    expect(ownNumbers('span')).toBe('… − 1 = ?');
+    expect(help.spec('count').numbers('span')).toBe('… − 1 = ?');
   });
 
-  it('exam and 21(ii) have none', async () => {
+  it('an exam has none', async () => {
     flowOf('i').startAttempt(5);
     useGame.setState({ mode: 'exam' });
     await flowOf('i').skipTo('calc');
     fill({ A: 60 });
-    checkNow();
-    expect(useGame.getState().calc.help).toBeUndefined();
-    setVariant('ii');
-    flowOf('ii').startAttempt(5);
-    useGame.setState({ mode: 'practice' });
-    await flowOf('ii').skipTo('calc');
-    setCalc('d1', 1);
     checkNow();
     expect(useGame.getState().calc.help).toBeUndefined();
   });

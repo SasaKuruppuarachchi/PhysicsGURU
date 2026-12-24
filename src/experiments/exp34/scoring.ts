@@ -1,5 +1,6 @@
 /** Sheet 34 category scores. Weights and penalties live in content.ts CONFIG. */
 import type { Exp34Attempt } from '../../storage/attempt';
+import { ladderScore } from '../../engine/ladder';
 import { clamp01, type CategoryScores } from '../../sim/scoring';
 import type { MistakeTag } from '../../sim/mistakes';
 import { CALC_STEPS, CONFIG } from './content';
@@ -41,7 +42,13 @@ export function readingsScore(
 }
 
 /** The first check counts: the two table cells and the calculation steps. */
-export function calcScore(table: Exp34Attempt['table'], calc: Exp34Attempt['calc']): number {
+export function calcScore(
+  table: Exp34Attempt['table'],
+  calc: Exp34Attempt['calc'],
+  freePass = false,
+): number {
+  const hinted = ladderScore([table.help, calc.help], freePass);
+  if (hinted !== null && calc.checks > 0) return hinted;
   if (calc.checks === 0) return 0;
   const tableRight = table.firstOk ? 2 : 0;
   return clamp01((tableRight + calc.firstCorrect) / (2 + CALC_STEPS.length));
@@ -51,20 +58,23 @@ export function vivaScore(viva: Exp34Attempt['viva'], config = CONFIG): number {
   return clamp01(viva.correct / config.vivaCount);
 }
 
-export function scoresOf(g: {
-  mistakes: Mistakes;
-  hintsUsed: number;
-  readings: Exp34Attempt['readings'];
-  table: Exp34Attempt['table'];
-  graph: Exp34Attempt['graph'];
-  calc: Exp34Attempt['calc'];
-  viva: Exp34Attempt['viva'];
-}): Partial<CategoryScores> {
+export function scoresOf(
+  g: {
+    mistakes: Mistakes;
+    hintsUsed: number;
+    readings: Exp34Attempt['readings'];
+    table: Exp34Attempt['table'];
+    graph: Exp34Attempt['graph'];
+    calc: Exp34Attempt['calc'];
+    viva: Exp34Attempt['viva'];
+  },
+  freePass = false,
+): Partial<CategoryScores> {
   return {
     procedure: procedureScore(g.mistakes, g.hintsUsed),
     readings: readingsScore(g.readings, g.mistakes),
     graph: lineScore(g.graph.gradientError),
-    calculation: calcScore(g.table, g.calc),
+    calculation: calcScore(g.table, g.calc, freePass),
     viva: vivaScore(g.viva),
   };
 }

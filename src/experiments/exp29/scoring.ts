@@ -1,5 +1,6 @@
 /** Sheet 29 category scores. Weights and penalties live in content.ts CONFIG. */
 import type { Exp29Attempt } from '../../storage/attempt';
+import { ladderScore } from '../../engine/ladder';
 import { clamp01, type CategoryScores } from '../../sim/scoring';
 import { CONFIG, calcSteps } from './content';
 import { massReadingOk, thermoReadingOk } from './truth';
@@ -57,7 +58,13 @@ export function readingsScore(r: Readings): number {
 }
 
 /** `trials`: the trials the calculation covers (fewer than configured if the student stopped). */
-export function calcScore(calc: Exp29Attempt['calc'], trials = CONFIG.trials): number {
+export function calcScore(
+  calc: Exp29Attempt['calc'],
+  trials = CONFIG.trials,
+  freePass = false,
+): number {
+  const hinted = ladderScore([calc.help], freePass);
+  if (hinted !== null && calc.checks > 0) return hinted;
   return calc.checks > 0 ? clamp01(calc.firstCorrect / calcSteps(trials).length) : 0;
 }
 
@@ -65,17 +72,20 @@ export function vivaScore(viva: Exp29Attempt['viva'], config = CONFIG): number {
   return clamp01(viva.correct / config.vivaCount);
 }
 
-export function scoresOf(g: {
-  mistakes: Mistakes;
-  hintsUsed: number;
-  readings: Readings;
-  calc: Exp29Attempt['calc'];
-  viva: Exp29Attempt['viva'];
-}): Partial<CategoryScores> {
+export function scoresOf(
+  g: {
+    mistakes: Mistakes;
+    hintsUsed: number;
+    readings: Readings;
+    calc: Exp29Attempt['calc'];
+    viva: Exp29Attempt['viva'];
+  },
+  freePass = false,
+): Partial<CategoryScores> {
   return {
     procedure: procedureScore(g.mistakes, g.hintsUsed),
     readings: readingsScore(g.readings),
-    calculation: calcScore(g.calc, g.readings.trials.length),
+    calculation: calcScore(g.calc, g.readings.trials.length, freePass),
     viva: vivaScore(g.viva),
   };
 }

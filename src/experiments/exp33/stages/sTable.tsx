@@ -1,15 +1,11 @@
-import { roundedTooFar } from '../../../engine/rounding';
 import type { StageModule } from '../../../engine/stages';
 import { reviewSteps } from '../../../engine/review';
 import { addMistake, useGame } from '../game';
 import { useExpT } from '../i18n';
-import { CalcSteps } from '../../../ui/CalcSteps';
+import { HelpedSteps } from '../../../ui/HelpedSteps';
+import { relationOf } from '../../../engine/relation';
 import { checkTable, tableExpected } from '../analysis';
-
-const STEPS = ['invRp', 'invL'] as const;
-
-/** Practice mode may move on after this many checks even if the row is still wrong. */
-const GIVE_AFTER = 2;
+import { help, round, TABLE_STEPS } from '../help';
 
 export function setTableEntry(step: string, v: number): void {
   const t = useGame.getState().table;
@@ -22,33 +18,24 @@ export function checkTableNow(): void {
   const all = ok.invRp && ok.invL;
   const first = g.table.checks === 0;
   if (first && !all) addMistake('calc_error');
-  const exp = tableExpected(g);
-  const wrong = ok.invRp ? 'invL' : 'invRp';
-  const v = g.table.entered[wrong];
-  const want = exp?.[wrong];
-  const rounded = roundedTooFar(v, want);
   useGame.setState({
-    table: { ...g.table, checks: g.table.checks + 1, firstOk: first ? all : g.table.firstOk },
-    feedback: all
-      ? { key: g.table.firstOk === false ? 'table.rightLate' : 'table.right', tone: 'ok' }
-      : rounded
-        ? { key: 'table.moreFigures', tone: 'warn', vars: { v: v! } }
-        : { key: ok.invRp ? 'table.wrongL' : 'table.wrongRp', tone: 'warn' },
+    table: {
+      ...g.table,
+      checks: g.table.checks + 1,
+      firstOk: first ? all : g.table.firstOk,
+      help: help.after('table', ok),
+    },
+    feedback: help.feedback(all, 'table.right'),
   });
 }
 
-/** The table is filled (and Next opens) once the row is right, or after GIVE_AFTER tries. */
+/** The table is filled (and Next opens) once the row is right or unlocked; in an exam once checked. */
 export function tableFilled(g = useGame.getState()): boolean {
-  const ok = checkTable(g.table.entered, g);
-  return (
-    (ok.invRp && ok.invL) ||
-    g.table.checks >= GIVE_AFTER ||
-    (g.mode === 'exam' && g.table.checks > 0)
-  );
+  return help.on(g) ? help.filled('table', g) : g.table.checks > 0;
 }
 
 function specs(et: ReturnType<typeof useExpT>) {
-  return STEPS.map((id) => ({
+  return TABLE_STEPS.map((id) => ({
     id,
     label: et(`table.${id}`),
     unit: id === 'invRp' ? 'Ω⁻¹' : 'cm⁻¹',
@@ -57,15 +44,13 @@ function specs(et: ReturnType<typeof useExpT>) {
 
 function Panel() {
   const et = useExpT();
-  const table = useGame((s) => s.table);
-  const mode = useGame((s) => s.mode);
-  const res = table.checks > 0 ? checkTable(table.entered) : null;
   return (
-    <CalcSteps
+    <HelpedSteps
+      help={help}
+      part="table"
       steps={specs(et)}
-      entered={table.entered}
-      marks={res && mode === 'practice' ? res : null}
-      locked={tableFilled() && table.checks > 0}
+      relation={(id) => relationOf(et(id === 'invL' ? 'table.wrongL' : 'table.wrongRp'))}
+      lockRight
       onEnter={setTableEntry}
       onCheck={checkTableNow}
     />
@@ -94,7 +79,7 @@ export function Notebook() {
         <tbody>
           {trials.map((t, i) => {
             const show = i > 0 ? filled : true;
-            const mine = i === 0 && !filled;
+            const mine = i === 0;
             return (
               <tr key={i} className={i > 0 && filled ? 'pop-in' : undefined}>
                 <td>{t.Rp.toFixed(1)}</td>
@@ -128,13 +113,15 @@ export const tableStage: StageModule = {
   useWaitingFor: () => {
     const et = useExpT();
     const filled = useGame((s) => tableFilled(s));
-    return filled ? null : { key: 'wait.table', vars: { check: et('calc.check') } };
+    const checked = useGame((s) => s.table.checks > 0);
+    if (filled) return null;
+    return checked ? 'help.waitRight' : { key: 'wait.table', vars: { check: et('calc.check') } };
   },
   autoFill: () => {
     const exp = tableExpected();
     if (!exp) return;
-    setTableEntry('invRp', Number(exp.invRp.toPrecision(4)));
-    setTableEntry('invL', Number(exp.invL.toPrecision(4)));
+    setTableEntry('invRp', round('invRp', exp.invRp));
+    setTableEntry('invL', round('invL', exp.invL));
     checkTableNow();
   },
   review: (et) => {
@@ -145,7 +132,7 @@ export const tableStage: StageModule = {
       entered: g.table.entered,
       ok: checkTable(g.table.entered, g),
       right,
-      round: (_, v) => Number(v.toPrecision(4)),
+      round,
       why: (id) => et(id === 'invL' ? 'table.wrongL' : 'table.wrongRp'),
     });
   },
