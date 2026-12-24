@@ -1,4 +1,5 @@
 import type { StageModule } from '../../../engine/stages';
+import { reviewSteps } from '../../../engine/review';
 import { addMistake, plannedTrials, useGame } from '../game';
 import { useExpT, type Exp28Key } from '../i18n';
 import { CONFIG, FORMULA, calcSteps } from '../content';
@@ -54,6 +55,10 @@ function label(et: ReturnType<typeof useExpT>, id: string): string {
   return /^L\d$/.test(id) ? et('calc.Li', { i: id.slice(1) }) : et(`calc.${id}` as Exp28Key);
 }
 
+function specs(et: ReturnType<typeof useExpT>) {
+  return calcSteps(plannedTrials()).map((id) => ({ id, label: label(et, id), unit: unit(id) }));
+}
+
 function Panel() {
   const et = useExpT();
   const calc = useGame((s) => s.calc);
@@ -63,7 +68,7 @@ function Panel() {
   const res = exp ? checkCalc(calc.entered, exp, steps) : null;
   return (
     <CalcSteps
-      steps={steps.map((id) => ({ id, label: label(et, id), unit: unit(id) }))}
+      steps={specs(et)}
       entered={calc.entered}
       marks={res && mode === 'practice' ? res.ok : null}
       locked={mode === 'exam' && calc.checks > 0}
@@ -150,6 +155,21 @@ export const calcStage: StageModule = {
     for (const s of calcSteps(plannedTrials()))
       setEntry(s, Math.round(exp.steps[s]! * ROUND(s)) / ROUND(s));
     checkNow();
+  },
+  review: (et) => {
+    const g = useGame.getState();
+    const exp = expected();
+    if (!exp) return [];
+    return reviewSteps(specs(et), {
+      entered: g.calc.entered,
+      ok: checkCalc(g.calc.entered, exp, calcSteps(plannedTrials())).ok,
+      right: exp.steps,
+      round: (id, v) => Math.round(v * ROUND(id)) / ROUND(id),
+      why: (id, n) =>
+        /^L\d$/.test(id)
+          ? et('calc.wrong.Li', { n, i: id.slice(1) })
+          : et(`calc.wrong.${id}`, { n }),
+    });
   },
   Panel,
   Overlay: Notebook,

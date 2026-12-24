@@ -417,6 +417,34 @@
     "text": "සැබෑ අගය {{v}}",
     "_review": true
   },
+  "review.show": {
+    "text": "ඔබේ පිළිතුරු බලන්න",
+    "_review": true
+  },
+  "review.hide": {
+    "text": "පිළිතුරු සඟවන්න",
+    "_review": true
+  },
+  "review.count": {
+    "text": "{{n}} න් {{ok}} ක් නිවැරදියි",
+    "_review": true
+  },
+  "review.yours": {
+    "text": "ඔබේ පිළිතුර",
+    "_review": true
+  },
+  "review.yoursRight": {
+    "text": "ඔබේ පිළිතුර (නිවැරදියි)",
+    "_review": true
+  },
+  "review.right": {
+    "text": "නිවැරදි පිළිතුර",
+    "_review": true
+  },
+  "review.note": {
+    "text": "නිවැරදි අගයන් ගණනය කර ඇත්තේ ඔබේම පාඨාංකවලිනි. ඔබේ පෙර අගයකින් නිවැරදිව ගණනය කළ පියවරක් ද නිවැරදි ලෙස ගැනේ.",
+    "_review": true
+  },
   "results.nextExp": {
     "text": "ඊළඟට: {{name}}",
     "_review": true

@@ -1,5 +1,6 @@
 import { roundedTooFar } from '../../../engine/rounding';
 import type { StageModule } from '../../../engine/stages';
+import { reviewSteps } from '../../../engine/review';
 import { addMistake, useGame } from '../game';
 import { useExpT } from '../i18n';
 import { CalcSteps } from '../../../ui/CalcSteps';
@@ -55,6 +56,15 @@ export function tableFilled(g = useGame.getState()): boolean {
   );
 }
 
+function specs(et: ReturnType<typeof useExpT>) {
+  return TABLE_STEPS.map((id) => ({
+    id,
+    label: et(`table.${id}`),
+    unit: '10⁻² cm⁻¹',
+    signed: id === 'invV',
+  }));
+}
+
 function Panel() {
   const et = useExpT();
   const table = useGame((s) => s.table);
@@ -68,12 +78,7 @@ function Panel() {
   return (
     <>
       <CalcSteps
-        steps={TABLE_STEPS.map((id) => ({
-          id,
-          label: et(`table.${id}`),
-          unit: '10⁻² cm⁻¹',
-          signed: id === 'invV',
-        }))}
+        steps={specs(et)}
         entered={table.entered}
         marks={res && mode === 'practice' ? res : null}
         locked={locked}
@@ -166,6 +171,25 @@ export const tableStage: StageModule = {
     setTableEntry('invU', Number(exp.invU.toPrecision(4)));
     setTableEntry('invV', Number(exp.invV.toPrecision(4)));
     checkTableNow();
+  },
+  review: (et) => {
+    const g = useGame.getState();
+    const right = tableExpected(g);
+    if (!right) return [];
+    return reviewSteps(specs(et), {
+      entered: g.table.entered,
+      ok: checkTable(g.table.entered, g),
+      right,
+      round: (_, v) => Number(v.toPrecision(4)),
+      why: (id) =>
+        et(
+          id === 'invU'
+            ? 'table.wrongU'
+            : signSlip(g.table.entered, g)
+              ? 'table.sign'
+              : 'table.wrongV',
+        ),
+    });
   },
   Panel,
   Overlay: Notebook,

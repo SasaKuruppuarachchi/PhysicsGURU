@@ -87,6 +87,8 @@
   "skills.next": "Next step",
   "history.export": "Save my results as a file",
   "history.true": "true value {{v}}",
+  "review.show": "Look at your answers",
+  "review.hide": "Hide your answers",
   "results.nextExp": "Next: {{name}}",
   "lite.suggest": {
     "text": "මෙම phone එකේ ත්‍රිමාණ දර්ශන සෙමින් ක්‍රියා කරයි. Lite mode එකට මාරු වෙනවාද?",

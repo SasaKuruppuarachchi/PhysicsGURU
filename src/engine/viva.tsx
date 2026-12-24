@@ -178,6 +178,22 @@ export function createVivaStage<T extends VivaHost>(cfg: {
       const answers = v.ids.map((id) => question(id).correct);
       setViva({ ...v, answers, correct: answers.length });
     },
+    // every reason is given, also for a right answer: the exam showed none of them
+    review: (et) => {
+      const v = store.getState().viva;
+      return v.ids.map((id, i) => {
+        const a = v.answers[i];
+        const { correct } = question(id);
+        return {
+          id,
+          label: et(`viva.${id}.q`),
+          given: a === undefined ? null : et(`viva.${id}.o${a}`),
+          right: et(`viva.${id}.o${correct}`),
+          ok: a === correct,
+          why: et(`viva.${id}.why`),
+        };
+      });
+    },
     Panel,
   };
   return { stage, answer };

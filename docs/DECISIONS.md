@@ -1732,3 +1732,19 @@ they became (playbook T63–T68):
   button; the steam generators of 29 and 31 are closed cans and stay dull.
 - Source: owner ("sound effect volume change and muffled effect when toggling the cross section
   view"), this session.
+
+## D86 — 2026-12-24 — First tester reports: words for angles, and a look at the answers after an exam
+
+- Reports: 8 through the 🐞 button, 21 to 23 December (6 on sheet 21, 1 from the home screen, 1 note).
+- Words: a minute of angle is **කලා** and a second **විකලා**; මිනිත්තු and තත්පර are for time only.
+  The angle of the prism is **ප්‍රිස්ම කෝණය**, as printed on the sheet and in the official practical
+  handbook (it was ප්‍රිස්මයේ කෝණය). Both are in the glossary; `review.test.ts` keeps them.
+- After an exam, the results have "Look at your answers": every question and every calculation, count
+  and table step with the student's answer, the right one and a short reason. Right values come from
+  the student's own readings. A step that follows from their own earlier value counts as right, as
+  in the score. Practice does not show it: practice helps at each step.
+- How: `review` on a `StageModule` (`src/engine/review.ts`), read by `AnswersReview`.
+- Limit: the readings and the graph are not in the list; the mistakes card names those.
+- Open: help after wrong tries in practice (graded hints, unlocking an answer) waits for the owner's
+  decision on the design.
+- Source: tester reports; the owner approved these parts, this session.

@@ -6,7 +6,7 @@ import { buildAttempt } from '../record';
 import { saveAttempt } from '../../../storage/db';
 import { CONFIG, IDEAL_GAMMA_TEXT } from '../content';
 import { IDEAL_GAMMA } from '../../../sim/gasParams';
-import { MistakesCard, ResultsActions, StarsCard } from '../../../ui/ResultsParts';
+import { AnswersReview, MistakesCard, ResultsActions, StarsCard } from '../../../ui/ResultsParts';
 
 /** γV and ΔγV written out in units of 10⁻³ °C⁻¹ (students compare 3.6 with 3.66, not 0.0036). */
 const milli = (v: number, d: number) => (v * 1000).toFixed(d);
@@ -54,6 +54,7 @@ function Results() {
       </section>
       <StarsCard rec={rec} categories={CONFIG.categories} />
       <MistakesCard mistakes={rec.mistakes} />
+      <AnswersReview rec={rec} />
       <ResultsActions rec={rec} saved={saved} againNote={et('results.againNote')} />
     </div>
   );

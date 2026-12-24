@@ -1,4 +1,5 @@
 import type { StageModule } from '../../../engine/stages';
+import { reviewSteps } from '../../../engine/review';
 import { addMistake, useGame } from '../game';
 import { useExpT, type Exp32Key } from '../i18n';
 import { CALC_STEPS, CONFIG, FORMULA, type CalcStep } from '../content';
@@ -56,6 +57,16 @@ export function checkNow(): void {
   });
 }
 
+function specs(et: ReturnType<typeof useExpT>) {
+  return CALC_STEPS.map((id) => ({
+    id,
+    label: et(
+      (id === 'dr' && CONFIG.drFormula === 'sheet' ? 'calc.drSheet' : `calc.${id}`) as Exp32Key,
+    ),
+    unit: UNIT[id],
+  }));
+}
+
 function Panel() {
   const et = useExpT();
   const calc = useGame((s) => s.calc);
@@ -64,13 +75,7 @@ function Panel() {
   const res = exp ? checkCalc(calc.entered, exp, lineCalc()) : null;
   return (
     <CalcSteps
-      steps={CALC_STEPS.map((id) => ({
-        id,
-        label: et(
-          (id === 'dr' && CONFIG.drFormula === 'sheet' ? 'calc.drSheet' : `calc.${id}`) as Exp32Key,
-        ),
-        unit: UNIT[id],
-      }))}
+      steps={specs(et)}
       entered={calc.entered}
       marks={res && mode === 'practice' ? res.ok : null}
       locked={mode === 'exam' && calc.checks > 0}
@@ -160,6 +165,19 @@ export const calcStage: StageModule = {
       setEntry(s, Number(exp[s].toPrecision(ROUND[s])));
     }
     checkNow();
+  },
+  review: (et) => {
+    const g = useGame.getState();
+    const exp = expectedCalc(g);
+    const right = lineCalc(g);
+    if (!exp || !right) return [];
+    return reviewSteps(specs(et), {
+      entered: g.calc.entered,
+      ok: checkCalc(g.calc.entered, exp, right).ok,
+      right,
+      round: (id, v) => Number(v.toPrecision(ROUND[id as CalcStep])),
+      why: (id, n) => et(`calc.wrong.${id}`, { n }),
+    });
   },
   Panel,
   Overlay: Notebook,

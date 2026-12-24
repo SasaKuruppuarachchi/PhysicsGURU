@@ -3,6 +3,7 @@
  * and the formulas in the notebook. 21(i): θ′, θ″, 2A, A. 21(ii): d₁, d₂, d_m, n.
  */
 import type { StageModule } from '../../../engine/stages';
+import { reviewSteps } from '../../../engine/review';
 import { CalcSteps } from '../../../ui/CalcSteps';
 import { fmtDM } from '../../../sim/spectroCalc';
 import { addMistake, askConfirm, useGame } from '../game';
@@ -45,6 +46,15 @@ export function checkNow(): void {
   });
 }
 
+function specs(et: ReturnType<typeof useExpT>) {
+  return steps().map((id) => ({
+    id,
+    label: et(`calc.${id}` as Exp21Key),
+    unit: '',
+    angle: ANGLE.has(id),
+  }));
+}
+
 function Panel() {
   const et = useExpT();
   const calc = useGame((s) => s.calc);
@@ -53,12 +63,7 @@ function Panel() {
   const res = exp ? checkCalc(calc.entered, exp) : null;
   return (
     <CalcSteps
-      steps={steps().map((id) => ({
-        id,
-        label: et(`calc.${id}` as Exp21Key),
-        unit: '',
-        angle: ANGLE.has(id),
-      }))}
+      steps={specs(et)}
       entered={calc.entered}
       marks={res && mode === 'practice' ? res.ok : null}
       locked={mode === 'exam' && calc.checks > 0}
@@ -160,6 +165,19 @@ export const calcStage: StageModule = {
       setCalc(s, s === 'n' ? Number(x.toFixed(4)) : Math.round(x));
     }
     checkNow();
+  },
+  review: (et) => {
+    const g = useGame.getState();
+    const exp = expectedCalc(g);
+    const right = expectedCalc({ ...g, calc: { ...g.calc, entered: {} } });
+    if (!exp || !right) return [];
+    return reviewSteps(specs(et), {
+      entered: g.calc.entered,
+      ok: checkCalc(g.calc.entered, exp).ok,
+      right,
+      round: (id, v) => (id === 'n' ? Number(v.toFixed(4)) : Math.round(v)),
+      why: (id, n) => et(`calc.wrong.${id}`, { n }),
+    });
   },
   Panel,
   Overlay: Notebook,

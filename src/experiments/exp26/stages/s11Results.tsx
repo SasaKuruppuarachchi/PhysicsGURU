@@ -7,7 +7,7 @@ import { buildAttempt } from '../record';
 import { saveAttempt } from '../../../storage/db';
 import { CATEGORIES } from '../../../sim/scoring';
 import { fmtSig } from '../../../ui/Stars';
-import { MistakesCard, ResultsActions, StarsCard } from '../../../ui/ResultsParts';
+import { AnswersReview, MistakesCard, ResultsActions, StarsCard } from '../../../ui/ResultsParts';
 
 function Results() {
   const t = useT();
@@ -50,6 +50,7 @@ function Results() {
 
       <StarsCard rec={rec} categories={CATEGORIES} />
       <MistakesCard mistakes={rec.mistakes} />
+      <AnswersReview rec={rec} />
       <ResultsActions rec={rec} saved={saved} againNote={et('results.againNote')} />
     </div>
   );

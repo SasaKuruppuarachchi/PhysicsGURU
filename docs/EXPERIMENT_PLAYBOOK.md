@@ -214,6 +214,8 @@ Each rule names the review it came from. **Auto** = a test fails when it is brok
 | T66 | A focus control changes what is seen over its whole range (no dead zone), and a few taps of its buttons reach the right setting.                                                                                                                     | exp21: knobs dead for half their travel                                      |
 | T67 | A new step starts with the controls it needs free (unclamped), and a given value says where it comes from, so it cannot be mistaken for the student's own.                                                                                           | exp21: telescope still clamped at P; "A from 21(i)" not the student's A      |
 | T68 | The result shown is the value compared with the true one, to the same decimals.                                                                                                                                                                      | exp21: A = 60°31′ shown, −0.4′ quoted                                        |
+| T69 | A stage with typed or chosen answers has a `review`, so that an exam ends with every answer, the right one and why; nothing of it shows before the attempt is saved (auto: `review.test.ts`).                                                        | the exam never said which answers were wrong                                 |
+| T70 | An angle is in අංශක and කලා, never මිනිත්තු; a term printed on the sheet is used as printed (auto for exp21: `review.test.ts`).                                                                                                                          | "minutes" of angle written as minutes of time                                |
 
 ### Demo video
 

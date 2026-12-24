@@ -127,6 +127,7 @@ An experiment is an ordered list of `StageModule`s:
 | `useWaitingFor()` | hook: what Next still waits for (an i18n key shown beside it), or null        |
 | `beforeNext(c)`   | last checks; may ask `c('key')` (practice: a real question; exam: always yes) |
 | `autoFill()`      | ideal actions, synchronous (debug skip-to-stage, unit and e2e tests)          |
+| `review(et)`      | answers given, right values and reasons, shown after an exam only (D86)       |
 | `Panel`           | the stage's controls in the bottom sheet / side panel                         |
 | `Overlay`         | optional HTML over the 3D area (graph, lab notebook); the 3D view then pauses |
 | `fullScreen`      | the Panel fills the screen (results)                                          |

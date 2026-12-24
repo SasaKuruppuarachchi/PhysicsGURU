@@ -5,7 +5,7 @@ import { enLang } from '../../../i18n/translator';
 import { buildAttempt } from '../record';
 import { saveAttempt } from '../../../storage/db';
 import { CONFIG } from '../content';
-import { MistakesCard, ResultsActions, StarsCard } from '../../../ui/ResultsParts';
+import { AnswersReview, MistakesCard, ResultsActions, StarsCard } from '../../../ui/ResultsParts';
 
 /** α and Δα written out in units of 10⁻³ °C⁻¹ (students compare 4.1 with 4.3, not 0.0041). */
 const milli = (v: number, d: number) => (v * 1000).toFixed(d);
@@ -49,6 +49,7 @@ function Results() {
       </section>
       <StarsCard rec={rec} categories={CONFIG.categories} />
       <MistakesCard mistakes={rec.mistakes} />
+      <AnswersReview rec={rec} />
       <ResultsActions rec={rec} saved={saved} againNote={et('results.againNote')} />
     </div>
   );

@@ -5,7 +5,7 @@ import { enLang } from '../../../i18n/translator';
 import { buildAttempt } from '../record';
 import { saveAttempt } from '../../../storage/db';
 import { CONFIG } from '../content';
-import { MistakesCard, ResultsActions, StarsCard } from '../../../ui/ResultsParts';
+import { AnswersReview, MistakesCard, ResultsActions, StarsCard } from '../../../ui/ResultsParts';
 
 /** Decimals for a result and its error: the error to one significant figure (at least two). */
 function decimalsFor(err: number): number {
@@ -60,6 +60,7 @@ function Results() {
       </section>
       <StarsCard rec={rec} categories={CONFIG.categories} />
       <MistakesCard mistakes={rec.mistakes} />
+      <AnswersReview rec={rec} />
       <ResultsActions rec={rec} saved={saved} againNote={et('results.againNote')} />
     </div>
   );

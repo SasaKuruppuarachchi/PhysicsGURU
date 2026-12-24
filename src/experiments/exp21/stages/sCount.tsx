@@ -3,6 +3,7 @@
  * and the main divisions they cover, and the least count (sheet: 0.5°, 30, 29, 1′).
  */
 import type { StageModule } from '../../../engine/stages';
+import { reviewSteps } from '../../../engine/review';
 import { CalcSteps } from '../../../ui/CalcSteps';
 import { addMistake, askConfirm, useGame } from '../game';
 import { useExpT, type Exp21Key } from '../i18n';
@@ -58,6 +59,14 @@ export function checkCount(): void {
   });
 }
 
+function specs(et: ReturnType<typeof useExpT>) {
+  return COUNT_STEPS.map((id) => ({
+    id,
+    label: et(`count.${id}` as Exp21Key),
+    unit: UNIT[id],
+  }));
+}
+
 function Panel() {
   const et = useExpT();
   const count = useGame((s) => s.count);
@@ -65,11 +74,7 @@ function Panel() {
   const marks = count.checks > 0 && mode === 'practice' ? countOk(count.entered) : null;
   return (
     <CalcSteps
-      steps={COUNT_STEPS.map((id) => ({
-        id,
-        label: et(`count.${id}` as Exp21Key),
-        unit: UNIT[id],
-      }))}
+      steps={specs(et)}
       entered={count.entered}
       marks={marks}
       locked={mode === 'exam' && count.checks > 0}
@@ -104,6 +109,16 @@ export const countStage: StageModule = {
     setCount('span', w.span);
     setCount('lc', w.lc);
     checkCount();
+  },
+  review: (et) => {
+    const { entered } = useGame.getState().count;
+    return reviewSteps(specs(et), {
+      entered,
+      ok: countOk(entered),
+      right: CONFIG.count,
+      round: (_, v) => v,
+      why: (id) => et(`count.wrong.${id}`),
+    });
   },
   Panel,
 };

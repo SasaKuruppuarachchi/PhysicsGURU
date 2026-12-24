@@ -2,7 +2,7 @@
  * The parts of a results screen every experiment shares: the stars per category with the total
  * and XP, what to improve (mistake texts from the experiment's bundle), and the actions.
  */
-import { useEffect } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { useLab } from '../engine/lab';
 import { useT } from '../i18n';
 import { enLang } from '../i18n/translator';
@@ -77,6 +77,69 @@ export function MistakesCard({ mistakes }: { mistakes: readonly { tag: string }[
           ))}
         </ul>
       )}
+    </section>
+  );
+}
+
+/**
+ * After an exam (never in practice, which says so at each step): every question and calculation
+ * step with the student's answer, the right one and a short reason (D86).
+ */
+export function AnswersReview({ rec }: { rec: AttemptRecord }) {
+  const t = useT();
+  const lab = useLab();
+  const et = lab.useExpT();
+  const id = useId();
+  const [open, setOpen] = useState(false);
+  if (rec.mode !== 'exam') return null;
+  const parts = lab.ids.flatMap((s) => {
+    const stage = lab.stages[s];
+    const lines = stage?.review?.(et) ?? [];
+    return stage && lines.length ? [{ id: s, title: et(stage.titleKey), lines }] : [];
+  });
+  if (!parts.length) return null;
+  const toggle = open ? 'review.hide' : 'review.show';
+  return (
+    <section className="card">
+      <button
+        className="btn review-toggle"
+        data-testid="review-toggle"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen(!open)}
+      >
+        🔍 <span {...enLang(t(toggle))}>{t(toggle)}</span>
+      </button>
+      <div id={id} hidden={!open} data-testid="review">
+        {parts.map((p) => (
+          <section key={p.id} className="review-part" data-testid={`review-${p.id}`}>
+            <h3>{p.title}</h3>
+            <p className="muted">
+              {t('review.count', { ok: p.lines.filter((l) => l.ok).length, n: p.lines.length })}
+            </p>
+            <ol className="review-list">
+              {p.lines.map((l) => (
+                <li key={l.id} className={l.ok ? 'ok' : 'bad'} data-testid={`review-line-${l.id}`}>
+                  <strong>{l.label}</strong>
+                  <span>
+                    <b className="review-mark" aria-hidden="true">
+                      {l.ok ? '✓' : '✗'}
+                    </b>{' '}
+                    {t(l.ok ? 'review.yoursRight' : 'review.yours')}: {l.given ?? '—'}
+                  </span>
+                  {!l.ok && (
+                    <span>
+                      {t('review.right')}: <b>{l.right}</b>
+                    </span>
+                  )}
+                  {l.why && <span className="hint">{l.why}</span>}
+                </li>
+              ))}
+            </ol>
+          </section>
+        ))}
+        <p className="muted">{t('review.note')}</p>
+      </div>
     </section>
   );
 }

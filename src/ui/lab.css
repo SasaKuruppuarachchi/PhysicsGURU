@@ -897,6 +897,34 @@ body:has(.exp .toast) .toast[data-testid='offline-ready'] {
   display: flex;
   flex-direction: column;
 }
+.review-toggle {
+  width: 100%;
+}
+.review-part {
+  margin-top: 12px;
+}
+.review-part + .review-part {
+  margin-top: 16px;
+}
+.review-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.review-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.review-list li.ok .review-mark {
+  color: var(--ok);
+}
+.review-list li.bad .review-mark {
+  color: var(--danger);
+}
 .results-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;

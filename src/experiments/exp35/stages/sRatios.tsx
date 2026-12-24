@@ -1,4 +1,5 @@
 import type { StageModule } from '../../../engine/stages';
+import { reviewSteps } from '../../../engine/review';
 import { addMistake, useGame } from '../game';
 import { useExpT } from '../i18n';
 import { CalcSteps } from '../../../ui/CalcSteps';
@@ -55,6 +56,10 @@ export function ratiosFilled(g = useGame.getState()): boolean {
 
 const UNIT: Record<RatioStep, string> = { a: '', dA: '', b: '', dB: '' };
 
+function specs(et: ReturnType<typeof useExpT>) {
+  return RATIO_STEPS.map((id) => ({ id, label: et(`ratios.${id}`), unit: UNIT[id] }));
+}
+
 function Panel() {
   const et = useExpT();
   const ratios = useGame((s) => s.ratios);
@@ -69,7 +74,7 @@ function Panel() {
   return (
     <>
       <CalcSteps
-        steps={RATIO_STEPS.map((id) => ({ id, label: et(`ratios.${id}`), unit: UNIT[id] }))}
+        steps={specs(et)}
         entered={ratios.entered}
         marks={res && mode === 'practice' ? res.ok : null}
         locked={locked}
@@ -140,6 +145,18 @@ export const ratiosStage: StageModule = {
       setRatioEntry(s, Number(exp[s].toPrecision(s === 'a' || s === 'b' ? 4 : 2)));
     }
     checkRatiosNow();
+  },
+  review: (et) => {
+    const g = useGame.getState();
+    const right = ratiosExpected({ ...g, ratios: { ...g.ratios, entered: {} } });
+    if (!right) return [];
+    return reviewSteps(specs(et), {
+      entered: g.ratios.entered,
+      ok: checkRatios(g.ratios.entered, g).ok,
+      right,
+      round: (id, v) => Number(v.toPrecision(id === 'a' || id === 'b' ? 4 : 2)),
+      why: (id) => et(`ratios.wrong.${id}`),
+    });
   },
   Panel,
   Overlay: Notebook,
