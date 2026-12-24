@@ -778,6 +778,9 @@ body:has(.exp .toast) .toast[data-testid='offline-ready'] {
 .notebook {
   min-width: 0;
   flex: 1;
+  /* the paper is as long as what is written on it, and fills the view at least */
+  height: max-content;
+  min-height: 100%;
   background: #fffef8;
   border: 1px solid #e3dcc8;
   border-radius: 12px;

@@ -30,7 +30,8 @@ once, then 80, 60 and 40 %. After the third hint you can watch the detailed film
 An unlocked answer gives no marks. A **free pass** unlocks one without losing XP. You earn passes with
 good exams and with practice in weeks that follow each other.
 
-In Exam mode there are no hints. After the exam you see every answer, the right one and why.
+In Exam mode there are no hints. After the exam you see every answer, the right one and why. The notebook
+still shows the formulas, but **in the real exam you may not be given them**, so learn them.
 
 ### Your skill levels
 

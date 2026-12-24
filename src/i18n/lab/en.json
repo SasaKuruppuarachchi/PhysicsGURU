@@ -105,6 +105,7 @@
   "help.earlier": "This step is worked from an earlier one that is still wrong. Put that right first: you lose no marks here.",
   "help.rounded": "Nearly: this is rounded too far. Keep more figures. You lose no marks.",
   "help.formulas": "The relation of a step opens here with its second hint.",
+  "help.formulasExam": "In the real exam you may not be given these formulas. Learn them, and how each one is found.",
   "hint.G.1": "The gradient tells how much y changes when x grows by 1. Which two points of your line can you use?",
   "hint.C.1": "C is y where your line meets x = 0. Go back along the line from P₁ to x = 0: how much does y change?",
   "hint.mean.1": "You have more than one value for the same thing. How do you make one value from them?",

@@ -252,6 +252,7 @@ describe('hints in practice', () => {
       for (const n of names()) expect(n).not.toMatch(/ = .*[−÷/]|\([^()]*[−÷][^()]*\)|100/);
       const locked = text(lab.draw('calc', 'Overlay'));
       expect(locked).toContain('🔒');
+      expect(locked).not.toContain('📝');
       // right: the relations are there to read
       lab.stages.calc!.autoFill!();
       const all = text(lab.draw('calc', 'Overlay'));
@@ -261,7 +262,10 @@ describe('hints in practice', () => {
       useSettings.setState({ mode: 'exam' });
       lab.flow.startAttempt(5);
       await lab.flow.skipTo('calc');
-      expect(text(lab.draw('calc', 'Overlay'))).not.toContain('🔒');
+      const exam = text(lab.draw('calc', 'Overlay'));
+      expect(exam).not.toContain('🔒');
+      // and says once that the real one may not give them (D89)
+      expect(exam.split('📝')).toHaveLength(2);
     }, 120_000);
 
     it(`${name}: unlocked and started again: it can be finished, and gives no marks`, async () => {

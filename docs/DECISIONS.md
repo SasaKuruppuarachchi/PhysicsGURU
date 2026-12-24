@@ -1800,3 +1800,11 @@ Extends D87 (which was 21(i) only) and replaces the part of T27 that showed righ
 - Open: the teacher's check of the new Sinhala; a teen tester on the hints.
 - Source: owner ("hints, not answers", D87; "yes proceed" to both the other practicals and hiding the
   formulas), this session.
+
+## D89 — 2026-12-24 — An exam keeps the formulas, and says that the real one may not
+
+Closes the open question in D88. In Exam mode the notebook still shows the sheet's formulas, with one
+line under them (`help.formulasExam`): in the real exam you may not be given these formulas, so learn
+them. The same is in both guides. Practice does not show the line.
+
+- Source: owner ("it is fine but note that to the students"), this session.
