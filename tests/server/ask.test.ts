@@ -145,9 +145,77 @@ describe('accounts', () => {
     });
     expect((await p.send('teacher')).body).toEqual({ error: 'pending' });
     const id = (await p.ok<{ me: Me }>('me')).me.id;
-    await p.refused('teacher/set', { id, to: 'accept' }, 403, 'role');
+    await p.refused('teacher/set', { id, to: 'accept' }, 403, 'pending');
     await t.refused('teacher/set', { id, to: 'accept' }, 403, 'role');
     await new Browser().refused('teacher/set', { id, to: 'accept' }, 401, 'signin');
+  });
+
+  it('a teacher the admin allows accepts and rejects new teachers, and nothing more', async () => {
+    const a = await admin();
+    const t = await teacher(a, 'first');
+    const t2 = await teacher(a, 'second');
+    const apply = async (username: string) => {
+      const b = new Browser();
+      await b.ok('signup/teacher', {
+        username,
+        password: PASS,
+        fullName: `Teacher ${username}`,
+        school: 'A school',
+        contact: 'staff room',
+      });
+      return { b, id: (await b.ok<{ me: Me }>('me')).me.id };
+    };
+    const home = (b: Browser) => b.ok<TeacherHome>('teacher');
+    const p = await apply('newcomer');
+    // without the right: no names, and only the admin gives it, to an accepted teacher
+    expect((await home(t.b)).applicants).toBeNull();
+    await t.b.refused('teacher/set', { id: t.id, to: 'allow' }, 403, 'role');
+    await p.b.refused('teacher/set', { id: p.id, to: 'allow' }, 403, 'pending');
+    await a.refused('teacher/set', { id: p.id, to: 'allow' }, 409, 'gone');
+    await a.ok('teacher/set', { id: t.id, to: 'allow' });
+    expect((await t.b.ok<{ me: Me }>('me')).me.canAccept).toBe(true);
+    expect((await home(t2.b)).applicants).toBeNull();
+    expect((await home(t.b)).applicants).toEqual([
+      {
+        id: p.id,
+        username: 'newcomer',
+        fullName: 'Teacher newcomer',
+        school: 'A school',
+        contact: 'staff room',
+      },
+    ]);
+
+    await t.b.ok('teacher/set', { id: p.id, to: 'accept' });
+    expect((await home(p.b)).code).toHaveLength(6);
+    expect((await home(p.b)).applicants).toBeNull(); // the right is not passed on
+    const q = await apply('stranger');
+    await t.b.ok('teacher/set', { id: q.id, to: 'reject' });
+    expect((await q.b.ok<{ me: Me | null }>('me')).me).toBeNull();
+    const { log, teachers } = await a.ok<AdminHome>('admin');
+    expect(log.map((l) => `${l.actor} ${l.action}`)).toEqual(
+      expect.arrayContaining(['owner allowAccept', 'first acceptTeacher', 'first reject']),
+    );
+    expect(teachers.filter((x) => x.canAccept).map((x) => x.username)).toEqual(['first']);
+
+    // not the rest of the admin's work, nor letting in again somebody who is blocked
+    for (const to of ['block', 'reset', 'allow', 'disallow'])
+      await t.b.refused('teacher/set', { id: t2.id, to }, 403, 'role');
+    await t.b.refused('teacher/set', { id: t2.id, to: 'reject' }, 409, 'gone');
+    await t.b.refused('admin', undefined, 403, 'role');
+    await t.b.refused('admin/students', undefined, 403, 'role');
+    await a.ok('teacher/set', { id: t2.id, to: 'block' });
+    await t.b.refused('teacher/set', { id: t2.id, to: 'accept' }, 409, 'gone');
+
+    // taken back: at once, and by blocking too
+    const r = await apply('another');
+    await a.ok('teacher/set', { id: t.id, to: 'disallow' });
+    await t.b.refused('teacher/set', { id: r.id, to: 'accept' }, 403, 'role');
+    expect((await home(t.b)).applicants).toBeNull();
+    await a.ok('teacher/set', { id: t.id, to: 'allow' });
+    await a.ok('teacher/set', { id: t.id, to: 'block' });
+    await a.ok('teacher/set', { id: t.id, to: 'accept' });
+    await t.b.ok('login', { username: 'first', secret: PASS });
+    expect((await home(t.b)).applicants).toBeNull();
   });
 
   it('a student joins one class at most, and asks only after the teacher accepts', async () => {

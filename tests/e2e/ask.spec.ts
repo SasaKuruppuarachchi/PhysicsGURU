@@ -301,6 +301,56 @@ async function post(page: Page, path: string, data: object): Promise<void> {
   await page.request.post(`${URL}/api/ask/${path}`, { data });
 }
 
+test('a teacher the admin allows accepts a new teacher', async ({ browser }) => {
+  const admin = await open(browser);
+  await post(admin, 'setup', { code: 'setup', username: 'owner', password: PASS });
+  await post(admin, 'login', { username: 'owner', secret: PASS });
+  const apply = async (username: string, fullName: string) => {
+    const page = await open(browser);
+    await post(page, 'signup/teacher', {
+      username,
+      password: PASS,
+      fullName,
+      school: 'Central College',
+      contact: 'school office',
+    });
+    return page;
+  };
+  const helper = await apply('fernando', 'M. Fernando');
+  await dashboard(admin, 'teachers');
+  const row = admin.getByTestId('ask-teacher').filter({ hasText: 'fernando' });
+  await row.getByTestId('ask-teacher-accept').click();
+  await row.getByTestId('ask-teacher-accept-yes').click();
+  await row.getByTestId('ask-teacher-allow').click();
+  await look(admin, 'admin-allow');
+  await row.getByTestId('ask-teacher-allow-yes').click();
+  await expect(row.getByTestId('ask-can-accept')).toBeVisible();
+
+  const newcomer = await apply('dias', 'R. Dias');
+  await helper.reload();
+  await helper.getByTestId('open-ask').click();
+  await expect(helper.getByTestId('account-can-accept')).toBeVisible();
+  const item = helper.getByTestId('ask-applicant').filter({ hasText: 'R. Dias' });
+  await expect(item).toContainText('Central College');
+  await look(helper, 'teacher-applicants');
+  await item.getByTestId('ask-teacher-accept').click();
+  await item.getByTestId('ask-teacher-accept-yes').click();
+  await expect(item).toHaveCount(0);
+  await newcomer.reload();
+  await newcomer.getByTestId('open-ask').click();
+  await expect(newcomer.getByTestId('ask-class-code')).toBeVisible();
+  await expect(newcomer.getByTestId('ask-applicants')).toHaveCount(0);
+
+  // the admin takes the right back
+  await dashboard(admin, 'teachers');
+  await row.getByTestId('ask-teacher-disallow').click();
+  await expect(row.getByTestId('ask-teacher-allow')).toBeVisible();
+  await helper.reload();
+  await helper.getByTestId('open-ask').click();
+  await expect(helper.getByTestId('ask-class-code')).toBeVisible();
+  await expect(helper.getByTestId('ask-applicants')).toHaveCount(0);
+});
+
 test('a student shares results by choice, and reads the teacher’s feedback before the scores', async ({
   browser,
 }) => {

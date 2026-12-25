@@ -96,7 +96,7 @@
     "_review": true
   },
   "f.contact": {
-    "text": "ඔබ කවුදැයි අප තහවුරු කරගන්නේ කෙසේද? (Phone හෝ email. Admin ට පමණක් පෙනේ)",
+    "text": "ඔබ කවුදැයි අප තහවුරු කරගන්නේ කෙසේද? (Phone හෝ email. Teachers ලා අනුමත කරන අයට පමණක් පෙනේ)",
     "_review": true
   },
   "f.setup": "Setup code",
@@ -381,6 +381,25 @@
     "_review": true
   },
   "a.blocked": "Blocked",
+  "a.canAccept": {
+    "text": "නව teachers ලා අනුමත කළ හැකිය",
+    "_review": true
+  },
+  "a.allow": "Let them accept teachers",
+  "a.allow.sure": {
+    "text": "නව teachers ලා අනුමත කිරීමට සහ ප්‍රතික්ෂේප කිරීමට {{name}} ට ඉඩ දෙනවාද? අයදුම් කරන අයගේ නම, පාසල සහ phone හෝ email ඔවුන්ට පෙනේ. වෙනත් classes වල කිසිවක් නොපෙනේ.",
+    "_review": true
+  },
+  "a.disallow": "Stop accepting teachers",
+  "t.applicants": "New teachers",
+  "t.applicants.none": {
+    "text": "දැනට කිසිවෙකු බලා සිටින්නේ නැත.",
+    "_review": true
+  },
+  "me.canAccept": {
+    "text": "ඔබට නව teachers ලා අනුමත කළ හැකිය. එය ඔබේ class පිටුවේ ඇත.",
+    "_review": true
+  },
   "a.reset": "New password",
   "a.count": "Students: {{n}}",
   "a.watch": {

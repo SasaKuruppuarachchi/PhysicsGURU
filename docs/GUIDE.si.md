@@ -57,7 +57,8 @@ films, results සහ පළ කළ පිළිතුරු account එකක�
 | Results share කිරීම, feedback ලබාගැනීම |              |     ✓ කැමති නම්     |               |               |
 | පිළිතුරු දීම, feedback ලිවීම               |              |                   | ✓ තම class එක |               |
 | Students ලා භාරගැනීම                 |              |                   | ✓ තම class එක |               |
-| Teachers ලා අනුමත කිරීම හෝ block කිරීම   |              |                   |               | ✓             |
+| නව teachers ලා අනුමත කිරීම             |              |                   | ඉඩ දී ඇත්නම්     | ✓             |
+| Teachers ලා block කිරීම               |              |                   |               | ✓             |
 | Report කළ දේ පරීක්ෂා කිරීම              |              |                   | ✓ තම class එක | ✓ සියලු classes |
 
 ### Students: class එකකට එක් වීම
@@ -89,7 +90,7 @@ teacher ට දෙන්න. ඉන්පසු teacher ඔබට පමණක�
 ### Teachers: class එකක් ආරම්භ කිරීම
 
 1. **Settings → Account** හි **Sign in or join a class** ඔබා, **I am a teacher** තෝරා, form එක පුරවන්න.
-2. Admin ඔබේ පාසලෙන් විමසා ඔබව අනුමත කරයි.
+2. Admin, නැතහොත් admin තෝරාගත් teacher කෙනෙක්, ඔබේ පාසලෙන් විමසා ඔබව අනුමත කරයි.
 3. Class code එක පන්තියේදී ඔබේ students ලාට දෙන්න.
 4. ඔබ දන්නා students ලා පමණක් භාරගන්න.
 5. වයස 16 ට අඩු අයෙකු නම්, පළමුව දෙමාපියෙකුගේ හෝ භාරකරුවෙකුගේ ලිපිය ලබාගෙන තබා ගන්න. ඉන්පසු **invite code**
@@ -100,11 +101,21 @@ teacher ට දෙන්න. ඉන්පසු teacher ඔබට පමණක�
 results share කරන්නේ නම් **See progress** ඔබා එම student ගේ levels බලා, හොඳින් කළ දේ සහ ඊළඟට කළ යුතු
 දේ ලියන්න.
 
+### Teachers: නව teachers ලා අනුමත කිරීම
+
+Admin ඔබට මේ සඳහා ඉඩ දී ඇත්නම්, ඔබේ class පිටුවේ **New teachers** යටතේ බලා සිටින අය පෙනේ. පළමුව පාසල
+අමතා තහවුරු කරගෙන, **Accept** හෝ **Reject** ඔබන්න. කවුරු කාව අනුමත කළාදැයි admin ට පෙනේ.
+
 ### Admin
 
 Admin විසින් teachers ලා අනුමත හෝ block කරයි, report ලැබූ සහ හදිසි ප්‍රශ්න පරීක්ෂා කරයි. සියලු feedback
 කියවීමටත්, teachers ලා කළ දේ බැලීමටත් admin ට හැකිය. නිවාඩු කාලයේදී හෝ ප්‍රශ්න බැලීමට කිසිවෙකු නැති විට,
 සියලු classes වල ප්‍රශ්න ඇසීම admin ට වැසිය හැකිය.
+
+මේ වැඩය බෙදාගැනීමට, **Teachers** යටතේ ඔබ විශ්වාස කරන teacher ගේ **Let them accept teachers** ඔබන්න. එවිට
+එම teacher ට නව teachers ලා අනුමත කිරීමට සහ ප්‍රතික්ෂේප කිරීමට හැකි අතර, අයදුම් කරන අයගේ නම, පාසල සහ phone
+හෝ email පෙනේ. කිසිවෙකු block කිරීමට, මේ අවසරය වෙනත් අයට දීමට හෝ වෙනත් classes බැලීමට නොහැකිය. **Stop
+accepting teachers** ඔබා ඕනෑම වේලාවක එය නැවැත්විය හැකිය.
 
 **Students** යටතේ සියලු student accounts සහ ඒවායේ class එක admin ට පෙනේ. Results share කරන students ලාගේ
 levels, එක් එක් result එක සහ එක් එක් පරීක්ෂණයේ සාමාන්‍ය ලකුණු ද පෙනේ. Guests ලාගේ සහ share නොකරන අයගේ

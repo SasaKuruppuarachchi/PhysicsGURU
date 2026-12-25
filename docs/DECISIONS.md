@@ -1866,3 +1866,20 @@ them. The same is in both guides. Practice does not show the line.
   student still needs a code from an accepted teacher.
 - The settings ask nothing from the network for a guest. `?ask=setup` has a "Sign in" button too.
 - Source: owner ("add Sign in to Settings and deploy"), this session.
+
+## D93 — 2026-12-25 — A teacher the admin chooses can accept new teachers (amends D77, D81)
+
+- On the dashboard, under **Teachers**, the admin lets an accepted teacher accept and reject new teachers
+  (`users.can_accept`). That teacher's class page then has a **New teachers** part, and their account card
+  says so. The admin can still do it too.
+- **One right, not a second admin.** Such a teacher sees the name, school and contact of those who are
+  waiting, and nothing else of the admin's: no other class, no student of others, no log. They cannot block
+  or unblock anybody, make a new password for a teacher, or pass the right on. The app is for children, so
+  the pages that show every class stay with one person.
+- The admin takes the right back at any time, and it works at once. Blocking a teacher takes it too, and it
+  does not come back when the teacher is accepted again.
+- The log says who accepted or rejected whom, and who was given the right. A rejected application is
+  deleted, so the log shows no name for it.
+- The application form said that only the admin sees the contact. It now says: those who accept teachers.
+- Needs `migrations-ask/0005_accepts.sql` in the database **before** the deploy.
+- Source: owner ("give admin rights to a teacher so that he can accept new teachers"), this session.

@@ -6,6 +6,7 @@ import { enLang, useAskT, type AskKey } from './i18n';
 import { useCall, useLoad } from './calls';
 import { ErrorLine, Loading, SureButton, T } from './parts';
 import { QuestionCard } from './QuestionCard';
+import { Applicants } from './Applicants';
 import { StudentProgress } from './StudentProgress';
 
 const GROUPS: { k: AskKey; has: (q: TeacherQuestion) => boolean }[] = [
@@ -44,6 +45,7 @@ export function TeacherView() {
           );
         })}
       </section>
+      {data.applicants && <Applicants list={data.applicants} again={again} />}
       <Students data={data} again={again} />
     </>
   );

@@ -7,6 +7,7 @@
  * - anyone, signed in or not: read published questions, report one;
  * - a student in an accepted teacher's class: ask, "I have this doubt too";
  * - a teacher the admin accepted: their own class and its questions;
+ * - such a teacher whom the admin lets do it: accept or reject new teachers, nothing more (D93);
  * - the admin: teachers, reported and urgent questions of every class, the log, and the students
  *   with the results they share (D91).
  * There is no chat: a question is published for everyone or declined with a fixed reason. The one
@@ -27,6 +28,7 @@ import {
   type AdminHome,
   type AdminStudent,
   type AdminStudents,
+  type Applicant,
   type DeclineReason,
   type Feedback,
   type InviteRow,
@@ -94,6 +96,8 @@ interface UserRow {
   teacher_id: string | null;
   class_status: 'pending' | 'active' | null;
   share_from: string | null;
+  /** teacher: may accept and reject new teachers (D93) */
+  can_accept: number;
 }
 
 class Refused extends Error {
@@ -269,6 +273,7 @@ async function me(c: Call): Promise<{ me: Me | null }> {
       status: u.status,
       ...(u.class_status ? { classStatus: u.class_status } : {}),
       ...(teacher ? { teacherName: teacher.full_name } : {}),
+      ...(u.role === 'teacher' ? { canAccept: !!u.can_accept } : {}),
       ...(u.role === 'student'
         ? {
             shareFrom: u.share_from,
@@ -300,6 +305,7 @@ async function addUser(
     teacher_id: u.entry?.teacherId ?? null,
     class_status: u.entry ? u.entry.classStatus : null,
     share_from: null,
+    can_accept: 0,
   };
   // only now: a name that is taken does not use the invite up
   if (u.entry) await spendInvite(c, u.entry);
@@ -950,7 +956,7 @@ const TEACHER_SELECT = `SELECT q.*, ${VOTES}, u.username AS student,
 async function teacherHome(c: Call): Promise<TeacherHome> {
   const u = c.need('teacher');
   // side by side: each call to the database travels 50 ms to 300 ms
-  const [students, questions, own, invites] = await Promise.all([
+  const [students, questions, own, invites, applicants] = await Promise.all([
     c.all<{
       id: string;
       username: string;
@@ -979,6 +985,12 @@ async function teacherHome(c: Call): Promise<TeacherHome> {
       u.id,
       c.now.toISOString(),
     ),
+    u.can_accept
+      ? c.all<Applicant>(
+          `SELECT id, username, full_name AS fullName, school, contact FROM users
+           WHERE role = 'teacher' AND status = 'pending' ORDER BY created_at, id`,
+        )
+      : null,
   ]);
   return {
     code: own!.code,
@@ -992,6 +1004,7 @@ async function teacherHome(c: Call): Promise<TeacherHome> {
       last: s.last,
     })),
     questions: questions.map(forTeacher),
+    applicants,
   };
 }
 
@@ -1002,8 +1015,9 @@ async function adminHome(c: Call): Promise<AdminHome> {
   // side by side: each call to the database travels 50 ms to 300 ms
   const [teachers, questions, log, feedback, stuck, students, asked, answered, sharing, closed] =
     await Promise.all([
-      c.all<TeacherRow>(
+      c.all<Omit<TeacherRow, 'canAccept'> & { canAccept: number }>(
         `SELECT id, username, status, full_name AS fullName, school, contact, last_day AS lastDay,
+       can_accept AS canAccept,
        (SELECT COUNT(*) FROM users s WHERE s.teacher_id = t.id AND s.class_status = 'active')
          AS students,
        (SELECT COUNT(*) FROM questions WHERE teacher_id = t.id AND status = 'waiting') AS waiting,
@@ -1043,7 +1057,7 @@ async function adminHome(c: Call): Promise<AdminHome> {
     paused: closed,
     totals: { students, asked, answered, sharing },
     stuck,
-    teachers,
+    teachers: teachers.map((x) => ({ ...x, canAccept: !!x.canAccept })),
     questions: questions.map(forTeacher),
     feedback: feedback.map((r): AdminFeedback => ({ ...feedbackOf(r), student: r.student })),
     log,
@@ -1272,14 +1286,27 @@ const staff: Record<string, (c: Call, b: Body) => Promise<unknown>> = {
     ]);
     return { ok: true };
   },
+  /** The admin; or, only to accept or reject somebody new, a teacher with that right (D93). */
   async 'teacher/set'(c, b) {
-    c.need('admin');
-    const to = oneOf(b.to, ['accept', 'reject', 'block', 'reset'] as const);
+    const u = c.need('teacher', 'admin');
+    const to = oneOf(b.to, ['accept', 'reject', 'block', 'reset', 'allow', 'disallow'] as const);
+    if (u.role === 'teacher' && !(u.can_accept && (to === 'accept' || to === 'reject')))
+      no(403, 'role');
     const t = await c.one<{ id: string; status: string }>(
       "SELECT id, status FROM users WHERE id = ? AND role = 'teacher'",
       str(b, 'id', 40),
     );
     if (!t) return no(404, 'gone');
+    // somebody the admin has blocked is not for a teacher to let in again
+    if (u.role === 'teacher' && t.status !== 'pending') no(409, 'gone');
+    if (to === 'allow' || to === 'disallow') {
+      if (t.status !== 'active') no(409, 'gone');
+      await c.db.batch([
+        c.q('UPDATE users SET can_accept = ? WHERE id = ?', to === 'allow' ? 1 : 0, t.id),
+        c.log(to === 'allow' ? 'allowAccept' : 'stopAccept', t.id),
+      ]);
+      return { ok: true };
+    }
     if (to === 'reset') return resetSecret(c, t.id, randomOf(CODE_LETTERS, 12));
     if (to === 'reject') {
       if (t.status !== 'pending') no(409, 'gone');
@@ -1302,7 +1329,7 @@ const staff: Record<string, (c: Call, b: Body) => Promise<unknown>> = {
             c.log('acceptTeacher', t.id),
           ]
         : [
-            c.q("UPDATE users SET status = 'blocked' WHERE id = ?", t.id),
+            c.q("UPDATE users SET status = 'blocked', can_accept = 0 WHERE id = ?", t.id),
             c.q('DELETE FROM sessions WHERE user_id = ?', t.id),
             c.log('blockTeacher', t.id),
           ],

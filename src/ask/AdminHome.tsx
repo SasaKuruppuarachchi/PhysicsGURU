@@ -12,6 +12,7 @@ import { api } from './store';
 import { enLang, useAskT } from './i18n';
 import { useCall, useLoad } from './calls';
 import { ErrorLine, Loading, SureButton, T } from './parts';
+import { DecideButtons, Who } from './Applicants';
 import { QuestionCard } from './QuestionCard';
 import { FeedbackText } from './Feedback';
 import { StudentsTab } from './AdminStudents';
@@ -265,9 +266,7 @@ function Teacher({ x, again }: { x: TeacherRow; again: () => void }) {
   return (
     <li className="card ask-item" data-testid="ask-teacher">
       <p>
-        <strong>{x.fullName}</strong> ({x.username})
-        <br />
-        {x.school} · {x.contact}
+        <Who x={x} />
         <br />
         {x.status === 'pending' ? (
           <strong>⏳ {t('a.pending')}</strong>
@@ -275,6 +274,12 @@ function Teacher({ x, again }: { x: TeacherRow; again: () => void }) {
           <>
             {x.status === 'blocked' && <strong>✗ {t('a.blocked')} · </strong>}
             {t('a.count', { n: x.students })}
+          </>
+        )}
+        {x.canAccept && (
+          <>
+            <br />
+            <strong data-testid="ask-can-accept">✓ {t('a.canAccept')}</strong>
           </>
         )}
       </p>
@@ -304,7 +309,8 @@ function Teacher({ x, again }: { x: TeacherRow; again: () => void }) {
       )}
       <ErrorLine code={error} />
       <div className="row">
-        {x.status !== 'active' && (
+        {x.status === 'pending' && <DecideButtons x={x} busy={busy} set={set} />}
+        {x.status === 'blocked' && (
           <SureButton
             label="a.accept"
             sure={t('a.accept.sure', { name: x.fullName })}
@@ -313,16 +319,26 @@ function Teacher({ x, again }: { x: TeacherRow; again: () => void }) {
             onYes={() => set('accept')}
           />
         )}
-        {x.status === 'pending' && (
-          <SureButton
-            label="a.reject"
-            sure={t('a.reject.sure')}
-            disabled={busy}
-            onYes={() => set('reject')}
-          />
-        )}
         {x.status === 'active' && (
           <>
+            {x.canAccept ? (
+              <button
+                className="btn"
+                data-testid="ask-teacher-disallow"
+                disabled={busy}
+                onClick={() => set('disallow')}
+              >
+                <T k="a.disallow" />
+              </button>
+            ) : (
+              <SureButton
+                label="a.allow"
+                sure={t('a.allow.sure', { name: x.fullName })}
+                testId="ask-teacher-allow"
+                disabled={busy}
+                onYes={() => set('allow')}
+              />
+            )}
             <SureButton
               label="a.reset"
               sure={t('t.reset.sure', { name: x.fullName })}

@@ -58,7 +58,8 @@ After that, **Ask a teacher** is on your home screen too.
 | Share results, get feedback               |            |   ✓ if you want    |             |               |
 | Answer questions, write feedback          |            |                    | ✓ own class |               |
 | Accept students                           |            |                    | ✓ own class |               |
-| Accept or block teachers                  |            |                    |             | ✓             |
+| Accept new teachers                       |            |                    | if allowed  | ✓             |
+| Block teachers                            |            |                    |             | ✓             |
 | Check reported posts                      |            |                    | ✓ own class | ✓ all classes |
 
 ### Students: join a class
@@ -93,7 +94,7 @@ deleted.
 
 1. Open **Settings → Account**, tap **Sign in or join a class**, then **I am a teacher**, and fill in
    the form.
-2. The admin checks with your school and accepts you.
+2. The admin, or a teacher the admin has chosen, checks with your school and accepts you.
 3. Give your class code to your students in class.
 4. Accept only students you know.
 5. For a student under 16, first get the letter from a parent or guardian, and keep it. Then make an
@@ -104,11 +105,22 @@ it with an answer, publish it now and answer later, or decline it with a reason.
 shares results, tap **See progress** to see their levels and write what went well and what to do
 next.
 
+### Teachers: accept new teachers
+
+If the admin lets you do this, your class page has a **New teachers** part with everybody who is
+waiting. Call the school first, then tap **Accept** or **Reject**. The admin can see in the log who
+accepted whom.
+
 ### The admin
 
 The admin accepts and blocks teachers, checks reported and urgent questions, can read all feedback,
 and sees a log of what teachers do. In the holidays, or when nobody can look at the questions, the
 admin can close asking for every class.
+
+To share the work, open **Teachers** and tap **Let them accept teachers** on a teacher you trust. That
+teacher can then accept and reject new teachers, and sees the name, school and contact of each one.
+They cannot block anybody, pass the right on, or see other classes. **Stop accepting teachers** takes
+the right back at once.
 
 Under **Students** the admin sees every student account with its class, and for students who share
 their results: the levels, each result, and the average score in each practical. The results of

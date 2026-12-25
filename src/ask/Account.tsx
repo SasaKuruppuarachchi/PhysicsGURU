@@ -74,6 +74,7 @@ export function Account({ me, inSettings }: { me: Me; inSettings?: boolean }) {
         <strong data-testid="ask-me">{me.username}</strong>
       </p>
       <AccountType type={me.role} waiting={me.status === 'pending'} />
+      {me.canAccept && <p data-testid="account-can-accept">✓ {t('me.canAccept')}</p>}
       <div className="row">
         {inSettings && (
           <button

@@ -49,6 +49,8 @@ export interface Me {
   /** student: the class, if any */
   classStatus?: 'pending' | 'active';
   teacherName?: string;
+  /** teacher: the admin lets them accept and reject new teachers (D93) */
+  canAccept?: boolean;
   /** student: results finished from this time on go to the teacher; null: nothing is shared */
   shareFrom?: string | null;
   /** student: the admin has closed asking for now */
@@ -154,20 +156,28 @@ export interface InviteRow {
   expires: string;
 }
 
+/** Somebody who wants to teach here, with what is needed to check who it is. */
+export interface Applicant {
+  id: string;
+  username: string;
+  fullName: string;
+  school: string;
+  contact: string;
+}
+
 export interface TeacherHome {
   code: string;
   invites: InviteRow[];
   students: StudentRow[];
   questions: TeacherQuestion[];
+  /** null: this teacher may not accept teachers */
+  applicants: Applicant[] | null;
 }
 
-export interface TeacherRow {
-  id: string;
-  username: string;
+export interface TeacherRow extends Applicant {
   status: 'pending' | 'active' | 'blocked';
-  fullName: string;
-  school: string;
-  contact: string;
+  /** may accept and reject new teachers (D93) */
+  canAccept: boolean;
   students: number;
   /** questions nobody has read yet, and since when */
   waiting: number;
