@@ -11,3 +11,19 @@ binding = "FEEDBACK_DB"
 database_name = "physicsguru-feedback"
 database_id = "cecab5e5-0959-4014-8b36-adcc4bc915de"
 migrations_dir = "migrations"
+
+# Accounts and "Ask a teacher" (functions/api/ask/, D77, D90). The secret ASK_PEPPER is set in
+# Cloudflare, never here; without it the server answers "not open yet".
+[[d1_databases]]
+binding = "ASK_DB"
+database_name = "physicsguru-ask"
+database_id = "44391205-89ed-4759-b6a0-63c998fc6c7f"
+migrations_dir = "migrations-ask"
+
+# Any other branch (a test copy, https://<branch>.physicsguru.pages.dev) has its own accounts
+# database, for made-up names only, and no tester reports: nothing of a test reaches the real ones.
+[[env.preview.d1_databases]]
+binding = "ASK_DB"
+database_name = "physicsguru-ask-test"
+database_id = "fea549fd-fce2-4b07-88f0-466710d8709b"
+migrations_dir = "migrations-ask"

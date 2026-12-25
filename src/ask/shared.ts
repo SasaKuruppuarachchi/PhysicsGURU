@@ -29,6 +29,10 @@ export const ASK_LIMITS = {
   /** unanswered questions one student may have, and questions in 24 hours */
   waiting: 5,
   daily: 10,
+  /** codes for students under 16: letters, unused ones a teacher may have, days until they expire */
+  inviteCode: 8,
+  invites: 60,
+  inviteDays: 14,
   body: 8000,
 } as const;
 
@@ -116,8 +120,15 @@ export interface AdminFeedback extends Feedback {
   student: string;
 }
 
+/** A one-time code for a student under 16, not used yet. */
+export interface InviteRow {
+  code: string;
+  expires: string;
+}
+
 export interface TeacherHome {
   code: string;
+  invites: InviteRow[];
   students: StudentRow[];
   questions: TeacherQuestion[];
 }

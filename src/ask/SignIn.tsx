@@ -90,9 +90,28 @@ function Join() {
         error={error}
         disabled={under16 === null}
       >
+        <div className="field ask-field" role="radiogroup" aria-label={t('f.age')}>
+          <strong>{t('f.age')}</strong>
+          <span className="muted">{t('f.age.help')}</span>
+          <div className="segmented">
+            {([false, true] as const).map((u) => (
+              <button
+                key={String(u)}
+                type="button"
+                role="radio"
+                aria-checked={under16 === u}
+                className={'btn' + (under16 === u ? ' selected' : '')}
+                data-testid={u ? 'ask-under16' : 'ask-over16'}
+                onClick={() => setUnder16(u)}
+              >
+                {t(u ? 'f.age.under' : 'f.age.over')}
+              </button>
+            ))}
+          </div>
+        </div>
         <Field
-          k="f.code"
-          help="f.code.help"
+          k={under16 ? 'f.invite' : 'f.code'}
+          help={under16 ? 'f.invite.help' : 'f.code.help'}
           testId="ask-code"
           max={20}
           value={code}
@@ -118,25 +137,6 @@ function Join() {
           value={pin}
           onChange={setPin}
         />
-        <div className="field ask-field" role="radiogroup" aria-label={t('f.age')}>
-          <strong>{t('f.age')}</strong>
-          <span className="muted">{t('f.age.help')}</span>
-          <div className="segmented">
-            {([false, true] as const).map((u) => (
-              <button
-                key={String(u)}
-                type="button"
-                role="radio"
-                aria-checked={under16 === u}
-                className={'btn' + (under16 === u ? ' selected' : '')}
-                data-testid={u ? 'ask-under16' : 'ask-over16'}
-                onClick={() => setUnder16(u)}
-              >
-                {t(u ? 'f.age.under' : 'f.age.over')}
-              </button>
-            ))}
-          </div>
-        </div>
       </Form>
     </div>
   );

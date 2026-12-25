@@ -68,7 +68,9 @@ films, results and published answers are open to everybody without one.
 
 You can be in one class at a time. If you forget your PIN, your teacher can give you a new one.
 
-**Under 16?** A parent or guardian must agree first, in writing. Your teacher asks them.
+**Under 16?** The class code is not enough. First give your teacher a letter from a parent or guardian
+that says yes. Your teacher then gives you an **invite code**, only for you. It works once, for two
+weeks, and you are in the class at once.
 
 ### Students: ask a question
 
@@ -89,7 +91,9 @@ deleted.
 1. Tap **Ask a teacher**, then **I am a teacher**, and fill in the form.
 2. The admin checks with your school and accepts you.
 3. Give your class code to your students in class.
-4. Accept only students you know. For a student under 16, first get a parent's written consent.
+4. Accept only students you know.
+5. For a student under 16, first get the letter from a parent or guardian, and keep it. Then make an
+   **invite code** and give it to that student only.
 
 Look at the questions on most days: the app does not send you alerts yet. For each question, publish
 it with an answer, publish it now and answer later, or decline it with a reason. When a student

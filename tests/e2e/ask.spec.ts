@@ -120,19 +120,37 @@ test('a question goes from a student through the teacher to everybody', async ({
   await student.getByTestId('ask-username').fill('නිමාලි');
   await student.getByTestId('ask-pin').fill('402918');
   await expect(student.getByTestId('ask-submit')).toBeDisabled(); // the age is not chosen
+  // under 16: the class code is not enough
   await student.getByTestId('ask-under16').click();
   await look(student, 'sheet-join', '.ask-sheet');
   await student.getByTestId('ask-submit').click();
-  await expect(student.getByTestId('ask-gate')).toContainText('K. Perera');
+  await expect(student.getByTestId('ask-error')).toBeVisible();
+  // the teacher makes an invite once the parent's letter is there
+  await expect(teacher.getByTestId('ask-invite-new')).toBeDisabled();
+  await teacher.getByTestId('ask-consent').check();
+  await teacher.getByTestId('ask-invite-new').click();
+  await expect(teacher.getByTestId('ask-invite')).toBeVisible();
+  await look(teacher, 'teacher-invite');
+  await student.getByTestId('ask-code').fill(await teacher.getByTestId('ask-invite').innerText());
+  await student.getByTestId('ask-submit').click();
+  await expect(student.getByTestId('ask-gate')).toHaveCount(0);
+  await expect(student.getByTestId('ask-text')).toBeVisible();
 
-  // under 16: the teacher must confirm the consent first
+  // 16 or older: the class code, and the teacher accepts
+  const older = await open(browser);
+  await older.getByTestId('ask-form-join').click();
+  await older.getByTestId('ask-over16').click();
+  await older.getByTestId('ask-code').fill(code);
+  await older.getByTestId('ask-username').fill('ruwan');
+  await older.getByTestId('ask-pin').fill('593024');
+  await older.getByTestId('ask-submit').click();
+  await expect(older.getByTestId('ask-my-class')).toContainText('K. Perera');
   await teacher.reload();
   await teacher.getByTestId('open-ask').click();
-  await expect(teacher.getByTestId('ask-accept')).toBeDisabled();
-  await teacher.getByTestId('ask-consent').check();
+  await expect(teacher.getByTestId('ask-invite')).toHaveCount(0); // used
   await look(teacher, 'teacher-students');
   await teacher.getByTestId('ask-accept').click();
-  await expect(teacher.getByTestId('ask-reset')).toBeVisible();
+  await expect(teacher.getByTestId('ask-reset')).toHaveCount(2);
 
   // now the student can ask; a phone number is refused while typing
   await openLab(student);

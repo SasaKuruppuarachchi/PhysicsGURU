@@ -1808,3 +1808,26 @@ line under them (`help.formulasExam`): in the real exam you may not be given the
 them. The same is in both guides. Practice does not show the line.
 
 - Source: owner ("it is fine but note that to the students"), this session.
+
+## D90 — 2026-12-25 — Accounts: an invite code for students under 16, and the server set up (amends D77)
+
+- **Guests** (nobody signed in) keep everything: practicals, results, films, published answers. An
+  account in a class only adds asking, "I have this doubt too", sharing results and feedback.
+- **16 or older**: the student says so, uses the class code, and the teacher accepts.
+- **Under 16**: the class code is refused. The teacher first has the letter from a parent or guardian,
+  confirms it, and makes an invite code (8 letters, once, 14 days). The student is then in the class at
+  once. Before, the account was made first and the consent came after; now nothing about a child is
+  stored before the consent. In a new class the new teacher needs the letter too.
+- **Not Google sign-in for the age**: it gives an email address, not a checked age, and under-16s can
+  have one. It would add emails to what we store and a call to another company.
+- What a student says about their age is not checked by the app. The teacher knows the class: the page
+  tells them to remove a request from somebody they know is under 16 and ask for the letter.
+- Hashing is 10 000 PBKDF2 rounds, not 20 000: on Cloudflare a new account took 13 to 15 ms of CPU and
+  a sign-in 7 to 11 ms, and the free plan allows 10 ms. `ASK_PEPPER` and the lock protect the PIN.
+- Fixed: a name locked by a stranger's wrong PINs also stopped its owner from changing the PIN on their
+  own phone. The admin's and the teacher's pages read the database side by side (3 s became 0.6 s from
+  Europe, where each call takes 0.3 s; the database is in Asia, near the students).
+- Test copies (any branch but main) have their own accounts database and no tester reports.
+- Source: owner ("we need to deploy that"; "anyone to be able to use the app in the guest mode"; "a
+  requirement to send teacher a parent approval letter and ask teacher to give them a invite code"),
+  this session.

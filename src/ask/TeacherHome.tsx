@@ -70,6 +70,7 @@ function Students({ data, again }: { data: TeacherHome; again: () => void }) {
         />
         <ErrorLine code={error} />
       </div>
+      <Invites data={data} again={again} />
       {waiting && <p>{t('t.accept.help')}</p>}
       {!data.students.length && <p className="muted">{t('t.students.none')}</p>}
       <ul className="ask-list">
@@ -81,15 +82,70 @@ function Students({ data, again }: { data: TeacherHome; again: () => void }) {
   );
 }
 
-function Student({ s, again }: { s: StudentRow; again: () => void }) {
+/** Under 16: first the parent's letter, then a code that works once (D90). */
+function Invites({ data, again }: { data: TeacherHome; again: () => void }) {
   const t = useAskT();
   const { busy, error, run } = useCall();
   const [consent, setConsent] = useState(false);
+  const act = (path: string, body: object) =>
+    void run(() => api(`invite/${path}`, body)).then((ok) => {
+      if (!ok) return;
+      setConsent(false);
+      again();
+    });
+  return (
+    <div className="card" data-testid="ask-invites">
+      <strong {...enLang(t('t.invite'))}>{t('t.invite')}</strong>
+      <p className="muted">{t('t.invite.help')}</p>
+      <label className="ask-check">
+        <input
+          type="checkbox"
+          data-testid="ask-consent"
+          checked={consent}
+          onChange={(e) => setConsent(e.target.checked)}
+        />
+        <span>{t('t.consent')}</span>
+      </label>
+      <button
+        className="btn"
+        data-testid="ask-invite-new"
+        disabled={busy || !consent}
+        onClick={() => act('new', { consent })}
+      >
+        <T k="t.invite.new" />
+      </button>
+      <ErrorLine code={error} />
+      <ul className="ask-list">
+        {data.invites.map((i) => (
+          <li key={i.code}>
+            <p className="ask-code" data-testid="ask-invite">
+              {i.code.slice(0, 4)}-{i.code.slice(4)}
+            </p>
+            <p className="muted">
+              {t('t.invite.until', { d: new Date(i.expires).toLocaleDateString('en-GB') })}
+            </p>
+            <SureButton
+              label="t.invite.cancel"
+              sure={t('t.invite.sure')}
+              testId="ask-invite-cancel"
+              disabled={busy}
+              onYes={() => act('cancel', { code: i.code })}
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function Student({ s, again }: { s: StudentRow; again: () => void }) {
+  const t = useAskT();
+  const { busy, error, run } = useCall();
   const [secret, setSecret] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   const pending = s.classStatus === 'pending';
-  const act = (path: string, extra: object = {}) =>
-    void run(() => api(`student/${path}`, { id: s.id, ...extra })).then((ok) => ok && again());
+  const act = (path: string) =>
+    void run(() => api(`student/${path}`, { id: s.id })).then((ok) => ok && again());
   return (
     <li className="card ask-item" data-testid="ask-student">
       <p>
@@ -103,17 +159,6 @@ function Student({ s, again }: { s: StudentRow; again: () => void }) {
           {s.last && <> · {t('t.last', { d: new Date(s.last).toLocaleDateString('en-GB') })}</>}
         </p>
       )}
-      {pending && s.under16 && (
-        <label className="ask-check">
-          <input
-            type="checkbox"
-            data-testid="ask-consent"
-            checked={consent}
-            onChange={(e) => setConsent(e.target.checked)}
-          />
-          <span>{t('t.consent')}</span>
-        </label>
-      )}
       {secret && (
         <p role="status" data-testid="ask-new-secret">
           {t('t.reset.done', { name: s.username, secret })}
@@ -125,8 +170,8 @@ function Student({ s, again }: { s: StudentRow; again: () => void }) {
           <button
             className="btn primary"
             data-testid="ask-accept"
-            disabled={busy || (s.under16 && !consent)}
-            onClick={() => act('accept', { consent })}
+            disabled={busy}
+            onClick={() => act('accept')}
           >
             <T k="t.accept" />
           </button>

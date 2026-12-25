@@ -87,14 +87,22 @@ async function teacher(a: Browser, username: string) {
   await a.ok('teacher/set', { id: t.id, to: 'accept' });
   return { b, id: t.id, code: (await b.ok<TeacherHome>('teacher')).code };
 }
-async function student(code: string, username: string, under16 = false) {
+const pupil = (code: string, username: string, under16 = false) => ({
+  username,
+  pin: '402918',
+  code,
+  under16,
+});
+async function student(code: string, username: string) {
   const b = new Browser();
-  await b.ok('signup/student', { username, pin: '402918', code, under16 });
+  await b.ok('signup/student', pupil(code, username));
   return b;
 }
-async function accept(t: Browser, username: string, consent?: boolean) {
+const invite = async (t: Browser) =>
+  (await t.ok<{ code: string }>('invite/new', { consent: true })).code;
+async function accept(t: Browser, username: string) {
   const s = (await t.ok<TeacherHome>('teacher')).students.find((x) => x.username === username)!;
-  await t.ok('student/accept', { id: s.id, ...(consent ? { consent } : {}) });
+  await t.ok('student/accept', { id: s.id });
   return s.id;
 }
 const Q = { exp: 'exp26', stage: 'heat', step: 3, text: 'Why must the water boil first?' };
@@ -166,13 +174,70 @@ describe('accounts', () => {
     expect((await t.b.ok<TeacherHome>('teacher')).students).toEqual([]);
   });
 
-  it('a student under 16 needs a confirmed consent', async () => {
+  it('under 16: nothing is stored before the teacher has the consent and makes an invite', async () => {
     const t = await teacher(await admin(), 'first');
-    await student(t.code, 'Kasun', true);
-    const id = (await t.b.ok<TeacherHome>('teacher')).students[0]!.id;
-    await t.b.refused('student/accept', { id }, 400, 'consent');
-    await accept(t.b, 'Kasun', true);
-    expect(await rows('SELECT consent_at FROM users WHERE consent_at IS NOT NULL')).toHaveLength(1);
+    const b = new Browser();
+    await b.refused('signup/student', pupil(t.code, 'Kasun', true), 403, 'invite');
+    expect(await rows("SELECT id FROM users WHERE role = 'student'")).toEqual([]);
+    await t.b.refused('invite/new', {}, 400, 'consent');
+    const code = await invite(t.b);
+    expect((await t.b.ok<TeacherHome>('teacher')).invites).toMatchObject([{ code }]);
+    // a name that is taken does not use the code up
+    await student(t.code, 'Nimali');
+    await b.refused('signup/student', pupil(code, 'nimali', true), 409, 'taken');
+    const typed = `${code.slice(0, 4)}-${code.slice(4).toLowerCase()}`;
+    await b.ok('signup/student', pupil(typed, 'Kasun', true));
+    expect((await b.ok<{ me: Me }>('me')).me).toMatchObject({
+      classStatus: 'active',
+      canAsk: true,
+    });
+    const kept = await rows<{ consent_at: string }>(
+      'SELECT consent_at FROM users WHERE under16 = 1',
+    );
+    expect(kept).toEqual([{ consent_at: now.toISOString() }]);
+    // once only
+    expect((await t.b.ok<TeacherHome>('teacher')).invites).toEqual([]);
+    await new Browser().refused('signup/student', pupil(code, 'Amal', true), 404, 'code');
+  });
+
+  it('an invite ends after two weeks, when it is cancelled, and with a blocked teacher', async () => {
+    const a = await admin();
+    const t = await teacher(a, 'first');
+    const t2 = await teacher(a, 'second');
+    const gone = (code: string) =>
+      new Browser().refused('signup/student', pupil(code, 'Amal', true), 404, 'code');
+    const cancelled = await invite(t.b);
+    await t2.b.ok('invite/cancel', { code: cancelled }); // not theirs: nothing happens
+    expect((await t.b.ok<TeacherHome>('teacher')).invites).toHaveLength(1);
+    await t.b.ok('invite/cancel', { code: cancelled });
+    await gone(cancelled);
+    const blocked = await invite(t2.b);
+    await a.ok('teacher/set', { id: t2.id, to: 'block' });
+    await gone(blocked);
+    const old = await invite(t.b);
+    now = new Date(now.getTime() + 15 * 86_400_000);
+    await gone(old);
+  });
+
+  it('only an accepted teacher makes invites, and not without end', async () => {
+    const t = await teacher(await admin(), 'first');
+    const s = await student(t.code, 'Nimali');
+    await s.refused('invite/new', { consent: true }, 403, 'role');
+    await new Browser().refused('invite/new', { consent: true }, 401, 'signin');
+    for (let i = 0; i < 60; i++) await invite(t.b);
+    await t.b.refused('invite/new', { consent: true }, 429, 'invites');
+  });
+
+  it('under 16 in a new class: the new teacher needs the letter too', async () => {
+    const a = await admin();
+    const t = await teacher(a, 'first');
+    const t2 = await teacher(a, 'second');
+    const b = new Browser();
+    await b.ok('signup/student', pupil(await invite(t.b), 'Kasun', true));
+    await b.ok('leave', {});
+    await b.refused('join', { code: t2.code }, 403, 'invite');
+    const r = await b.ok<{ me: Me }>('join', { code: await invite(t2.b) });
+    expect(r.me).toMatchObject({ classStatus: 'active', teacherName: 'Teacher second' });
   });
 
   it('five wrong PINs lock the name for 15 minutes, for the right PIN too', async () => {
@@ -184,6 +249,19 @@ describe('accounts', () => {
     await b.refused('login', { username: 'Nimali', secret: '402918' }, 429, 'locked');
     now = new Date(now.getTime() + 16 * 60_000);
     await b.ok('login', { username: 'NIMALI', secret: '402918' });
+  });
+
+  it('a name locked by a stranger: its owner can still change the PIN on their own phone', async () => {
+    const t = await teacher(await admin(), 'first');
+    const own = await student(t.code, 'Nimali');
+    const b = new Browser();
+    for (let i = 0; i < 5; i++)
+      await b.refused('login', { username: 'nimali', secret: '111222' }, 403, 'login');
+    await own.ok('password', { old: '402918', secret: '593024' });
+    // and guessing the old PIN there has its own limit
+    for (let i = 0; i < 5; i++)
+      await own.refused('password', { old: '111222', secret: '402918' }, 403, 'login');
+    await own.refused('password', { old: '593024', secret: '402918' }, 429, 'locked');
   });
 
   it('a PIN reset and a blocked teacher sign every device out', async () => {

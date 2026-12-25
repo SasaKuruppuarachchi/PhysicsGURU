@@ -26,6 +26,7 @@ import {
   type AdminHome,
   type DeclineReason,
   type Feedback,
+  type InviteRow,
   type LogRow,
   type Me,
   type MyQuestion,
@@ -71,10 +72,10 @@ const SIGNUPS_PER_HOUR = 200;
 const REPORTS_PER_HOUR = 60;
 /**
  * PBKDF2 rounds, stored with each hash. Low on purpose: Cloudflare's free plan stops a request at
- * 10 ms of CPU, and 50 000 rounds took 14 ms on a PC. A six-digit PIN is protected by ASK_PEPPER
- * and the lock after five tries, not by the rounds. Measure on Cloudflare before going live.
+ * 10 ms of CPU, and 20 000 rounds took 13 to 15 ms there for a new account (D90). A six-digit PIN is
+ * protected by ASK_PEPPER and the lock after five tries, not by the rounds.
  */
-const ROUNDS = 20_000;
+const ROUNDS = 10_000;
 const COOKIE = 'pg_ask';
 /** a browser this account has signed in from before (see `tryKey`) */
 const DEVICE = 'pg_ask_device';
@@ -279,7 +280,10 @@ async function me(c: Call): Promise<{ me: Me | null }> {
   };
 }
 
-async function addUser(c: Call, u: { role: Role; name: string; secret: string } & Body) {
+async function addUser(
+  c: Call,
+  u: { role: Role; name: string; secret: string; entry?: Entry } & Body,
+) {
   if (badUsername(u.name)) no(400, 'username');
   const key = usernameKey(u.name);
   if (await c.one('SELECT id FROM users WHERE username_key = ?', key)) no(409, 'taken');
@@ -289,15 +293,17 @@ async function addUser(c: Call, u: { role: Role; name: string; secret: string } 
     username: u.name,
     secret: await hashSecret(u.secret, c.pepper),
     status: u.role === 'teacher' ? 'pending' : 'active',
-    teacher_id: (u.teacherId as string) ?? null,
-    class_status: u.teacherId ? 'pending' : null,
+    teacher_id: u.entry?.teacherId ?? null,
+    class_status: u.entry ? u.entry.classStatus : null,
     share_from: null,
   };
+  // only now: a name that is taken does not use the invite up
+  if (u.entry) await spendInvite(c, u.entry);
   await c
     .q(
       `INSERT INTO users (id, role, username, username_key, secret, status, created_at,
-         full_name, school, contact, teacher_id, class_status, under16)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+         full_name, school, contact, teacher_id, class_status, under16, consent_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       row.id,
       row.role,
       row.username,
@@ -310,7 +316,8 @@ async function addUser(c: Call, u: { role: Role; name: string; secret: string } 
       u.contact ?? null,
       row.teacher_id,
       row.class_status,
-      u.under16 ? 1 : 0,
+      u.entry?.consentAt ? 1 : 0,
+      u.entry?.consentAt ?? null,
     )
     .run();
   await c.open(row);
@@ -357,14 +364,45 @@ async function tryKey(c: Call, key: string, id: string | undefined): Promise<str
 const password = (b: Body, k = 'password') =>
   str(b, k, ASK_LIMITS.password, ASK_LIMITS.passwordMin);
 
-/** The teacher whose class has this code. */
-async function classOf(c: Call, b: Body): Promise<string> {
+/** What a code opens: a class, where the teacher still has to accept, or an invite's place in it. */
+interface Entry {
+  teacherId: string;
+  classStatus: 'pending' | 'active';
+  /** an invite: when the teacher confirmed a parent's written consent */
+  consentAt?: string;
+  code: string;
+}
+
+/** 16 or older: the class code. Under 16: only an invite, so consent comes before any data (D90). */
+async function entryOf(c: Call, b: Body, under16: boolean): Promise<Entry> {
+  const code = classCodeKey(str(b, 'code', 20));
+  const invite = await c.one<{ teacher_id: string; consent_at: string }>(
+    `SELECT i.teacher_id, i.consent_at FROM invites i JOIN users u ON u.id = i.teacher_id
+     WHERE i.code = ? AND i.expires_at > ? AND u.status = 'active'`,
+    code,
+    c.now.toISOString(),
+  );
+  if (invite)
+    return {
+      teacherId: invite.teacher_id,
+      classStatus: 'active',
+      consentAt: invite.consent_at,
+      code,
+    };
   const row = await c.one<{ teacher_id: string }>(
     `SELECT k.teacher_id FROM classes k JOIN users u ON u.id = k.teacher_id
      WHERE k.code = ? AND u.status = 'active'`,
-    classCodeKey(str(b, 'code', 20)),
+    code,
   );
-  return row ? row.teacher_id : no(404, 'code');
+  if (!row) return no(404, 'code');
+  return under16 ? no(403, 'invite') : { teacherId: row.teacher_id, classStatus: 'pending', code };
+}
+
+/** An invite works once, also when two phones send it at the same moment. */
+async function spendInvite(c: Call, e: Entry) {
+  if (!e.consentAt) return;
+  const { meta } = await c.q('DELETE FROM invites WHERE code = ?', e.code).run();
+  if (meta.changes !== 1) no(404, 'code');
 }
 
 async function newCode(c: Call): Promise<string> {
@@ -433,21 +471,16 @@ const accounts: Record<string, (c: Call, b: Body) => Promise<unknown>> = {
     if (typeof b.under16 !== 'boolean') no(400, 'form');
     const pin = str(b, 'pin', 10);
     if (badPin(pin)) no(400, 'pin');
-    const teacherId = await classOf(c, b);
-    await addUser(c, {
-      role: 'student',
-      name: str(b, 'username', 40),
-      secret: pin,
-      teacherId,
-      under16: b.under16,
-    });
+    const entry = await entryOf(c, b, b.under16 as boolean);
+    await addUser(c, { role: 'student', name: str(b, 'username', 40), secret: pin, entry });
     return me(c);
   },
   async password(c, b) {
     const u = c.user ?? no(401, 'signin');
-    await tooMany(c, usernameKey(u.username));
+    const key = await tryKey(c, usernameKey(u.username), u.id);
+    await tooMany(c, key);
     if (!(await secretOk(str(b, 'old', ASK_LIMITS.password), u.secret, c.pepper))) {
-      await wrongTry(c, usernameKey(u.username));
+      await wrongTry(c, key);
       no(403, 'login');
     }
     const next =
@@ -484,15 +517,21 @@ const student: Record<string, (c: Call, b: Body) => Promise<unknown>> = {
   async join(c, b) {
     const u = c.need('student');
     if (u.teacher_id) no(409, 'oneclass');
-    const teacherId = await classOf(c, b);
+    const known = await c.one<{ under16: number }>('SELECT under16 FROM users WHERE id = ?', u.id);
+    const e = await entryOf(c, b, !!known?.under16);
+    await spendInvite(c, e);
     await c
       .q(
-        "UPDATE users SET teacher_id = ?, class_status = 'pending', consent_at = NULL WHERE id = ?",
-        teacherId,
+        `UPDATE users SET teacher_id = ?, class_status = ?, consent_at = ?,
+           under16 = MAX(under16, ?) WHERE id = ?`,
+        e.teacherId,
+        e.classStatus,
+        e.consentAt ?? null,
+        e.consentAt ? 1 : 0,
         u.id,
       )
       .run();
-    c.user = { ...u, teacher_id: teacherId, class_status: 'pending' };
+    c.user = { ...u, teacher_id: e.teacherId, class_status: e.classStatus };
     return me(c);
   },
   async leave(c) {
@@ -897,30 +936,40 @@ const TEACHER_SELECT = `SELECT q.*, ${VOTES}, u.username AS student,
 
 async function teacherHome(c: Call): Promise<TeacherHome> {
   const u = c.need('teacher');
-  const students = await c.all<{
-    id: string;
-    username: string;
-    class_status: StudentRow['classStatus'];
-    under16: number;
-    share_from: string | null;
-    n: number;
-    last: string | null;
-  }>(
-    `SELECT id, username, class_status, under16, share_from,
+  // side by side: each call to the database travels 50 ms to 300 ms
+  const [students, questions, own, invites] = await Promise.all([
+    c.all<{
+      id: string;
+      username: string;
+      class_status: StudentRow['classStatus'];
+      under16: number;
+      share_from: string | null;
+      n: number;
+      last: string | null;
+    }>(
+      `SELECT id, username, class_status, under16, share_from,
        (SELECT COUNT(*) FROM results WHERE student_id = u.id) AS n,
        (SELECT MAX(finished_at) FROM results WHERE student_id = u.id) AS last
      FROM users u WHERE teacher_id = ? ORDER BY class_status DESC, username`,
-    u.id,
-  );
-  const questions = await c.all<QRow>(
-    `${TEACHER_SELECT} WHERE q.teacher_id = ? AND q.status IN ('waiting', 'published', 'hidden')
+      u.id,
+    ),
+    c.all<QRow>(
+      `${TEACHER_SELECT} WHERE q.teacher_id = ? AND q.status IN ('waiting', 'published', 'hidden')
      ORDER BY q.status = 'hidden' DESC, q.status = 'waiting' DESC, q.urgent DESC,
        q.answer IS NULL DESC, votes DESC, q.created_at LIMIT 200`,
-    u.id,
-  );
+      u.id,
+    ),
+    c.one<{ code: string }>('SELECT code FROM classes WHERE teacher_id = ?', u.id),
+    c.all<InviteRow>(
+      `SELECT code, expires_at AS expires FROM invites WHERE teacher_id = ? AND expires_at > ?
+       ORDER BY expires_at DESC, code`,
+      u.id,
+      c.now.toISOString(),
+    ),
+  ]);
   return {
-    code: (await c.one<{ code: string }>('SELECT code FROM classes WHERE teacher_id = ?', u.id))!
-      .code,
+    code: own!.code,
+    invites,
     students: students.map((s) => ({
       id: s.id,
       username: s.username,
@@ -936,8 +985,12 @@ async function teacherHome(c: Call): Promise<TeacherHome> {
 async function adminHome(c: Call): Promise<AdminHome> {
   c.need('admin');
   const month = c.ago(30 * DAY);
-  const teachers = await c.all<TeacherRow>(
-    `SELECT id, username, status, full_name AS fullName, school, contact, last_day AS lastDay,
+  const n = (sql: string, ...v: unknown[]) => c.count(`SELECT COUNT(*) AS n FROM ${sql}`, ...v);
+  // side by side: each call to the database travels 50 ms to 300 ms
+  const [teachers, questions, log, feedback, stuck, students, asked, answered, sharing, closed] =
+    await Promise.all([
+      c.all<TeacherRow>(
+        `SELECT id, username, status, full_name AS fullName, school, contact, last_day AS lastDay,
        (SELECT COUNT(*) FROM users s WHERE s.teacher_id = t.id AND s.class_status = 'active')
          AS students,
        (SELECT COUNT(*) FROM questions WHERE teacher_id = t.id AND status = 'waiting') AS waiting,
@@ -946,39 +999,36 @@ async function adminHome(c: Call): Promise<AdminHome> {
        (SELECT COUNT(*) FROM questions WHERE teacher_id = t.id AND answered_at > ?) AS answered,
        (SELECT COUNT(*) FROM feedback WHERE teacher_id = t.id AND created_at > ?) AS feedback
      FROM users t WHERE role = 'teacher' ORDER BY status = 'pending' DESC, oldest IS NULL, oldest, full_name`,
-    month,
-    month,
-  );
-  const questions = await c.all<QRow>(
-    `${TEACHER_SELECT} WHERE q.status = 'hidden' OR (q.urgent = 1 AND q.status = 'waiting')
+        month,
+        month,
+      ),
+      c.all<QRow>(
+        `${TEACHER_SELECT} WHERE q.status = 'hidden' OR (q.urgent = 1 AND q.status = 'waiting')
        OR EXISTS (SELECT 1 FROM reports WHERE question_id = q.id AND open = 1)
      ORDER BY q.urgent DESC, q.created_at LIMIT 200`,
-  );
-  const log = await c.all<LogRow>(
-    `SELECT a.at, a.action, a.detail, COALESCE(u.username, '–') AS actor, t.username AS target
+      ),
+      c.all<LogRow>(
+        `SELECT a.at, a.action, a.detail, COALESCE(u.username, '–') AS actor, t.username AS target
      FROM audit a LEFT JOIN users u ON u.id = a.actor_id LEFT JOIN users t ON t.id = a.target_id
      ORDER BY a.n DESC LIMIT 200`,
-  );
-  const feedback = await c.all<FRow>(
-    `${FEEDBACK} ORDER BY f.reported DESC, f.created_at DESC LIMIT 100`,
-  );
-  // where students get stuck: the steps with the most questions and "me too" (counts, no names)
-  const stuck = await c.all<StuckRow>(
-    `SELECT q.exp, q.step, COUNT(DISTINCT q.id) AS questions, COUNT(v.user_id) AS votes
+      ),
+      c.all<FRow>(`${FEEDBACK} ORDER BY f.reported DESC, f.created_at DESC LIMIT 100`),
+      // where students get stuck: the steps with the most questions and "me too" (counts, no names)
+      c.all<StuckRow>(
+        `SELECT q.exp, q.step, COUNT(DISTINCT q.id) AS questions, COUNT(v.user_id) AS votes
      FROM questions q LEFT JOIN votes v ON v.question_id = q.id
      WHERE q.status IN ('waiting', 'published') GROUP BY q.exp, q.step
      ORDER BY COUNT(DISTINCT q.id) + COUNT(v.user_id) DESC, q.exp, q.step LIMIT 5`,
-  );
-  const n = (sql: string, ...v: unknown[]) => c.count(`SELECT COUNT(*) AS n FROM ${sql}`, ...v);
-  const totals = {
-    students: await n("users WHERE role = 'student' AND class_status = 'active'"),
-    asked: await n('questions WHERE created_at > ?', month),
-    answered: await n('questions WHERE answered_at > ?', month),
-    sharing: await n('users WHERE share_from IS NOT NULL'),
-  };
+      ),
+      n("users WHERE role = 'student' AND class_status = 'active'"),
+      n('questions WHERE created_at > ?', month),
+      n('questions WHERE answered_at > ?', month),
+      n('users WHERE share_from IS NOT NULL'),
+      paused(c),
+    ]);
   return {
-    paused: await paused(c),
-    totals,
+    paused: closed,
+    totals: { students, asked, answered, sharing },
     stuck,
     teachers,
     questions: questions.map(forTeacher),
@@ -1091,14 +1141,9 @@ const staff: Record<string, (c: Call, b: Body) => Promise<unknown>> = {
   },
   async 'student/accept'(c, b) {
     const s = await theirStudent(c, b);
-    if (s.under16 && b.consent !== true) no(400, 'consent');
     await c.db.batch([
-      c.q(
-        "UPDATE users SET class_status = 'active', consent_at = ? WHERE id = ?",
-        s.under16 ? c.now.toISOString() : null,
-        s.id,
-      ),
-      c.log('accept', s.id, s.under16 ? 'consent' : null),
+      c.q("UPDATE users SET class_status = 'active' WHERE id = ?", s.id),
+      c.log('accept', s.id),
     ]);
     return { ok: true };
   },
@@ -1121,6 +1166,39 @@ const staff: Record<string, (c: Call, b: Body) => Promise<unknown>> = {
       c.log('newCode', null),
     ]);
     return { code };
+  },
+  /** For one student under 16; the teacher says that the parent's letter is there (D90). */
+  async 'invite/new'(c, b) {
+    const u = c.need('teacher');
+    if (b.consent !== true) no(400, 'consent');
+    const now = c.now.toISOString();
+    await c.q('DELETE FROM invites WHERE expires_at <= ?', now).run();
+    const open = await c.count('SELECT COUNT(*) AS n FROM invites WHERE teacher_id = ?', u.id);
+    if (open >= ASK_LIMITS.invites) no(429, 'invites');
+    const code = randomOf(CODE_LETTERS, ASK_LIMITS.inviteCode);
+    await c.db.batch([
+      c.q(
+        'INSERT INTO invites (code, teacher_id, consent_at, expires_at) VALUES (?, ?, ?, ?)',
+        code,
+        u.id,
+        now,
+        c.ago(-ASK_LIMITS.inviteDays * DAY),
+      ),
+      c.log('invite', null, 'consent'),
+    ]);
+    return { code };
+  },
+  async 'invite/cancel'(c, b) {
+    const u = c.need('teacher');
+    await c.db.batch([
+      c.q(
+        'DELETE FROM invites WHERE code = ? AND teacher_id = ?',
+        classCodeKey(str(b, 'code', 20)),
+        u.id,
+      ),
+      c.log('cancelInvite', null),
+    ]);
+    return { ok: true };
   },
   /** Close or open asking for everybody: when no adult can look, as in the holidays. */
   async pause(c, b) {

@@ -59,11 +59,11 @@
     "_review": true
   },
   "out.open": {
-    "text": "සියලු පරීක්ෂණ සහ පිළිතුරු account එකක් නැතිවත් ඔබට විවෘතයි.",
+    "text": "ඔබ guest කෙනෙකි. සියලු පරීක්ෂණ, ඔබේ results, සිද්ධාන්ත සජීවිකරණ සහ පළ කළ සියලු පිළිතුරු account එකක් නැතිවත් ඔබට විවෘතයි.",
     "_review": true
   },
   "out.why": {
-    "text": "Class එකකට එක් වූ විට ඔබේම ප්‍රශ්නත් ඇසිය හැකිය.",
+    "text": "Class එකක account එකක් ඇති විට ඔබේම ප්‍රශ්න ඇසීමට, “මටත් මේ ගැටලුව තිබේ” එබීමට සහ results teacher සමඟ share කිරීමටත් හැකිය.",
     "_review": true
   },
   "out.join": "Join a class",
@@ -81,8 +81,13 @@
     "text": "මෙම code එක ඔබේ teacher ඔබට දෙයි.",
     "_review": true
   },
+  "f.invite": "Invite code",
+  "f.invite.help": {
+    "text": "පළමුව දෙමාපියෙකුගේ හෝ භාරකරුවෙකුගේ එකඟතා ලිපියක් ඔබේ teacher ට දෙන්න. ඉන්පසු teacher ඔබට මෙම code එක දෙයි. එය එක් වරක් පමණක් ක්‍රියා කරයි.",
+    "_review": true
+  },
   "f.age.help": {
-    "text": "ඔබේ වයස 16 ට අඩු නම් දෙමාපියෙකුගේ හෝ භාරකරුවෙකුගේ එකඟතාව අවශ්‍යයි. Teacher ඔවුන්ගෙන් අසනු ඇත.",
+    "text": "වයස 16 ට අඩු නම්, account එකක් සෑදීමට පෙර දෙමාපියෙකු හෝ භාරකරුවෙකු ලිඛිතව එකඟ විය යුතුය.",
     "_review": true
   },
   "f.password": "Password (10 characters or more)",
@@ -287,6 +292,21 @@
     "text": "අලුත් code එකක් සාදනවාද? පරණ code එක තවදුරටත් ක්‍රියා නොකරයි. Class එකේ සිටින students ලාට බලපෑමක් නැත.",
     "_review": true
   },
+  "t.invite": "Students under 16",
+  "t.invite.help": {
+    "text": "ඔවුන්ට class code එක භාවිත කළ නොහැක. දෙමාපියෙකුගේ හෝ භාරකරුවෙකුගේ ලිපිය ලැබුණු පසු invite code එකක් සාදා එම student ට පමණක් දෙන්න. එය එක් වරක් පමණක් ක්‍රියා කරයි.",
+    "_review": true
+  },
+  "t.invite.new": "Make an invite code",
+  "t.invite.until": {
+    "text": "තවම භාවිත කර නැත. {{d}} දක්වා ක්‍රියා කරයි",
+    "_review": true
+  },
+  "t.invite.cancel": "Cancel this code",
+  "t.invite.sure": {
+    "text": "මෙම code එක අවලංගු කරනවාද? එය තවදුරටත් කිසිවෙකුට භාවිත කළ නොහැක.",
+    "_review": true
+  },
   "t.students": "Students",
   "t.students.none": {
     "text": "තවම students ලා නැත.",
@@ -298,7 +318,7 @@
   },
   "t.accept": "Accept",
   "t.accept.help": {
-    "text": "ඔබ දන්නා students ලා පමණක් භාරගන්න. ඔවුන්ගේ username එක කුමක්දැයි මුහුණට මුහුණ අසන්න.",
+    "text": "ඔබ දන්නා students ලා පමණක් භාරගන්න. ඔවුන්ගේ username එක කුමක්දැයි මුහුණට මුහුණ අසන්න. අයෙකුගේ වයස 16 ට අඩු බව ඔබ දන්නේ නම්, ඉල්ලීම ඉවත් කර පළමුව ලිපිය ඉල්ලන්න.",
     "_review": true
   },
   "t.remove": "Remove",
@@ -429,6 +449,14 @@
   },
   "err.social": {
     "text": "Chat app එකේ නම ඉවත් කරන්න. ප්‍රශ්න සහ පිළිතුරු මෙහි පමණක් තබන්න.",
+    "_review": true
+  },
+  "err.invite": {
+    "text": "ඔබේ වයස 16 ට අඩු නම් අවශ්‍ය වන්නේ class code එක නොව invite code එකකි. පළමුව දෙමාපියෙකුගේ හෝ භාරකරුවෙකුගේ ලිපියක් ඔබේ teacher ට දෙන්න.",
+    "_review": true
+  },
+  "err.invites": {
+    "text": "භාවිත නොකළ invite code රැසක් ඔබ සතුව ඇත. පළමුව සමහරක් අවලංගු කරන්න.",
     "_review": true
   }
 }

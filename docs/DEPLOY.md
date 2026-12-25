@@ -183,29 +183,35 @@ When the domain is in the Cloudflare account:
 4. Buying through Cloudflare Registrar: give a truthful registrant contact (it is redacted from
    the public WHOIS) and keep **auto-renew** on.
 
-## Before "Ask a teacher" (D77) is opened
+## Accounts and "Ask a teacher" (D77, D90)
 
-It is not deployed. Try it on one computer: `pnpm build && node scripts/ask-dev.mjs`.
+The server and its database are set up. The app shows them only with `?ask=1` in the address, until
+`ASK_ON` in `src/ask/flag.ts` is set to true. Students cannot make an account before the admin has
+accepted a teacher, because they need that teacher's code.
 
-People and law first:
+Before it is opened to everybody:
 
 1. Two adults you trust: the admin and at least one teacher, who look most days. Check each teacher
    with the school before accepting.
-2. Ask the Data Protection Authority or a lawyer about the consent form for under-16s, the privacy
+2. Ask the Data Protection Authority or a lawyer about the parent's letter for under-16s, the privacy
    notice and storing the data on Cloudflare, outside Sri Lanka. Add the privacy notice to the app.
 3. The teacher's review of the Sinhala in `src/ask/locales/si.json`.
 
-Then the server:
+How it is set up:
 
-1. `npx wrangler d1 create physicsguru-ask`; bind it as `ASK_DB` in `wrangler.toml` with
-   `migrations_dir = "migrations-ask"`, and apply the migrations.
-2. Two Pages secrets: `ASK_PEPPER` (32 random bytes; if it is lost, every PIN and password stops
-   working) and `ASK_SETUP_CODE` (a long random code).
-3. The admin account, by its owner: open `https://<the site>/?ask=setup`, type the setup code, the
-   username and a new password of 14 characters or more that is used nowhere else. Never send the
-   password to anybody, and never put it in a file or a chat. Then delete `ASK_SETUP_CODE`, so that
-   nobody can use it. Forgotten password: set a new `ASK_SETUP_CODE`, open the same page with the
-   same username, and delete the code again.
-4. On a preview deployment, sign in several times and check in the Cloudflare log that the CPU time
-   stays under 10 ms (`ROUNDS` in `server/ask.ts`).
-5. Set `ASK_ON` to true in `src/ask/flag.ts`.
+- The databases are `physicsguru-ask` (real) and `physicsguru-ask-test` (test copies). After a new file
+  in `migrations-ask/`, before the deploy: `npx wrangler d1 migrations apply physicsguru-ask --remote`,
+  and the same with `physicsguru-ask-test --env preview`.
+- `ASK_PEPPER` is a Pages secret. **If it is lost, every PIN and password stops working**: keep the
+  owner's copy in a password manager. It is never in the repo.
+- **The admin account**, by its owner: open `https://<the site>/?ask=setup`, type the setup code
+  (`ASK_SETUP_CODE`), a username and a new password of 14 characters or more that is used nowhere else.
+  Never send the password to anybody, and never put it in a file or a chat. Then delete the code, so
+  that nobody can use it, and deploy again:
+  `npx wrangler pages secret delete ASK_SETUP_CODE --project-name physicsguru`. Forgotten password: set
+  a new code, deploy, open the same page with the same username, and delete the code again.
+- **A test copy**: `npx wrangler pages deploy dist --project-name physicsguru --branch ask-test` puts it
+  at `https://ask-test.physicsguru.pages.dev/?ask=1`, for made-up names only. On one computer:
+  `pnpm build && node scripts/ask-dev.mjs`.
+- CPU time, from `npx wrangler pages deployment tail <id> --format json`: at most 6 ms a request on
+  2026-12-25; the free plan allows 10 ms (`ROUNDS` in `server/ask.ts`).
