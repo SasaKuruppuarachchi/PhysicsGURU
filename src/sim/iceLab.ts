@@ -28,6 +28,10 @@ export interface IceLabConfig {
   calorimeterS?: number;
   /** simulation step, s (tests use a smaller one for the convergence check) */
   dt?: number;
+  /** chosen instead of drawn from the seed ("What if?", D94) */
+  hidden?: Partial<IceHidden>;
+  /** every piece alike: its ice, kg, and the water on it if it is not blotted, share of the ice */
+  pieces?: { mass: number; wetShare: number };
 }
 
 /** Values hidden from the student, fixed for one attempt. */
@@ -139,6 +143,7 @@ export class IceLab {
   /** this trial's pieces and the water on each if it is not blotted */
   private pieceMasses: number[] = [];
   private wetShares: number[] = [];
+  private readonly alike: IceLabConfig['pieces'];
 
   constructor(cfg: IceLabConfig) {
     this.dt = cfg.dt ?? DT;
@@ -157,7 +162,9 @@ export class IceLab {
       calorimeterS: cfg.calorimeterS ?? S_COPPER_CALORIMETER,
       lossCoefficient: r.uniform(P.lossCoefficient[0], P.lossCoefficient[1]),
       latentHeat: P.latentHeat,
+      ...cfg.hidden,
     };
+    this.alike = cfg.pieces;
     this.rngSplash = createRng(cfg.seed).fork('ice-splash');
     this.state = {
       t: 0,
@@ -165,7 +172,7 @@ export class IceLab {
       lidOn: true,
       supports: true,
       waterMass: 0,
-      waterTemp: roomTemp,
+      waterTemp: this.hidden.roomTemp,
       jugTemp: 40,
       pieces: [],
       nextPiece: 0,
@@ -185,6 +192,10 @@ export class IceLab {
     for (let i = 0; i < P.piecesPerTrial; i++) {
       this.pieceMasses.push(r.uniform(P.pieceMass[0], P.pieceMass[1]));
       this.wetShares.push(r.uniform(P.wetFraction[0], P.wetFraction[1]));
+    }
+    if (this.alike) {
+      this.pieceMasses.fill(this.alike.mass);
+      this.wetShares.fill(this.alike.wetShare);
     }
   }
 
@@ -274,6 +285,14 @@ export class IceLab {
     this.state.lastStirT = this.state.t;
   }
 
+  /** Water at 0 °C joins (what is on a piece, no latent heat), kg. */
+  addColdWater(mass: number): void {
+    const s = this.state;
+    const C = this.heatCapacity;
+    s.waterTemp = (s.waterTemp * C) / (C + mass * S_WATER);
+    s.waterMass += mass;
+  }
+
   /**
    * One piece from the bowl into the water. `blotted`: dried on the filter paper first.
    * `releaseHeight`: how far above the water it was let go, m (the sheet: bring it close to the
@@ -293,10 +312,7 @@ export class IceLab {
       log.minT = s.t;
     }
     if (this.lastPieceLeft()) log.tooFast++;
-    // the water on the piece joins at 0 °C (no latent heat)
-    const C = this.heatCapacity;
-    s.waterTemp = (s.waterTemp * C) / (C + wet * S_WATER);
-    s.waterMass += wet;
+    this.addColdWater(wet);
     log.wetMass += wet;
     if (!opts.blotted) log.unblotted++;
     s.pieces.push({ mass: m, initial: m });

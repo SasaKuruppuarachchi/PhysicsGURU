@@ -10,6 +10,23 @@ import { randomSeed } from '../../sim/rng';
 import type { CameraPresetId } from './scene/cameras';
 import { variant, type VernierId } from './content';
 
+/** What the scene shows for a "What if…?" test (D94), whatever stage the practical is in. */
+export interface WhatIfShown {
+  /** the usual result and how far the telescope has come now: from, to, degrees */
+  usual: readonly [number, number];
+  swept: readonly [number, number] | null;
+  /** the prism as drawn: its angle A, its size (0 … 1) and its colour */
+  A: number;
+  size: number;
+  tint?: string;
+  /** the colour of the lamp's light, if it is not sodium's */
+  light?: string;
+  /** how full of water the trough round the prism is (0 … 1) */
+  water: number;
+  /** how far the scale is off the axis, as drawn, m */
+  offCentre: number;
+}
+
 export interface RunState {
   seed: number;
   spectro: Spectrometer;
@@ -21,6 +38,8 @@ export interface RunState {
   /** the images already cheered when they first came into view */
   found: Partial<Record<ImageKind, boolean>>;
   ver: number;
+  /** a "What if…?" test has borrowed the bench */
+  whatIf?: WhatIfShown;
   set: (p: Partial<RunState>) => void;
   reset: (seed?: number) => void;
 }

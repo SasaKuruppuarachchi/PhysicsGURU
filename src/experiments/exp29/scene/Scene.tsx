@@ -134,7 +134,9 @@ function ViewBinder({ views }: { views: Views }) {
     views.trap.drop = s.drop;
     const into = lab.steaming && s.jet < 0.012;
     views.trap.steam =
-      g.rate > 0 ? Math.min(1, g.rate / GEN_PARAMS.rateGs.gentle) * (into ? 0.25 : 1) : 0;
+      g.rate > 0 && !run.drip
+        ? Math.min(1, g.rate / GEN_PARAMS.rateGs.gentle) * (into ? 0.25 : 1)
+        : 0;
     views.trap.spitting = g.rate > 0 && !lab.steady;
 
     views.balance.riders = run.riders;
@@ -265,6 +267,87 @@ function TrapGroup({ views }: { views: Views }) {
   );
 }
 
+const dripGeom = new THREE.SphereGeometry(0.0034, 10, 8);
+const DRIPS = [0, 1, 2];
+const puffGeom = new THREE.SphereGeometry(1, 8, 6);
+const PUFFS = 16;
+
+/** "What if…?" seen from close by: the steam that goes into the water, or past it when the jet is
+ * too high; and drops that fall from the jet: boiling water, or from a tube that is still cold. */
+function AtTheJet() {
+  const drips = useRef<THREE.Group>(null);
+  const puffs = useRef<THREE.InstancedMesh>(null);
+  const at = useMemo(() => new THREE.Matrix4(), []);
+  // brighter than the water below, so that a falling drop shows against it
+  const bead = useMemo(() => new THREE.MeshLambertMaterial({ color: '#e9fbff' }), []);
+  const cloud = useMemo(
+    () =>
+      new THREE.MeshBasicMaterial({
+        color: '#ffffff',
+        transparent: true,
+        opacity: 0.4,
+        depthWrite: false,
+      }),
+    [],
+  );
+  useFrame(({ clock }) => {
+    const run = useRun.getState();
+    const { lab } = run;
+    const on = !!run.script && lab.steaming;
+    const { jet, gen } = lab.state;
+    const time = clock.elapsedTime;
+    const g = drips.current;
+    if (g) {
+      g.visible = on && (!!run.drip || !lab.steady);
+      const fall = jet + 0.02;
+      if (g.visible)
+        g.children.forEach((c, i) => {
+          const k = (time * 1.4 + i / DRIPS.length) % 1;
+          // it grows on the tip, then falls
+          c.scale.setScalar(Math.min(1, k * 2.5));
+          c.position.set(0, tipY() + 0.012 - fall * Math.max(0, 1.7 * k - 0.7) ** 2, 0.004);
+        });
+    }
+    const p = puffs.current;
+    if (p) {
+      p.visible = on && !run.drip;
+      const lost = lab.scatterShare();
+      const strong = Math.min(1.4, gen.rate / GEN_PARAMS.rateGs.gentle);
+      if (p.visible) {
+        for (let i = 0; i < PUFFS; i++) {
+          const k = (time * 0.9 + i / PUFFS) % 1;
+          const a = i * 2.4;
+          // down to the water, then out along it; what is lost goes over the rim and up
+          const out = Math.max(0, k - 0.25);
+          const r = out * (0.014 + 0.05 * lost);
+          const y = k < 0.25 ? -jet * k * 4 : -jet + out * (0.006 + 0.06 * lost);
+          const size = strong * (0.0022 + 0.0045 * k * (1 + lost)) * Math.min(1, 4 * (1 - k));
+          at.makeScale(size, size, size);
+          at.setPosition(r * Math.cos(a), tipY() + y, r * Math.sin(a) * 0.8);
+          p.setMatrixAt(i, at);
+        }
+        p.instanceMatrix.needsUpdate = true;
+      }
+    }
+  });
+  return (
+    <group position={[JET_XZ.x, 0, JET_XZ.y]} userData={{ noCollide: true }}>
+      <group ref={drips} visible={false}>
+        {DRIPS.map((i) => (
+          <mesh key={i} geometry={dripGeom} material={bead} renderOrder={5} />
+        ))}
+      </group>
+      <instancedMesh
+        ref={puffs}
+        args={[puffGeom, cloud, PUFFS]}
+        frustumCulled={false}
+        visible={false}
+        renderOrder={4}
+      />
+    </group>
+  );
+}
+
 function BeakerGroup({ views }: { views: LabViews }) {
   const ref = useRef<THREE.Group>(null);
   const streamLength = BEAKER_POUR.y - (CAL_ON_BENCH.y + 0.03);
@@ -335,6 +418,7 @@ export function Scene({ lite }: { lite: boolean }) {
         <TrapStand arm={TRAP_ARM} armY={armY} />
       </group>
       <TrapGroup views={views} />
+      <AtTheJet />
       <CalorimeterGroup views={views} />
       <ThermometerRest views={views} />
       <group name="part:iceBox" position={LAYOUT.iceBox.toArray()}>

@@ -33,6 +33,9 @@ export interface RunState {
   pack: boolean;
   boxIn: boolean;
   r0Plugs: boolean[];
+  /** "What if…?" has the bench (D94): the driver records nothing, the jockey is on the wire, the graph
+   * has come this far along x */
+  whatIf?: { far: number };
   hudTick: number;
   /** bumped by every action on the apparatus, so panels redraw at once */
   ver: number;

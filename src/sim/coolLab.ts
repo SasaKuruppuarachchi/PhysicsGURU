@@ -32,6 +32,8 @@ export type Contents = 'none' | 'water' | 'liquid';
 export interface CoolConfig {
   seed: number;
   dt?: number;
+  /** chosen instead of drawn from the seed ("What if?", D94) */
+  hidden?: Partial<CoolHidden>;
 }
 
 export interface CoolHidden {
@@ -43,6 +45,8 @@ export interface CoolHidden {
   /** the fill mark's depth from the bottom, m */
   markDepth: number;
   pourTemp: { water: number; liquid: number };
+  /** another surface than the polished copper of COOL_PARAMS ("What if?", D94) */
+  emissivity?: number;
 }
 
 /** What happened while one content cooled (for mistakes and the energy check). */
@@ -108,12 +112,13 @@ export class CoolLab {
         water: r.uniform(P.pourTemp[0], P.pourTemp[1]),
         liquid: r.uniform(P.pourTemp[0], P.pourTemp[1]),
       },
+      ...cfg.hidden,
     };
     this.state = {
       t: 0,
       contents: 'none',
       mass: 0,
-      temp: roomStart,
+      temp: this.hidden.roomStart,
       strata: 0,
       fan: 0,
       lid: true,
@@ -294,7 +299,8 @@ export class CoolLab {
     const wall = s.temp - s.strata;
     const conv = this.convectiveConductance * (wall - room);
     const ar = 2 * Math.PI * P.radius * P.height + 2 * Math.PI * P.radius * P.radius;
-    const rad = P.emissivity * SIGMA * ar * ((wall + K0) ** 4 - (room + K0) ** 4);
+    const rad =
+      (this.hidden.emissivity ?? P.emissivity) * SIGMA * ar * ((wall + K0) ** 4 - (room + K0) ** 4);
     const bench = s.hanging ? 0 : P.benchConductance * excess;
     const e =
       (s.lid ? P.evapLidOn : P.evapLidOff) * (s.contents === 'water' ? 1 : P.liquidEvapShare);

@@ -132,7 +132,7 @@ function Item({
       isPlaced={() => useRun.getState().placed[item]}
       canPick={() => useGame.getState().stage === 'setup' && !useRun.getState().placed[item]}
       place={() => placeItem(item)}
-      hideInTray={() => useGame.getState().stage !== 'setup'}
+      hideInTray={() => useGame.getState().stage !== 'setup' || !!useRun.getState().script}
     >
       {children}
     </Placeable>

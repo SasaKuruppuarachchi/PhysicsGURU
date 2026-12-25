@@ -39,6 +39,7 @@ export function rearmSteady(): void {
 
 function watch(): void {
   const run = useRun.getState();
+  if (run.playing) return;
   const lab = run.lab;
   const g = useGame.getState();
   const practice = g.mode === 'practice';

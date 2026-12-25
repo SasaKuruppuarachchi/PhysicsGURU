@@ -31,8 +31,16 @@ import { useGame } from '../game';
 import { COILS } from '../actions';
 import { placeItem } from '../stages/s1Setup';
 import { CAMERA_PRESETS, FOV } from './cameras';
-import { LAYOUT, LAYOUT_RULES, TERMINAL_POS, TRAY, jockeyOnWire, type SetupItem } from './layout';
-import type { TerminalId } from '../wiring';
+import {
+  LAYOUT,
+  LAYOUT_RULES,
+  SECOND_CELL,
+  SECOND_CELL_POS,
+  TERMINAL_POS,
+  TRAY,
+  jockeyOnWire,
+  type SetupItem,
+} from './layout';
 
 /** the jockey's wire end, above its knife edge */
 const JOCKEY_TOP = 0.095;
@@ -53,8 +61,8 @@ function SimDriver() {
   return null;
 }
 
-/** The jockey is on the wire in the balancing step, else at its rest place. */
-const onWire = () => useGame.getState().stage === 'balance';
+/** The jockey is on the wire in the balancing step and in "What if…?", else at its rest place. */
+const onWire = () => useGame.getState().stage === 'balance' || !!useRun.getState().whatIf;
 
 interface Views {
   galvo: GalvoView;
@@ -85,7 +93,10 @@ function Item({
       at={at}
       tray={TRAY[item]}
       isPlaced={() => useRun.getState().placed[item]}
-      canPick={() => useGame.getState().stage === 'setup' && !useRun.getState().placed[item]}
+      canPick={() => {
+        const run = useRun.getState();
+        return useGame.getState().stage === 'setup' && !run.placed[item] && !run.whatIf;
+      }}
       place={() => placeItem(item)}
     >
       {children}
@@ -118,26 +129,31 @@ function JockeyOnWire({ tip }: { tip: THREE.Vector3 }) {
 
 const WIRE_COLORS = ['#c0392b', '#1f2d3d', '#2d6cdf', '#c0392b', '#1f2d3d', '#2d6cdf', '#7a4bb0'];
 
+const POS: Readonly<Record<string, THREE.Vector3>> = { ...TERMINAL_POS, ...SECOND_CELL_POS };
+
 function Wires({ jockeyTip }: { jockeyTip: THREE.Vector3 }) {
   const wires = useRun((s) => s.wires);
   const restTip = useMemo(() => TERMINAL_POS.jockey.clone(), []);
-  const pos = (t: TerminalId) =>
-    t === 'jockey' ? (onWire() ? jockeyTip : restTip) : TERMINAL_POS[t];
+  const pos = (t: string) => (t === 'jockey' ? (onWire() ? jockeyTip : restTip) : POS[t]!);
   return (
     <>
       {wires.flatMap((w, i) => {
         const color = WIRE_COLORS[i % WIRE_COLORS.length]!;
         const key = `${w.a}-${w.b}-${i}`;
-        return [
-          <ConnectingWire
-            key={key}
-            color={color}
-            ends={() => [pos(w.a as TerminalId), pos(w.b as TerminalId)]}
-          />,
-        ];
+        return [<ConnectingWire key={key} color={color} ends={() => [pos(w.a), pos(w.b)]} />];
       })}
     </>
   );
+}
+
+/** The second cell of "two cells side by side" ("What if…?"). */
+function SecondCell() {
+  const on = useRun((s) => s.whatIf?.secondCell);
+  return on ? (
+    <group position={SECOND_CELL.toArray()}>
+      <LeclancheCell />
+    </group>
+  ) : null;
 }
 
 export function Scene({ lite }: { lite: boolean }) {
@@ -197,6 +213,7 @@ export function Scene({ lite }: { lite: boolean }) {
       <Item item="jockey" at={LAYOUT.jockey}>
         <RestingJockey />
       </Item>
+      <SecondCell />
       <JockeyOnWire tip={jockeyTip} />
       <Wires jockeyTip={jockeyTip} />
 

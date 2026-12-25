@@ -6,7 +6,7 @@
  */
 import { useMemo, useRef } from 'react';
 import * as THREE from 'three';
-import { useFrame } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import { Room } from '../../../apparatus/Room';
 import {
   BridgeBoard,
@@ -36,12 +36,15 @@ import { CAMERA_PRESETS, FOV } from './cameras';
 import {
   LAYOUT,
   LAYOUT_RULES,
+  SECOND_CELL,
   STRAPS,
+  SWAPPED,
   TERMINAL_POS,
   TRAY,
   jockeyOnWire,
   type SetupItem,
 } from './layout';
+import { createFollow } from '../../../apparatus/bridgeFollow';
 import type { TerminalId } from '../wiring';
 
 /** the jockey's wire end, above its knife edge */
@@ -66,7 +69,7 @@ function SimDriver() {
 /** The jockey is on the wire in the balancing steps, else at its rest place. */
 const onWire = () => {
   const st = useGame.getState().stage;
-  return st === 'balance';
+  return st === 'balance' || !!useRun.getState().whatIf;
 };
 
 function ViewBinder({ galvo, box }: { galvo: GalvoView; box: PlugView }) {
@@ -128,8 +131,11 @@ const WIRE_COLORS = ['#c0392b', '#1f2d3d', '#2d6cdf', '#c0392b', '#1f2d3d', '#2d
 function Wires({ jockeyTip }: { jockeyTip: THREE.Vector3 }) {
   const wires = useRun((s) => s.wires);
   const restTip = useMemo(() => TERMINAL_POS.jockey.clone(), []);
-  const pos = (t: TerminalId) =>
-    t === 'jockey' ? (onWire() ? jockeyTip : restTip) : TERMINAL_POS[t];
+  const two = useRun((s) => s.whatIf?.cells === 2);
+  const pos = (t: TerminalId) => {
+    if (t === 'jockey') return onWire() ? jockeyTip : restTip;
+    return two && t === 'cell.+' ? SECOND_CELL.plus : TERMINAL_POS[t];
+  };
   return (
     <>
       {wires.map((w, i) => (
@@ -139,15 +145,27 @@ function Wires({ jockeyTip }: { jockeyTip: THREE.Vector3 }) {
           ends={() => [pos(w.a as TerminalId), pos(w.b as TerminalId)]}
         />
       ))}
+      {two && (
+        <>
+          <group position={SECOND_CELL.at.toArray()}>
+            <LeclancheCell />
+          </group>
+          <ConnectingWire
+            color="#c0392b"
+            ends={() => [TERMINAL_POS['cell.+'], SECOND_CELL.minus]}
+          />
+        </>
+      )}
     </>
   );
 }
 
 /** Short copper straps from the gap posts to the box and the coil (once they are placed). */
 function Straps() {
+  const swapped = useRun((s) => !!s.whatIf?.swapped);
   return (
     <>
-      {STRAPS.map((s, i) => (
+      {(swapped ? SWAPPED.straps : STRAPS).map((s, i) => (
         <ConnectingWire
           key={i}
           color={COLORS.copperDark}
@@ -163,6 +181,9 @@ export function Scene({ lite }: { lite: boolean }) {
   const galvo = useMemo<GalvoView>(() => ({ needle: 0 }), []);
   const box = useMemo<PlugView>(() => ({ out: COILS.map(() => false) }), []);
   const jockeyTip = useMemo(() => new THREE.Vector3(), []);
+  const swapped = useRun((s) => !!s.whatIf?.swapped);
+  const size = useThree((s) => s.size);
+  const follow = useMemo(() => createFollow(LAYOUT.galvo, FOV), []);
   const k1 = () => useRun.getState().lab.state.k1;
   const k2 = () => useRun.getState().lab.state.k2;
   return (
@@ -186,10 +207,10 @@ export function Scene({ lite }: { lite: boolean }) {
       <group name="part:bridge" position={LAYOUT.bridge.toArray()}>
         <BridgeBoard />
       </group>
-      <Item item="box" at={LAYOUT.box}>
+      <Item item="box" at={swapped ? SWAPPED.box : LAYOUT.box}>
         <ResistanceBox view={box} coils={COILS} />
       </Item>
-      <Item item="coil" at={LAYOUT.coil}>
+      <Item item="coil" at={swapped ? SWAPPED.coil : LAYOUT.coil}>
         <UnknownCoil />
       </Item>
       <Item item="cell" at={LAYOUT.cell}>
@@ -217,7 +238,10 @@ export function Scene({ lite }: { lite: boolean }) {
         presets={CAMERA_PRESETS}
         fov={FOV}
         preset={() => useRun.getState().camera}
-        zoom={() => false}
+        zoom={(out) => {
+          const { whatIf, lab, camera } = useRun.getState();
+          return follow(out, !!whatIf?.follow, lab.state.x, size, CAMERA_PRESETS[camera]);
+        }}
       />
       <PerfProbe />
       {DEBUG && <LayoutProbe rules={LAYOUT_RULES} />}

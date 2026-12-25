@@ -72,6 +72,11 @@ function autoIce(): void {
 function stepOnce(): boolean {
   const run = useRun.getState();
   const lab = run.lab;
+  if (run.script) {
+    run.script(lab);
+    lab.step();
+    return true;
+  }
   // while time runs fast the stirrer keeps going by itself: a student cannot tap fast enough
   const stirring = (run.speed > 1 && run.thermoIn) || lab.state.t < run.stirUntil;
   if (stirring && lab.state.t - lab.state.lastStirT >= CONFIG.strokeEvery) lab.stir();
@@ -84,6 +89,7 @@ const driver = createDriver({
   running: () => useRun.getState().running,
   speed: () => useRun.getState().speed,
   everyFrame: (d) => {
+    if (useRun.getState().script) return;
     watchWall();
     autoIce();
     const run = useRun.getState();

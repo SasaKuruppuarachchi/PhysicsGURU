@@ -75,6 +75,13 @@ export function jockeyOnWire(x: number, lifted: number): THREE.Vector3 {
   return up(LAYOUT.pot, px, py + lifted, pz);
 }
 
+/** "What if…?" with two cells side by side: the second, and its terminals (world). */
+export const SECOND_CELL = new THREE.Vector3(-0.2, 0, -0.29);
+export const SECOND_CELL_POS = {
+  'L2.+': up(SECOND_CELL, ...CELL.plus),
+  'L2.-': up(SECOND_CELL, ...CELL.minus),
+};
+
 export const LAYOUT_RULES: LayoutRules = {
   touching: [],
   supports: {

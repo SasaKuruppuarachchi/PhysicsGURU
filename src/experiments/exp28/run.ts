@@ -44,6 +44,10 @@ export interface RunState {
   lowering: boolean;
   splashCount: number;
   cut: { calorimeter: boolean };
+  /** the "What if?" bench, which has no stages (D94): the cross-section, and the beaker pouring for
+   * the picture only (its water is added by the test) */
+  showInside: boolean;
+  showPour: boolean;
   /** bumps ~10×/s so the HUD can re-render with fresh sim values */
   hudTick: number;
   set: (p: Partial<RunState>) => void;
@@ -69,6 +73,8 @@ function fresh(seed: number) {
     lowering: false,
     splashCount: 0,
     cut: { calorimeter: false },
+    showInside: false,
+    showPour: false,
     hudTick: 0,
   };
 }

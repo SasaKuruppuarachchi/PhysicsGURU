@@ -18,11 +18,14 @@ import { createRng } from './rng';
 import { GAS_DT, GAS_PARAMS as P } from './gasParams';
 import { WaterBath, type BathState, type Flame } from './waterBath';
 import { roundTo } from './instruments';
+import { svp } from './vapour';
 import type { MistakeTag } from './mistakes';
 
 export type { Flame } from './waterBath';
 
 const K0 = 273.15;
+/** 1 kPa in mmHg */
+const MMHG_PER_KPA = 7.50062;
 
 export interface GasHidden {
   room: number;
@@ -32,6 +35,9 @@ export interface GasHidden {
   deadCm3: number;
   /** M above C at the room temperature with C at P, mm */
   sealedAboveMm: number;
+  /** a drop of water was left in the bulb: its vapour, always saturated, pushes too ("What if?",
+   * D94; never drawn from the seed) */
+  wet?: boolean;
 }
 
 export interface GasLog {
@@ -80,15 +86,26 @@ export class GasLab {
   /** A_C·y_C + A_M·(y_M − H), cm²·mm */
   private mercury: number;
 
-  constructor(cfg: { seed: number; dt?: number }) {
+  /** `hidden`: chosen instead of drawn from the seed ("What if?", D94) */
+  constructor(cfg: { seed: number; dt?: number; hidden?: Partial<GasHidden> }) {
     this.dt = cfg.dt ?? GAS_DT;
-    this.hidden = draw(cfg.seed);
+    this.hidden = { ...draw(cfg.seed), ...cfg.hidden };
     const h = this.hidden;
     this.water = this.makeBath();
     this.state = { t: 0, limb: P.pointerMm + h.sealedAboveMm, log: { capillaryS: 0 } };
-    const tr = h.room + K0;
-    this.amount = (h.atmosphere + h.sealedAboveMm) * ((h.bulbCm3 + h.deadCm3) / tr);
+    this.amount = this.sealedAmount();
     this.mercury = P.closedCm2 * P.pointerMm;
+  }
+
+  /** the pressure of the vapour over a drop left in the bulb, mmHg (none in dry air) */
+  private vapour(theta: number): number {
+    return this.hidden.wet ? svp(theta) * MMHG_PER_KPA : 0;
+  }
+
+  private sealedAmount(): number {
+    const h = this.hidden;
+    const air = h.atmosphere + h.sealedAboveMm - this.vapour(h.room);
+    return air * ((h.bulbCm3 + h.deadCm3) / (h.room + K0));
   }
 
   private makeBath(): WaterBath {
@@ -124,7 +141,7 @@ export class GasLab {
     const tr = h.room + K0;
     const bulb = h.bulbCm3 * (1 + P.glassBeta * (theta - h.room));
     const dead = h.deadCm3 + (P.closedCm2 * (P.pointerMm - yC)) / 10;
-    return this.amount / (bulb / tg + Math.max(1e-6, dead) / tr);
+    return this.amount / (bulb / tg + Math.max(1e-6, dead) / tr) + this.vapour(theta);
   }
 
   /** the mercury's levels now (it settles at once). */
@@ -225,8 +242,7 @@ export class GasLab {
 
   restore(s: GasSnapshot): void {
     this.hidden = { ...s.hidden };
-    const h = this.hidden;
-    this.amount = (h.atmosphere + h.sealedAboveMm) * ((h.bulbCm3 + h.deadCm3) / (h.room + K0));
+    this.amount = this.sealedAmount();
     this.mercury = P.closedCm2 * P.pointerMm;
     this.state = structuredClone(s.state);
     this.water = this.makeBath();

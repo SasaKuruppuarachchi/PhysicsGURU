@@ -28,6 +28,8 @@ export interface RunState {
   backwards: ('amm' | 'volt')[];
   /** the longest press of the key for this point, s */
   pressS: number;
+  /** "What if…?" has the bench (D94): the driver records nothing, and a second cell may stand on it */
+  whatIf?: { secondCell: boolean };
   hudTick: number;
   /** bumped by every action on the apparatus, so panels redraw at once */
   ver: number;

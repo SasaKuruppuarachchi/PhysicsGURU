@@ -9,7 +9,8 @@ import type { CameraPresetId } from './scene/cameras';
 import { SETUP_ITEMS, type SetupItem } from './scene/layout';
 import { CONFIG } from './content';
 
-export type Speed = 1 | 10 | 30 | 60;
+/** 5 is for "What if…?" only */
+export type Speed = 1 | 5 | 10 | 30 | 60;
 
 /** How the student looks at the walls: not at all, side by side, or leaning in close. */
 export type Look = 'none' | 'walls' | 'close';
@@ -35,6 +36,8 @@ export interface RunState {
   breathClock: number;
   /** add the next ice piece by itself once the last has melted */
   autoIce: boolean;
+  /** "What if…?" (D94): asked before every step instead of the student; nothing is told or scored */
+  script?: (lab: DewLab) => void;
   hudTick: number;
   set: (p: Partial<RunState>) => void;
   reset: (seed?: number) => void;

@@ -68,6 +68,10 @@ export interface WhatIfDef<R extends object> {
 const GUESSES = ['higher', 'same', 'lower'] as const;
 const SIGN: Record<Verdict, string> = { higher: '↑', same: '=', lower: '↓' };
 
+const num = (v: number, s: Shown) => v.toFixed(s.digits).replace('-', '−');
+/** 40.9 °C, but 120.0° */
+const show = (v: number, s: Shown) => num(v, s) + (s.unit === '°' || !s.unit ? '' : ' ') + s.unit;
+
 export function createWhatIf<R extends object>(def: WhatIfDef<R>): ComponentType<WhatIfProps> {
   const { Scene, useRun } = def;
   const pre = def.prefix ?? 'curious';
@@ -128,7 +132,6 @@ export function createWhatIf<R extends object>(def: WhatIfDef<R>): ComponentType
 
     const verdict = def.compare(changed.value, usual.value, id);
     const title = et(`${pre}.if.${id}`);
-    const show = (v: number, s: Shown) => `${v.toFixed(s.digits)}${s.unit && ` ${s.unit}`}`;
 
     return (
       <div
@@ -235,8 +238,9 @@ export function createWhatIf<R extends object>(def: WhatIfDef<R>): ComponentType
                   </p>
                   {def.found && usual.found !== undefined && changed.found !== undefined && (
                     <p>
-                      {et(`${pre}.if.found`)}: <b>{usual.found.toFixed(def.found.digits)}</b> →{' '}
-                      <b>{changed.found.toFixed(def.found.digits)}</b>{' '}
+                      {et(`${pre}.if.found`)}: <b>{num(usual.found, def.found)}</b> →{' '}
+                      <b>{num(changed.found, def.found)}</b>
+                      {def.found.unit === '°' ? '' : ' '}
                       <span className="whatif-unit">{def.found.unit}</span>
                     </p>
                   )}

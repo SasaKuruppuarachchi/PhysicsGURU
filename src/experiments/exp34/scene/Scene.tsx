@@ -7,7 +7,7 @@
  */
 import { useMemo, useRef } from 'react';
 import * as THREE from 'three';
-import { useFrame } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import { Room } from '../../../apparatus/Room';
 import {
   BridgeBoard,
@@ -54,6 +54,7 @@ import {
   jockeyOnWire,
   type SetupItem,
 } from './layout';
+import { createFollow } from '../../../apparatus/bridgeFollow';
 import type { TerminalId } from '../wiring';
 
 /** the jockey's wire end, above its knife edge */
@@ -78,7 +79,7 @@ function SimDriver() {
 /** The jockey is on the wire in the balancing steps, else at its rest place. */
 const onWire = () => {
   const st = useGame.getState().stage;
-  return st === 'balance';
+  return st === 'balance' || !!useRun.getState().whatIf;
 };
 
 interface Views {
@@ -169,6 +170,7 @@ function Wires({ jockeyTip }: { jockeyTip: THREE.Vector3 }) {
 
 /** Short copper straps from the gap posts to the box and the coil (once they are placed). */
 function Straps() {
+  const longLeads = useRun((s) => !!s.whatIf?.longLeads);
   return (
     <>
       {STRAPS.map((s, i) => (
@@ -183,7 +185,7 @@ function Straps() {
         <ConnectingWire
           key={'lead' + i}
           color={i === 0 ? '#c0392b' : '#1f2d3d'}
-          rise={0.015}
+          rise={longLeads ? 0.16 + 0.05 * i : 0.015}
           ends={() => (useRun.getState().placed.coil ? [s.from, s.to] : null)}
         />
       ))}
@@ -218,6 +220,8 @@ export function Scene({ lite }: { lite: boolean }) {
     [],
   );
   const jockeyTip = useMemo(() => new THREE.Vector3(), []);
+  const size = useThree((s) => s.size);
+  const follow = useMemo(() => createFollow(LAYOUT.galvo, FOV), []);
   const k1 = () => useRun.getState().lab.state.k1;
   const k2 = () => useRun.getState().lab.state.k2;
   return (
@@ -276,7 +280,10 @@ export function Scene({ lite }: { lite: boolean }) {
         presets={CAMERA_PRESETS}
         fov={FOV}
         preset={() => useRun.getState().camera}
-        zoom={() => false}
+        zoom={(out) => {
+          const { whatIf, lab, camera } = useRun.getState();
+          return follow(out, !!whatIf?.follow, lab.state.x, size, CAMERA_PRESETS[camera]);
+        }}
       />
       <PerfProbe />
       {DEBUG && <LayoutProbe rules={LAYOUT_RULES} />}

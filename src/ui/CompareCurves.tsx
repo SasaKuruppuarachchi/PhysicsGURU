@@ -12,10 +12,12 @@ export interface Curve {
 }
 
 const W = 340;
-const H = 170;
-const M = { l: 42, r: 8, t: 18, b: 24 };
+const H = 178;
+const M = { l: 42, r: 8, t: 26, b: 24 };
 
 const places = (step: number) => Math.max(0, Math.ceil(-Math.log10(step) - 1e-9));
+const tick = (v: number, step: number) =>
+  (Math.abs(v) < step / 1e6 ? 0 : v).toFixed(places(step)).replace('-', '−');
 
 export function CompareCurves(p: {
   usual: Curve;
@@ -57,7 +59,7 @@ export function CompareCurves(p: {
           <g key={v}>
             <line x1={M.l} x2={W - M.r} y1={y(v)} y2={y(v)} />
             <text x={M.l - 5} y={y(v) + 5} textAnchor="end">
-              {v.toFixed(places(yStep))}
+              {tick(v, yStep)}
             </text>
           </g>
         ))}
@@ -68,7 +70,7 @@ export function CompareCurves(p: {
             y={H - 7}
             textAnchor={x(v) > W - 22 ? 'end' : x(v) < M.l + 6 ? 'start' : 'middle'}
           >
-            {v.toFixed(places(xStep))}
+            {tick(v, xStep)}
           </text>
         ))}
         <text x={2} y={12}>

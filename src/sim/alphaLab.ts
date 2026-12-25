@@ -25,6 +25,8 @@ export interface AlphaHidden {
   alpha: number;
   /** room temperature, °C */
   room: number;
+  /** the leads to the coil, which stay at room temperature, Ω [default 0] */
+  leads?: number;
 }
 
 export interface AlphaSnapshot extends BridgeSnapshot {
@@ -90,7 +92,7 @@ export class AlphaLab extends MetreBridgeLab {
 
   override step(): void {
     this.water.step(this.dt, this.state.t);
-    this.setUnknown(coilR(this.coil, this.bath.body));
+    this.setUnknown(coilR(this.coil, this.bath.body) + (this.coil.leads ?? 0));
     super.step();
   }
 

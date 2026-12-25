@@ -15,9 +15,8 @@ import { mergeColored } from '../../../apparatus/geometry';
 import { LAYER_BENCH, LAYER_THROUGH } from '../../../apparatus/InsetView';
 import { povMix } from '../../../apparatus/CameraRig';
 import { useRun } from '../run';
-import { useGame } from '../game';
 import { cardDefocus, LENS_R, MIRROR_H, MIRROR_HALF, NEAR_POINT, PIN_LEN } from '../view';
-import { imageFound } from '../found';
+import { imageShown, practiceNow, stageShown as stage } from './shown';
 import { LENS_PARAMS as P } from '../../../sim/lensParams';
 
 const LENS = 1;
@@ -26,7 +25,6 @@ const MIRROR = 2;
 const FAR_M = 1.6;
 
 const bench = () => useRun.getState().bench;
-const stage = () => useGame.getState().stage;
 const viewing = () => stage() === 'real' || stage() === 'virtual';
 
 /** A see-through opening: its pixels are marked, so that only they show the image behind it. */
@@ -209,7 +207,7 @@ export function Rays() {
     const d = beads.current;
     if (!r || !d) return;
     const st = stage();
-    const on = useGame.getState().mode === 'practice' && (st === 'rough' || viewing());
+    const on = practiceNow() && (st === 'rough' || viewing());
     r.visible = d.visible = on;
     if (!on) return;
     const b = bench();
@@ -236,7 +234,9 @@ export function Rays() {
       const xi = Number.isFinite(img.at) ? benchX(img.at) : xc - 1e4;
       const eye = benchX(b.eyeAt());
       const mirror = b.state.mirror === null ? null : benchX(b.state.mirror);
-      const found = imageFound(st as 'real' | 'virtual');
+      const found = imageShown(st as 'real' | 'virtual');
+      // "What if…?": a card over the upper half stops the light there
+      const covered = (useRun.getState().whatIf?.half ?? 0) > 0.5;
       const y = (h: number, x: number) => (h * (x - xi)) / (xc - xi);
       for (const h of RAY_H) {
         // until it is found the rays stop short: where they meet is for the student to find
@@ -244,7 +244,9 @@ export function Rays() {
         if (mirror !== null && h > 0) end = mirror + 0.001;
         if (Math.abs(y(h, end)) > 0.045 && h !== 0)
           end = xi + ((xc - xi) * 0.045 * Math.sign(y(h, end))) / h;
-        paths.push([add(xo, 0, xc, h), add(xc, h, end, y(h, end))]);
+        const into = add(xo, 0, xc, h);
+        if (covered && h > 0) continue;
+        paths.push([into, add(xc, h, end, y(h, end))]);
         // a virtual image: the rays traced back to where they seem to come from
         if (found && !img.real && h !== 0) add(xc, h, xi, 0, 0.0011);
       }
@@ -328,10 +330,7 @@ export function FoundImage() {
     const st = stage();
     const img = bench().image();
     const on =
-      viewing() &&
-      useGame.getState().mode === 'practice' &&
-      imageFound(st as 'real' | 'virtual') &&
-      Number.isFinite(img.at);
+      viewing() && practiceNow() && imageShown(st as 'real' | 'virtual') && Number.isFinite(img.at);
     if (!on) {
       o.visible = false;
       o.scale.setScalar(0);
@@ -348,7 +347,10 @@ export function FoundImage() {
     halo.current?.scale.set(beat / FAT, beat, beat / FAT);
     o.scale.x *= FAT;
     o.scale.z *= FAT;
-    kit.m.opacity = 0.62 + 0.18 * Math.sin(clock.elapsedTime * 4);
+    // half the light: the whole image, but dimmer
+    const light = 1 - 0.5 * (useRun.getState().whatIf?.half ?? 0);
+    kit.m.opacity = (0.62 + 0.18 * Math.sin(clock.elapsedTime * 4)) * light;
+    kit.halo.opacity = 0.6 * light;
   });
   return (
     <mesh ref={ref} geometry={kit.g} material={kit.m} visible={false}>

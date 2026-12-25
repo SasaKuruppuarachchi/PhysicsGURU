@@ -30,6 +30,8 @@ export function resetNotices(): void {
 
 function watch(): void {
   const run = useRun.getState();
+  // a "What if…?" test is not the student's attempt
+  if (run.whatIf) return;
   const lab = run.lab;
   const s = lab.state;
   const g = useGame.getState();

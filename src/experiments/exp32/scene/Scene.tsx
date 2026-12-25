@@ -4,7 +4,7 @@
  * simulation and the run store; it owns no physics.
  */
 import { useMemo, useRef } from 'react';
-
+import type * as THREE from 'three';
 import { useFrame } from '@react-three/fiber';
 import { Room } from '../../../apparatus/Room';
 import { ConnectingWire } from '../../../apparatus/MetreBridge';
@@ -27,8 +27,15 @@ import { useRun } from '../run';
 import { useGame } from '../game';
 import { placeItem } from '../stages/s1Setup';
 import { CAMERA_PRESETS, FOV } from './cameras';
-import { LAYOUT, LAYOUT_RULES, TERMINAL_POS, TRAY, type SetupItem } from './layout';
-import type { TerminalId } from '../wiring';
+import {
+  LAYOUT,
+  LAYOUT_RULES,
+  SECOND_CELL,
+  SECOND_CELL_POS,
+  TERMINAL_POS,
+  TRAY,
+  type SetupItem,
+} from './layout';
 
 function SimDriver() {
   const acc = useRef({ v: 0 });
@@ -61,7 +68,10 @@ function Item({ item, children }: { item: SetupItem; children: React.ReactNode }
       at={LAYOUT[item]}
       tray={TRAY[item]}
       isPlaced={() => useRun.getState().placed[item]}
-      canPick={() => useGame.getState().stage === 'setup' && !useRun.getState().placed[item]}
+      canPick={() => {
+        const run = useRun.getState();
+        return useGame.getState().stage === 'setup' && !run.placed[item] && !run.whatIf;
+      }}
       place={() => placeItem(item)}
     >
       {children}
@@ -71,6 +81,8 @@ function Item({ item, children }: { item: SetupItem; children: React.ReactNode }
 
 const WIRE_COLORS = ['#c0392b', '#1f2d3d', '#2d6cdf', '#c0392b', '#1f2d3d', '#2d6cdf', '#7a4bb0'];
 
+const POS: Readonly<Record<string, THREE.Vector3>> = { ...TERMINAL_POS, ...SECOND_CELL_POS };
+
 function Wires() {
   const wires = useRun((s) => s.wires);
   return (
@@ -79,11 +91,21 @@ function Wires() {
         <ConnectingWire
           key={`${w.a}-${w.b}-${i}`}
           color={WIRE_COLORS[i % WIRE_COLORS.length]!}
-          ends={() => [TERMINAL_POS[w.a as TerminalId], TERMINAL_POS[w.b as TerminalId]]}
+          ends={() => [POS[w.a]!, POS[w.b]!]}
         />
       ))}
     </>
   );
+}
+
+/** The second cell of "two cells in a row" ("What if…?"). */
+function SecondCell() {
+  const on = useRun((s) => s.whatIf?.secondCell);
+  return on ? (
+    <group position={SECOND_CELL.toArray()}>
+      <DryCell />
+    </group>
+  ) : null;
 }
 
 export function Scene({ lite }: { lite: boolean }) {
@@ -127,6 +149,7 @@ export function Scene({ lite }: { lite: boolean }) {
       <Item item="volt">
         <AnalogMeter view={volt} name="voltmeter" />
       </Item>
+      <SecondCell />
       <Wires />
 
       <SimDriver />

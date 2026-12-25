@@ -15,10 +15,10 @@ export const SOUNDS: LabSounds<RunState> = {
     { hit: 'click', level: 0.5, of: (r) => r.lab.bath.flame },
   ],
   beds: (r, stage) => {
-    if (!['temp', 'balance', 'table'].includes(stage)) return {};
+    if (!r.whatIf && !['temp', 'balance', 'table'].includes(stage)) return {};
     const f = r.lab.bath.flame;
     // at the bridge the burner is farther away
-    const near = stage === 'temp' ? 1 : 0.4;
+    const near = (r.whatIf ? r.camera === 'heat' && !r.whatIf.follow : stage === 'temp') ? 1 : 0.4;
     return {
       flame: near * (f === 'high' ? 1 : f === 'hold' ? 0.5 : 0),
       boil: r.lab.bath.water > 85 ? 0.6 * near : 0,

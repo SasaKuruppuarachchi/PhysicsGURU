@@ -1918,3 +1918,20 @@ them. The same is in both guides. Practice does not show the line.
 
 "Aloko Udapadi" (ආලොකො උදපාදි, "light arose"), from the Dhammacakkappavattana Sutta (SN 56.11), as what
 drives the project, in Sinhala and Latin letters with its meaning. Source: owner, this session.
+
+## D96 — 2026-12-26 — "Still curious?" for all 16 practicals (extends D94)
+
+- Every practical has the page of D94: its own puzzle, cards, four to six "What if…?" tests on its own bench
+  (`src/sim/whatIf<NN>.ts`; heat and electricity with a graph, the light benches with the angle or distance drawn
+  in the scene), a home test, links, and an open question. Pages are found by their place in the folders.
+- The shared part is `src/ui/WhatIfShell.tsx`. A test borrows the practical's run store; while it is there the
+  driver notes no mistakes and shows no notices, so an attempt is not changed. The store comes back as it was.
+- No two practicals have the same puzzle or the same home test. Home tests have no flames, boiling water, mains
+  electricity, short circuits or lenses in the sun.
+- "What if…?" shows on purpose what does **not** change the result: Nuwara Eliya (25, 26), another amount of water
+  (26, 29, 30), a weak driver cell (35, 37), denser glass in 21(i), half the lens covered (22(i)).
+- Each open question was checked against news up to December 2026. Two were rewritten because of 2026 papers (light and
+  evaporation in 29, the best metal conductor in 31).
+- The words, numbers and links were written by helpers of Claude and read by Claude; no teacher has read them and nobody
+  has watched the films.
+- Source: owner ("proceed to apply this to all the experiments"), this session.

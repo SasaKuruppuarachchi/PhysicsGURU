@@ -13,6 +13,18 @@ import type { TerminalId } from './wiring';
 /** how many times faster than real time the lab runs (only while waiting on the bath) */
 export type Speed = 1 | 10 | 30 | 60;
 
+/** The bench as "What if…?" (D94) shows it, outside every stage: the jockey is on the wire. */
+export interface WhatIfBench {
+  /** the leads to the coil are very long */
+  longLeads: boolean;
+  /** the camera stays with the jockey and the galvanometer */
+  follow: boolean;
+  /** the last temperature read so far, °C */
+  theta: number;
+  /** the lab's next step, instead of its plain one */
+  step?: () => void;
+}
+
 export interface RunState {
   seed: number;
   lab: AlphaLab;
@@ -38,6 +50,7 @@ export interface RunState {
   hudTick: number;
   /** bumped by every action on the apparatus, so panels redraw at once */
   ver: number;
+  whatIf?: WhatIfBench;
   set: (p: Partial<RunState>) => void;
   reset: (seed?: number) => void;
 }

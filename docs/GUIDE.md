@@ -36,7 +36,7 @@ still shows the formulas, but **in the real exam you may not be given them**, so
 
 ### Still curious?
 
-So far for Experiment 26. It starts with a puzzle, then goes deeper step by step:
+Every practical has this page. It starts with a puzzle, then goes deeper step by step:
 
 - **What if…?** Change one thing in the practical, say what will happen, and watch it in 3D. There are no
   marks.

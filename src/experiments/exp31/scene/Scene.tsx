@@ -5,7 +5,7 @@
  * the four-beam balance and the vernier callipers. Rendering reads the simulation and the run
  * store; it owns no physics.
  */
-import { useMemo, useRef } from 'react';
+import { useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { useFrame } from '@react-three/fiber';
 import { Room } from '../../../apparatus/Room';
@@ -177,6 +177,37 @@ function OutletHose() {
   );
 }
 
+/** the drawn rod is as thick as the usual one of the "What if…?" tests */
+const DRAWN_D = 0.0375;
+
+/** "What if…?": the rod drawn thinner, or as steel; in the practical it is as the rig draws it. */
+function RodLook({ children }: { children: React.ReactNode }) {
+  const ref = useRef<THREE.Group>(null);
+  const playing = useRun((s) => s.playing);
+  const steel = useRun((s) => s.steelRod);
+  const d = useRun((s) => s.lab.hidden.diameter);
+  useLayoutEffect(() => {
+    const rod = ref.current?.getObjectByName('searle_rod') as THREE.Mesh | undefined;
+    const coil = ref.current?.getObjectByName('searle_coil');
+    if (!playing || !rod || !coil) return;
+    const k = d / DRAWN_D;
+    const usual = rod.material;
+    if (steel) rod.material = lambert('#a9b6bf');
+    for (const o of [rod, coil]) {
+      o.scale.set(1, k, k);
+      o.position.y = SEARLE.rodY * (1 - k);
+    }
+    return () => {
+      rod.material = usual;
+      for (const o of [rod, coil]) {
+        o.scale.setScalar(1);
+        o.position.y = 0;
+      }
+    };
+  }, [playing, steel, d]);
+  return <group ref={ref}>{children}</group>;
+}
+
 function BeakerGroup({ views }: { views: LabViews }) {
   const ref = useRef<THREE.Group>(null);
   useFrame((_, delta) => {
@@ -289,7 +320,9 @@ export function Scene({ lite }: { lite: boolean }) {
         <BentTube points={TUBE_POINTS} />
       </group>
       <group name="part:searle" position={LAYOUT.searle.toArray()}>
-        <SearleRig view={views.searle} spacing={spacing} />
+        <RodLook>
+          <SearleRig view={views.searle} spacing={spacing} />
+        </RodLook>
       </group>
       <Thermometers views={views} />
       <TankGroup views={views} />

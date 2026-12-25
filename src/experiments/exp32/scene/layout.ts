@@ -46,6 +46,13 @@ export const TERMINAL_POS: Record<TerminalId, THREE.Vector3> = {
   'volt.-': up(LAYOUT.volt, METER.minus),
 };
 
+/** "What if…?" with two cells: the second stands behind the first, its terminals (world). */
+export const SECOND_CELL = new THREE.Vector3(-0.32, 0, -0.27);
+export const SECOND_CELL_POS = {
+  'cell2.+': up(SECOND_CELL, DRY_CELL.plus),
+  'cell2.-': up(SECOND_CELL, DRY_CELL.minus),
+};
+
 export const LAYOUT_RULES: LayoutRules = {
   touching: [],
   supports: {

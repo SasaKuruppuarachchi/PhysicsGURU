@@ -10,6 +10,8 @@ export const CAMERA_PRESETS = {
   pour: { target: [0.02, 0.12, 0], dir: [0.05, 0.6, 1], fit: { w: 0.3, h: 0.28 } },
   calorimeter: { target: [0.02, 0.12, 0], dir: [0.1, 0.5, 1], fit: { w: 0.32, h: 0.3 } },
   ice: { target: [-0.08, 0.09, 0.07], dir: [0, 0.65, 1], fit: { w: 0.3, h: 0.22 } },
+  /** the ice in the cross-section, from near ("What if?", D94) */
+  inside: { target: [0.01, 0.125, 0], dir: [0.05, 0.4, 1], fit: { w: 0.17, h: 0.25 } },
 } satisfies Record<string, CameraPreset>;
 
 export type CameraPresetId = keyof typeof CAMERA_PRESETS;

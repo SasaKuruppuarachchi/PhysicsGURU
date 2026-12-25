@@ -15,7 +15,7 @@ export const SOUNDS: LabSounds<RunState> = {
   // the generator is a closed can
   open: () => ({ boil: false }),
   beds: (r, stage) => {
-    if (!['steam', 'steady', 'read', 'collect', 'm2'].includes(stage)) return {};
+    if (!r.playing && !['steam', 'steady', 'read', 'collect', 'm2'].includes(stage)) return {};
     const s = r.lab.state;
     const size = { off: 0, low: 0.3, gentle: 0.5, high: 0.8 }[s.gen.flame];
     return {

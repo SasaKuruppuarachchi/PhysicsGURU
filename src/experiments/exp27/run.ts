@@ -36,6 +36,8 @@ export interface RunState {
   partner: boolean;
   /** the offer to let the partner read was answered in this run */
   partnerAsked: boolean;
+  /** the cross-section: only on the "What if?" bench, which has no stages (D94) */
+  showInside: boolean;
   /** the tangent the student is turning, °C/min (graph stage; drawn on the overlay) */
   tangentDraft: number | null;
   /** bumps ~10×/s so the HUD can re-render with fresh sim values */
@@ -62,6 +64,7 @@ function fresh(seed: number) {
     atMark: false,
     partner: false,
     partnerAsked: false,
+    showInside: false,
     tangentDraft: null,
     hudTick: 0,
   };

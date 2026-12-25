@@ -34,7 +34,7 @@ import { FarView } from './FarView';
 /** Copies the simulation into the apparatus view every frame. */
 function ViewBinder({ view }: { view: SpectroView }) {
   useFrame(() => {
-    const b = useRun.getState().spectro;
+    const { spectro: b, whatIf } = useRun.getState();
     const s = b.state;
     view.telescope = s.telescope;
     view.table = s.table;
@@ -45,11 +45,13 @@ function ViewBinder({ view }: { view: SpectroView }) {
     view.prism = s.prism ? s.prism.rot : null;
     view.lampOn = s.lampOn;
     view.lit = b.lit();
-    const exam = useGame.getState().mode === 'exam';
+    const exam = !whatIf && useGame.getState().mode === 'exam';
     view.beams = exam
       ? []
       : b
           .images()
+          // "What if…?" for 21(ii) is about the refracted light alone
+          .filter((i) => !whatIf || b.sheet === 'i' || i.kind === 'refracted')
           .map((i) => i.at)
           .slice(0, 3);
     view.slit = s.slit;
@@ -84,6 +86,7 @@ const ABOVE = 0.045;
  * and turning with it, so the eyepiece, the prism and the light beyond are seen in one look.
  */
 function throughView(out: Pov, region: Region): boolean {
+  if (useRun.getState().whatIf) return false;
   if (atVernier()) {
     const v = useRun.getState().vernier;
     vernierAt(out.target, v);
@@ -150,6 +153,7 @@ function LampGroup({ view }: { view: SpectroView }) {
 
 export function Scene({ lite }: { lite: boolean }) {
   const view = useMemo(() => createSpectroView(), []);
+  const whatIf = useRun((s) => !!s.whatIf);
   return (
     <>
       <color attach="background" args={['#dfe7ea']} />
@@ -182,7 +186,7 @@ export function Scene({ lite }: { lite: boolean }) {
         pov={throughView}
         povBottom={loupesHeight}
       />
-      <InsetView preset={() => INSET_PRESET} fov={INSET_FOV} />
+      {!whatIf && <InsetView preset={() => INSET_PRESET} fov={INSET_FOV} />}
       <EyepieceView />
       <LoupeAnchors
         at={(_, out) => {

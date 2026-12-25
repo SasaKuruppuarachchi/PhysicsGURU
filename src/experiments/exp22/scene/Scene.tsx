@@ -8,7 +8,7 @@
  */
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
-import { useFrame } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import { Room } from '../../../apparatus/Room';
 import {
   AXIS_H,
@@ -24,14 +24,13 @@ import {
   benchX,
 } from '../../../apparatus/OpticalBench';
 import { CameraRig, povMix, type Pov, type Region } from '../../../apparatus/CameraRig';
-import { InsetView, LAYER_BENCH, insetBottom } from '../../../apparatus/InsetView';
+import { InsetView, LAYER_BENCH, LAYER_THROUGH, insetBottom } from '../../../apparatus/InsetView';
 import { LoupeAnchors, loupesHeight } from '../../../ui/Loupes';
 import { Placeable } from '../../../apparatus/Placeable';
 import { PerfProbe } from '../../../engine/PerfProbe';
 import { LayoutProbe } from '../../../apparatus/LayoutProbe';
 import { DEBUG } from '../../../app/debug';
 import { useRun } from '../run';
-import { useLabView } from '../../../engine/labView';
 import { useGame } from '../game';
 import { placeItem } from '../stages/s1Setup';
 import { CAMERA_PRESETS, FOV, INSET_FOV, INSET_PRESETS } from './cameras';
@@ -39,7 +38,7 @@ import { LAYOUT_RULES, SNAP_ZONES, START_CM, TRAY, type SetupItem } from './layo
 import { LENS_PARAMS as P } from '../../../sim/lensParams';
 import { kindOf } from '../content';
 import { CardPicture, FoundImage, Rays, ThroughTheLens } from './Optics';
-import { imageFound } from '../found';
+import { imageShown, lookingClose, readingNow, stageShown } from './shown';
 import { PAIRS, markOf, type MarkItem } from '../marks';
 import { RULE_TOP } from '../../../apparatus/OpticalBench';
 
@@ -50,7 +49,7 @@ function Item({ item, children }: { item: SetupItem; children: React.ReactNode }
       at={SNAP_ZONES[item]}
       tray={TRAY[item]}
       isPlaced={() => useRun.getState().placed[item]}
-      canPick={() => useGame.getState().stage === 'setup' && !useRun.getState().placed[item]}
+      canPick={() => inSetup() && !useRun.getState().placed[item]}
       place={() => placeItem(item)}
     >
       {children}
@@ -93,13 +92,13 @@ const state = () => bench().state;
 const ASIDE_Z = -0.12;
 /** the image of this step has just been found: the bench view shows it close */
 const foundNow = () => {
-  const st = useGame.getState().stage;
-  return (st === 'real' || st === 'virtual') && imageFound(st);
+  const st = stageShown();
+  return !useRun.getState().whatIf && (st === 'real' || st === 'virtual') && imageShown(st);
 };
 const inset = () => (useGame.getState().stage === 'rough' ? 'rough' : 'bench');
 const viewingEye = () =>
   ['real', 'virtual'].includes(useGame.getState().stage) && !useGame.getState().reading;
-const inSetup = () => useGame.getState().stage === 'setup';
+const inSetup = () => stageShown() === 'setup';
 
 /** Drawn only when the bench is seen from outside, not when looking through the lens. */
 function BenchOnly({ children }: { children: React.ReactNode }) {
@@ -112,15 +111,13 @@ function BenchOnly({ children }: { children: React.ReactNode }) {
 
 /** Looking close up now (into the eye, or at the card). */
 const closeUp = () => {
-  const st = useGame.getState().stage;
-  return (
-    useLabView.getState().look === 'close' && (st === 'rough' || st === 'real' || st === 'virtual')
-  );
+  const st = stageShown();
+  return lookingClose() && (st === 'rough' || st === 'real' || st === 'virtual');
 };
 
 /** Half way between the two marks being read, and how far apart they are, m. */
 function readSpan(): { mid: number; w: number } | null {
-  const q = useGame.getState().reading?.q;
+  const q = readingNow()?.q;
   if (!q) return null;
   const [a, b] = PAIRS[q].map(markOf);
   if (a === null || b === null || a === undefined || b === undefined) return null;
@@ -143,7 +140,7 @@ function throughView(out: Pov, region: Region): boolean {
   if (!closeUp()) return false;
   const run = useRun.getState();
   const b = run.bench;
-  if (useGame.getState().stage === 'rough') {
+  if (stageShown() === 'rough') {
     const x = benchX(run.card ?? 25);
     out.target.set(x + 0.01, AXIS_H, 0);
     out.position.set(x + 0.2, AXIS_H + 0.07, 0.19);
@@ -164,7 +161,7 @@ function Eye() {
   useFrame(() => {
     const g = ref.current;
     if (!g) return;
-    const stage = useGame.getState().stage;
+    const stage = stageShown();
     g.visible = stage === 'real' || stage === 'virtual';
     const b = useRun.getState().bench;
     g.position.set(benchX(b.eyeAt()), AXIS_H, (b.state.eyeSide * P.eyeSideCm) / 100);
@@ -186,7 +183,7 @@ function Card() {
     const g = ref.current;
     if (!g) return;
     const card = useRun.getState().card;
-    g.visible = useGame.getState().stage === 'rough' && card !== null;
+    g.visible = stageShown() === 'rough' && card !== null;
     if (card !== null) g.position.x = benchX(card);
   });
   return (
@@ -197,8 +194,21 @@ function Card() {
   );
 }
 
+/** Without the inset view: what only the bench, or only the eye, may see. */
+function OneView() {
+  const camera = useThree((s) => s.camera);
+  useFrame(() => {
+    camera.layers.set(0);
+    camera.layers.enable(povMix.value > 0.5 ? LAYER_THROUGH : LAYER_BENCH);
+  });
+  return null;
+}
+
 export function Scene({ lite }: { lite: boolean }) {
-  const kind = kindOf();
+  const whatIf = useRun((s) => !!s.whatIf);
+  // a "What if…?" test brings its own lens, whichever sheet is open
+  const itsKind = useRun((s) => s.bench.kind);
+  const kind = whatIf ? itsKind : kindOf();
   return (
     <>
       <color attach="background" args={['#e6f0ee']} />
@@ -241,7 +251,7 @@ export function Scene({ lite }: { lite: boolean }) {
             const at = state().search;
             if (inSetup()) return START_CM.search;
             // from the eye the tip counts, which leans a hair off its index mark
-            const lean = povMix.value === 1 && !useGame.getState().reading;
+            const lean = povMix.value === 1 && !readingNow();
             return at === null ? null : at + (lean ? bench().hidden.lean.search : 0);
           }}
           aside={() => !inSetup() && state().search === null && state().pinB === null}
@@ -276,10 +286,10 @@ export function Scene({ lite }: { lite: boolean }) {
         preset={() => (foundNow() ? 'found' : useRun.getState().camera)}
         zoom={() => false}
         pov={throughView}
-        povTop={insetBottom}
-        povBottom={() => (inSetup() || !viewingEye() ? loupesHeight() : 50)}
+        povTop={() => (whatIf ? 60 : insetBottom())}
+        povBottom={() => (whatIf || inSetup() || !viewingEye() ? loupesHeight() : 50)}
       />
-      <InsetView preset={() => INSET_PRESETS[inset()]} fov={INSET_FOV} />
+      {whatIf ? <OneView /> : <InsetView preset={() => INSET_PRESETS[inset()]} fov={INSET_FOV} />}
       <LoupeAnchors
         at={(id, out) => {
           const cm = markOf(id as MarkItem);

@@ -414,3 +414,9 @@ Each choice is in `src/experiments/exp21/content.ts` `CONFIG` or `src/sim/spectr
    the class?
 3. **The Sinhala** of `curious.*` in `src/experiments/exp26/locales/si.json` is a draft.
 4. **Try it at home** (sand and water in the sun): is it right for your students, also in the hills?
+5. **The other 15 pages (2026-12-26):** the same questions for each: Sinhala films, the Sinhala of `curious.*`, the
+   home tests. Nobody has tried "Water that walks" (35) with cups of two widths.
+6. **Words to check:** සෙක්ස්ටන්ටය, වර්තනාංකමානය, බහුරූපේක්ෂය, අවිදූර දෘෂ්ටිකත්වය, ස්වච්ඡය (21, 22), අධිශීතකරණය (27, 28).
+7. **Internal resistance and warmth:** the note in 37 says that r rises because the cell warms. A maker's document
+   (Energizer) says that r is larger in the cold. The pages only say that the cell "gets tired". Which should students
+   learn?

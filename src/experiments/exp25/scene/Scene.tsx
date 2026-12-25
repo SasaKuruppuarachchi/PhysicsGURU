@@ -116,9 +116,13 @@ function Bath({ v, lite }: { v: Views; lite: boolean }) {
 
 /** The bulb: held above the water until the set-up choice lowers it in. */
 function Bulb() {
-  const deep = useRun((s) => s.placed.bulb);
+  const deep = useRun((s) => s.placed.bulb && !s.bulbHalf);
+  const radius = useRun((s) => s.bulbScale) * BULB_R;
+  /** "What if?" (D94): a drop of water was left inside */
+  const wet = useRun((s) => s.lab.hidden.wet === true);
   // the refused "half in" choice shows the bulb half in the water until it goes in deep
-  const half = useGame((g) => g.setupTried.includes('shallow'));
+  const tried = useGame((g) => g.setupTried.includes('shallow'));
+  const half = useRun((s) => s.bulbHalf) || tried;
   const at = useMemo(
     () =>
       deep
@@ -129,7 +133,14 @@ function Bulb() {
   const to = useMemo(() => C_TOP_WORLD.clone().sub(at), [at]);
   return (
     <group name="part:bulb" position={at.toArray()}>
-      <GasBulb radius={BULB_R} to={to} />
+      <GasBulb radius={radius} to={to} />
+      {wet && (
+        // it lies in the bottom of the bulb; drawn after the bath and the bulb, or it would not show
+        <mesh position={[0, -radius * 0.68, 0]} scale={[1, 0.45, 1]} renderOrder={4}>
+          <sphereGeometry args={[radius * 0.6, 16, 10]} />
+          <meshLambertMaterial color="#0b5c92" transparent opacity={0.9} />
+        </mesh>
+      )}
     </group>
   );
 }

@@ -15,9 +15,9 @@ export const SOUNDS: LabSounds<RunState> = {
   open: () => ({ boil: false }),
   beds: (r, stage) => {
     const g = r.lab.state.gen;
-    const bench = !['calc', 'viva', 'results'].includes(stage);
+    const bench = !!r.script || !['calc', 'viva', 'results'].includes(stage);
     const size = { off: 0, low: 0.35, gentle: 0.6, high: 1 }[g.flame];
-    const near = stage === 'steam' ? 1 : 0.6;
+    const near = stage === 'steam' || r.script ? 1 : 0.6;
     return {
       flame: bench ? size * near : 0,
       boil: bench && g.rate > 0 ? 0.7 * near : 0,

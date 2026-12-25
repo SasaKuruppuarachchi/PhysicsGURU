@@ -85,7 +85,8 @@ export function driveFrame(realDelta: number, acc: { v: number }): void {
   let n = Math.floor(acc.v / BRIDGE_DT);
   acc.v -= n * BRIDGE_DT;
   while (n-- > 0) run.lab.step();
-  watch();
+  // a "What if…?" is not part of the attempt: no mistakes, no notices
+  if (!run.whatIf) watch();
 }
 
 /** Run time forward now (auto-fill, tests). */

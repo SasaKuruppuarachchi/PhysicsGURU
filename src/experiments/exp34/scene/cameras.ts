@@ -8,6 +8,8 @@ export const CAMERA_PRESETS = {
   box: { target: [0.26, 0.05, -0.13], dir: [0, 1.0, 1], fit: { w: 0.3, h: 0.18 } },
   /** the water bath on its tripod with the burner under it, and the coil's leads to the bridge */
   bath: { target: [-0.33, 0.17, -0.27], dir: [0.3, 0.42, 1], fit: { w: 0.44, h: 0.4 } },
+  /** the same with the whole thermometer, to see it rise ("What if…?") */
+  heat: { target: [-0.38, 0.24, -0.27], dir: [0.3, 0.3, 1], fit: { w: 0.34, h: 0.6 } },
   /** the whole wire and its scale, from the front */
   wire: { target: [0, 0.02, 0.04], dir: [0, 0.9, 1], fit: { w: 1.12, h: 0.22 } },
 } satisfies Record<string, CameraPreset>;

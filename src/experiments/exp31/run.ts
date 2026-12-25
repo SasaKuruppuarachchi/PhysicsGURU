@@ -27,6 +27,10 @@ export interface RunState {
   calliperAt: number;
   /** the tool chosen for d */
   dTool: 'vernier' | 'rule' | null;
+  /** "What if…?" (D94): the bench plays by itself; nothing is told or scored */
+  playing?: boolean;
+  /** and the rod is drawn as stainless steel */
+  steelRod?: boolean;
   /** bumps ~10×/s so the HUD can re-render with fresh sim values */
   hudTick: number;
   set: (p: Partial<RunState>) => void;

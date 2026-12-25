@@ -32,6 +32,8 @@ function onStop(stop: 'low' | 'high'): Meter | null {
 
 function watch(): void {
   const run = useRun.getState();
+  // a "What if…?" test is not the student's attempt
+  if (run.whatIf) return;
   const s = run.lab.state;
   const practice = useGame.getState().mode === 'practice';
   // the meter's name in the student's language (notice vars are not translated)

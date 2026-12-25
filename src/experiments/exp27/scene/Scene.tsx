@@ -4,16 +4,16 @@
  * beakers of hot water and hot coconut oil. Rendering reads the simulation and the run store; it
  * owns no physics.
  */
-import { useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
-import { useFrame } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import { Room, ClampStand } from '../../../apparatus/Room';
-import { Calorimeter, CAL } from '../../../apparatus/Calorimeter';
+import { Calorimeter, CAL, CAL_HEIGHT } from '../../../apparatus/Calorimeter';
 import { Thermometer, threadTopY, READ_VIEW_SHIFT } from '../../../apparatus/Thermometer';
 import { Balance } from '../../../apparatus/Balance';
 import { Beaker } from '../../../apparatus/Beaker';
 import { DeskFan } from '../../../apparatus/Fan';
-import { COLORS } from '../../../apparatus/palette';
+import { COLORS, lambert } from '../../../apparatus/palette';
 import { createViews, type LabViews } from '../../../apparatus/views';
 import { balancePointer, riderSum } from '../../../sim/instruments';
 import { COOL_PARAMS } from '../../../sim/coolParams';
@@ -81,6 +81,7 @@ function ViewBinder({ views }: { views: LabViews }) {
     cal.waterLevel = lab.depth;
     cal.lidAside += ((s.lid ? 0 : 1) - cal.lidAside) * 0.1;
     cal.stirOffset = s.stirring ? 0.01 * (0.5 + 0.5 * Math.sin(clock.elapsedTime * 5)) : 0;
+    cal.cutaway += ((run.showInside ? 1 : 0) - cal.cutaway) * 0.06;
     // the fill mark, while pouring
     cal.ghostLevel = activeKind() && run.stopwatchStart === null ? lab.hidden.markDepth : null;
 
@@ -207,6 +208,8 @@ function CalorimeterGroup({ views }: { views: LabViews }) {
     if (run.calorimeterAt === 'balance' && run.placed.calorimeter)
       g.position.y += views.balance.panOffset;
   });
+  /** "What if?" (D94): the wall is painted a dull black instead of polished */
+  const black = useRun((s) => (s.lab.hidden.emissivity ?? 0) > 0.5);
   const tint = () => (useRun.getState().lab.state.contents === 'liquid' ? OIL : COLORS.water);
   return (
     <group
@@ -221,6 +224,17 @@ function CalorimeterGroup({ views }: { views: LabViews }) {
       }}
     >
       <Calorimeter view={views.calorimeter} lidRest={LID_REST} polished tint={tint} />
+      {black && (
+        <mesh
+          position={[0, CAL_HEIGHT / 2, 0]}
+          material={lambert(COLORS.black)}
+          userData={{ noCollide: true }}
+        >
+          <cylinderGeometry
+            args={[CAL.innerRadius + 0.0022, CAL.innerRadius + 0.0022, CAL_HEIGHT, 28, 1, true]}
+          />
+        </mesh>
+      )}
     </group>
   );
 }
@@ -281,6 +295,11 @@ function PourBeaker({ kind, rest }: { kind: 'water' | 'liquid'; rest: THREE.Vect
 
 export function Scene({ lite }: { lite: boolean }) {
   const views = useMemo(() => createViews(), []);
+  const gl = useThree((s) => s.gl);
+  const inside = useRun((s) => s.showInside);
+  useEffect(() => {
+    if (inside) gl.localClippingEnabled = true; // the calorimeter's cross-section
+  }, [gl, inside]);
   const fanOn = () => useRun.getState().lab.state.fan > 0;
   const fanLevel = () => useRun.getState().lab.state.fan / (COOL_PARAMS.fanH.length - 1);
   return (

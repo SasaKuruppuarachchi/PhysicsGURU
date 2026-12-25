@@ -29,6 +29,9 @@ export interface RunState {
   endSides: { A: number; B: number };
   /** k₁ at the last touch of the jockey (null: no touch yet in this balance) */
   lastTouchLoad: boolean | null;
+  /** "What if…?" has the bench (D94): the driver records nothing, the jockey is on the wire, the graph
+   * has come this far along x, and a second cell may stand beside the first */
+  whatIf?: { far: number; secondCell: boolean };
   hudTick: number;
   /** bumped by every action on the apparatus, so panels redraw at once */
   ver: number;

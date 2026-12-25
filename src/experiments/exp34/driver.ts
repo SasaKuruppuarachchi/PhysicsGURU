@@ -128,6 +128,15 @@ export function driveFrame(realDelta: number, acc: { v: number }): void {
     acc.v = 0;
     return;
   }
+  // a "What if…?" is not part of the attempt: its own steps, no mistakes, no notices
+  if (run.whatIf) {
+    acc.v += d * run.speed;
+    let n = Math.floor(acc.v / ALPHA_DT);
+    acc.v -= n * ALPHA_DT;
+    const step = run.whatIf.step ?? (() => run.lab.step());
+    while (n-- > 0) step();
+    return;
+  }
   // stirring: on while the student keeps it on, and always at fast-forward
   if ((run.stirOn || run.speed > 1) && run.lab.bath.stirUntil - run.lab.state.t < 1) run.lab.stir();
   acc.v += d * run.speed;

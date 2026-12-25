@@ -77,6 +77,25 @@ export const STRAPS: { from: THREE.Vector3; to: THREE.Vector3 }[] = [
   { from: up(LAYOUT.bridge, ...BRIDGE.posts.gapR2), to: up(LAYOUT.coil, ...COIL.right) },
 ];
 
+/** "What if…?": the box in the right gap and the unknown in the left */
+export const SWAPPED = {
+  box: LAYOUT.coil,
+  coil: LAYOUT.box,
+  straps: [
+    { from: up(LAYOUT.bridge, ...BRIDGE.posts.gapL1), to: up(LAYOUT.box, ...COIL.left) },
+    { from: up(LAYOUT.bridge, ...BRIDGE.posts.gapL2), to: up(LAYOUT.box, ...COIL.right) },
+    { from: up(LAYOUT.bridge, ...BRIDGE.posts.gapR1), to: up(LAYOUT.coil, ...BOX.left) },
+    { from: up(LAYOUT.bridge, ...BRIDGE.posts.gapR2), to: up(LAYOUT.coil, ...BOX.right) },
+  ],
+};
+/** "What if…?": a second cell in series, between the first one and A */
+const CELL_2 = new THREE.Vector3(0.24, 0, -0.275);
+export const SECOND_CELL = {
+  at: CELL_2,
+  plus: up(CELL_2, ...CELL.plus),
+  minus: up(CELL_2, ...CELL.minus),
+};
+
 /** The jockey on the wire at x cm: its knife edge (world). */
 export function jockeyOnWire(x: number, lifted: number): THREE.Vector3 {
   return new THREE.Vector3(wireX(x), BRIDGE.wireY + lifted, BRIDGE.wireZ);

@@ -11,6 +11,8 @@ export const CAMERA_PRESETS = {
   pour: { target: [0.12, 0.07, 0.18], dir: [0.05, 0.6, 1], fit: { w: 0.28, h: 0.24 } },
   ice: { target: [0.12, 0.08, 0.03], dir: [0.05, 0.55, 1], fit: { w: 0.32, h: 0.26 } },
   jacket: { target: [-0.06, 0.17, -0.02], dir: [0.1, 0.25, 1], fit: { w: 0.44, h: 0.4 } },
+  /** "What if…?": the tip and what comes out of it */
+  tip: { target: [-0.004, 0.088, 0.006], dir: [0.1, 1.05, 1], fit: { w: 0.088, h: 0.075 } },
   // from above, so the tip and the water inside the calorimeter both show
   jet: { target: [-0.008, 0.1, 0.007], dir: [0.12, 0.85, 1], fit: { w: 0.15, h: 0.15 } },
 } satisfies Record<string, CameraPreset>;

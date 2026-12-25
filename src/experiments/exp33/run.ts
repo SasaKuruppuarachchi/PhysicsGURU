@@ -10,6 +10,18 @@ import type { CameraPresetId } from './scene/cameras';
 import { SETUP_ITEMS, type SetupItem } from './scene/layout';
 import type { TerminalId } from './wiring';
 
+/** The bench as "What if…?" (D94) shows it, outside every stage: the jockey is on the wire. */
+export interface WhatIfBench {
+  /** equal cells in series */
+  cells: 1 | 2;
+  /** the box in the right gap, the unknown in the left */
+  swapped: boolean;
+  /** the camera stays with the jockey and the galvanometer */
+  follow: boolean;
+  /** the farthest place touched so far, cm */
+  reached: number;
+}
+
 export interface RunState {
   seed: number;
   lab: MetreBridgeLab;
@@ -30,6 +42,7 @@ export interface RunState {
   hudTick: number;
   /** bumped by every action on the apparatus, so panels redraw at once */
   ver: number;
+  whatIf?: WhatIfBench;
   set: (p: Partial<RunState>) => void;
   reset: (seed?: number) => void;
 }

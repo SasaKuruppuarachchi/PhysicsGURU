@@ -138,3 +138,40 @@ test('from the results: a test runs to its end, and the results are as they were
   await page.getByTestId('again').click();
   await expect(page.getByTestId('stage-panel')).toBeVisible();
 });
+
+/** Every page there is: what it shows fits, and every test opens and ends without an error. */
+const PAGES = [
+  ...['exp21i', 'exp21ii', 'exp22i', 'exp22ii', 'exp25', 'exp26', 'exp27', 'exp28', 'exp29'],
+  ...['exp30', 'exp31', 'exp32', 'exp33', 'exp34', 'exp35', 'exp37'],
+];
+for (const id of PAGES)
+  test(`${id}: the page and all its tests`, async ({ page }) => {
+    test.setTimeout(300_000);
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+    await page.goto('/');
+    await page.getByTestId('open-studies').click();
+    await expect(page.locator('.curious-door')).toHaveCount(PAGES.length);
+    await page.getByTestId(`curious-${id}`).click();
+    await page.getByTestId('curious-answer-show').click();
+    for (const c of await page.locator('.cu-around-card button').all()) await c.click();
+    await page.getByTestId('curious-home-show').click();
+    // no text key instead of a text
+    expect(await page.getByTestId('curious').innerText()).not.toMatch(/curious\.|\{\{/);
+    await look(page, '.curious');
+    const tests = page.locator('.cu-tests button');
+    const n = await tests.count();
+    expect(n).toBeGreaterThanOrEqual(4);
+    for (let i = 0; i < n; i++) {
+      await tests.nth(i).click();
+      await page.getByTestId('whatif-same').click();
+      await page.getByTestId('whatif-skip').click();
+      await expect(page.getByTestId('whatif-result')).toBeVisible();
+      expect(await page.getByTestId('whatif').innerText()).not.toMatch(/curious\.|\{\{|NaN/);
+      if (i === 0) await look(page, '.whatif');
+      await page.getByTestId('whatif-close').click();
+    }
+    await expect(page.getByTestId('curious-if-count')).toContainText(String(n));
+    expect(errors).toEqual([]);
+  });

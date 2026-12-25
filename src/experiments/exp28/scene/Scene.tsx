@@ -84,11 +84,11 @@ function ViewBinder({ views }: { views: LabViews }) {
     const cal = views.calorimeter;
     cal.waterLevel = lab.waterLevel();
     // the lid goes aside while warm water is poured in, and lifts while a piece goes in
-    const aside = stage === 'm2' && onSupports ? 1 : 0;
+    const aside = (stage === 'm2' || run.showPour) && onSupports ? 1 : 0;
     cal.lidAside += (aside - cal.lidAside) * 0.1;
     const open = run.held.phase === 'above' || run.held.phase === 'lowering' ? 1 : 0;
     cal.lidOpen += (open - cal.lidOpen) * 0.15;
-    const cut = CUT_STAGES.includes(stage) && run.cut.calorimeter ? 1 : 0;
+    const cut = run.showInside || (CUT_STAGES.includes(stage) && run.cut.calorimeter) ? 1 : 0;
     cal.cutaway += (cut - cal.cutaway) * 0.06;
     cal.dew = Math.min(1, s.dewMass / DEW_FULL);
     const stirring = (run.speed > 1 && run.thermoIn) || s.t < run.stirUntil;
@@ -107,8 +107,9 @@ function ViewBinder({ views }: { views: LabViews }) {
     const trueG = onSupports ? 0 : lab.massTotal * 1000;
     views.balance.pointer = balancePointer(trueG, riderSum(run.riders));
     views.balance.load = onSupports ? 'none' : 'calorimeter';
-    views.beaker.tilt += ((run.pouring ? 1 : 0) - views.beaker.tilt) * 0.12;
-    views.beaker.pouring = run.pouring && views.beaker.tilt > 0.8;
+    const pouring = run.pouring || run.showPour;
+    views.beaker.tilt += ((pouring ? 1 : 0) - views.beaker.tilt) * 0.12;
+    views.beaker.pouring = pouring && views.beaker.tilt > 0.8;
     views.splash.count = run.splashCount;
   }, -1);
   return null;
@@ -236,8 +237,9 @@ function BeakerGroup({ views }: { views: LabViews }) {
   useFrame((_, delta) => {
     const g = ref.current;
     if (!g) return;
+    const { pouring, showPour } = useRun.getState();
     g.position.lerp(
-      useRun.getState().pouring ? BEAKER_POUR : LAYOUT.beakerRest,
+      pouring || showPour ? BEAKER_POUR : LAYOUT.beakerRest,
       1 - Math.exp(-delta * 5),
     );
   });

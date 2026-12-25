@@ -8,6 +8,9 @@ export const CAMERA_PRESETS = {
   // from the pan to the pointer and its zero mark at the right end of the beams
   balance: { target: [0.41, 0.1, 0.06], dir: [0, 0.3, 1], fit: { w: 0.47, h: 0.2 } },
   calorimeter: { target: [-0.08, 0.16, 0], dir: [0.15, 0.3, 1], fit: { w: 0.5, h: 0.3 } },
+  /** the whole fan with the calorimeter; the contents in the cross-section, and the thread of the thermometer ("What if?", D94) */
+  wind: { target: [-0.15, 0.17, 0], dir: [0.12, 0.25, 1], fit: { w: 0.5, h: 0.26 } },
+  inside: { target: [0.01, 0.215, 0], dir: [0.1, 0.25, 1], fit: { w: 0.17, h: 0.24 } },
 } satisfies Record<string, CameraPreset>;
 
 export type CameraPresetId = keyof typeof CAMERA_PRESETS;

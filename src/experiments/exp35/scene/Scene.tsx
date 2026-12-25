@@ -68,8 +68,8 @@ function SimDriver() {
   return null;
 }
 
-/** The jockey is on the wire in the balancing step, else at its rest place. */
-const onWire = () => useGame.getState().stage === 'balance';
+/** The jockey is on the wire in the balancing step and in "What if…?", else at its rest place. */
+const onWire = () => useGame.getState().stage === 'balance' || !!useRun.getState().whatIf;
 
 interface Views {
   galvo: GalvoView;
@@ -99,7 +99,10 @@ function Item({
       at={at}
       tray={TRAY[item]}
       isPlaced={() => useRun.getState().placed[item]}
-      canPick={() => useGame.getState().stage === 'setup' && !useRun.getState().placed[item]}
+      canPick={() => {
+        const run = useRun.getState();
+        return useGame.getState().stage === 'setup' && !run.placed[item] && !run.whatIf;
+      }}
       place={() => placeItem(item)}
     >
       {children}

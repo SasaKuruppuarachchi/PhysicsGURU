@@ -66,6 +66,7 @@ export function resetAttemptWatch(): void {
 
 function watch(): void {
   const run = useRun.getState();
+  if (run.script) return;
   const lab = run.lab;
   const g = useGame.getState();
   const practice = g.mode === 'practice';
@@ -119,6 +120,11 @@ function watch(): void {
 function stepOnce(): boolean {
   const run = useRun.getState();
   const lab = run.lab;
+  if (run.script) {
+    run.script(lab);
+    lab.step();
+    return true;
+  }
   // while time runs fast the stirrer keeps going by itself: a student cannot tap fast enough
   const wet = lab.state.waterMass > 0 && (run.calAt === 'ice' || run.calAt === 'jacket');
   const stirring = (run.speed > 1 && wet) || lab.state.t < run.stirUntil;

@@ -31,6 +31,10 @@ export interface RunState {
   riders: number[];
   pouring: boolean;
   stirUntil: number;
+  /** "What if…?" (D94): asked before every step instead of the student; nothing is told or scored */
+  script?: (lab: SteamLab) => void;
+  /** and boiling water comes out of the jet, not steam */
+  drip?: boolean;
   /** bumps ~10×/s so the HUD can re-render with fresh sim values */
   hudTick: number;
   set: (p: Partial<RunState>) => void;

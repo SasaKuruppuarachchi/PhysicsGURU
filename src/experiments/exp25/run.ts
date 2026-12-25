@@ -26,6 +26,9 @@ export interface RunState {
   placed: Record<SetupItem, boolean>;
   /** the zoomed view open over the scene */
   zoom: 'levels' | 'baro' | 'thermo' | null;
+  /** the "What if?" bench (D94), which has no stages: the bulb half out of the water, or larger */
+  bulbHalf: boolean;
+  bulbScale: number;
   hudTick: number;
   /** bumped by every action on the apparatus, so panels redraw at once */
   ver: number;
@@ -45,6 +48,8 @@ function fresh(seed: number) {
     camera: 'overview' as CameraPresetId,
     placed: Object.fromEntries(SETUP_ITEMS.map((k) => [k, false])) as Record<SetupItem, boolean>,
     zoom: null,
+    bulbHalf: false,
+    bulbScale: 1,
     hudTick: 0,
     ver: 0,
   };
