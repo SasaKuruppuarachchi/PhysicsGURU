@@ -424,6 +424,32 @@ small {
   margin: 0;
   color: var(--primary);
 }
+/* the motto: a light on a dark ground */
+.about-motto {
+  text-align: center;
+  color: #fff6dc;
+  background: radial-gradient(ellipse 90% 120% at 50% 0%, #7a5a1c, #24303f 60%, #16202c);
+}
+.about-motto h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+.about-pali {
+  margin: 6px 0 0;
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #ffd98a;
+}
+.about-pali-latin {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+  letter-spacing: 0.06em;
+}
+.about-motto .muted {
+  margin: 0;
+  color: #efe6d2;
+}
 .about-credit {
   padding: 10px 12px;
   margin: 10px 0;

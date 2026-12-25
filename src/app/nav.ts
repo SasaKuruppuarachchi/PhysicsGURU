@@ -8,6 +8,8 @@ export type Screen =
   /** the detailed theory animations: the list, and one of them (D78) */
   | { name: 'studies' }
   | { name: 'study'; id: string }
+  /** "Still curious?" of a practical (D94) */
+  | { name: 'curious'; id: string }
   | { name: 'settings' }
   | { name: 'about' }
   | { name: 'history' }
@@ -45,7 +47,9 @@ export const useNav = create<NavState>()((set, get) => ({
   screen: { name: 'home' },
   go: (screen) => {
     // a finished practical is not a place to come back to: the next screen takes its entry
-    const replace = get().screen.name === 'experiment';
+    // (nor is a film that has been seen to its end)
+    const from = get().screen.name;
+    const replace = from === 'experiment' || (from === 'study' && screen.name === 'curious');
     if (hasHistory) {
       if (!replace) scrolls[depth++] = window.scrollY;
       const e: Entry = { pg: { screen, depth } };

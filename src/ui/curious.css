@@ -1,0 +1,306 @@
+/* "Still curious?" (D94): from the sunny beach down to the dark sea floor. */
+.curious {
+  position: fixed;
+  inset: 0;
+  /* over the lab and a finished film, under the 🐞 button */
+  z-index: 35;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #07263f;
+  color: var(--ink);
+}
+.cu-hero {
+  position: relative;
+}
+.cu-hero > svg {
+  display: block;
+  width: 100%;
+  height: min(46dvh, 320px);
+}
+.cu-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: max(10px, env(safe-area-inset-top)) 12px 0;
+}
+body:has(.fb-open) .cu-top {
+  padding-right: 68px;
+}
+.cu-top h1 {
+  margin: 0;
+  padding: 6px 14px;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 88%);
+  font-size: 1.2rem;
+}
+/* each layer slides over the end of the one above */
+.cu-band {
+  position: relative;
+  margin-top: -26px;
+  padding: 22px 16px 52px;
+  border-radius: 28px 28px 0 0;
+}
+.cu-in {
+  max-width: 720px;
+  margin: 0 auto;
+}
+.cu-band h2 {
+  margin: 0 0 10px;
+  font-size: 1.3rem;
+}
+.cu-band .btn {
+  color: var(--ink);
+}
+.cu-band .btn.primary {
+  color: var(--primary-ink);
+}
+.cu-puzzle {
+  background: #fffaf0;
+}
+.cu-around {
+  background: #ffe9bf;
+}
+.cu-whatIf {
+  background: #d4f0ee;
+}
+.cu-home {
+  background: #a5dfe2;
+}
+.cu-watch {
+  background: #156b86;
+  color: #fff;
+}
+.cu-read {
+  background: #115573;
+  color: #fff;
+}
+.cu-deep {
+  background: #0c3d5c;
+  color: #fff;
+}
+.cu-unknown {
+  padding-bottom: max(40px, env(safe-area-inset-bottom));
+  background: #07263f;
+  color: #fff;
+}
+.cu-question {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.cu-card {
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 3px 12px rgb(7 38 63 / 18%);
+}
+div.cu-card {
+  padding: 14px 16px;
+}
+.cu-card h3 {
+  margin: 0 0 8px;
+}
+.cu-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 14px;
+  align-items: start;
+}
+div.cu-around-card {
+  overflow: hidden;
+  padding: 0;
+}
+.cu-around-card svg {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 3;
+  max-height: 200px;
+}
+.cu-around-card button {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.curious a:focus-visible,
+.cu-around-card button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+.cu-tap {
+  color: var(--primary);
+  font-weight: 700;
+}
+.cu-around-card > p {
+  margin: 0;
+  padding: 0 14px 14px;
+}
+.cu-tests {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 10px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.cu-tests .btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 100%;
+  text-align: left;
+}
+.cu-tests .btn > :first-child {
+  color: var(--primary);
+}
+.cu-card ol {
+  margin: 0 0 12px;
+  padding-left: 1.5em;
+}
+.cu-card li {
+  margin-bottom: 6px;
+}
+.cu-care {
+  padding: 8px 12px;
+  border-left: 4px solid var(--accent);
+  background: #fff6dc;
+}
+.cu-links {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cu-links a {
+  display: flex;
+  gap: 12px;
+  padding: 14px;
+  text-decoration: none;
+}
+.cu-links a > :last-child {
+  flex: 1;
+  min-width: 0;
+}
+.cu-kind {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #e3f3f2;
+  color: var(--primary);
+  font-size: 1.2rem;
+}
+.cu-links strong,
+.cu-name {
+  display: block;
+}
+.cu-name {
+  color: var(--primary);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.cu-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  color: var(--ink-soft);
+}
+.cu-table {
+  width: 100%;
+  margin-bottom: 12px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.cu-table th,
+.cu-table td {
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+.cu-table th:first-child {
+  text-align: left;
+}
+.cu-table thead small {
+  display: block;
+  font-weight: 400;
+}
+.cu-found {
+  color: var(--primary);
+}
+.cu-deep div.cu-card {
+  margin-bottom: 14px;
+}
+.cu-end {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+/* small signs of life (off with prefers-reduced-motion: the global rule) */
+.cu-waves {
+  animation: cu-drift 5s ease-in-out infinite alternate;
+}
+.cu-heat {
+  animation: cu-rise 2.6s ease-in-out infinite;
+}
+.cu-flow {
+  stroke-dasharray: 10 6;
+  animation: cu-flow 1.2s linear infinite;
+}
+.cu-spin {
+  transform-origin: 34px 50px;
+  animation: cu-spin 6s linear infinite;
+}
+.cu-glow {
+  animation: cu-glow 2.4s ease-in-out infinite alternate;
+}
+@keyframes cu-drift {
+  to {
+    transform: translateX(-14px);
+  }
+}
+@keyframes cu-rise {
+  from {
+    transform: translateY(6px);
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.9;
+  }
+  to {
+    transform: translateY(-8px);
+    opacity: 0;
+  }
+}
+@keyframes cu-flow {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+@keyframes cu-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes cu-glow {
+  from {
+    opacity: 0.55;
+  }
+}

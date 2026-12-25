@@ -8,6 +8,7 @@
   "about.portfolio": "Portfolio ↗",
   "about.concept": "Concept & Educational Content",
   "about.facebook": "Facebook ↗",
+  "about.motto": "Our motivation",
   "about.free": {
     "text": "නොමිලේ · Offline ක්‍රියා කරයි · ඔබ 🐞 report එකක් යැව්වොත් මිස කිසිවක් නොයවයි",
     "_review": true
@@ -156,6 +157,31 @@
   "study.nextPart": "Next part",
   "study.done": "Done",
   "study.practical": "Do the practical",
+  "curious.title": "Still curious?",
+  "curious.open": "Find out",
+  "curious.showWhy": "Show me why",
+  "curious.s.around": "See it around you",
+  "curious.s.whatIf": "What if…?",
+  "curious.s.home": "Try it at home",
+  "curious.s.watch": "Watch and play",
+  "curious.s.read": "Read",
+  "curious.s.deep": "Go deep",
+  "curious.s.unknown": "Nobody knows yet",
+  "curious.tried": "Tried: {{n}} of {{all}}",
+  "curious.homeShow": "What should I see?",
+  "curious.outside": {
+    "text": "මේවා app එකෙන් පිටත විවෘත වේ. ඒ සඳහා online සිටිය යුතුය. ● වැඩි වන තරමට ගැඹුරු වේ.",
+    "_review": true
+  },
+  "curious.lang.en": "English",
+  "curious.lang.si": {
+    "text": "සිංහල",
+    "_review": true
+  },
+  "curious.minutes": "{{n}} min",
+  "curious.depth": "Depth {{n}} of 5",
+  "curious.toResult": "To the result",
+  "curious.nextIf": "Next “What if”",
   "reward.why.x2": "මෙම පරීක්ෂණයේ 70 % හෝ ඊට වැඩි පළමු exam එක",
   "reward.why.x3": "Exam එකක සියල්ලටම තරු තුන",
   "reward.how": "How to earn more",

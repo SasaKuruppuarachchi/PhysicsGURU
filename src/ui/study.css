@@ -161,6 +161,18 @@ body:has(.fb-open) .study-top {
 .study-check .wrong {
   color: #ffb4a8;
 }
+.study-curious {
+  margin-top: 4px;
+  padding: 10px 12px;
+  border: 2px solid #ffcf7a;
+  border-radius: 14px;
+  background: rgb(255 207 122 / 12%);
+}
+.study-curious button {
+  margin-top: 8px;
+  background: #ffcf7a;
+  color: #04121a;
+}
 .study-controls {
   display: flex;
   gap: 8px;

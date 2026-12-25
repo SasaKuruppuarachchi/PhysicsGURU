@@ -21,6 +21,7 @@ import {
   type StudyClock,
 } from '../engine/study';
 import type { Shot } from '../engine/theory';
+import { curiousKey } from '../engine/curious';
 import { Eq, eqText, Say } from './Eq';
 import { placeLabels, type LabelEls } from './theoryLabels';
 import { play as sound } from './sound';
@@ -112,11 +113,14 @@ export function StudyPlayer({
   study,
   onClose,
   onPractical,
+  onCurious,
 }: {
   study: Study;
   onClose: () => void;
   /** opened from the list: the practical itself is offered at the end */
   onPractical?: () => void;
+  /** the last part ends with a puzzle and the way to the "Still curious?" page (D94) */
+  onCurious?: () => void;
 }) {
   const t = useT();
   const et = study.useExpT();
@@ -492,6 +496,16 @@ export function StudyPlayer({
             <p className="study-say" data-testid="study-say">
               <Say s={step.say} />
             </p>
+          )}
+          {done && onCurious && (
+            <div className="study-curious" data-testid="study-curious">
+              <p>
+                <strong>🔭 {label('curious.title')}</strong> {et(curiousKey(study.id))}
+              </p>
+              <button onClick={onCurious} data-testid="study-curious-open">
+                {label('curious.open')} →
+              </button>
+            </div>
           )}
         </div>
         <div className="study-controls">

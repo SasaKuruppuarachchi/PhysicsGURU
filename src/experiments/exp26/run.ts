@@ -36,6 +36,8 @@ export interface RunState {
   stopwatchStart: number | null;
   /** cross-section switched on per part (eye buttons; only shown in the steps that use them) */
   cut: { heater: boolean; calorimeter: boolean };
+  /** both cross-sections, in any step: the "What if?" bench has no steps (D94) */
+  showInside: boolean;
   /** sim time the heater water started boiling */
   boilT: number | null;
   /** the active stage's next reading mark (sim time), or null; the driver pauses there */
@@ -71,6 +73,7 @@ function fresh(seed: number, altitudeM: number) {
     hudTick: 0,
     boilT: null as number | null,
     cut: { heater: false, calorimeter: false },
+    showInside: false,
     nextMark: null as (() => number | null) | null,
     atMark: false,
   };

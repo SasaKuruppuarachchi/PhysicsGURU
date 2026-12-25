@@ -28,6 +28,18 @@ export function About() {
         </div>
       </section>
 
+      <section className="card about-motto" data-testid="about-motto">
+        <h2 {...enLang(t('about.motto'))}>{t('about.motto')}</h2>
+        {/* Pali, the same in every language: in Sinhala letters and in Latin ones */}
+        <p className="about-pali" lang="pi-Sinh">
+          ආලොකො උදපාදි
+        </p>
+        <p className="about-pali-latin" lang="pi-Latn">
+          Aloko Udapadi
+        </p>
+        <p className="muted">{t('about.mottoMeaning')}</p>
+      </section>
+
       <Credit
         heading={t('about.createdBy')}
         name={t('about.creatorName')}

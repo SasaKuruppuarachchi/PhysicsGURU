@@ -265,6 +265,12 @@ test('about screen credits the creator with a portfolio link', async ({ page }) 
   await expect(link.locator('img')).toHaveJSProperty('complete', true);
 });
 
+test('about screen shows the motto', async ({ page }) => {
+  await page.goto('/');
+  await page.getByTestId('nav-about').click();
+  await expect(page.getByTestId('about-motto')).toContainText('Aloko Udapadi');
+});
+
 test('about screen credits the concept and educational content', async ({ page }) => {
   await page.goto('/');
   await page.getByTestId('nav-about').click();

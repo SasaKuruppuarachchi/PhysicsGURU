@@ -153,6 +153,14 @@
     "text": "ෆේස්බුක් පිටුව ↗",
     "_review": true
   },
+  "about.motto": {
+    "text": "අපගේ අභිප්‍රේරණය",
+    "_review": true
+  },
+  "about.mottoMeaning": {
+    "text": "“ආලෝකය පහළ විය.” අවබෝධය ලැබූ මොහොත ගැන බුදුන් වහන්සේ ධම්මචක්කප්පවත්තන සූත්‍රයේ වදාළ වචනයි.",
+    "_review": true
+  },
   "about.free": {
     "text": "නොමිලේ · අන්තර්ජාලය නැතිවත් ක්‍රියා කරයි · ඔබ 🐞 වාර්තාවක් යැව්වොත් මිස කිසිවක් නොයවයි",
     "_review": true
@@ -932,6 +940,86 @@
   },
   "study.practical": {
     "text": "පරීක්ෂණය කරමු",
+    "_review": true
+  },
+  "curious.title": {
+    "text": "තවත් දැනගන්න ආසද?",
+    "_review": true
+  },
+  "curious.open": {
+    "text": "සොයා බලන්න",
+    "_review": true
+  },
+  "curious.showWhy": {
+    "text": "හේතුව බලන්න",
+    "_review": true
+  },
+  "curious.s.around": {
+    "text": "ඔබ වටා ඇති දේවල",
+    "_review": true
+  },
+  "curious.s.whatIf": {
+    "text": "එහෙම වුණොත්…?",
+    "_review": true
+  },
+  "curious.s.home": {
+    "text": "ගෙදරදී කර බලන්න",
+    "_review": true
+  },
+  "curious.s.watch": {
+    "text": "නරඹන්න, අත්හදා බලන්න",
+    "_review": true
+  },
+  "curious.s.read": {
+    "text": "කියවන්න",
+    "_review": true
+  },
+  "curious.s.deep": {
+    "text": "තව ගැඹුරට",
+    "_review": true
+  },
+  "curious.s.unknown": {
+    "text": "තවම කිසිවෙකු නොදනී",
+    "_review": true
+  },
+  "curious.tried": {
+    "text": "කර බැලූ ගණන: {{all}} න් {{n}}",
+    "_review": true
+  },
+  "curious.ownIf": {
+    "text": "ඔබටත් මෙවැනි ප්‍රශ්නයක් තිබේද? එය ලියා තබන්න. වරකට වෙනස් කරන්න එක දෙයක් පමණි.",
+    "_review": true
+  },
+  "curious.homeShow": {
+    "text": "මට පෙනිය යුත්තේ කුමක්ද?",
+    "_review": true
+  },
+  "curious.outside": {
+    "text": "මේවා යෙදුමෙන් පිටත විවෘත වේ. ඒ සඳහා අන්තර්ජාලය අවශ්‍යයි. ● වැඩි වන තරමට ගැඹුරු වේ.",
+    "_review": true
+  },
+  "curious.lang.en": {
+    "text": "ඉංග්‍රීසි",
+    "_review": true
+  },
+  "curious.lang.si": {
+    "text": "සිංහල",
+    "_review": true
+  },
+  "curious.minutes": {
+    "text": "මිනිත්තු {{n}}",
+    "_review": true
+  },
+  "curious.depth": {
+    "text": "ගැඹුර 5 න් {{n}}",
+    "_review": true
+  },
+  "curious.toResult": {
+    "text": "ප්‍රතිඵලයට",
+    "_review": true
+  },
+  "curious.nextIf": {
+    "text": "ඊළඟ ප්‍රශ්නය",
     "_review": true
   },
   "reward.streak": {

@@ -16,6 +16,8 @@ export interface LabViewState {
   look: 'bench' | 'close';
   /** the detailed theory film is open over the lab */
   studying: boolean;
+  /** the "Still curious?" page is open over the lab */
+  curious: boolean;
 }
 
 export const useLabView = create<LabViewState>()(() => ({
@@ -25,6 +27,7 @@ export const useLabView = create<LabViewState>()(() => ({
   padOpen: false,
   look: 'bench',
   studying: false,
+  curious: false,
 }));
 
 export function resetLabView(): void {
@@ -36,6 +39,7 @@ export function resetLabView(): void {
     padOpen: false,
     look: 'bench',
     studying: false,
+    curious: false,
   });
 }
 

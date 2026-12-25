@@ -3,11 +3,14 @@ import { useEffect, useState } from 'react';
 import { STUDIES } from '../engine/studies';
 import type { Study } from '../engine/study';
 import { StudyPlayer } from './StudyPlayer';
+import { CURIOUS } from '../engine/curious';
 
 export default function StudyView(props: {
   id: string;
   onClose: () => void;
   onPractical?: () => void;
+  /** the "Still curious?" page, if the practical has one */
+  onCurious: () => void;
 }) {
   const [study, setStudy] = useState<Study | null>(null);
   useEffect(() => {
@@ -18,5 +21,12 @@ export default function StudyView(props: {
     };
   }, [props.id]);
   if (!study) return <div className="theory study" />;
-  return <StudyPlayer study={study} onClose={props.onClose} onPractical={props.onPractical} />;
+  return (
+    <StudyPlayer
+      study={study}
+      onClose={props.onClose}
+      onPractical={props.onPractical}
+      onCurious={CURIOUS[props.id] && props.onCurious}
+    />
+  );
 }

@@ -1883,3 +1883,38 @@ them. The same is in both guides. Practice does not show the line.
 - The application form said that only the admin sees the contact. It now says: those who accept teachers.
 - Needs `migrations-ask/0005_accepts.sql` in the database **before** the deploy.
 - Source: owner ("give admin rights to a teacher so that he can accept new teachers"), this session.
+
+## D94 — 2026-12-25 — "Still curious?": from the street to the edge of what is known (Experiment 26 first)
+
+- **What:** a page per practical that starts with a puzzle (26: why the sand burns and the sea is cool)
+  and goes deeper with every section: around you, "What if…?", try it at home, films, reading, go deep,
+  nobody knows yet. Everything written in the app works offline.
+- **Where it is offered:** at the end of the detailed theory film, on the results, and in the list of
+  films. **Not** at the end of the short film: that one ends with "Now it is your turn!", and a way out
+  there would take students away from the practical they are about to do.
+- **Questions before answers:** every answer is shown only when it is asked for.
+- **"What if…?"** runs on the practical's own 3D bench and physics (`src/sim/whatIf26.ts`): the student
+  says first what one change will do, then sees it, with the curve beside the usual one. No marks, XP or
+  record, so that a wrong guess costs nothing. Two answers are there on purpose: in Nuwara Eliya the
+  temperatures change but S does not, and brass cannot be told from copper with this thermometer
+  (two readings differ clearly only from 0.2 °C).
+- **No XP for opening links:** they would be tapped for the points.
+- **Links** open outside the app and only on a tap; no video is built in, because that would load
+  trackers. The page itself calls nobody. Each link says its language, length and depth (1 to 5).
+  `node scripts/check-links.mjs` finds dead ones. All nine are in English: the one Sinhala lesson found
+  was 1 h 43 min long. The teacher's choice of Sinhala films is open.
+- **"Nobody knows yet" must be checked against the news:** the first idea (is there a second critical
+  point of water?) had evidence published in March 2026. The question asked now, whether that has to do
+  with life, is one that a scientist of that study asks.
+- Sources: OpenStax University Physics 2 (sections 1.4 and 2.3), NOAA JetStream, USGS, Polar Night Energy,
+  HyperPhysics, Pathak et al. PNAS 2021, Stockholm University and Physics World 2026. The films were chosen
+  by their descriptions and publishers; nobody has watched them for us yet.
+- Not built: a private notebook for "I wonder…" (offered to the owner).
+- Source: owner ("spark students' curiosity and awaken the inner scientists"; "build all 3 ideas for
+  Experiment 26"), this session. The other 15 follow after the owner, the teacher and students have
+  tried this one.
+
+## D95 — 2026-12-25 — The motto on the About page
+
+"Aloko Udapadi" (ආලොකො උදපාදි, "light arose"), from the Dhammacakkappavattana Sutta (SN 56.11), as what
+drives the project, in Sinhala and Latin letters with its meaning. Source: owner, this session.

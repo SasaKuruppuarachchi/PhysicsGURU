@@ -42,6 +42,8 @@ export interface LabConfig {
   calorimeterS?: number;
   /** simulation step, s (tests may use a smaller one for the convergence check) */
   dt?: number;
+  /** chosen instead of drawn from the seed: a "What if?" test compares two known labs (D94) */
+  hidden?: Partial<Hidden>;
 }
 
 /** Values hidden from the student, fixed for one attempt. */
@@ -133,6 +135,7 @@ export class MixturesLab {
       tauMix: material.tauMix * r.uniform(0.9, 1.1),
       lossCoefficient: r.uniform(PARAMS.lossCoefficient[0], PARAMS.lossCoefficient[1]),
       initialWaterTemp: roomTemp - r.uniform(PARAMS.waterBelowRoom[0], PARAMS.waterBelowRoom[1]),
+      ...cfg.hidden,
     };
     this.seed = cfg.seed;
     this.rngSplash = rng.fork('splash');
@@ -141,9 +144,9 @@ export class MixturesLab {
       burnerOn: false,
       screenPlaced: true,
       lidOn: true,
-      heaterWaterTemp: roomTemp,
-      sampleTemp: roomTemp,
-      sampleThermoTemp: roomTemp,
+      heaterWaterTemp: this.hidden.roomTemp,
+      sampleTemp: this.hidden.roomTemp,
+      sampleThermoTemp: this.hidden.roomTemp,
       sampleLocation: 'heater',
       waterMass: 0,
       waterTemp: this.hidden.initialWaterTemp,

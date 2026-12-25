@@ -23,6 +23,7 @@ const LABS: Record<string, LazyExoticComponent<ComponentType>> = Object.fromEntr
 if (askOn()) void import('../ask/sync').then((m) => m.syncIfSharing());
 
 const AskScreen = lazy(() => import('../ask/AskScreen'));
+const CuriousView = lazy(() => import('../ui/CuriousView'));
 
 function Lab({ id }: { id: string }) {
   const t = useT();
@@ -38,6 +39,8 @@ function Lab({ id }: { id: string }) {
 export function App() {
   const screen = useNav((s) => s.screen);
   const lang = useSettings((s) => s.lang);
+  const go = useNav((s) => s.go);
+  const up = useNav((s) => s.up);
   const t = useT();
 
   useEffect(() => {
@@ -51,6 +54,15 @@ export function App() {
       {screen.name === 'lab' && <LabList />}
       {screen.name === 'studies' && <StudyList />}
       {screen.name === 'study' && <StudyScreen id={screen.id} />}
+      {screen.name === 'curious' && (
+        <Suspense fallback={<div className="loading">{t('home.loading')}</div>}>
+          <CuriousView
+            id={screen.id}
+            onClose={up}
+            onPractical={() => go({ name: 'experiment', id: screen.id })}
+          />
+        </Suspense>
+      )}
       {screen.name === 'settings' && <Settings />}
       {screen.name === 'about' && <About />}
       {screen.name === 'history' && <History />}

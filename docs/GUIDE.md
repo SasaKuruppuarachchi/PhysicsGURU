@@ -19,6 +19,7 @@ works without the internet. You can install it like an app.
 | **Virtual lab**           | 16 practicals in light, heat and electricity                                                |
 | **Short theory film**     | Plays before a practical: why it works. It pauses so you can read; tap to go on, or skip    |
 | **Theory animations**     | The same theory, slowly, in short parts with questions. For a topic you have not learned    |
+| **Still curious?**        | After the theory animation or your results: puzzles, tests and links that go deeper         |
 | **My results**            | Your finished practicals, and your level in each skill                                      |
 | **Practice or Exam mode** | Practice gives hints, Exam does not. Choose it in Settings, with the language and text size |
 
@@ -32,6 +33,17 @@ good exams and with practice in weeks that follow each other.
 
 In Exam mode there are no hints. After the exam you see every answer, the right one and why. The notebook
 still shows the formulas, but **in the real exam you may not be given them**, so learn them.
+
+### Still curious?
+
+So far for Experiment 26. It starts with a puzzle, then goes deeper step by step:
+
+- **What if…?** Change one thing in the practical, say what will happen, and watch it in 3D. There are no
+  marks.
+- **Try it at home** with things from the kitchen. Tell an adult first.
+- **Watch, Read and Go deep** are links to other websites. They open only when you tap them, and need the
+  internet. More dots mean deeper.
+- **Nobody knows yet** is a question that scientists still work on.
 
 ### Your skill levels
 

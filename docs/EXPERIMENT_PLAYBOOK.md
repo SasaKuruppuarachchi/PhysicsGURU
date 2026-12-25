@@ -359,3 +359,36 @@ five steps.
 **Checks:** `tests/unit/study.test.ts` (rules) and `studyPhysics.test.ts` (numbers);
 `node scripts/study-film.mjs <practical id> <dir>` makes a sheet of all steps (look at it);
 `… <dir> x check` must report 0 faults.
+
+## 10. "Still curious?" (exp26 is the example: D94)
+
+**Files:** `curious/index.tsx` (cards, tests, links; `i.tsx` and `ii.tsx` where two practicals share a bench,
+with `prefix: 'curious.i'`), found by its place, so there is no list to add it to; `curious/art.tsx`;
+`curious/WhatIf.tsx`, which is a `WhatIfDef` for `src/ui/WhatIfShell.tsx`; the tests' physics in
+`src/sim/whatIf<NN>.ts` with `tests/unit/whatIf<NN>.test.ts`; the words `curious.*` in the practical's bundle.
+The page is `src/ui/CuriousView.tsx`; a practical adds no layout of its own.
+
+**Content**
+
+- The puzzle is something a Sri Lankan student has seen or felt, and the practical's quantity explains it.
+  Say so when it is not the only reason.
+- Questions first: every answer is shown only when it is asked for.
+- `Deep` is one thing to discover inside the app: a pattern, an estimate, a link to another practical.
+- The home test is safe without help, needs only things found at home, and says to tell an adult.
+- Every number in the texts has a source or a test. Open every link; note who made it. Prefer free pages of
+  universities, public bodies and PhET. `watch`, `read` and `deep` together are sorted by depth.
+- "Nobody knows yet": search the news of the last two years before writing that something is unknown.
+
+**"What if…?"**
+
+- Four to six tests; each changes **one** thing. The answer is clear of what the instruments can tell apart,
+  or clearly "the same". Have at least one where the practical's result (`found`) does not change, and one
+  that shows why a step of the procedure is there.
+- The numbers come from running the practical's own simulation in `src/sim`, not from a formula written for
+  the page. The scene plays the same run.
+- The bench borrows the run store, and the stage under it stays what it was (the page opens from the results,
+  from the calculation, or with no attempt at all). Where a scene shows something only in one stage, add an
+  optional flag to the run store, as `showInside` in exp26; never change the stage.
+- Look at it at 412 × 860, 360 × 640 and 760 × 380: what changes must be seen above (beside) the panel.
+
+**Checks:** `tests/unit/curious.test.ts`, `tests/e2e/curious.spec.ts` (every page), `node scripts/check-links.mjs`.

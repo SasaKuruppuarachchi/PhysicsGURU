@@ -29,6 +29,7 @@ import type { Theory } from './theory';
 import { TheoryPlayer } from '../ui/TheoryPlayer';
 import { STUDIES } from './studies';
 import { LabContext, type LabBinding } from './lab';
+import { webglAvailable } from './webgl';
 import { resetLabView, useLabView } from './labView';
 import { askOn } from '../ask/flag';
 import { useAsk } from '../ask/store';
@@ -42,27 +43,8 @@ const DebugPanel = DEBUG ? lazy(() => import('../debug/ScenePanel')) : null;
 const AskSheet = lazy(() => import('../ask/AskSheet'));
 /** the detailed theory animation (D78), opened from step 1 or from the results */
 const StudyView = lazy(() => import('../ui/StudyView'));
-
-let webgl: boolean | undefined;
-
-/**
- * Whether the browser can draw 3D: asked once, and the test's own context is given back. A browser
- * keeps about 16 contexts and drops the oldest, so asking on every render took the lab's own away
- * (the 3D view went blank after a few taps on the sheet).
- */
-function webglAvailable(): boolean {
-  if (webgl === undefined) {
-    try {
-      const c = document.createElement('canvas');
-      const gl = c.getContext('webgl2') ?? c.getContext('webgl');
-      webgl = !!gl;
-      gl?.getExtension('WEBGL_lose_context')?.loseContext();
-    } catch {
-      webgl = false;
-    }
-  }
-  return webgl;
-}
+/** "Still curious?" (D94), opened from the end of that animation or from the results */
+const CuriousView = lazy(() => import('../ui/CuriousView'));
 
 export interface LabShellProps {
   binding: LabBinding;
@@ -143,6 +125,7 @@ function Shell({ binding, Scene, fov, overlays, DebugExtra, theory, listen }: La
   }, [phase]);
   const showLab = phase !== 'film';
   const studying = useLabView((s) => s.studying);
+  const curious = useLabView((s) => s.curious);
   const study = STUDIES[binding.id] && (
     <button
       type="button"
@@ -161,10 +144,11 @@ function Shell({ binding, Scene, fov, overlays, DebugExtra, theory, listen }: La
   const askT = useAskT();
   const askOpen = useAsk((s) => s.sheet);
   useEffect(() => () => useAsk.setState({ sheet: false }), []);
-  const paused = !!mod.Overlay || !!mod.fullScreen || fbOpen || askOpen || studying;
+  const paused = !!mod.Overlay || !!mod.fullScreen || fbOpen || askOpen || studying || curious;
 
   // the practical is heard once its film is over, and not under a graph, a sheet or a lesson
-  useEffect(() => (showLab ? listen?.() : undefined), [listen, showLab]);
+  // (a "What if?" on the curious page listens for itself)
+  useEffect(() => (showLab && !curious ? listen?.() : undefined), [listen, showLab, curious]);
   useEffect(() => {
     if (listen && paused) quiet();
   }, [listen, paused]);
@@ -232,14 +216,14 @@ function Shell({ binding, Scene, fov, overlays, DebugExtra, theory, listen }: La
 
   // leaving an unfinished practical is asked about, by the button and by the phone's Back
   const mayLeave = useCallback(async () => {
-    if (studying) {
-      useLabView.setState({ studying: false });
+    if (studying || curious) {
+      useLabView.setState({ studying: false, curious: false });
       return false;
     }
     const s = binding.session.getState().stage;
     const free = s === binding.ids[0] || !!binding.stages[s]?.fullScreen;
     return free || askConfirmIn(binding.session, 'leave.confirm', 'common');
-  }, [binding, studying]);
+  }, [binding, studying, curious]);
   useEffect(() => {
     setLeaveGuard(mayLeave);
     return () => setLeaveGuard(null);
@@ -253,7 +237,7 @@ function Shell({ binding, Scene, fov, overlays, DebugExtra, theory, listen }: La
   return (
     <div className="exp" data-testid={`${binding.id}-screen`}>
       {/* one 3D view at a time: the panels under the lesson stay as they are */}
-      {!showLab || studying ? null : webglAvailable() ? (
+      {!showLab || studying || curious ? null : webglAvailable() ? (
         <Canvas
           className="exp-canvas"
           dpr={dpr}
@@ -348,7 +332,16 @@ function Shell({ binding, Scene, fov, overlays, DebugExtra, theory, listen }: La
       )}
       {studying && (
         <Suspense fallback={<div className="theory" />}>
-          <StudyView id={binding.id} onClose={() => useLabView.setState({ studying: false })} />
+          <StudyView
+            id={binding.id}
+            onClose={() => useLabView.setState({ studying: false })}
+            onCurious={() => useLabView.setState({ studying: false, curious: true })}
+          />
+        </Suspense>
+      )}
+      {curious && (
+        <Suspense fallback={<div className="curious" />}>
+          <CuriousView id={binding.id} onClose={() => useLabView.setState({ curious: false })} />
         </Suspense>
       )}
       {phase !== 'lab' && !film && <div className="theory" />}

@@ -10,6 +10,8 @@ import { useNav } from '../app/nav';
 import { downloadJson, exportFileName, exportPayload } from '../storage/export';
 import type { AttemptRecord } from '../storage/attempt';
 import { inHomeOrder } from '../engine/registry';
+import { CURIOUS, curiousKey } from '../engine/curious';
+import { useLabView } from '../engine/labView';
 import type { Category } from '../sim/mistakes';
 import { PASS_MAX } from '../progress/rewards';
 import { useRewards } from '../progress/useRewards';
@@ -196,6 +198,21 @@ export function ResultsActions({
       <p className="muted" role="status" data-testid="results-saved">
         {saved === null ? '' : saved ? et('results.saved') : et('results.notSaved')}
       </p>
+      {CURIOUS[lab.id] && (
+        <section className="card curious-card" data-testid="results-curious">
+          <h3>
+            🔭 <span {...enLang(t('curious.title'))}>{t('curious.title')}</span>
+          </h3>
+          <p>{et(curiousKey(lab.id))}</p>
+          <button
+            className="btn"
+            data-testid="curious-open"
+            onClick={() => useLabView.setState({ curious: true })}
+          >
+            <span {...enLang(t('curious.open'))}>{t('curious.open')}</span> →
+          </button>
+        </section>
+      )}
       <InstallCard />
       <div className="results-actions">
         <button className="btn primary" data-testid="again" onClick={() => lab.flow.startAttempt()}>

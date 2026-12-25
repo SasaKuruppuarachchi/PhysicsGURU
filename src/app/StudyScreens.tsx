@@ -8,6 +8,7 @@ import { useT } from '../i18n';
 import { enLang } from '../i18n/translator';
 import { EXPERIMENTS, SECTIONS, type ExperimentEntry } from '../engine/registry';
 import { STUDIES } from '../engine/studies';
+import { CURIOUS } from '../engine/curious';
 import { TopBar } from './Settings';
 import './study-list.css';
 
@@ -51,6 +52,7 @@ export function StudyList() {
               {list.map((e) => (
                 <li key={e.id}>
                   <StudyCard e={e} />
+                  {CURIOUS[e.id] && <CuriousDoor id={e.id} />}
                 </li>
               ))}
             </ul>
@@ -58,6 +60,20 @@ export function StudyList() {
         );
       })}
     </main>
+  );
+}
+
+function CuriousDoor({ id }: { id: string }) {
+  const t = useT();
+  const go = useNav((s) => s.go);
+  return (
+    <button
+      className="btn curious-door"
+      data-testid={`curious-${id}`}
+      onClick={() => go({ name: 'curious', id })}
+    >
+      🔭 <span {...enLang(t('curious.title'))}>{t('curious.title')}</span>
+    </button>
   );
 }
 
@@ -87,7 +103,12 @@ export function StudyScreen({ id }: { id: string }) {
   const go = useNav((s) => s.go);
   return (
     <Suspense fallback={null}>
-      <StudyView id={id} onClose={up} onPractical={() => go({ name: 'experiment', id })} />
+      <StudyView
+        id={id}
+        onClose={up}
+        onPractical={() => go({ name: 'experiment', id })}
+        onCurious={() => go({ name: 'curious', id })}
+      />
     </Suspense>
   );
 }

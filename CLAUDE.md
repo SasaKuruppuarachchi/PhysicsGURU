@@ -10,7 +10,8 @@ pnpm · Vite · React 19 · TypeScript (strict, 6.0.x — typescript-eslint does
 three + @react-three/fiber + drei · zustand · idb · vite-plugin-pwa (Workbox) · Vitest · Playwright ·
 ESLint + Prettier. Ask before adding any other major dependency. No analytics, trackers or runtime
 network calls, except the 🐞 tester report sent when the tester taps Send (D64) and the "Ask a
-teacher" board when somebody opens it (D77); fonts are self-hosted via @fontsource.
+teacher" board when somebody opens it (D77); links to other sites open only on a tap, outside the app
+(D94); fonts are self-hosted via @fontsource.
 
 ## Folder rules
 
@@ -25,6 +26,9 @@ teacher" board when somebody opens it (D77); fonts are self-hosted via @fontsour
 - `src/ui/` — shared HTML UI (panels, number pad, SVG graph, toasts, theory intro player).
 - `src/experiments/<id>/theory/` — the 3D theory intro (D72; exp26 is the example) and its detailed,
   self-paced version `study.tsx` (D78), listed in `src/engine/studies.ts`.
+- `src/experiments/<id>/curious/` — "Still curious?" (D94; exp26 is the example): a page from everyday
+  life to open questions, with "What if…?" tests on the practical's bench; listed in
+  `src/engine/curious.ts`, shown by `src/ui/CuriousView.tsx`.
 - `src/sound/` — effect sounds calculated in code (D83): `synth.ts` (waveforms, pure), `player.ts`,
   `film.ts`. A practical's cues are in its `sounds.ts` and `theory/sounds.ts`; exp26 is the example.
   Nothing is told by sound alone.
@@ -66,6 +70,7 @@ teacher" board when somebody opens it (D77); fonts are self-hosted via @fontsour
 `node scripts/demo/register.mjs <dir>` (captioned videos: how a teacher and a student register) ·
 `node scripts/screenshot.mjs <url> <out.png> [w h]` · `node scripts/scene-shots.mjs <url> <dir> [w h]
 [click:<text>|tid:<testid>|wait:<ms>|shot:<name>]…` · `node scripts/perf.mjs <url>` ·
+`node scripts/check-links.mjs` (do the links of "Still curious?" still open) ·
 `node scripts/ask-dev.mjs` (after `pnpm build`: the app with the "Ask a teacher" server, locally).
 `?debug=1` (+ `&seed=N`, `&theory=1` plays the intro) shows fps and the dev panel (skip to stage, auto-fill); it is a lazy chunk.
 Stop only preview servers you started, by PID (a `pkill -f` pattern also matches your own shell).

@@ -455,5 +455,33 @@
   "help.waitRight": {
     "text": "සියලු අගයන් නිවැරදි වූ විට ඉදිරියට යා හැක. ✗ යට ඇති ඉඟි කියවන්න.",
     "_review": true
+  },
+  "curious.if.higher": {
+    "text": "වැඩියි",
+    "_review": true
+  },
+  "curious.if.same": {
+    "text": "සමානයි",
+    "_review": true
+  },
+  "curious.if.lower": {
+    "text": "අඩුයි",
+    "_review": true
+  },
+  "curious.if.asYouSaid": {
+    "text": "ඔබ කී පරිදිමයි.",
+    "_review": true
+  },
+  "curious.if.youSaid": {
+    "text": "ඔබ කීවේ “{{g}}” යනුවෙනි. විද්‍යාව පටන් ගන්නේ පුදුම වන තැනිනි.",
+    "_review": true
+  },
+  "curious.if.keyUsual": {
+    "text": "සාමාන්‍ය",
+    "_review": true
+  },
+  "curious.if.keyChanged": {
+    "text": "වෙනසත් සමඟ",
+    "_review": true
   }
 }

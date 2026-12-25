@@ -114,5 +114,12 @@
   "hint.recip.1": "Look at the name of the column and its unit. What do you do with the reading to get it?",
   "hint.fromLine.1": "Compare the line's equation in the notebook with y = G x + C. What stands in the place of G, and what in the place of C?",
   "hint.massDiff.1": "One of the masses includes this substance, another does not. Which two are they?",
-  "help.waitRight": "Next opens when every value is right. Read the hints under the ✗."
+  "help.waitRight": "Next opens when every value is right. Read the hints under the ✗.",
+  "curious.if.higher": "higher",
+  "curious.if.same": "the same",
+  "curious.if.lower": "lower",
+  "curious.if.asYouSaid": "Just as you said.",
+  "curious.if.youSaid": "You said “{{g}}”. Surprises are where science starts.",
+  "curious.if.keyUsual": "usual",
+  "curious.if.keyChanged": "with the change"
 }

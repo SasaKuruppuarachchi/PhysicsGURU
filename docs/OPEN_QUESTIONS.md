@@ -405,3 +405,12 @@ Each choice is in `src/experiments/exp21/content.ts` `CONFIG` or `src/sim/spectr
 6. **Sinhala terms:** වර්ණාවලීමානය, සමාන්තරකය, දුරේක්ෂය, උපනෙත, අවනෙත, හරස් කම්බි, සිදුර, ප්‍රිස්ම
    මේසය, මට්ටම් ඉස්කුරුප්පු, කුඩාම මිනුම, අවම අපගමනය, වර්තනාංකය (glossary). Are these the words
    schools use?
+
+## Q33 — "Still curious?" for Experiment 26 (2026-12-25)
+
+1. **Sinhala films:** all nine links are in English. Which short Sinhala films (under 10 minutes) on
+   specific heat capacity do you recommend?
+2. **The films** "Feel the Heat Capacity" and "What Is a Sand Battery?": please watch them. Are they right for
+   the class?
+3. **The Sinhala** of `curious.*` in `src/experiments/exp26/locales/si.json` is a draft.
+4. **Try it at home** (sand and water in the sun): is it right for your students, also in the hills?

@@ -1,0 +1,130 @@
+/* "What if…?" (D94): the bench above, the guess and the curves in a panel below (or beside). */
+.whatif {
+  position: fixed;
+  inset: 0;
+  z-index: 36;
+  overflow: hidden;
+  background: #e6f0ee;
+  color: var(--ink);
+}
+.whatif-canvas {
+  position: absolute !important;
+  inset: 0;
+  touch-action: none;
+}
+.whatif-top {
+  position: absolute;
+  top: max(8px, env(safe-area-inset-top));
+  left: 10px;
+  display: flex;
+  gap: 8px;
+}
+.whatif-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 62dvh;
+  padding: 14px 16px max(14px, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  border-radius: 20px 20px 0 0;
+  background: var(--surface);
+  box-shadow: 0 -4px 16px rgb(30 42 58 / 18%);
+}
+.whatif-panel h2 {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+}
+.whatif-panel p {
+  margin: 0 0 8px;
+}
+.whatif-unit {
+  white-space: nowrap;
+}
+.whatif-guess {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.whatif-guess .btn {
+  padding: 8px 6px;
+}
+.whatif-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+}
+.whatif-key i {
+  display: inline-block;
+  width: 26px;
+  margin-right: 4px;
+  vertical-align: middle;
+  border-top: 3px dashed #53627a;
+}
+.whatif-key .key-changed {
+  border-top: 4px solid #c8500a;
+}
+.compare {
+  display: block;
+  width: 100%;
+  max-height: 34dvh;
+}
+.compare-grid line {
+  stroke: #dfe5ea;
+}
+.compare-grid text {
+  fill: var(--ink-soft);
+  font-size: 14px;
+}
+.compare path {
+  fill: none;
+}
+.compare-usual {
+  stroke: #53627a;
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+}
+.compare-usual-mark {
+  fill: #fff;
+  stroke: #53627a;
+  stroke-width: 2;
+}
+.compare-changed {
+  stroke: #c8500a;
+  stroke-width: 3;
+}
+.compare-changed-mark {
+  fill: #c8500a;
+}
+@media (min-aspect-ratio: 115/100) {
+  .whatif-panel {
+    top: 0;
+    left: 62%;
+    max-height: none;
+    border-radius: 0;
+  }
+  body:has(.fb-open) .whatif-panel {
+    padding-top: 68px;
+  }
+}
+.bars {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.bars-row {
+  display: grid;
+  grid-template-columns: 1fr 7.5em;
+  gap: 8px;
+  align-items: center;
+}
+.bars-row i {
+  height: 18px;
+  border-radius: 4px;
+}
+.bar-usual {
+  border: 2px dashed #53627a;
+}
+.bar-changed {
+  background: #c8500a;
+}

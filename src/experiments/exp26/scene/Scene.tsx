@@ -82,8 +82,8 @@ function ViewBinder({ views }: { views: LabViews }) {
     // step 5: cross-section of the heater and calorimeter once the sample can be released
     // (eye buttons next to the parts, only in the steps listed in CUT_PARTS)
     const parts = CUT_PARTS[useGame.getState().stage] ?? [];
-    const cutH = parts.includes('heater') && run.cut.heater ? 1 : 0;
-    const cutC = parts.includes('calorimeter') && run.cut.calorimeter ? 1 : 0;
+    const cutH = run.showInside || (parts.includes('heater') && run.cut.heater) ? 1 : 0;
+    const cutC = run.showInside || (parts.includes('calorimeter') && run.cut.calorimeter) ? 1 : 0;
     views.heater.cutaway += (cutH - views.heater.cutaway) * 0.06;
     views.calorimeter.cutaway += (cutC - views.calorimeter.cutaway) * 0.06;
     const stirring = s.t < run.stirUntil;
