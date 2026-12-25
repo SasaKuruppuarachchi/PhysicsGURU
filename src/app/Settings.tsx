@@ -6,9 +6,8 @@ import { useT } from '../i18n';
 import { play } from '../ui/sound';
 import { LANGS, enLang } from '../i18n/translator';
 import { steamTemperature } from '../sim/environment';
-import { ASK_ON } from '../ask/flag';
 
-const AccountSettings = ASK_ON ? lazy(() => import('../ask/Account')) : null;
+const AccountSettings = lazy(() => import('../ask/Account'));
 
 export function Settings() {
   const t = useT();
@@ -20,11 +19,9 @@ export function Settings() {
     <main className="screen">
       <TopBar title={t('settings.title')} onBack={() => up()} backLabel={t('nav.back')} />
 
-      {AccountSettings && (
-        <Suspense fallback={null}>
-          <AccountSettings />
-        </Suspense>
-      )}
+      <Suspense fallback={null}>
+        <AccountSettings />
+      </Suspense>
       <section className="card">
         <h3 id="lang-label" {...enLang(t('settings.language'))}>
           {t('settings.language')}

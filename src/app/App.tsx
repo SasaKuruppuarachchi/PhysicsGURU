@@ -12,7 +12,7 @@ import { UpdateToast } from './UpdateToast';
 import { FeedbackButton } from '../feedback/FeedbackButton';
 import { useT } from '../i18n';
 import { htmlLang } from '../i18n/translator';
-import { ASK_ON } from '../ask/flag';
+import { askOn } from '../ask/flag';
 
 // Each experiment (three.js, R3F, scene, stages) is a separate chunk, loaded from the home screen.
 const LABS: Record<string, LazyExoticComponent<ComponentType>> = Object.fromEntries(
@@ -20,9 +20,9 @@ const LABS: Record<string, LazyExoticComponent<ComponentType>> = Object.fromEntr
 );
 
 // a student who chose to share results (D79): send what is waiting; for anybody else, nothing
-if (ASK_ON) void import('../ask/sync').then((m) => m.syncIfSharing());
+if (askOn()) void import('../ask/sync').then((m) => m.syncIfSharing());
 
-const AskScreen = ASK_ON ? lazy(() => import('../ask/AskScreen')) : null;
+const AskScreen = lazy(() => import('../ask/AskScreen'));
 
 function Lab({ id }: { id: string }) {
   const t = useT();
@@ -54,7 +54,7 @@ export function App() {
       {screen.name === 'settings' && <Settings />}
       {screen.name === 'about' && <About />}
       {screen.name === 'history' && <History />}
-      {screen.name === 'ask' && AskScreen && (
+      {screen.name === 'ask' && (
         <Suspense fallback={<div className="loading">{t('home.loading')}</div>}>
           <AskScreen />
         </Suspense>

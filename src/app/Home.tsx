@@ -12,7 +12,7 @@ import { StudyDoor } from './StudyScreens';
 import { PracticalCard, SectionIcon } from './PracticalCard';
 import { suggestNext, useProgress } from './progress';
 import { EXPERIMENTS, SECTIONS } from '../engine/registry';
-import { ASK_ON } from '../ask/flag';
+import { askOn } from '../ask/flag';
 import { useAskT } from '../ask/i18n';
 import { useAsk, useRole } from '../ask/store';
 import './home.css';
@@ -79,7 +79,7 @@ export function Home() {
         </span>
       </button>
 
-      {ASK_ON && (
+      {askOn() && (
         <button className="door-ask" data-testid="open-ask" onClick={() => go({ name: 'ask' })}>
           <span className="door-ask-icon" aria-hidden="true">
             {role === 'admin' ? '📋' : '💬'}

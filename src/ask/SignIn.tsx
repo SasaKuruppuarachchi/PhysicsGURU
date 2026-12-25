@@ -13,7 +13,23 @@ type FormName = (typeof FORMS)[number];
 export function SignedOut({ setup, inLab }: { setup?: boolean; inLab?: boolean }) {
   const t = useAskT();
   const [form, setForm] = useState<FormName | null>(null);
-  if (setup) return <Setup />;
+  const [skip, setSkip] = useState(false);
+  if (setup && !skip)
+    return (
+      <>
+        <Setup />
+        <button
+          className="btn"
+          data-testid="ask-setup-login"
+          onClick={() => {
+            setSkip(true);
+            setForm('login');
+          }}
+        >
+          <T k="out.login" />
+        </button>
+      </>
+    );
   return (
     <>
       <div className="card" data-testid="ask-open-to-all">

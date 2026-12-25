@@ -30,7 +30,7 @@ import { TheoryPlayer } from '../ui/TheoryPlayer';
 import { STUDIES } from './studies';
 import { LabContext, type LabBinding } from './lab';
 import { resetLabView, useLabView } from './labView';
-import { ASK_ON } from '../ask/flag';
+import { askOn } from '../ask/flag';
 import { useAsk } from '../ask/store';
 import { useAskT } from '../ask/i18n';
 import { quiet } from '../sound/player';
@@ -39,7 +39,7 @@ import '../ui/lab.css';
 
 const DebugPanel = DEBUG ? lazy(() => import('../debug/ScenePanel')) : null;
 
-const AskSheet = ASK_ON ? lazy(() => import('../ask/AskSheet')) : null;
+const AskSheet = lazy(() => import('../ask/AskSheet'));
 /** the detailed theory animation (D78), opened from step 1 or from the results */
 const StudyView = lazy(() => import('../ui/StudyView'));
 
@@ -212,7 +212,7 @@ function Shell({ binding, Scene, fov, overlays, DebugExtra, theory, listen }: La
           play(g.feedback.tone === 'ok' ? 'ok' : 'warn');
         // finished and saved: a student who shares results sends it now (D79)
         if (
-          ASK_ON &&
+          askOn() &&
           (g as { saved?: boolean | null }).saved &&
           !(prev as typeof g & { saved?: boolean | null }).saved
         )
@@ -303,7 +303,7 @@ function Shell({ binding, Scene, fov, overlays, DebugExtra, theory, listen }: La
           </button>
         )}
         {listen && showLab && <SoundButton className="btn icon" />}
-        {AskSheet && (
+        {askOn() && (
           <button
             className="btn icon ask-open"
             data-testid="ask-open"
@@ -370,7 +370,7 @@ function Shell({ binding, Scene, fov, overlays, DebugExtra, theory, listen }: La
 
       <NoticeToast binding={binding} />
 
-      {AskSheet && askOpen && (
+      {askOpen && (
         <Suspense fallback={null}>
           <AskSheet
             place={{ exp: binding.id, title, stage, step: binding.ids.indexOf(stage) + 1 }}

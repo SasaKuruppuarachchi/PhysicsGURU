@@ -250,17 +250,50 @@ test('without an account every practical opens, and nothing is sent anywhere', a
   expect(calls).toEqual([]);
   await page.getByTestId('ask-open').click();
   await expect(page.getByTestId('ask-open-to-all')).toBeVisible();
-  // the switch off (how the app is now): no door, no button
+  // the switch off (how the app is now): no door, no button; signing in is in the settings
+  const before = calls.length;
   await page.goto(`${URL}/`);
   await expect(page.getByTestId('open-ask')).toHaveCount(0);
   await page.getByTestId('nav-settings').click();
-  await expect(page.getByRole('radiogroup').first()).toBeVisible();
-  await expect(page.getByTestId('account-settings')).toHaveCount(0);
+  await expect(page.getByTestId('account-type')).toHaveAttribute('data-type', 'guest');
+  expect(calls.length).toBe(before); // asked nothing from the network
   await page.goto(`${URL}/`);
   await page.getByTestId('open-lab').click();
   await page.getByTestId('start-exp26').click();
   await expect(page.getByTestId('stage-panel')).toBeVisible();
   await expect(page.getByTestId('ask-open')).toHaveCount(0);
+});
+
+test('signing in from the settings, at the plain address, opens the dashboard', async ({
+  browser,
+}) => {
+  const page = await (
+    await browser.newContext({ viewport: { width: 412, height: 860 }, hasTouch: true })
+  ).newPage();
+  await page.goto(`${URL}/?ask=setup`);
+  await page.request.post(`${URL}/api/ask/setup`, {
+    data: { code: 'setup', username: 'owner', password: PASS },
+  });
+  await page.context().clearCookies();
+  // the setup page has a way to sign in too
+  await page.getByTestId('open-ask').click();
+  await page.getByTestId('ask-setup-login').click();
+  await expect(page.getByTestId('ask-secret')).toBeVisible();
+
+  await page.goto(`${URL}/`);
+  await expect(page.getByTestId('open-ask')).toHaveCount(0);
+  await page.getByTestId('nav-settings').click();
+  await page.getByTestId('account-sign-in').click();
+  await page.getByTestId('ask-form-login').click();
+  await page.getByTestId('ask-username').fill('owner');
+  await page.getByTestId('ask-secret').fill(PASS);
+  await page.getByTestId('ask-submit').click();
+  await expect(page.getByTestId('ask-tab-students')).toBeVisible();
+  // back, without a reload: the settings know, and home has the door
+  await page.goBack();
+  await expect(page.getByTestId('account-type')).toHaveAttribute('data-type', 'admin');
+  await page.goBack();
+  await expect(page.getByTestId('open-ask')).toContainText('Admin dashboard');
 });
 
 /** An account made without clicking through its form (the first test does that). */

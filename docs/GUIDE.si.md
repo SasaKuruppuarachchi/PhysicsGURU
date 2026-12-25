@@ -63,7 +63,7 @@ films, results සහ පළ කළ පිළිතුරු account එකක�
 ### Students: class එකකට එක් වීම
 
 1. ඔබේ teacher ගෙන් **class code** එක ලබාගන්න.
-2. **Ask a teacher** ඔබා, **Join a class** තෝරන්න.
+2. **Settings → Account** හි **Sign in or join a class** ඔබා, **Join a class** තෝරන්න.
 3. Code එක, username එකක් සහ ඉලක්කම් 6 ක PIN එකක් යොදන්න. ඔබේ සම්පූර්ණ නම යොදන්න එපා.
 4. ඔබේ username එක කුමක්දැයි teacher ට මුහුණට මුහුණ කියන්න.
 5. Teacher ඔබව භාරගත් පසු ඔබට ප්‍රශ්න ඇසිය හැකිය.
@@ -88,7 +88,7 @@ teacher ට දෙන්න. ඉන්පසු teacher ඔබට පමණක�
 
 ### Teachers: class එකක් ආරම්භ කිරීම
 
-1. **Ask a teacher** ඔබා, **I am a teacher** තෝරා, form එක පුරවන්න.
+1. **Settings → Account** හි **Sign in or join a class** ඔබා, **I am a teacher** තෝරා, form එක පුරවන්න.
 2. Admin ඔබේ පාසලෙන් විමසා ඔබව අනුමත කරයි.
 3. Class code එක පන්තියේදී ඔබේ students ලාට දෙන්න.
 4. ඔබ දන්නා students ලා පමණක් භාරගන්න.

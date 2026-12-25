@@ -1853,3 +1853,16 @@ them. The same is in both guides. Practice does not show the line.
   only where that is not "guest".
 - Source: owner ("where is my admin dashboard", "Admin should have access to student metrics as well",
   "notify the account type at settings/account"), this session.
+
+## D92 — 2026-12-25 — Everybody can sign in from the settings (amends D77, D91)
+
+- **Settings → Account** is there for everybody: "Guest (no account)" and a button to the page where one
+  signs in, joins a class with a code or applies as a teacher. The published answers are on that page too.
+- The "Ask a teacher" door on the home screen and the buttons in the practicals stay hidden until
+  somebody signs in on the device, or with `?ask=1`. Signing in shows them at once, without a reload.
+- Why: the owner opened the plain address and found neither the door nor a way to sign in. Teachers would
+  have had the same trouble with a special address.
+- What it opens: anybody can now send an application as a teacher; the admin accepts or rejects it. A
+  student still needs a code from an accepted teacher.
+- The settings ask nothing from the network for a guest. `?ask=setup` has a "Sign in" button too.
+- Source: owner ("add Sign in to Settings and deploy"), this session.

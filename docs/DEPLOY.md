@@ -185,11 +185,13 @@ When the domain is in the Cloudflare account:
 
 ## Accounts and "Ask a teacher" (D77, D90)
 
-The server and its database are set up. The app shows them only with `?ask=1` in the address, until
-`ASK_ON` in `src/ask/flag.ts` is set to true. Students cannot make an account before the admin has
+The server and its database are set up. Everybody can sign in, join a class with a code or apply as a
+teacher at Settings → Account (D92). The "Ask a teacher" door on the home screen and the buttons in the
+practicals show only with `?ask=1` in the address or where somebody has signed in, until `askOn()` in
+`src/ask/flag.ts` returns true for everybody. Students cannot make an account before the admin has
 accepted a teacher, because they need that teacher's code.
 
-Before it is opened to everybody:
+Before the door is opened to everybody:
 
 1. Two adults you trust: the admin and at least one teacher, who look most days. Check each teacher
    with the school before accepting.

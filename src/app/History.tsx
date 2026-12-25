@@ -9,14 +9,14 @@ import { downloadJson, exportFileName, exportPayload } from '../storage/export';
 import type { AttemptRecord } from '../storage/attempt';
 import { Stars, fmtSig } from '../ui/Stars';
 import { experimentById } from '../engine/registry';
-import { ASK_ON } from '../ask/flag';
+import { askOn } from '../ask/flag';
 import { toResults } from '../progress/fromAttempt';
 import { rewards } from '../progress/rewards';
 import { RewardsCard } from '../progress/RewardsCard';
 import { SkillsCard } from '../progress/SkillsCard';
 
 // the teacher's words come before any score (D79)
-const MyFeedback = ASK_ON ? lazy(() => import('../ask/Feedback')) : null;
+const MyFeedback = lazy(() => import('../ask/Feedback'));
 
 const numberOf = (id: string) => experimentById(id)?.numberKey;
 /** a latent heat in units of 10⁵ J kg⁻¹, as students write it: 3.39 */
@@ -42,7 +42,7 @@ export function History() {
   return (
     <main className="screen" data-testid="history">
       <TopBar title={t('history.title')} onBack={() => up()} backLabel={t('nav.back')} />
-      {MyFeedback && (
+      {askOn() && (
         <Suspense fallback={null}>
           <MyFeedback quiet />
         </Suspense>

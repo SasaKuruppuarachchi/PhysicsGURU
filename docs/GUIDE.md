@@ -47,6 +47,9 @@ level in each one is **Starting**, **Developing**, **Secure** or **Exam-ready**.
 You need an account only to **ask questions and get feedback from your teacher**. All practicals,
 films, results and published answers are open to everybody without one.
 
+To sign in, join a class or apply as a teacher, open **Settings** and tap the button under **Account**.
+After that, **Ask a teacher** is on your home screen too.
+
 | What you can do                           | No account | Student in a class | Teacher     | Admin         |
 | ----------------------------------------- | :--------: | :----------------: | ----------- | ------------- |
 | Practicals, films, your own results       |     ✓      |         ✓          | ✓           | ✓             |
@@ -61,7 +64,7 @@ films, results and published answers are open to everybody without one.
 ### Students: join a class
 
 1. Get the **class code** from your teacher.
-2. Tap **Ask a teacher**, then **Join a class**.
+2. Open **Settings → Account**, tap **Sign in or join a class**, then **Join a class**.
 3. Enter the code, a username and a 6-digit PIN. Do not use your full name.
 4. Tell your teacher in person which username is yours.
 5. When your teacher accepts you, you can ask.
@@ -88,7 +91,8 @@ deleted.
 
 ### Teachers: start a class
 
-1. Tap **Ask a teacher**, then **I am a teacher**, and fill in the form.
+1. Open **Settings → Account**, tap **Sign in or join a class**, then **I am a teacher**, and fill in
+   the form.
 2. The admin checks with your school and accepts you.
 3. Give your class code to your students in class.
 4. Accept only students you know.

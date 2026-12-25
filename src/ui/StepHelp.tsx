@@ -8,7 +8,7 @@ import { useLabView } from '../engine/labView';
 import { canUnlock, hintAt, HINTS, worth, type StepHelp as Help } from '../engine/ladder';
 import { STUDIES } from '../engine/studies';
 import { useRewards } from '../progress/useRewards';
-import { ASK_ON } from '../ask/flag';
+import { askOn } from '../ask/flag';
 import { useAsk } from '../ask/store';
 import { useAskT } from '../ask/i18n';
 import { useT } from '../i18n';
@@ -64,7 +64,7 @@ function WaysOn({ id, help, ready, passesUsed, onUnlock }: Parameters<typeof Ste
   const passes = Math.max(0, (rewards?.passes ?? 0) - passesUsed);
   return (
     <div className="step-ways">
-      {ASK_ON ? (
+      {askOn() ? (
         <button
           className="btn"
           data-testid={`help-ask-${id}`}
