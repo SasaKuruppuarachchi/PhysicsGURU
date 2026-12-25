@@ -83,6 +83,16 @@ test('a question goes from a student through the teacher to everybody', async ({
   await admin.getByTestId('ask-password').fill(PASS);
   await admin.getByTestId('ask-submit').click();
   await expect(admin.getByTestId('ask-me')).toHaveText('owner');
+  await expect(admin.getByTestId('ask-tab-overview')).toBeInViewport();
+  // from now on this device keeps the door, without ?ask=1, and the settings say who is signed in
+  await admin.goto(`${URL}/`);
+  await expect(admin.getByTestId('open-ask')).toContainText('Admin dashboard');
+  if (SHOTS) await admin.screenshot({ path: `${SHOTS}/admin-home.png` });
+  await admin.getByTestId('nav-settings').click();
+  await expect(admin.getByTestId('account-type')).toHaveAttribute('data-type', 'admin');
+  await look(admin, 'settings-admin', '[data-testid=account-settings]');
+  await admin.getByTestId('account-open').click();
+  await expect(admin.getByTestId('ask-tab-overview')).toBeVisible();
 
   // a teacher applies and can do nothing yet
   const teacher = await open(browser);
@@ -243,6 +253,10 @@ test('without an account every practical opens, and nothing is sent anywhere', a
   // the switch off (how the app is now): no door, no button
   await page.goto(`${URL}/`);
   await expect(page.getByTestId('open-ask')).toHaveCount(0);
+  await page.getByTestId('nav-settings').click();
+  await expect(page.getByRole('radiogroup').first()).toBeVisible();
+  await expect(page.getByTestId('account-settings')).toHaveCount(0);
+  await page.goto(`${URL}/`);
   await page.getByTestId('open-lab').click();
   await page.getByTestId('start-exp26').click();
   await expect(page.getByTestId('stage-panel')).toBeVisible();
@@ -366,6 +380,16 @@ test('a student shares results by choice, and reads the teacher’s feedback bef
   await teacher.getByTestId('ask-submit').click();
   await expect(teacher.getByTestId('ask-fb-good')).toHaveValue('');
 
+  // the admin reads the same, and writes nothing
+  await dashboard(admin, 'students');
+  const line = admin.getByTestId('ask-admin-student').filter({ hasText: 'Kasun' });
+  await expect(line).toContainText('S. Silva');
+  await expect(admin.getByTestId('ask-practical')).toHaveCount(1);
+  await line.getByTestId('ask-see').click();
+  await expect(line.getByTestId('skills')).toBeVisible();
+  await expect(line.getByTestId('ask-fb-good')).toHaveCount(0);
+  await look(admin, 'admin-students');
+
   // on "My results" the words stand above the levels
   await results();
   const words = student.getByTestId('ask-feedback');
@@ -393,4 +417,12 @@ test('a student shares results by choice, and reads the teacher’s feedback bef
   await expect(teacher.getByTestId('skills')).toHaveCount(0);
   await results();
   await expect(student.getByTestId('skills')).toBeVisible();
+
+  // signing out in the settings: a guest again
+  await student.goto(`${URL}/`);
+  await student.getByTestId('nav-settings').click();
+  await expect(student.getByTestId('account-type')).toHaveAttribute('data-type', 'student');
+  await student.getByTestId('ask-logout').click();
+  await expect(student.getByTestId('account-type')).toHaveAttribute('data-type', 'guest');
+  await look(student, 'settings-guest', '[data-testid=account-settings]');
 });

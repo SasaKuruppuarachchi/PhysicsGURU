@@ -2,6 +2,7 @@
 import { useCallback, useEffect } from 'react';
 import type { Feedback } from './shared';
 import { api, apiMe, useAsk } from './store';
+import { rememberedRole } from './flag';
 import { enLang, useAskT } from './i18n';
 import { useCall, useLoad } from './calls';
 import { ErrorLine, Loading, SureButton } from './parts';
@@ -25,8 +26,9 @@ const load = () => api<{ feedback: Feedback[] }>('feedback');
 export default function MyFeedback({ quiet = false }: { quiet?: boolean }) {
   const me = useAsk((s) => s.me);
   useEffect(() => {
-    if (quiet && useAsk.getState().me === undefined)
-      apiMe('me').catch(() => useAsk.setState({ me: null }));
+    // offline, who is signed in stays unknown: it is not the same as signed out
+    if (quiet && useAsk.getState().me === undefined && rememberedRole() !== 'guest')
+      apiMe('me').catch(() => undefined);
   }, [quiet]);
   return me?.role === 'student' ? <List quiet={quiet} /> : null;
 }

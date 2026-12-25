@@ -36,6 +36,11 @@ export default function AskScreen() {
     );
   }, []);
   useEffect(load, [load]);
+  // signing in happens far down in a form: show the top of the page that opens instead of it
+  const id = me?.id;
+  useEffect(() => {
+    if (id) window.scrollTo(0, 0);
+  }, [id]);
   return (
     <main className="screen ask-screen" data-testid="ask-screen">
       <TopBar title={t('title')} onBack={up} backLabel={at('nav.back')} />

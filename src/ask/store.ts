@@ -1,6 +1,7 @@
 /** Who is signed in, whether the lab's question sheet is open, and the calls to the server. */
 import { create } from 'zustand';
-import type { Me, PublicQuestion } from './shared';
+import { rememberedRole, rememberRole } from './flag';
+import type { Me, PublicQuestion, Role } from './shared';
 
 interface AskState {
   /** undefined: not asked yet; null: nobody */
@@ -9,6 +10,15 @@ interface AskState {
   sheet: boolean;
 }
 export const useAsk = create<AskState>()(() => ({ me: undefined, sheet: false }));
+useAsk.subscribe((s, prev) => {
+  if (s.me !== prev.me && s.me !== undefined) rememberRole(s.me?.role ?? null);
+});
+
+/** The signed-in type of account; before the server has answered, as it was on this device. */
+export function useRole(): Role | 'guest' {
+  const me = useAsk((s) => s.me);
+  return me === undefined ? (rememberedRole() ?? 'guest') : (me?.role ?? 'guest');
+}
 
 /** The server's (or the connection's) reason; shown through errorKey(). */
 export class AskError extends Error {}

@@ -14,7 +14,7 @@ import { suggestNext, useProgress } from './progress';
 import { EXPERIMENTS, SECTIONS } from '../engine/registry';
 import { ASK_ON } from '../ask/flag';
 import { useAskT } from '../ask/i18n';
-import { useAsk } from '../ask/store';
+import { useAsk, useRole } from '../ask/store';
 import './home.css';
 
 const OPEN_MS = 280;
@@ -24,6 +24,8 @@ export function Home() {
   const t = useT();
   const ask = useAskT();
   const newFeedback = useAsk((s) => s.me?.newFeedback ?? 0);
+  const role = useRole();
+  const door = role === 'admin' ? 'a.title' : 'title';
   const progress = useProgress();
   const [opening, setOpening] = useState(false);
   const next = progress ? suggestNext(progress.last, progress.best) : undefined;
@@ -80,11 +82,13 @@ export function Home() {
       {ASK_ON && (
         <button className="door-ask" data-testid="open-ask" onClick={() => go({ name: 'ask' })}>
           <span className="door-ask-icon" aria-hidden="true">
-            💬
+            {role === 'admin' ? '📋' : '💬'}
           </span>
           <span>
-            <strong {...enLang(ask('title'))}>{ask('title')}</strong>
-            {newFeedback > 0 ? `★ ${ask('fb.title')} (${newFeedback})` : ask('door')}
+            <strong {...enLang(ask(door))}>{ask(door)}</strong>
+            {newFeedback > 0
+              ? `★ ${ask('fb.title')} (${newFeedback})`
+              : ask(role === 'admin' ? 'role.admin.what' : 'door')}
           </span>
           <span aria-hidden="true">→</span>
         </button>

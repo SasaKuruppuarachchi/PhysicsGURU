@@ -7,7 +7,8 @@
  * - anyone, signed in or not: read published questions, report one;
  * - a student in an accepted teacher's class: ask, "I have this doubt too";
  * - a teacher the admin accepted: their own class and its questions;
- * - the admin: teachers, reported and urgent questions of every class, the log.
+ * - the admin: teachers, reported and urgent questions of every class, the log, and the students
+ *   with the results they share (D91).
  * There is no chat: a question is published for everyone or declined with a fixed reason. The one
  * thing written to a single student is the teacher's feedback (D79): the student cannot be reached
  * for a reply, and the admin reads all of it.
@@ -24,12 +25,15 @@ import {
   usernameKey,
   type AdminFeedback,
   type AdminHome,
+  type AdminStudent,
+  type AdminStudents,
   type DeclineReason,
   type Feedback,
   type InviteRow,
   type LogRow,
   type Me,
   type MyQuestion,
+  type PracticalStats,
   type PublicQuestion,
   type QuestionStatus,
   type ReportReason,
@@ -795,9 +799,16 @@ const feedbackOf = (r: FRow): Feedback => ({
 const FEEDBACK = `SELECT f.*, t.full_name AS teacher, s.username AS student FROM feedback f
   JOIN users t ON t.id = f.teacher_id JOIN users s ON s.id = f.student_id`;
 
-/** One student's shared results and feedback, for the teacher of the class. */
+/** One student's shared results and feedback, for the teacher of the class and for the admin. */
 async function studentView(c: Call, id: string): Promise<StudentView> {
-  const s = await theirStudent(c, { id });
+  const u = c.need('teacher', 'admin');
+  const s =
+    u.role === 'teacher'
+      ? await theirStudent(c, { id })
+      : ((await c.one<{ id: string; share_from: string | null }>(
+          "SELECT id, share_from FROM users WHERE id = ? AND role = 'student'",
+          id,
+        )) ?? no(404, 'gone'));
   const results = s.share_from
     ? await c.all<{ id: string; exp: string; finished_at: string; mode: string; scores: string }>(
         'SELECT * FROM results WHERE student_id = ? ORDER BY finished_at DESC',
@@ -805,9 +816,11 @@ async function studentView(c: Call, id: string): Promise<StudentView> {
       )
     : [];
   const feedback = await c.all<FRow>(
-    `${FEEDBACK} WHERE f.student_id = ? AND f.teacher_id = ? ORDER BY f.created_at DESC LIMIT 50`,
+    // the admin sees every teacher's
+    `${FEEDBACK} WHERE f.student_id = ? AND (f.teacher_id = ? OR ?) ORDER BY f.created_at DESC LIMIT 50`,
     s.id,
-    c.user!.id,
+    u.id,
+    u.role === 'admin' ? 1 : 0,
   );
   return {
     results: results.map((r) => ({
@@ -1037,6 +1050,51 @@ async function adminHome(c: Call): Promise<AdminHome> {
   };
 }
 
+/** Every student, and how the shared results are going (D91). Who shares nothing has no results. */
+async function adminStudents(c: Call): Promise<AdminStudents> {
+  c.need('admin');
+  const [active, practicals, students] = await Promise.all([
+    c.count(
+      'SELECT COUNT(DISTINCT student_id) AS n FROM results WHERE finished_at > ?',
+      c.ago(7 * DAY),
+    ),
+    c.all<{ exp: string; students: number; results: number; exams: number } & Result['scores']>(
+      `SELECT exp, COUNT(DISTINCT student_id) AS students, COUNT(*) AS results,
+         SUM(mode = 'exam') AS exams,
+         ${SKILLS.map((s) => `AVG(json_extract(scores, '$.${s}')) AS ${s}`).join(', ')}
+       FROM results GROUP BY exp ORDER BY exp`,
+    ),
+    c.all<Omit<AdminStudent, 'under16'> & { under16: number; shares: number }>(
+      `SELECT u.id, u.username, u.class_status AS classStatus, u.under16,
+         substr(u.created_at, 1, 10) AS joined, t.full_name AS teacher,
+         u.share_from IS NOT NULL AS shares,
+         (SELECT COUNT(*) FROM results WHERE student_id = u.id) AS results,
+         (SELECT MAX(finished_at) FROM results WHERE student_id = u.id) AS last
+       FROM users u LEFT JOIN users t ON t.id = u.teacher_id
+       WHERE u.role = 'student' ORDER BY u.created_at DESC, u.username LIMIT ?`,
+      ASK_LIMITS.adminStudents,
+    ),
+  ]);
+  return {
+    active,
+    practicals: practicals.map(({ exp, students, results, exams, ...means }): PracticalStats => ({
+      exp,
+      students,
+      results,
+      exams,
+      // a skill the practical does not have is null
+      skills: Object.fromEntries(
+        SKILLS.flatMap((s) => (typeof means[s] === 'number' ? [[s, means[s]]] : [])),
+      ),
+    })),
+    students: students.map(({ shares, ...s }) => ({
+      ...s,
+      under16: !!s.under16,
+      results: shares ? s.results : null,
+    })),
+  };
+}
+
 /** A question this teacher (own class) or the admin (any class) may handle. */
 async function theirQuestion(c: Call, b: Body) {
   const u = c.need('teacher', 'admin');
@@ -1263,6 +1321,7 @@ const GET: Record<string, (c: Call, q: URLSearchParams) => Promise<unknown>> = {
   student: (c, q) => studentView(c, q.get('id') ?? ''),
   feedback: myFeedback,
   admin: adminHome,
+  'admin/students': adminStudents,
 };
 const POST: Record<string, (c: Call, b: Body) => Promise<unknown>> = {
   ...accounts,

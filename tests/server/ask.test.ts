@@ -11,6 +11,7 @@ import {
   findContact,
   looksUrgent,
   type AdminHome,
+  type AdminStudents,
   type Feedback,
   type Me,
   type MyQuestion,
@@ -588,6 +589,48 @@ describe('shared results and feedback', () => {
     expect((await s.send(`student?id=${id}`)).status).toBe(403);
     expect((await new Browser().send(`student?id=${id}`)).status).toBe(401);
     await other.b.refused('feedback/send', { id, ...comment }, 404, 'gone');
+  });
+
+  it('the admin sees every student, and the results of those who share', async () => {
+    const other = await teacher(a, 'second');
+    const quiet = await student(other.code, 'Ruwan');
+    await s.ok('share', { on: true });
+    await s.ok('results', {
+      results: [
+        result(1),
+        { ...result(2), mode: 'exam', scores: { readings: 1, viva: 0 } },
+        { ...result(3, new Date(now.getTime() + 1000)), exp: 'exp21i', scores: { graph: 0.25 } },
+      ],
+    });
+    await t.b.ok('feedback/send', { id, ...comment });
+    const seen = await a.ok<AdminStudents>('admin/students');
+    expect(seen.active).toBe(1);
+    expect(seen.practicals).toEqual([
+      { exp: 'exp21i', students: 1, results: 1, exams: 0, skills: { graph: 0.25 } },
+      { exp: 'exp26', students: 1, results: 2, exams: 1, skills: { readings: 0.75, viva: 0.5 } },
+    ]);
+    expect(seen.students).toMatchObject([
+      { username: 'Nimali', teacher: 'Teacher first', classStatus: 'active', results: 3 },
+      { username: 'Ruwan', teacher: 'Teacher second', classStatus: 'pending', results: null },
+    ]);
+    // nothing of the PIN or its hash
+    expect(JSON.stringify(seen)).not.toMatch(/secret|\$/);
+    const one = await a.ok<StudentView>(`student?id=${id}`);
+    expect(one.results).toHaveLength(3);
+    expect(one.feedback).toMatchObject([comment]);
+    // only the admin; and through it only students
+    for (const b of [t.b, s, quiet])
+      expect(await b.send('admin/students')).toEqual({ status: 403, body: { error: 'role' } });
+    expect((await new Browser().send('admin/students')).status).toBe(401);
+    expect((await a.send(`student?id=${t.id}`)).status).toBe(404);
+    // switched off: the admin's view is empty too
+    await s.ok('share', { on: false });
+    expect(await a.ok<AdminStudents>('admin/students')).toMatchObject({
+      active: 0,
+      practicals: [],
+      students: [{ results: null }, { results: null }],
+    });
+    expect((await a.ok<StudentView>(`student?id=${id}`)).results).toEqual([]);
   });
 
   it('refuses results that are not well-formed', async () => {

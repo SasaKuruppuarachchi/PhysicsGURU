@@ -82,8 +82,8 @@ weeks, and you are in the class at once.
 
 ### Students: share your results
 
-Sharing is **off** until you turn it on. Your teacher then sees which practicals you did, when, in
-which mode, and your score for each skill. Turn it off at any time, and your teacher's copy is
+Sharing is **off** until you turn it on. Your teacher and the admin then see which practicals you
+did, when, in which mode, and your score for each skill. Turn it off at any time, and their copy is
 deleted.
 
 ### Teachers: start a class
@@ -105,6 +105,12 @@ next.
 The admin accepts and blocks teachers, checks reported and urgent questions, can read all feedback,
 and sees a log of what teachers do. In the holidays, or when nobody can look at the questions, the
 admin can close asking for every class.
+
+Under **Students** the admin sees every student account with its class, and for students who share
+their results: the levels, each result, and the average score in each practical. The results of
+guests, and of students who do not share, stay on their own phones.
+
+**Settings → Account** shows the type of your account (student, teacher or admin) and opens your page.
 
 ## Safety and privacy
 

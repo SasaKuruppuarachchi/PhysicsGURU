@@ -1,4 +1,7 @@
-/** One student's shared results for the class teacher: levels, results, and the feedback form. */
+/**
+ * One student's shared results: levels and results, and for the class teacher the feedback form.
+ * The admin reads the same without writing (D91).
+ */
 import { useCallback, useState } from 'react';
 import { useT, type CommonKey } from '../i18n';
 import { experimentById } from '../engine/registry';
@@ -11,7 +14,8 @@ import { useCall, useLoad } from './calls';
 import { ErrorLine, Field, Form, Loading, SureButton } from './parts';
 import { FeedbackText } from './Feedback';
 
-export function StudentProgress({ id, shares }: { id: string; shares: boolean }) {
+export function StudentProgress(props: { id: string; shares: boolean; readOnly?: boolean }) {
+  const { id, shares, readOnly } = props;
   const t = useAskT();
   const at = useT();
   const { data, error, again } = useLoad(
@@ -53,24 +57,29 @@ export function StudentProgress({ id, shares }: { id: string; shares: boolean })
         ) : (
           <p className="muted">{t('t.noResults')}</p>
         ))}
-      {shares && <Write id={id} onSent={again} />}
+      {shares && !readOnly && <Write id={id} onSent={again} />}
       {data.feedback.length > 0 && (
         <>
           <h3 {...enLang(t('t.fb.sent'))}>{t('t.fb.sent')}</h3>
           <ErrorLine code={failed} />
           {data.feedback.map((f) => (
             <div key={f.id}>
-              <p className="muted">{date(f.createdAt)}</p>
+              <p className="muted">
+                {date(f.createdAt)}
+                {readOnly && <> · {f.teacher}</>}
+              </p>
               <FeedbackText f={f} />
-              <SureButton
-                label="t.remove"
-                sure={t('t.fb.remove.sure')}
-                onYes={() =>
-                  void run(() => api('feedback/settle', { id: f.id, remove: true })).then(
-                    (ok) => ok && again(),
-                  )
-                }
-              />
+              {!readOnly && (
+                <SureButton
+                  label="t.remove"
+                  sure={t('t.fb.remove.sure')}
+                  onYes={() =>
+                    void run(() => api('feedback/settle', { id: f.id, remove: true })).then(
+                      (ok) => ok && again(),
+                    )
+                  }
+                />
+              )}
             </div>
           ))}
         </>

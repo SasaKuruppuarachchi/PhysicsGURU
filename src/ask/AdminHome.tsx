@@ -1,6 +1,7 @@
 /**
  * The admin's dashboard (D81): what needs a person first, then the numbers (counts, no student
- * names), the switch that closes asking, and tabs for teachers, questions, feedback and the log.
+ * names), the switch that closes asking, and tabs for students (D91), teachers, questions, feedback
+ * and the log.
  */
 import { useState } from 'react';
 import { useSettings } from '../app/settings';
@@ -13,10 +14,11 @@ import { useCall, useLoad } from './calls';
 import { ErrorLine, Loading, SureButton, T } from './parts';
 import { QuestionCard } from './QuestionCard';
 import { FeedbackText } from './Feedback';
+import { StudentsTab } from './AdminStudents';
 
 const loadHome = () => api<AdminHome>('admin');
 
-const TABS = ['overview', 'teachers', 'questions', 'feedback', 'log'] as const;
+const TABS = ['overview', 'students', 'teachers', 'questions', 'feedback', 'log'] as const;
 type Tab = (typeof TABS)[number];
 const DAY = 86_400_000;
 /** a question should not wait longer than this for its teacher */
@@ -35,6 +37,7 @@ export function AdminView() {
   };
   return (
     <div className="ask-admin">
+      <h2 {...enLang(t('a.title'))}>{t('a.title')}</h2>
       <ErrorLine code={error} />
       <div className="ask-tabs" role="tablist" aria-label={t('a.tabs')}>
         {TABS.map((k) => (
@@ -52,6 +55,7 @@ export function AdminView() {
         ))}
       </div>
       {tab === 'overview' && <Overview data={data} again={again} open={setTab} />}
+      {tab === 'students' && <StudentsTab />}
       {tab === 'questions' && (
         <section>
           <h2>{t('a.watch')}</h2>

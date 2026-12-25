@@ -120,7 +120,7 @@
   "me.questions": "My questions",
   "share.title": "Share my results",
   "share.what": {
-    "text": "ඔබ කැමති නම්, ඔබ කළ පරීක්ෂණ, දිනය, mode එක සහ skills ලකුණු teacher ට පෙනේ. වෙන කිසිවක් නොපෙනේ. වෙන students ලාට කිසිවක් නොපෙනේ.",
+    "text": "ඔබ කැමති නම්, ඔබ කළ පරීක්ෂණ, දිනය, mode එක සහ skills ලකුණු teacher ට සහ මෙම app එකේ admin ට පෙනේ. වෙන කිසිවක් නොපෙනේ. වෙන students ලාට කිසිවක් නොපෙනේ.",
     "_review": true
   },
   "share.on": "Share with my teacher",
@@ -133,12 +133,12 @@
     "_review": true
   },
   "share.yes": {
-    "text": "ඔබේ results {{teacher}} ට පෙනේ.",
+    "text": "ඔබේ results {{teacher}} ට සහ admin ට පෙනේ.",
     "_review": true
   },
   "share.off": "Stop sharing",
   "share.off.sure": {
-    "text": "Share කිරීම නවත්වනවාද? දැනට teacher ට පෙනෙන results මැකේ. ඔබේ results මෙම phone එකේ ඉතිරි වේ.",
+    "text": "Share කිරීම නවත්වනවාද? දැනට teacher ට සහ admin ට පෙනෙන results මැකේ. ඔබේ results මෙම phone එකේ ඉතිරි වේ.",
     "_review": true
   },
   "share.see": "My results and skills",
@@ -458,5 +458,52 @@
   "err.invites": {
     "text": "භාවිත නොකළ invite code රැසක් ඔබ සතුව ඇත. පළමුව සමහරක් අවලංගු කරන්න.",
     "_review": true
-  }
+  },
+  "a.title": "Admin dashboard",
+  "a.tab.students": "Students",
+  "a.s.note": {
+    "text": "පෙනෙන්නේ share කළ results පමණි. Account එකක් නැති අයගේ results ඔවුන්ගේ phone එකේම පවතී.",
+    "_review": true
+  },
+  "a.s.active": "Finished a practical, 7 days",
+  "a.s.practicals": "Shared results by practical",
+  "a.s.practicals.none": {
+    "text": "Students ලා results share කළ විට මෙය පිරේ.",
+    "_review": true
+  },
+  "a.s.row": "Results {{n}}, students {{s}}, exam {{e}}",
+  "a.s.mean": "Average score",
+  "a.s.all": "All students",
+  "a.s.find": "Find by username or teacher",
+  "a.s.none": {
+    "text": "එවැනි student කෙනෙක් නැත.",
+    "_review": true
+  },
+  "a.s.noClass": "No class",
+  "a.s.joined": "joined: {{d}}",
+  "me.type": "Account type",
+  "me.signin": "Sign in or join a class",
+  "role.guest": "Guest (no account)",
+  "role.guest.what": {
+    "text": "සියලු පරීක්ෂණ, ඔබේ results සහ පළ කළ සියලු පිළිතුරු ඔබට විවෘතයි.",
+    "_review": true
+  },
+  "role.student": "Student",
+  "role.student.what": {
+    "text": "Class එකක සිටින විට ප්‍රශ්න ඇසීමට සහ කැමති නම් results share කිරීමට හැකිය.",
+    "_review": true
+  },
+  "role.student.open": "Open my class",
+  "role.teacher": "Teacher",
+  "role.teacher.what": {
+    "text": "ඔබේ class එකේ ප්‍රශ්න, students ලා සහ share කළ results.",
+    "_review": true
+  },
+  "role.teacher.open": "Open my class",
+  "role.admin": "Admin",
+  "role.admin.what": {
+    "text": "සියලු classes වල teachers ලා, students ලා, ප්‍රශ්න සහ feedback.",
+    "_review": true
+  },
+  "role.admin.open": "Open the admin dashboard"
 }

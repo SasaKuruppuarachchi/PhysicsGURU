@@ -1,22 +1,89 @@
-/** The signed-in account: sign out, change the PIN or password; a student can also delete it. */
-import { useState } from 'react';
+/**
+ * The account: its type, sign out, change the PIN or password; a student can also delete it. On the
+ * "Ask a teacher" screen and in the settings (D91).
+ */
+import { useCallback, useEffect, useState } from 'react';
+import { useNav } from '../app/nav';
 import { ASK_LIMITS, type Me } from './shared';
-import { api, apiMe } from './store';
+import { api, apiMe, codeOf, useAsk } from './store';
+import { rememberedRole } from './flag';
 import { enLang, useAskT } from './i18n';
 import { useCall } from './calls';
-import { ErrorLine, Field, Form, SureButton, T } from './parts';
+import { ErrorLine, Field, Form, Loading, SureButton, T } from './parts';
+import './ask.css';
 
-export function Account({ me }: { me: Me }) {
+/** In the settings. The server is asked only on a device where somebody was signed in. */
+export default function AccountSettings() {
   const t = useAskT();
+  const go = useNav((s) => s.go);
+  const me = useAsk((s) => s.me);
+  const [error, setError] = useState<string | null>(null);
+  const load = useCallback(() => {
+    if ((rememberedRole() ?? 'guest') === 'guest') return;
+    apiMe('me').then(
+      () => setError(null),
+      (e: unknown) => setError(codeOf(e)),
+    );
+  }, []);
+  useEffect(load, [load]);
+  if (me) return <Account me={me} inSettings />;
+  const type = me === null ? 'guest' : (rememberedRole() ?? 'guest');
+  return (
+    <section className="card" data-testid="account-settings">
+      <h3 {...enLang(t('me.account'))}>{t('me.account')}</h3>
+      <AccountType type={type} />
+      {type === 'guest' ? (
+        <button className="btn" data-testid="account-sign-in" onClick={() => go({ name: 'ask' })}>
+          <T k="me.signin" /> →
+        </button>
+      ) : (
+        <Loading error={error} again={load} />
+      )}
+    </section>
+  );
+}
+
+function AccountType({ type, waiting }: { type: Me['role'] | 'guest'; waiting?: boolean }) {
+  const t = useAskT();
+  return (
+    <>
+      <p>
+        <T k="me.type" />:{' '}
+        <strong data-testid="account-type" data-type={type}>
+          <T k={`role.${type}`} />
+        </strong>
+      </p>
+      <p className="muted">{t(waiting ? 'teacher.wait' : `role.${type}.what`)}</p>
+    </>
+  );
+}
+
+export function Account({ me, inSettings }: { me: Me; inSettings?: boolean }) {
+  const t = useAskT();
+  const go = useNav((s) => s.go);
   const { busy, error, run } = useCall();
   const [changing, setChanging] = useState(false);
   return (
-    <section className="card">
-      <h2 {...enLang(t('me.account'))}>{t('me.account')}</h2>
+    <section className="card" data-testid={inSettings && 'account-settings'}>
+      {inSettings ? (
+        <h3 {...enLang(t('me.account'))}>{t('me.account')}</h3>
+      ) : (
+        <h2 {...enLang(t('me.account'))}>{t('me.account')}</h2>
+      )}
       <p>
         <strong data-testid="ask-me">{me.username}</strong>
       </p>
+      <AccountType type={me.role} waiting={me.status === 'pending'} />
       <div className="row">
+        {inSettings && (
+          <button
+            className="btn primary"
+            data-testid="account-open"
+            onClick={() => go({ name: 'ask' })}
+          >
+            <T k={`role.${me.role}.open`} /> →
+          </button>
+        )}
         <button
           className="btn"
           data-testid="ask-logout"

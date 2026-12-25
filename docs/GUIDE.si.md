@@ -84,7 +84,7 @@ teacher ට දෙන්න. ඉන්පසු teacher ඔබට පමණක�
 ### Students: results share කිරීම
 
 ඔබ එය on කරන තෙක් කිසිවක් share **නොවේ**. On කළ විට, ඔබ කළ පරීක්ෂණ, දිනය, mode එක සහ එක් එක් කුසලතාවේ
-ලකුණු ඔබේ teacher ට පෙනේ. ඕනෑම වේලාවක off කළ හැකිය. එවිට teacher ට පෙනෙන පිටපත මැකේ.
+ලකුණු ඔබේ teacher ට සහ admin ට පෙනේ. ඕනෑම වේලාවක off කළ හැකිය. එවිට ඔවුන්ට පෙනෙන පිටපත මැකේ.
 
 ### Teachers: class එකක් ආරම්භ කිරීම
 
@@ -105,6 +105,12 @@ results share කරන්නේ නම් **See progress** ඔබා එම stu
 Admin විසින් teachers ලා අනුමත හෝ block කරයි, report ලැබූ සහ හදිසි ප්‍රශ්න පරීක්ෂා කරයි. සියලු feedback
 කියවීමටත්, teachers ලා කළ දේ බැලීමටත් admin ට හැකිය. නිවාඩු කාලයේදී හෝ ප්‍රශ්න බැලීමට කිසිවෙකු නැති විට,
 සියලු classes වල ප්‍රශ්න ඇසීම admin ට වැසිය හැකිය.
+
+**Students** යටතේ සියලු student accounts සහ ඒවායේ class එක admin ට පෙනේ. Results share කරන students ලාගේ
+levels, එක් එක් result එක සහ එක් එක් පරීක්ෂණයේ සාමාන්‍ය ලකුණු ද පෙනේ. Guests ලාගේ සහ share නොකරන අයගේ
+results ඔවුන්ගේ phone එකේම පවතී.
+
+**Settings → Account** හි ඔබේ account වර්ගය (student, teacher හෝ admin) පෙනේ. එතැනින් ඔබේ පිටුව විවෘත කළ හැකිය.
 
 ## ආරක්ෂාව සහ පෞද්ගලිකත්වය
 

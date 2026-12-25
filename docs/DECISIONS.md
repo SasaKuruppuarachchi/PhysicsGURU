@@ -1831,3 +1831,25 @@ them. The same is in both guides. Practice does not show the line.
 - Source: owner ("we need to deploy that"; "anyone to be able to use the app in the guest mode"; "a
   requirement to send teacher a parent approval letter and ask teacher to give them a invite code"),
   this session.
+
+## D91 — 2026-12-25 — The admin sees students and shared results; the account type in the settings (amends D77, D79, D81)
+
+- The dashboard has a **Students** tab: every student account (username, teacher, class, under 16, day
+  joined), and for each practical the shared results, exam-mode results and the average score of each
+  skill. A student who shares opens to the same levels and results the teacher sees, and all feedback.
+  The admin cannot write feedback, and sees no result of a student who does not share. Guests' results
+  never leave their phone, so they are in no number here.
+- D79 told students that only their teacher sees the results. The sharing card now names the admin of
+  the app too, also where sharing is stopped. No student account existed when this was changed, so
+  nobody had agreed to the old wording.
+- The averages are for the admin only. Students still see no average or rank (D79). They count every
+  shared result, so one student who repeats a practical weighs more; the number of students is beside it.
+- The list holds the 1000 latest accounts, with a search in the app.
+- **Settings → Account**: the type of account (guest, student, teacher, admin), the way to its page,
+  sign out and change PIN or password. The owner had signed in and could not find the dashboard: the
+  door was only there with `?ask=1`. A device where somebody has signed in now keeps the door and this
+  card, and the door says "Admin dashboard" for the admin. Everybody else still sees neither.
+- On the device only the last type of account is remembered. The settings ask the server who is signed in
+  only where that is not "guest".
+- Source: owner ("where is my admin dashboard", "Admin should have access to student metrics as well",
+  "notify the account type at settings/account"), this session.

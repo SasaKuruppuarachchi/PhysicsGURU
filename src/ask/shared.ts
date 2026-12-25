@@ -19,6 +19,8 @@ export const ASK_LIMITS = {
   /** results in one call, and kept for one student */
   resultsPerCall: 25,
   results: 500,
+  /** students in the admin's list, the latest accounts first */
+  adminStudents: 1000,
   username: 20,
   field: 80,
   password: 100,
@@ -114,6 +116,32 @@ export interface Feedback {
 export interface StudentView {
   results: Result[];
   feedback: Feedback[];
+}
+
+/** A student as the admin sees one (D91): the results only of a student who shares them. */
+export interface AdminStudent extends Omit<StudentRow, 'classStatus'> {
+  /** null: in no class now */
+  classStatus: 'pending' | 'active' | null;
+  teacher: string | null;
+  /** the day the account was made */
+  joined: string;
+}
+
+/** All shared results of one practical together. */
+export interface PracticalStats {
+  exp: string;
+  students: number;
+  results: number;
+  exams: number;
+  /** mean score 0..1 of each skill the practical has */
+  skills: Result['scores'];
+}
+
+export interface AdminStudents {
+  /** students who finished a practical in the last 7 days */
+  active: number;
+  practicals: PracticalStats[];
+  students: AdminStudent[];
 }
 
 export interface AdminFeedback extends Feedback {
