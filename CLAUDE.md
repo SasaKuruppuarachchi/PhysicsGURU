@@ -63,6 +63,7 @@ teacher" board when somebody opens it (D77); fonts are self-hosted via @fontsour
 `pnpm dev` (LAN via --host) · `pnpm build` · `pnpm preview` · `pnpm lint` · `pnpm test` ·
 `pnpm test:e2e` (after `pnpm build`) · `pnpm icons` (regenerate PWA icons from branding/logo.png) ·
 `node scripts/demo/exp26.mjs <dir>` + `scripts/video.sh <in.webm> <out.mp4>` (demo video) ·
+`node scripts/demo/register.mjs <dir>` (captioned videos: how a teacher and a student register) ·
 `node scripts/screenshot.mjs <url> <out.png> [w h]` · `node scripts/scene-shots.mjs <url> <dir> [w h]
 [click:<text>|tid:<testid>|wait:<ms>|shot:<name>]…` · `node scripts/perf.mjs <url>` ·
 `node scripts/ask-dev.mjs` (after `pnpm build`: the app with the "Ask a teacher" server, locally).
